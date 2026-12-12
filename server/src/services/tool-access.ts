@@ -3111,6 +3111,7 @@ export function toolAccessService(
             .select()
             .from(toolConnections)
             .where(eq(toolConnections.id, connectionRow.id));
+          let discoveryFailure: string | null = null;
           const endpoints = await discoverOAuthEndpoints(oauthConnection).catch(
             (discoveryError: unknown) => {
               // "This server advertised an address Paperclip refuses to open" is a
@@ -3118,10 +3119,22 @@ export function toolAccessService(
               // into the generic sign-in-required error.
               if (isOAuthEndpointRejection(discoveryError))
                 throw discoveryError;
+              discoveryFailure = discoveryError instanceof Error ? discoveryError.message : String(discoveryError);
+              console.warn(`[oauth-discovery] discovery threw: ${discoveryFailure}`);
               return null;
             },
           );
-          if (!endpoints) throw error;
+          if (!endpoints) {
+            // Diagnostic: surface why discovery found nothing, so the real cause
+            // is visible to the caller instead of a bare sign-in challenge.
+            if (error instanceof HttpError) {
+              error.details = {
+                ...asRecord(error.details),
+                discoveryFailure: discoveryFailure ?? "no usable OAuth metadata was found",
+              };
+            }
+            throw error;
+          }
           return {
             connectionId: oauthConnection.id,
             application: toApplication(applicationRow),
