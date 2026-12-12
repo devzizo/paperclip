@@ -94,14 +94,29 @@ export function sameOAuthIssuer(
   try {
     const left = new URL(a);
     const right = new URL(b);
-    return (
+    if (
       left.protocol === right.protocol &&
       left.host === right.host &&
       left.pathname.replace(/\/+$/, "") === right.pathname.replace(/\/+$/, "")
-    );
+    ) return true;
+    return isMicrosoftTenantTemplateIssuer(left, right);
   } catch {
     return false;
   }
+}
+
+// Microsoft's multi-tenant metadata (/common or /organizations) advertises its
+// issuer as a template, `https://login.microsoftonline.com/{tenantid}/v2.0`,
+// which is never equal to the multi-tenant URL it was fetched from. Accept the
+// template only on the Microsoft login host, only for a multi-tenant document,
+// and only when the advertised template is a tenant-shaped path under the same
+// version segment. Any other mismatch still fails.
+function isMicrosoftTenantTemplateIssuer(advertised: URL, fetchedFrom: URL): boolean {
+  if (advertised.protocol !== "https:" || fetchedFrom.protocol !== "https:") return false;
+  if (advertised.host !== "login.microsoftonline.com" || fetchedFrom.host !== "login.microsoftonline.com") return false;
+  if (!/^\/(common|organizations)\/v2\.0\/?$/i.test(fetchedFrom.pathname)) return false;
+  // WHATWG URL parsing percent-encodes the braces, so match both spellings.
+  return /^\/(\{tenantid\}|%7Btenantid%7D)\/v2\.0\/?$/i.test(advertised.pathname);
 }
 
 export function originOf(value: string | null | undefined): string | null {
