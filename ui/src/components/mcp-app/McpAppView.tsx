@@ -39,7 +39,7 @@ export function McpAppMessageProposalCard({ applicationName, proposal, onSend, o
       className="flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-muted/30 p-3"
     >
       <p className="text-xs text-muted-foreground">{applicationName} wants to send:</p>
-      <blockquote className="max-h-48 overflow-y-auto whitespace-pre-wrap break-words border-l-2 border-border pl-2.5 text-sm text-foreground">
+      <blockquote className="max-h-48 overflow-y-auto whitespace-pre-wrap break-words border-s-2 border-border ps-2.5 text-sm text-foreground">
         {proposal.text}
       </blockquote>
       {proposal.status === "error" ? (
@@ -78,7 +78,7 @@ export function McpAppViewContent({
   const unsupported = !mcpAppNavigationGuardSupported();
   if (status === "error" || unsupported) {
     return (
-      <div role="status" data-testid="mcp-app-view-error" className="ml-1.5 mt-0.5 border-l-2 border-border py-1 pl-2.5 text-(length:--text-micro) text-muted-foreground">
+      <div role="status" data-testid="mcp-app-view-error" className="ms-1.5 mt-0.5 border-s-2 border-border py-1 ps-2.5 text-(length:--text-micro) text-muted-foreground">
         {unsupported ? UNSUPPORTED_BROWSER_MESSAGE : errorMessage ?? "This app's view could not be shown."}
       </div>
     );

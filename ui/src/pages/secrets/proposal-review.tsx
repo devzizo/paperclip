@@ -118,7 +118,7 @@ export function ProposalJustification({
     return (
       <p
         className={cn(
-          "whitespace-pre-wrap break-words border-l-2 border-border pl-3 text-sm text-muted-foreground",
+          "whitespace-pre-wrap break-words border-s-2 border-border ps-3 text-sm text-muted-foreground",
           className,
         )}
       >

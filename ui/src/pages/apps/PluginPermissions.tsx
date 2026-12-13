@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { actionLabel, actionPermissionMutation } from "./app-detail/action-permissions";
 import { accessFrom, askFirstCatalogIds, enabledCatalogIds, formattedExtraApprovalsByCatalogId, type FormattedActionExtraApproval } from "./app-detail/saved-permissions";
 import { useConnectionPermissionSave } from "./app-detail/useConnectionPermissionSave";
+import { t as i18nT } from "@/i18n";
 
 export type ActionPolicy = "allowed" | "ask" | "off";
 
@@ -50,7 +51,7 @@ function PolicyMenu({ value, label, disabled, onChange }: { value: ActionPolicy 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button type="button" variant="ghost" size="sm" className={cn("-mr-2 h-8 shrink-0", TONE[value])} aria-label={`${label}: ${text}`}>
+        <Button type="button" variant="ghost" size="sm" className={cn("-me-2 h-8 shrink-0", TONE[value])} aria-label={`${label}: ${text}`}>
           {text}
           <ChevronDown className="text-muted-foreground" aria-hidden />
         </Button>
@@ -97,7 +98,7 @@ function ActionBlock({
           aria-expanded={open}
           aria-controls={region}
           onClick={() => setOpen((current) => !current)}
-          className="-ml-1 flex h-8 items-center gap-2 rounded-md pr-2 pl-1 text-sm font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="-ms-1 flex h-8 items-center gap-2 rounded-md pe-2 ps-1 text-sm font-semibold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Chevron className="size-4 text-muted-foreground" aria-hidden />
           {title}
@@ -111,7 +112,7 @@ function ActionBlock({
           const policy = actionPolicy(entry.id, enabledIds, askFirstIds);
           const extraApproval = policy === "allowed" ? extraApprovalById?.get(entry.id) : undefined;
           return (
-            <li key={entry.id} className="flex min-h-10 items-center justify-between gap-4 pr-4 pl-11">
+            <li key={entry.id} className="flex min-h-10 items-center justify-between gap-4 pe-4 ps-11">
               <span className="flex min-w-0 items-baseline gap-2.5">
                 <span className="truncate text-sm text-foreground">{label}</span>
                 {label === entry.toolName ? null : <span className="truncate font-mono text-xs text-muted-foreground">{entry.toolName}</span>}
@@ -194,8 +195,8 @@ function ConnectionPermissions({ companyId, connection }: { companyId: string; c
     );
   }
   const loaded = queries.every((query) => query.data !== undefined);
-  if (!loaded) return <p className={NOTE}>Loading actions…</p>;
-  if (reads.length + writes.length === 0) return <p className={NOTE}>This account hasn’t listed any actions yet.</p>;
+  if (!loaded) return <p className={NOTE}>{i18nT("s.260b0c08b1")}</p>;
+  if (reads.length + writes.length === 0) return <p className={NOTE}>{i18nT("s.dbcd07a158")}</p>;
 
   // After a failed refresh the values on screen may be out of date, and a save replaces what is stored,
   // so changes wait until every read succeeds again.
@@ -207,19 +208,14 @@ function ConnectionPermissions({ companyId, connection }: { companyId: string; c
   };
   return (
     <>
-      {reads.length > 0 ? <ActionBlock title="Reads" entries={reads} enabledIds={enabledIds} askFirstIds={askFirstIds} extraApprovalById={extraApprovalById} disabled={!canConfigure || pending} onChange={change} /> : null}
-      {writes.length > 0 ? <ActionBlock title="Writes" entries={writes} enabledIds={enabledIds} askFirstIds={askFirstIds} extraApprovalById={extraApprovalById} disabled={!canConfigure || pending} onChange={change} /> : null}
+      {reads.length > 0 ? <ActionBlock title={i18nT("s.1c6674de39")} entries={reads} enabledIds={enabledIds} askFirstIds={askFirstIds} extraApprovalById={extraApprovalById} disabled={!canConfigure || pending} onChange={change} /> : null}
+      {writes.length > 0 ? <ActionBlock title={i18nT("s.9b1ff2c96b")} entries={writes} enabledIds={enabledIds} askFirstIds={askFirstIds} extraApprovalById={extraApprovalById} disabled={!canConfigure || pending} onChange={change} /> : null}
       {stale.length > 0 ? (
-        <p role="status" className="flex flex-wrap items-center gap-x-2 px-4 text-sm text-muted-foreground">
-          Couldn’t refresh these permissions, so changes are paused.
-          <Button type="button" variant="link" size="sm" className="h-auto p-0" disabled={stale.some((query) => query.isFetching)} onClick={() => stale.forEach((query) => void query.refetch())}>
-            Try again
-          </Button>
+        <p role="status" className="flex flex-wrap items-center gap-x-2 px-4 text-sm text-muted-foreground">{i18nT("s.496af01644")}<Button type="button" variant="link" size="sm" className="h-auto p-0" disabled={stale.some((query) => query.isFetching)} onClick={() => stale.forEach((query) => void query.refetch())}>{i18nT("s.042c862e44")}</Button>
         </p>
       ) : null}
       {saveError ? (
-        <p role="alert" className="px-4 text-sm text-destructive">
-          Couldn’t save that. {saveError}
+        <p role="alert" className="px-4 text-sm text-destructive">{i18nT("s.9a119f6ee9")}{" "}{saveError}
         </p>
       ) : null}
     </>
@@ -250,13 +246,11 @@ export function PluginPermissions({
   return (
     <section aria-labelledby="plugin-permissions-title" className="flex flex-col gap-2">
       <div className="flex min-h-8 items-center justify-between gap-4 px-4">
-        <h2 id="plugin-permissions-title" className="text-sm text-muted-foreground">
-          Tool permissions
-        </h2>
+        <h2 id="plugin-permissions-title" className="text-sm text-muted-foreground">{i18nT("s.a5465e30f4")}</h2>
         {tools.length > 1 ? (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button type="button" variant="ghost" size="sm" className="-mr-2 h-8 max-w-64 text-muted-foreground" aria-label={`Account: ${accountName(selected)}`}>
+              <Button type="button" variant="ghost" size="sm" className="-me-2 h-8 max-w-64 text-muted-foreground" aria-label={`Account: ${accountName(selected)}`}>
                 <span className="truncate">{accountName(selected)}</span>
                 <ChevronDown aria-hidden />
               </Button>
@@ -274,11 +268,8 @@ export function PluginPermissions({
         ) : null}
       </div>
       <ConnectionPermissions key={selected.id} companyId={companyId} connection={selected} />
-      <p className="px-4 text-xs text-muted-foreground">
-        Ask first sends the action to Review before it runs.{" "}
-        <button type="button" className="underline underline-offset-2 hover:text-foreground" onClick={() => onNavigate(`/apps/${selected.id}/permissions`)}>
-          Agent access and more settings
-        </button>
+      <p className="px-4 text-xs text-muted-foreground">{i18nT("s.9aa815206d")}{" "}
+        <button type="button" className="underline underline-offset-2 hover:text-foreground" onClick={() => onNavigate(`/apps/${selected.id}/permissions`)}>{i18nT("s.1a0e62cb64")}</button>
       </p>
     </section>
   );

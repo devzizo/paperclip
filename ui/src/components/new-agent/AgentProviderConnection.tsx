@@ -371,7 +371,7 @@ export function AgentProviderConnection({
         }}
       />
       {!advancedConnection && (!opened || managedAccount) && !managedAccount?.fixedMethod && (
-        <div className="-ml-3 mt-1">
+        <div className="-ms-3 mt-1">
           <CredentialModeLink mode={method} onChange={switchMode} />
         </div>
       )}
@@ -475,7 +475,7 @@ export function AgentProviderConnection({
               </ProviderSubscriptionCard>
             ) : inlineLogin && needsLogin && awaitingLoginRequest ? (
               <OnboardingLoginCard revealTogether instruction={`Connect your ${provider} subscription.`}>
-                <Button type="button" disabled={managedAccount?.disabled} className="w-fit gap-1 rounded-full py-0 pl-3 pr-6"
+                <Button type="button" disabled={managedAccount?.disabled} className="w-fit gap-1 rounded-full py-0 ps-3 pe-6"
                   onClick={() => setLoginRequested(true)}>
                   <span className="size-(--sz-30px) shrink-0">{signInMark}</span>Prepare sign-in
                 </Button>

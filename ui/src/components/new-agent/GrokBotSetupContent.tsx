@@ -40,7 +40,7 @@ export function GrokBotSetupContent(p: GrokBotSetupContentProps) {
     || p.step === 3 && !ready && (!!pending || !!routine?.recoveryNeeded || !!replied);
   return <>
     <div className="min-h-0 space-y-6 overflow-y-auto px-6 pb-6 pt-8 sm:px-8">
-      <div className="space-y-3 pr-5">
+      <div className="space-y-3 pe-5">
         <AdapterMark type="grok_bot" className="size-10" />
         <DialogTitle className="text-xl font-semibold tracking-tight">{ready ? "Your Grok Bot is connected" : "Connect your Grok Bot"}</DialogTitle>
         <DialogDescription className="text-sm leading-relaxed">{ready ? `${p.details.botName} can receive assignments and work with ${p.companyName}.` : `Bring an existing Bot into ${p.companyName}. It continues to run in Grok Bot.`}</DialogDescription>

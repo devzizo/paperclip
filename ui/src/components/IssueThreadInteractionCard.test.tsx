@@ -1313,7 +1313,7 @@ describe("IssueThreadInteractionCard", () => {
     const pending = renderCard({ interaction: pendingRequestConfirmationInteraction });
     const pendingShell = pending.firstElementChild as HTMLElement;
     expect(pendingShell.className).toContain("border-violet-500/80");
-    expect(pendingShell.className).not.toContain("border-l-");
+    expect(pendingShell.className).not.toContain("border-s-");
     expect(pending.textContent).toContain("Plan");
     expect(pending.textContent).toContain("In review");
     // Approve is a neutral CTA (foreground/background), not the blue primary.

@@ -153,7 +153,7 @@ export function SidebarShell({
     <div ref={shellRef} className={cn("sidebar-shell relative h-full shrink-0", className)} style={sidebarStyle}
       data-width-resetting={resetting && canResize && !isResizing || undefined} onTransitionEnd={onResetTransitionEnd}>
       <div
-        className="sidebar-shell-panel absolute inset-y-0 left-0 flex flex-col overflow-hidden z-0"
+        className="sidebar-shell-panel absolute inset-y-0 start-0 flex flex-col overflow-hidden z-0"
         style={sidebarStyle}
       >
         {children}

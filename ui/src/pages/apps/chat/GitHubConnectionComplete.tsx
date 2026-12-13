@@ -106,7 +106,7 @@ export function GitHubConnectionComplete({
               ariaLabel="Copy mention"
               title="Copy mention"
               containerClassName="w-full"
-              className="flex w-full items-center gap-3 rounded-md border border-border bg-muted/30 p-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex w-full items-center gap-3 rounded-md border border-border bg-muted/30 p-3 text-start outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <code className="min-w-0 flex-1 break-words text-sm">{mention}</code>
               <Copy className="size-4 shrink-0 text-muted-foreground" />

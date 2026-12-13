@@ -57,7 +57,13 @@ export function setLocale(locale: SelectableLocale) {
   } catch {
     // Storage can be unavailable in private contexts; switching still works.
   }
-  void i18n.changeLanguage(locale);
+  void i18n.changeLanguage(locale).then(() => {
+    // Many screens read strings through the module-level `t`, which does not
+    // subscribe to language changes; a reload re-renders everything at once.
+    if (typeof window !== "undefined" && typeof window.location?.reload === "function") {
+      window.location.reload();
+    }
+  });
 }
 
 export function t(key: string, options: TOptions = {}) {
@@ -66,3 +72,17 @@ export function t(key: string, options: TOptions = {}) {
 
 export const useTranslation = useReactI18nextTranslation;
 export { i18n };
+
+// Some labels double as typed values (filter keys, status unions), so they stay
+// English in code and are translated where they are displayed.
+let englishTextIndex: Map<string, string> | null = null;
+/** Translate an English UI string that was extracted into the `s.*` catalog. */
+export function tx(text: string): string {
+  if (!englishTextIndex) {
+    englishTextIndex = new Map();
+    const catalog = (i18n.getResourceBundle("en", "translation") as { s?: Record<string, string> } | undefined)?.s ?? {};
+    for (const [key, value] of Object.entries(catalog)) englishTextIndex.set(value, key);
+  }
+  const key = englishTextIndex.get(text);
+  return key ? i18n.t(`s.${key}`, { defaultValue: text }) : text;
+}

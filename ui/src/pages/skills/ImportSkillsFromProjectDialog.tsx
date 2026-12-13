@@ -580,7 +580,7 @@ export function ImportSkillsFromProjectDialog({
             {step === "select" && (
               <>
                 {!scanError && candidates.length > 0 && (
-                  <div className="mr-1 flex items-center gap-1">
+                  <div className="me-1 flex items-center gap-1">
                     <Button
                       variant="ghost"
                       size="sm"
@@ -602,7 +602,7 @@ export function ImportSkillsFromProjectDialog({
                   </div>
                 )}
                 <Button variant="outline" size="sm" onClick={backToPick}>
-                  <ArrowLeft className="mr-1 h-3.5 w-3.5" /> Back
+                  <ArrowLeft className="me-1 h-3.5 w-3.5" /> Back
                 </Button>
                 {!scanError && candidates.length > 0 && (
                   <Button
@@ -613,7 +613,7 @@ export function ImportSkillsFromProjectDialog({
                   >
                     {importMutation.isPending ? (
                       <>
-                        <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> Importing…
+                        <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" /> Importing…
                       </>
                     ) : (
                       `Import ${selectedCount} skill${selectedCount === 1 ? "" : "s"}`
@@ -667,12 +667,12 @@ function PickProjectStep({
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="border-b border-border/60 px-5 py-3">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute start-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={filter}
             onChange={(event) => onFilterChange(event.target.value)}
             placeholder="Filter projects"
-            className="pl-7 text-xs"
+            className="ps-7 text-xs"
             aria-label="Filter projects"
             data-testid="project-filter"
           />
@@ -704,7 +704,7 @@ function PickProjectStep({
                   <button
                     type="button"
                     className={cn(
-                      "flex w-full items-center gap-3 px-5 py-3 text-left transition-colors",
+                      "flex w-full items-center gap-3 px-5 py-3 text-start transition-colors",
                       disabled
                         ? "cursor-not-allowed opacity-60"
                         : "cursor-pointer hover:bg-accent/40",
@@ -825,7 +825,7 @@ function ProjectSkillBrowser({
             <p className="mt-0.5 text-xs text-muted-foreground">Open any folder and add directories or individual SKILL.md files.</p>
           </div>
           <Button variant="outline" size="sm" onClick={onBack}>
-            <ArrowLeft className="mr-1 h-3.5 w-3.5" /> Discovered skills
+            <ArrowLeft className="me-1 h-3.5 w-3.5" /> Discovered skills
           </Button>
         </div>
         {workspaces.length > 1 && (
@@ -885,7 +885,7 @@ function ProjectSkillBrowser({
                   )}
                   <button
                     type="button"
-                    className={cn("min-w-0 flex-1 truncate text-left text-sm", entry.kind === "directory" && "font-medium hover:underline")}
+                    className={cn("min-w-0 flex-1 truncate text-start text-sm", entry.kind === "directory" && "font-medium hover:underline")}
                     onClick={() => entry.kind === "directory" && setFolderPath(entry.path)}
                     disabled={entry.kind === "file"}
                   >
@@ -1017,7 +1017,7 @@ function SelectStep({
             onClick={() => onBrowseOpenChange(true)}
             data-testid="browse-project-folders-empty"
           >
-            <FolderOpen className="mr-1.5 h-3.5 w-3.5" /> Browse project folders
+            <FolderOpen className="me-1.5 h-3.5 w-3.5" /> Browse project folders
           </Button>
           {onImportFromPath && (
             <p className="mt-3 text-sm text-muted-foreground">
@@ -1042,17 +1042,17 @@ function SelectStep({
       <div className="flex shrink-0 items-center justify-between gap-3 border-b border-border/60 px-5 py-2.5">
         <p className="text-xs text-muted-foreground">Choose discovered skills, or browse any workspace folder.</p>
         <Button variant="outline" size="sm" onClick={() => onBrowseOpenChange(true)} data-testid="browse-project-folders">
-          <FolderOpen className="mr-1.5 h-3.5 w-3.5" /> Browse folders
+          <FolderOpen className="me-1.5 h-3.5 w-3.5" /> Browse folders
         </Button>
       </div>
       <div className="shrink-0 border-b border-border/60 px-5 py-2.5">
         <div className="relative">
-          <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+          <Search className="absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={filter}
             onChange={(event) => onFilterChange(event.target.value)}
             placeholder="Search discovered skills…"
-            className="h-8 pl-8 text-xs"
+            className="h-8 ps-8 text-xs"
             aria-label="Search discovered skills"
           />
         </div>
@@ -1254,7 +1254,7 @@ function ResultStep({ result }: ResultStepProps) {
                   <div className="min-w-0">
                     <span className="font-mono text-muted-foreground">{row.path ?? "—"}</span>
                     {row.reason && (
-                      <span className="ml-2 text-muted-foreground">{row.reason}</span>
+                      <span className="ms-2 text-muted-foreground">{row.reason}</span>
                     )}
                   </div>
                 </li>

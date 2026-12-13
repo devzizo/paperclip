@@ -473,7 +473,7 @@ export function OrgChart() {
         {showImport && (
           <Link to="/company/import">
             <Button variant="outline" size="sm">
-              <Upload className="mr-1.5 h-3.5 w-3.5" />
+              <Upload className="me-1.5 h-3.5 w-3.5" />
               Import company
             </Button>
           </Link>
@@ -481,7 +481,7 @@ export function OrgChart() {
         {showExport && (
           <Link to="/company/export">
             <Button variant="outline" size="sm">
-              <Download className="mr-1.5 h-3.5 w-3.5" />
+              <Download className="me-1.5 h-3.5 w-3.5" />
               Export company
             </Button>
           </Link>
@@ -507,7 +507,7 @@ export function OrgChart() {
         onTouchCancel={handleTouchEnd}
       >
         {/* Zoom controls */}
-        <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
+        <div className="absolute top-3 end-3 z-10 flex flex-col gap-1.5">
           <button
             className="flex size-9 items-center justify-center rounded border border-border bg-background text-sm transition-colors hover:bg-accent sm:size-7"
             onClick={() => {
@@ -618,7 +618,7 @@ export function OrgChart() {
                       <AgentAvatar agent={agent} size={16} className="h-4.5 w-4.5 text-foreground/70"/>
                     </div>
                     <span
-                      className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-card"
+                      className="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full border-2 border-card"
                       style={{ backgroundColor: dotColor }}
                     />
                   </div>

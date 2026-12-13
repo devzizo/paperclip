@@ -278,7 +278,7 @@ export function ReconnectCard({
           <div className="flex items-center gap-2">
             <Button type="button" size="sm" variant="outline" asChild>
               <a href="https://vercel.com/connect" target="_blank" rel="noreferrer">
-                Manage in Vercel <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
+                Manage in Vercel <ArrowUpRight className="ms-1.5 h-3.5 w-3.5" />
               </a>
             </Button>
             <Button
@@ -287,7 +287,7 @@ export function ReconnectCard({
               disabled={verifyVercel.isPending}
               onClick={() => verifyVercel.mutate()}
             >
-              {verifyVercel.isPending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
+              {verifyVercel.isPending && <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />}
               Check again
             </Button>
           </div>
@@ -298,7 +298,7 @@ export function ReconnectCard({
             disabled={reconnectOAuth.isPending}
             onClick={() => workspaceGate.run(connection, (services) => { authorization.reserve(); reconnectOAuth.mutate(services); })}
           >
-            {reconnectOAuth.isPending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
+            {reconnectOAuth.isPending && <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />}
             {reconnectOAuth.isPending ? "Opening sign-in…" : "Reconnect"}
           </Button>
         ) : (
@@ -434,7 +434,7 @@ function ReconnectForm({
       )}
       <div className="flex items-center gap-2">
         <Button size="sm" disabled={!filled || reconnect.isPending} onClick={() => reconnect.mutate()}>
-          {reconnect.isPending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
+          {reconnect.isPending && <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />}
           {reconnect.isPending ? "Checking..." : "Check & reconnect"}
         </Button>
         {onCancel && (
@@ -457,7 +457,7 @@ export function TechnicalDetails({
     <Collapsible open={open} onOpenChange={setOpen} asChild>
       <section>
         <CollapsibleTrigger asChild>
-          <button type="button" className="flex w-full items-center gap-3 py-1 text-left">
+          <button type="button" className="flex w-full items-center gap-3 py-1 text-start">
             <span className="min-w-0 flex-1 text-sm font-medium text-foreground">Connection details</span>
             <ChevronRight
               className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-90")}
@@ -536,7 +536,7 @@ export function DangerZone({
         <CollapsibleTrigger asChild>
           <button
             type="button"
-            className="flex w-full items-center gap-3 py-1 text-left"
+            className="flex w-full items-center gap-3 py-1 text-start"
           >
             <span className="min-w-0 flex-1 text-sm font-medium text-destructive">Danger zone</span>
             <ChevronRight
@@ -589,7 +589,7 @@ export function DangerZone({
                     disabled={identityActionPending}
                     onClick={onReconnectIdentity}
                   >
-                    {identityActionPending ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}
+                    {identityActionPending ? <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" /> : null}
                     Reconnect
                   </Button>
                 ) : null}
@@ -630,7 +630,7 @@ export function DangerZone({
                     Cancel
                   </Button>
                   <Button variant="destructive" size="sm" onClick={onRemove} disabled={removing}>
-                    {removing && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
+                    {removing && <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />}
                     Yes, remove it
                   </Button>
                 </div>

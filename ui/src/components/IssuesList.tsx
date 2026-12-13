@@ -337,7 +337,7 @@ export function issueAgeBucketsCrossed(
 function IssueDateSeparator({ label }: { label: string }) {
   return (
     <div
-      className="flex items-center gap-3 px-3 py-1.5 sm:pl-0 sm:pr-4"
+      className="flex items-center gap-3 px-3 py-1.5 sm:ps-0 sm:pe-4"
       role="separator"
       aria-label={label}
       data-issues-date-separator=""
@@ -571,7 +571,7 @@ function IssueSearchInput({
 
   return (
     <div className="relative w-full sm:w-64 md:w-80">
-      <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+      <Search className="pointer-events-none absolute start-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
       <Input
         value={draftValue}
         onChange={(e) => {
@@ -595,7 +595,7 @@ function IssueSearchInput({
           }
         }}
         placeholder="Search tasks..."
-        className="pl-7 text-xs sm:text-sm"
+        className="ps-7 text-xs sm:text-sm"
         aria-label="Search tasks"
         data-page-search-target="true"
       />
@@ -720,7 +720,7 @@ function SubIssueProgressSummaryStrip({
 }
 
 // Mobile-only indent for nested task rows (desktop uses IssueRow treeGuides).
-const MOBILE_TREE_INDENT = ["", "pl-4 sm:pl-0", "pl-8 sm:pl-0", "pl-12 sm:pl-0", "pl-16 sm:pl-0"];
+const MOBILE_TREE_INDENT = ["", "ps-4 sm:ps-0", "ps-8 sm:ps-0", "ps-12 sm:ps-0", "ps-16 sm:ps-0"];
 
 export function IssuesList(props: IssuesListProps) {
   const { enabled: streamlinedUiEnabled } = useStreamlinedUiEnabled();
@@ -1900,13 +1900,13 @@ function StreamlinedIssuesList({
           <div className="flex min-w-0 items-center gap-2">
             {toolbarContext}
             <Button size="sm" variant="outline" aria-label={createButtonLabel} onClick={() => openCreateIssueDialog()}>
-              <Plus className="h-4 w-4 sm:mr-1" />
+              <Plus className="h-4 w-4 sm:me-1" />
               <span className="hidden sm:inline">{createButtonLabel}</span>
             </Button>
           </div>
         ) : (
           <Button size="sm" variant="outline" aria-label={createButtonLabel} onClick={() => openCreateIssueDialog()}>
-            <Plus className="h-4 w-4 sm:mr-1" />
+            <Plus className="h-4 w-4 sm:me-1" />
             <span className="hidden sm:inline">{createButtonLabel}</span>
           </Button>
         )}
@@ -1922,7 +1922,7 @@ function StreamlinedIssuesList({
         controls={(
           <>
           {/* View mode toggle */}
-          <div className="flex items-center border border-border rounded-md overflow-hidden mr-1" role="group" aria-label="View mode">
+          <div className="flex items-center border border-border rounded-md overflow-hidden me-1" role="group" aria-label="View mode">
             <button
               className={`flex h-8 w-8 items-center justify-center transition-colors ${viewState.viewMode === "list" ? "bg-accent text-foreground" : "text-muted-foreground hover:text-foreground"}`}
               onClick={() => updateView({ viewMode: "list" })}
@@ -2214,7 +2214,7 @@ function StreamlinedIssuesList({
               // (no unread column), so the band adds no extra left inset.
               <div
                 data-issues-group-key={group.key}
-                className={cn("rounded-lg px-3 sm:pl-0 sm:pr-4", selectedNavKey === `group:${group.key}` ? "bg-accent/50" : "hover:bg-accent/50")}
+                className={cn("rounded-lg px-3 sm:ps-0 sm:pe-4", selectedNavKey === `group:${group.key}` ? "bg-accent/50" : "hover:bg-accent/50")}
                 onClick={() => setSelectedNavKey(`group:${group.key}`)}
                 onMouseEnter={() => setNavSelectionFromPointer(`group:${group.key}`)}
               >
@@ -2233,7 +2233,7 @@ function StreamlinedIssuesList({
                   <Button
                     variant="ghost"
                     size="icon-xs"
-                    className="-mr-2 text-muted-foreground"
+                    className="-me-2 text-muted-foreground"
                     title={`New task in ${group.label}`}
                     aria-label={`New task in ${group.label}`}
                     onClick={() => openCreateIssueDialog(group)}
@@ -2370,7 +2370,7 @@ function StreamlinedIssuesList({
                         titleSuffix={(
                           <>
                             {hasChildren && !isExpanded ? (
-                              <span className="ml-1.5 text-xs text-muted-foreground">
+                              <span className="ms-1.5 text-xs text-muted-foreground">
                                 {enableAgentCreatedVisibilityFilter
                                   ? "(sub-tasks)"
                                   : `(${totalDescendants} sub-task${totalDescendants !== 1 ? "s" : ""})`}
@@ -2379,7 +2379,7 @@ function StreamlinedIssuesList({
                             {issueBadge ? (
                               issueBadge === "Paused" ? (
                                 <Badge variant="ghost"
-                                  className={cn("ml-1.5 px-1.5 text-(length:--text-nano)", statusBadge.paused)}
+                                  className={cn("ms-1.5 px-1.5 text-(length:--text-nano)", statusBadge.paused)}
                                   aria-label="Paused"
                                   title="Paused"
                                 >
@@ -2387,14 +2387,14 @@ function StreamlinedIssuesList({
                                   Paused
                                 </Badge>
                               ) : (
-                                <Badge variant="outline" className="ml-1.5 border-amber-500/40 bg-amber-500/10 px-1.5 text-(length:--text-nano) text-amber-700 dark:text-amber-300">
+                                <Badge variant="outline" className="ms-1.5 border-amber-500/40 bg-amber-500/10 px-1.5 text-(length:--text-nano) text-amber-700 dark:text-amber-300">
                                   {issueBadge}
                                 </Badge>
                               )
                             ) : null}
                             {isSuccessfulRunHandoffRequired(issue) ? (
                               <Badge variant="outline"
-                                className="ml-1.5 border-amber-400/45 bg-amber-50/60 px-1.5 text-(length:--text-nano) text-amber-700 dark:border-amber-300/35 dark:bg-amber-400/10 dark:text-amber-300"
+                                className="ms-1.5 border-amber-400/45 bg-amber-50/60 px-1.5 text-(length:--text-nano) text-amber-700 dark:border-amber-300/35 dark:bg-amber-400/10 dark:text-amber-300"
                                 aria-label="Needs next step"
                                 title="This task needs a next step"
                               >
@@ -2576,7 +2576,7 @@ function StreamlinedIssuesList({
                                       {currentUserId && (
                                         <button
                                           className={cn(
-                                            "flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs hover:bg-accent/50",
+                                            "flex w-full items-center gap-2 rounded px-2 py-1.5 text-start text-xs hover:bg-accent/50",
                                             issue.assigneeUserId === currentUserId && "bg-accent",
                                           )}
                                           onClick={(e) => {
@@ -2598,7 +2598,7 @@ function StreamlinedIssuesList({
                                           <button
                                             key={agent.id}
                                             className={cn(
-                                              "flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs hover:bg-accent/50",
+                                              "flex w-full items-center gap-2 rounded px-2 py-1.5 text-start text-xs hover:bg-accent/50",
                                               issue.assigneeAgentId === agent.id && "bg-accent",
                                             )}
                                             onClick={(e) => {

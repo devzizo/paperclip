@@ -172,7 +172,7 @@ function FindingCardBody({ data }: { data: Record<string, unknown> }) {
       {details ? <p className="text-xs text-muted-foreground">{details}</p> : null}
 
       {recommendation ? (
-        <div className="rounded-sm border-l-2 border-border bg-muted/40 px-2.5 py-1.5 text-xs">
+        <div className="rounded-sm border-s-2 border-border bg-muted/40 px-2.5 py-1.5 text-xs">
           <span className="font-medium text-foreground">Recommendation: </span>
           <span className="text-muted-foreground">{recommendation}</span>
         </div>

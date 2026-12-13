@@ -1678,7 +1678,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
           }}
           className={cn("paperclip-mdxeditor", !bordered && "paperclip-mdxeditor--borderless")}
           contentEditableClassName={cn(
-            "paperclip-mdxeditor-content focus:outline-none [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:list-item",
+            "paperclip-mdxeditor-content focus:outline-none [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_li]:list-item",
             contentClassName,
           )}
           additionalLexicalNodes={[MentionAwareLinkNode, mentionAwareLinkNodeReplacement]}
@@ -1727,7 +1727,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
                   autocompleteOptionRefs.current[i] = node;
                 }}
                 className={cn(
-                  "flex items-center gap-2 w-full px-3 py-1.5 text-sm text-left hover:bg-accent/50 transition-colors",
+                  "flex items-center gap-2 w-full px-3 py-1.5 text-sm text-start hover:bg-accent/50 transition-colors",
                   i === mentionIndex && "bg-accent",
                   option.kind === "action" && option.disabled && "cursor-not-allowed opacity-60 hover:bg-transparent",
                 )}
@@ -1790,32 +1790,32 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
                   </span>
                 )}
                 {option.kind === "issue" && (
-                  <span className="ml-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
+                  <span className="ms-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
                     Task
                   </span>
                 )}
                 {option.kind === "project" && option.projectId && (
-                  <span className="ml-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
+                  <span className="ms-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
                     Project
                   </span>
                 )}
                 {option.kind === "user" && (
-                  <span className="ml-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
+                  <span className="ms-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
                     User
                   </span>
                 )}
                 {option.kind === "skill" && (
-                  <span className="ml-auto shrink-0 text-(length:--text-nano) uppercase tracking-wide text-popover-foreground/70">
+                  <span className="ms-auto shrink-0 text-(length:--text-nano) uppercase tracking-wide text-popover-foreground/70">
                     Skill
                   </span>
                 )}
                 {option.kind === "routine" && (
-                  <span className="ml-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
+                  <span className="ms-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
                     Routine
                   </span>
                 )}
                 {option.kind === "action" && (
-                  <span className="ml-auto max-w-28 truncate text-(length:--text-nano) text-popover-foreground/70">
+                  <span className="ms-auto max-w-28 truncate text-(length:--text-nano) text-popover-foreground/70">
                     {option.disabled ? option.disabledReason : option.description}
                   </span>
                 )}

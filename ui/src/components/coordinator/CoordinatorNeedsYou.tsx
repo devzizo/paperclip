@@ -527,7 +527,7 @@ export function CoordinatorNeedsYou() {
         className="max-h-(--sz-85dvh) gap-0 overflow-hidden p-0 pb-(--sz-safe-bottom)"
         data-testid="mobile-coordinator-review-sheet"
       >
-        <SheetHeader className="border-b border-border px-4 py-3 pr-10">
+        <SheetHeader className="border-b border-border px-4 py-3 pe-10">
           <SheetTitle className="truncate text-sm">{mobileActiveTab?.label ?? "Review"}</SheetTitle>
         </SheetHeader>
         {reviewTabs.tabs.length > 1 ? (

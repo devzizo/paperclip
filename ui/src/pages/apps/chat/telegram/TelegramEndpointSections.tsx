@@ -129,7 +129,7 @@ export function TelegramInviteDialog({
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 text-sm">
-          <ol className="list-decimal space-y-3 pl-5">
+          <ol className="list-decimal space-y-3 ps-5">
             <li>
               Open{" "}
               <a

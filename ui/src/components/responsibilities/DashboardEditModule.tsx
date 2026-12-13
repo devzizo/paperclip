@@ -301,7 +301,7 @@ export function DashboardEditModuleView({
       {undo}
       {card}
       {error}
-      <div className="flex min-h-11 items-center gap-2 rounded-lg border border-dashed border-border pl-2 pr-2">
+      <div className="flex min-h-11 items-center gap-2 rounded-lg border border-dashed border-border ps-2 pe-2">
         {talking ? (
           <p className="min-w-0 flex-1 px-3 text-sm text-muted-foreground" data-dashboard-talking="">
             Editing it with {talkingWith}. {conversationLink}

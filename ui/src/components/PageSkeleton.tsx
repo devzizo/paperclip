@@ -127,7 +127,7 @@ export function PageSkeleton({ variant = "list", collectionHeading }: PageSkelet
             <Skeleton className="h-4 w-4 shrink-0" />
             <Skeleton className="h-4 w-4 shrink-0" />
             <Skeleton className="h-4 w-2/5" />
-            <Skeleton className="ml-auto hidden h-4 w-20 sm:block" />
+            <Skeleton className="ms-auto hidden h-4 w-20 sm:block" />
             <Skeleton className="hidden h-4 w-24 sm:block" />
           </div>
         ))}

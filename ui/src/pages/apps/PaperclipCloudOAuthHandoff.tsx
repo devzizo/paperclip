@@ -8,6 +8,7 @@ import {
   readPendingCloudHandoff,
 } from "@/lib/oauthHandoff";
 import { describeError } from "@/api/errors";
+import { t as i18nT } from "@/i18n";
 
 export type ManagedOAuthHandoffPhase = "loading" | "reauthenticating" | "error";
 
@@ -35,19 +36,19 @@ export function ManagedOAuthHandoffState({
         </span>
         <div className="min-w-0">
           <h1 className="text-xl font-bold tracking-tight">
-            {failed ? "Sign-in couldn’t continue" : "Preparing secure sign-in"}
+            {failed ? i18nT("s.e986161d15") : i18nT("s.fc861f2ed9")}
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {failed
-              ? error ?? "Paperclip couldn’t prepare the provider sign-in. Try again."
+              ? error ?? i18nT("s.53b750a105")
               : phase === "reauthenticating"
-                ? "Your Paperclip sign-in is being refreshed."
-                : "Paperclip is opening the provider securely."}
+                ? i18nT("s.7fcdb20ad7")
+                : i18nT("s.a44d5cec8d")}
           </p>
           {failed ? (
             <div className="mt-6 flex items-center gap-2">
-              <Button type="button" onClick={onRetry}>Try again</Button>
-              <Button type="button" variant="ghost" onClick={onCancel}>Return to Paperclip</Button>
+              <Button type="button" onClick={onRetry}>{i18nT("s.042c862e44")}</Button>
+              <Button type="button" variant="ghost" onClick={onCancel}>{i18nT("s.39189ca47d")}</Button>
             </div>
           ) : null}
         </div>

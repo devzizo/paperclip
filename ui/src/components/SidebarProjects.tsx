@@ -135,7 +135,7 @@ function ProjectItem({
         if (isMobile) setSidebarOpen(false);
       }}
       className={cn(
-        "flex min-w-0 flex-1 items-center gap-2.5 mx-2 rounded-lg px-2 py-1.5 pr-8 pointer-coarse:py-1 text-(length:--text-compact) font-medium transition-colors",
+        "flex min-w-0 flex-1 items-center gap-2.5 mx-2 rounded-lg px-2 py-1.5 pe-8 pointer-coarse:py-1 text-(length:--text-compact) font-medium transition-colors",
         activeProjectRef === routeRef || activeProjectRef === project.id
           ? "bg-sidebar-accent text-sidebar-accent-foreground"
           : "text-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
@@ -160,7 +160,7 @@ function ProjectItem({
               variant="ghost"
               size="icon-xs"
               className={cn(
-                "absolute right-3 top-1/2 h-6 w-6 -translate-y-1/2 transition-opacity data-[state=open]:pointer-events-auto data-[state=open]:opacity-100",
+                "absolute end-3 top-1/2 h-6 w-6 -translate-y-1/2 transition-opacity data-[state=open]:pointer-events-auto data-[state=open]:opacity-100",
                 isMobile
                   ? "opacity-100"
                   : "pointer-events-none opacity-0 group-hover/project:pointer-events-auto group-hover/project:opacity-100 group-focus-within/project:pointer-events-auto group-focus-within/project:opacity-100",
@@ -185,7 +185,7 @@ function ProjectItem({
         </DropdownMenu>
       </div>
       {projectSidebarSlots.length > 0 && (
-        <div className="ml-5 flex flex-col gap-0.5">
+        <div className="ms-5 flex flex-col gap-0.5">
           {projectSidebarSlots.map((slot) => (
             <PluginSlotMount
               key={`${project.id}:${slot.pluginKey}:${slot.id}`}

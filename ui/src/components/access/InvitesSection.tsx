@@ -303,7 +303,7 @@ export function InvitesSection() {
         ) : (
           <div className="border-t border-border">
             <div className="overflow-x-auto">
-              <table className="min-w-full text-left text-sm">
+              <table className="min-w-full text-start text-sm">
                 <thead>
                   <tr className="border-b border-border">
                     <th className="px-5 py-3 font-medium text-muted-foreground">State</th>
@@ -311,7 +311,7 @@ export function InvitesSection() {
                     <th className="px-5 py-3 font-medium text-muted-foreground">Invited by</th>
                     <th className="px-5 py-3 font-medium text-muted-foreground">Created</th>
                     <th className="px-5 py-3 font-medium text-muted-foreground">Join request</th>
-                    <th className="px-5 py-3 text-right font-medium text-muted-foreground">Action</th>
+                    <th className="px-5 py-3 text-end font-medium text-muted-foreground">Action</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -341,7 +341,7 @@ export function InvitesSection() {
                           <span className="text-muted-foreground">—</span>
                         )}
                       </td>
-                      <td className="px-5 py-3 text-right align-top">
+                      <td className="px-5 py-3 text-end align-top">
                         {invite.state === "active" ? (
                           <Button
                             size="sm"

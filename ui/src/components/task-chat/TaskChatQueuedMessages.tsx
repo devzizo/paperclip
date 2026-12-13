@@ -61,6 +61,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { t as i18nT } from "@/i18n";
 
 type QueueAction = "steer" | "interrupt" | "discard" | null;
 
@@ -298,7 +299,7 @@ function SortableQueuedMessage({
           linkIssueReferences={false}
           mediaMode="omit"
         >{label}</MarkdownBody> : null}
-        {images.length ? <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1" role="group" aria-label="Queued images">
+        {images.length ? <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1" role="group" aria-label={i18nT("s.8d893f7e55")}>
           {images.slice(0, 3).map(image => <img
             key={image.url} src={image.url} alt={image.name} loading="lazy"
             className="size-8 shrink-0 rounded-md border border-border object-cover"
@@ -334,28 +335,23 @@ function SortableQueuedMessage({
 
       {autoSteerSecondsLeft !== null ? (
         <span className="flex shrink-0 items-center gap-1" data-testid={`task-chat-queued-auto-steer-${entry.comment.id}`}>
-          <span className="px-1 text-xs text-muted-foreground tabular-nums">
-            Sending in {autoSteerSecondsLeft}s
+          <span className="px-1 text-xs text-muted-foreground tabular-nums">{i18nT("s.193e86d0db")}{" "}{autoSteerSecondsLeft}s
           </span>
           <button
             type="button"
             onClick={onEdit}
             disabled={!entry.canEdit}
-            title="Edit before it is sent"
+            title={i18nT("s.5aa84d6da4")}
             className="flex h-7 shrink-0 items-center rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-40"
             data-testid={`task-chat-queued-auto-steer-edit-${entry.comment.id}`}
-          >
-            Edit
-          </button>
+          >{i18nT("s.5301648dcf")}</button>
           <button
             type="button"
             onClick={onCancelAutoSteer}
-            title="Keep this message in the queue"
+            title={i18nT("s.05d90ad7a2")}
             className="flex h-7 shrink-0 items-center rounded-md px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             data-testid={`task-chat-queued-auto-steer-cancel-${entry.comment.id}`}
-          >
-            Cancel
-          </button>
+          >{i18nT("s.77dfd2135f")}</button>
         </span>
       ) : (queue.targetRunId || queue.state === "deferred") && (!queue.targetRunId || queue.protocol === "legacy" || entry.source?.requiresFreshSession ||
         (queue.steeringDisposition !== "available" && onInterrupt) ? (
@@ -373,7 +369,7 @@ function SortableQueuedMessage({
           ) : (
             <CornerDownRight className="h-3.5 w-3.5" aria-hidden />
           )}
-          {queue.targetRunId ? "Interrupt" : "Send"}
+          {queue.targetRunId ? i18nT("s.d5db454984") : i18nT("s.9bc2575c39")}
         </button>
       ) : (
         <button
@@ -388,16 +384,14 @@ function SortableQueuedMessage({
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
           ) : (
             <CornerDownRight className="h-3.5 w-3.5" aria-hidden />
-          )}
-          Steer
-        </button>
+          )}{i18nT("s.02f4a3c6aa")}</button>
       ))}
 
       <button
         type="button"
         onClick={onDiscard}
         disabled={busy || !entry.canDiscard}
-        title="Discard queued message"
+        title={i18nT("s.bf718a70a9")}
         aria-label={`Discard queued message: ${label}`}
         className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:opacity-40"
         data-testid={`task-chat-queued-discard-${entry.comment.id}`}
@@ -414,7 +408,7 @@ function SortableQueuedMessage({
           <button
             type="button"
             disabled={queueMutationDisabled || immutableResponse}
-            title="Queued message actions"
+            title={i18nT("s.de1df3fc31")}
             aria-label={`Queued message actions: ${label}`}
             className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-40"
           >
@@ -423,9 +417,7 @@ function SortableQueuedMessage({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-44">
           <DropdownMenuItem disabled={!entry.canEdit} onSelect={onEdit}>
-            <Pencil className="h-4 w-4" aria-hidden />
-            Edit message
-          </DropdownMenuItem>
+            <Pencil className="h-4 w-4" aria-hidden />{i18nT("s.96116a523d")}</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu> : null}
     </div>
@@ -685,7 +677,7 @@ export function TaskChatQueuedMessages({
   return (
     <TaskChatComposerBar
       data-testid="task-chat-queued-messages"
-      aria-label="Queued messages"
+      aria-label={i18nT("s.32af21b44a")}
     >
       <DndContext
         sensors={sensors}

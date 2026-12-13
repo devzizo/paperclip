@@ -52,7 +52,7 @@ export function DashboardPersonaSwitcher() {
               title={persona.role ?? undefined}
               onClick={() => choose(persona.companyId)}
               className={cn(
-                "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full py-0.5 pl-0.5 pr-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full py-0.5 ps-0.5 pe-2.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 checked && "bg-accent text-foreground",
               )}
             >

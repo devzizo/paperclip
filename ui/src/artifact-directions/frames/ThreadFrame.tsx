@@ -42,7 +42,7 @@ function TaskTopBar({ panelOpen }: { panelOpen: boolean }) {
         </Breadcrumb>
       </div>
       <SupportButton />
-      <span className="ml-5 inline-flex size-9 shrink-0 items-center justify-center text-muted-foreground">
+      <span className="ms-5 inline-flex size-9 shrink-0 items-center justify-center text-muted-foreground">
         <Toggle className="h-4 w-4" />
       </span>
     </div>

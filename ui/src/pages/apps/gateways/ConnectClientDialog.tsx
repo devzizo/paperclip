@@ -245,7 +245,7 @@ export function ConnectClientDialog({
               size="sm"
               onClick={() => void copyText(`Authorization: Bearer ${selectedToken.token}`, "Authorization header")}
             >
-              <Copy className="mr-1 h-3.5 w-3.5" />
+              <Copy className="me-1 h-3.5 w-3.5" />
               Copy header
             </Button>
           ) : null}
@@ -269,7 +269,7 @@ export function ConnectClientDialog({
                   type="button"
                   onClick={() => setActive(snippet.client)}
                   className={cn(
-                    "flex shrink-0 items-center gap-2 rounded-md px-3 py-1.5 text-left text-sm transition-colors",
+                    "flex shrink-0 items-center gap-2 rounded-md px-3 py-1.5 text-start text-sm transition-colors",
                     active === snippet.client
                       ? "bg-muted font-medium text-foreground"
                       : "text-muted-foreground hover:bg-muted/60",
@@ -284,7 +284,7 @@ export function ConnectClientDialog({
               type="button"
               onClick={() => setActive("raw_url")}
               className={cn(
-                "flex shrink-0 items-center gap-2 rounded-md px-3 py-1.5 text-left text-sm transition-colors",
+                "flex shrink-0 items-center gap-2 rounded-md px-3 py-1.5 text-start text-sm transition-colors",
                 active === "raw_url"
                   ? "bg-muted font-medium text-foreground"
                   : "text-muted-foreground hover:bg-muted/60",
@@ -305,7 +305,7 @@ export function ConnectClientDialog({
                       {endpoint}
                     </code>
                     <Button variant="outline" size="sm" onClick={() => void copyText(endpoint, "Endpoint URL")}>
-                      <Copy className="mr-1 h-3.5 w-3.5" />
+                      <Copy className="me-1 h-3.5 w-3.5" />
                       Copy
                     </Button>
                   </div>
@@ -327,7 +327,7 @@ export function ConnectClientDialog({
                     disabled={!copyConfigText}
                     onClick={() => copyConfigText && void copyText(copyConfigText, `${activeSnippet.label} config`)}
                   >
-                    <Copy className="mr-1 h-3.5 w-3.5" />
+                    <Copy className="me-1 h-3.5 w-3.5" />
                     Copy
                   </Button>
                 </div>
@@ -353,7 +353,7 @@ export function ConnectClientDialog({
 
         <DialogFooter>
           <Button onClick={() => onOpenChange(false)}>
-            <Check className="mr-1.5 h-4 w-4" />
+            <Check className="me-1.5 h-4 w-4" />
             Done
           </Button>
         </DialogFooter>

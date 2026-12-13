@@ -174,7 +174,7 @@ export function ExternalAgentInviteContent({
     : connection.phase === "connected" ? "Connecting…" : "Confirming connection…";
   return <>
     <div className="min-h-0 space-y-6 overflow-y-auto px-6 pb-6 pt-8 sm:px-8">
-      <div className="space-y-3 pr-5">
+      <div className="space-y-3 pe-5">
         {muse && <Button variant="ghost" size="sm" onClick={onBack}><ArrowLeft className="size-4" />Back</Button>}
         {provider && <AdapterMark type={provider.adapter} className="size-10" />}
         <div className="space-y-2">

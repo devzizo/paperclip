@@ -435,7 +435,7 @@ export function AddConnectionDialog({
                         {!locked ? (
                           <button
                             type="button"
-                            className="ml-auto text-muted-foreground hover:text-destructive"
+                            className="ms-auto text-muted-foreground hover:text-destructive"
                             onClick={() => setCreds((cs) => cs.filter((_, idx) => idx !== i))}
                             aria-label={`Remove credential reference for ${secretName(c.secretId)}`}
                           >
@@ -563,7 +563,7 @@ export function AddConnectionDialog({
           ) : (
             <>
               <Button variant="outline" disabled={probe.isPending} onClick={() => draft && probe.mutate(draft.id)}>
-                <Stethoscope className="mr-1 h-3.5 w-3.5" />
+                <Stethoscope className="me-1 h-3.5 w-3.5" />
                 {probe.isPending ? "Probing…" : "Re-probe"}
               </Button>
               <Button disabled={activate.isPending || probe.isPending} onClick={() => draft && activate.mutate(draft.id)}>

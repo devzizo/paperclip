@@ -123,11 +123,11 @@ export function SidePanelTab({
             className={cn(
               appearance === "streamlined-task"
                 ? cn(
-                    "flex h-full w-full min-w-0 items-center rounded-md pl-(--side-panel-streamlined-tab-padding-left) text-sm font-medium outline-none",
-                    closable ? "pr-6" : "pr-1.5",
+                    "flex h-full w-full min-w-0 items-center rounded-md ps-(--side-panel-streamlined-tab-padding-left) text-sm font-medium outline-none",
+                    closable ? "pe-6" : "pe-1.5",
                   )
-                : "flex h-full w-full min-w-0 items-center gap-1.5 rounded-(--side-panel-tab-radius) py-1.5 pl-2 text-xs font-medium outline-none",
-              appearance === "default" && (closable && (!hasStableWidth || active) ? "pr-7" : "pr-2.5"),
+                : "flex h-full w-full min-w-0 items-center gap-1.5 rounded-(--side-panel-tab-radius) py-1.5 ps-2 text-xs font-medium outline-none",
+              appearance === "default" && (closable && (!hasStableWidth || active) ? "pe-7" : "pe-2.5"),
               "focus-visible:ring-2 focus-visible:ring-ring/60",
               dragHandleProps?.className,
             )}
@@ -138,7 +138,7 @@ export function SidePanelTab({
               data-truncated={labelIsTruncated ? "true" : undefined}
               className={cn(
                 appearance === "streamlined-task"
-                  ? "min-w-0 flex-auto overflow-hidden whitespace-nowrap text-left"
+                  ? "min-w-0 flex-auto overflow-hidden whitespace-nowrap text-start"
                   : "overflow-hidden whitespace-nowrap",
                 appearance === "default" && (
                   closable && hasStableWidth && !active
@@ -182,10 +182,10 @@ export function SidePanelTab({
             "side-panel-tab-close-motion absolute flex items-center justify-center text-muted-foreground outline-none hover:text-foreground",
             appearance === "streamlined-task"
               ? cn(
-                  "right-0.5 top-1/2 z-20 size-5 -translate-y-1/2 rounded-full hover:bg-accent focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/60",
+                  "end-0.5 top-1/2 z-20 size-5 -translate-y-1/2 rounded-full hover:bg-accent focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/60",
                   active ? "opacity-100" : "opacity-0 group-hover/side-panel-tab:opacity-100",
                 )
-              : "right-1 size-6 rounded-lg hover:bg-background/70 focus-visible:ring-2 focus-visible:ring-ring/60",
+              : "end-1 size-6 rounded-lg hover:bg-background/70 focus-visible:ring-2 focus-visible:ring-ring/60",
           )}
         >
           <X className={appearance === "streamlined-task" ? "size-3.5" : "size-3"} aria-hidden />

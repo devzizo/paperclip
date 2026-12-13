@@ -45,7 +45,7 @@ export function ChatDetailSidebar({
   const items = useChatDetailNavItems(endpointId);
 
   return (
-    <aside className="flex h-full min-h-0 w-full flex-col border-r border-border bg-background">
+    <aside className="flex h-full min-h-0 w-full flex-col border-e border-border bg-background">
       <nav
         aria-label="Chat connection"
         data-slot="contextual-sidebar-nav"

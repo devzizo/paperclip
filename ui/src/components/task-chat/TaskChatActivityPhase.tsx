@@ -100,8 +100,8 @@ export function TaskChatActivityPhase({
           onClick={() => setOpen((value) => !value)}
           className={cn(
             runnerAppearance
-              ? "group/activity-phase flex min-h-8 w-full min-w-0 items-center gap-2 rounded-sm px-1 py-1.5 text-left text-sm leading-5 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              : "group flex min-w-0 items-center gap-1.5 rounded-sm px-1 py-0.5 text-left text-xs transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              ? "group/activity-phase flex min-h-8 w-full min-w-0 items-center gap-2 rounded-sm px-1 py-1.5 text-start text-sm leading-5 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              : "group flex min-w-0 items-center gap-1.5 rounded-sm px-1 py-0.5 text-start text-xs transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             item.active ? "text-foreground/80" : "text-muted-foreground",
           )}
           data-testid="task-chat-phase-summary"
@@ -130,7 +130,7 @@ export function TaskChatActivityPhase({
           {runnerAppearance ? (
             <ChevronRight
               className={cn(
-                "ml-auto h-3 w-3 shrink-0 opacity-0 transition-[opacity,transform] group-hover/activity-phase:opacity-70 group-focus-visible/activity-phase:opacity-70",
+                "ms-auto h-3 w-3 shrink-0 opacity-0 transition-[opacity,transform] group-hover/activity-phase:opacity-70 group-focus-visible/activity-phase:opacity-70",
                 open && "rotate-90",
               )}
               aria-hidden
@@ -141,12 +141,12 @@ export function TaskChatActivityPhase({
       ) : null}
       {open ? (
         <div
-          className={cn("flex min-w-0 flex-col gap-2 pl-2", childrenClassName)}
+          className={cn("flex min-w-0 flex-col gap-2 ps-2", childrenClassName)}
           data-testid="task-chat-phase-children"
         >
           {showChildRail ? (
             <span
-              className="absolute inset-y-1 left-0 w-px bg-border/70"
+              className="absolute inset-y-1 start-0 w-px bg-border/70"
               aria-hidden
               data-testid="task-chat-phase-child-rail"
             />

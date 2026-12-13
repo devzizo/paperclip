@@ -28,6 +28,7 @@ import {
   bindingEnvKey,
   bindingSecretLabel,
 } from "../pages/secrets/proposal-review";
+import { t as i18nT } from "@/i18n";
 
 /* -------------------------------------------------------------------------- */
 /* Pure model (exported for tests)                                            */
@@ -190,8 +191,7 @@ function DeliveryBadge({ mode }: { mode: "env" | "api" }) {
         variant="outline"
         className="h-5 gap-1 px-1.5 text-(length:--text-nano) font-normal border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300"
       >
-        <Variable className="size-3" /> Env var
-      </Badge>
+        <Variable className="size-3" />{" "}{i18nT("s.b65fafaa8c")}</Badge>
     );
   }
   return (
@@ -199,8 +199,7 @@ function DeliveryBadge({ mode }: { mode: "env" | "api" }) {
       variant="outline"
       className="h-5 gap-1 px-1.5 text-(length:--text-nano) font-normal border-violet-500/30 bg-violet-500/10 text-violet-700 dark:text-violet-300"
     >
-      <ServerCog className="size-3" /> API access
-    </Badge>
+      <ServerCog className="size-3" />{" "}{i18nT("s.7381649bce")}</Badge>
   );
 }
 
@@ -370,24 +369,20 @@ export function AgentSecretAccessEditor({
                           version,
                         });
                       }}
-                      className="ml-auto inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-0.5 text-(length:--text-micro) font-medium text-foreground transition-colors hover:bg-accent"
+                      className="ms-auto inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-0.5 text-(length:--text-micro) font-medium text-foreground transition-colors hover:bg-accent"
                       title={
                         envKeyOccupied
                           ? `$${suggestedEnvKey} already exists — click to choose a new name or confirm replacement`
                           : `Bind as $${suggestedEnvKey} under Environment variables`
                       }
                     >
-                      <Variable className="size-3" />
-                      Also bind as env var
-                    </button>
+                      <Variable className="size-3" />{i18nT("s.19b281c5f5")}</button>
                   ) : null}
                 </div>
                 {conflictForRow && onBindAsEnvVar ? (
                   <div className="flex flex-wrap items-center gap-1.5 rounded-md border border-border bg-background px-2 py-1.5 text-(length:--text-micro)">
                     <span className="text-foreground">
-                      <code className="font-mono">${conflictForRow.envKey}</code> already exists under Environment
-                      variables.
-                    </span>
+                      <code className="font-mono">${conflictForRow.envKey}</code>{" "}{i18nT("s.31a4dd5790")}</span>
                     <button
                       type="button"
                       onClick={() => {
@@ -399,8 +394,7 @@ export function AgentSecretAccessEditor({
                         setPendingEnvConflict(null);
                       }}
                       className="inline-flex items-center rounded-md border border-border bg-muted/40 px-2 py-0.5 font-medium text-foreground transition-colors hover:bg-accent"
-                    >
-                      Bind as {conflictForRow.availableEnvKey}
+                    >{i18nT("s.38179c503c")}{" "}{conflictForRow.availableEnvKey}
                     </button>
                     <button
                       type="button"
@@ -414,16 +408,13 @@ export function AgentSecretAccessEditor({
                         setPendingEnvConflict(null);
                       }}
                       className="inline-flex items-center rounded-md border border-destructive/40 bg-destructive/10 px-2 py-0.5 font-medium text-destructive transition-colors hover:bg-destructive/15"
-                    >
-                      Replace {conflictForRow.envKey}
+                    >{i18nT("s.a7cf7b25a7")}{" "}{conflictForRow.envKey}
                     </button>
                     <button
                       type="button"
                       onClick={() => setPendingEnvConflict(null)}
-                      className="ml-auto inline-flex items-center rounded-md px-1.5 py-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                    >
-                      Cancel
-                    </button>
+                      className="ms-auto inline-flex items-center rounded-md px-1.5 py-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                    >{i18nT("s.77dfd2135f")}</button>
                   </div>
                 ) : null}
               </div>
@@ -431,15 +422,13 @@ export function AgentSecretAccessEditor({
           })}
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">No company secret references are bound to this agent yet.</p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.8e0694cc9f")}</p>
       )}
 
       {/* Pending binding proposals targeting this agent (PAP-14731). */}
       {bindingProposals.length > 0 && onApproveProposal && onRejectProposal ? (
         <div className="space-y-2">
-          <div className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">
-            Proposed access
-          </div>
+          <div className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">{i18nT("s.1f0c647004")}</div>
           {bindingProposals.map((proposal) => {
             const secret = bindingSecretLabel(proposal);
             const envKey = bindingEnvKey(proposal);
@@ -458,7 +447,7 @@ export function AgentSecretAccessEditor({
                     {secret.pending ? <ProposedBadge /> : null}
                   </div>
                   <p className="flex flex-wrap items-center gap-1 text-muted-foreground">
-                    <span>proposed by {proposal.proposedBy.name}</span>
+                    <span>{i18nT("s.75bf990b01")}{" "}{proposal.proposedBy.name}</span>
                     <span aria-hidden="true">·</span>
                     <span className="truncate italic">“{proposal.justification}”</span>
                   </p>
@@ -479,13 +468,8 @@ export function AgentSecretAccessEditor({
       {/* Editable API-access grants (access.<ALIAS>). */}
       <div className="space-y-2">
         <div className="space-y-1">
-          <div className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">
-            API access (no env var)
-          </div>
-          <p className="text-(length:--text-micro) text-muted-foreground">
-            Processes and shell scripts will not see <code className="font-mono">$NAME</code> for API-access secrets.
-            To expose a secret as <code className="font-mono">$NAME</code>, bind it under Environment variables above.
-          </p>
+          <div className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">{i18nT("s.382d6bbec3")}</div>
+          <p className="text-(length:--text-micro) text-muted-foreground">{i18nT("s.570cadfcc1")}{" "}<code className="font-mono">$NAME</code>{" "}{i18nT("s.670b4555ba")}{" "}<code className="font-mono">$NAME</code>{i18nT("s.c59746bc63")}</p>
         </div>
         {rows.length > 0 ? (
           <div className="space-y-2">
@@ -510,8 +494,8 @@ export function AgentSecretAccessEditor({
                             if (suggested && suggested !== next) patchRow(row.id, { alias: suggested });
                           }
                         }}
-                        placeholder="ALIAS"
-                        aria-label="Access alias"
+                        placeholder={i18nT("s.b28c1e89bc")}
+                        aria-label={i18nT("s.fac0af2a9c")}
                         disabled={disabled}
                         className={cn(
                           "h-9 font-mono text-sm",
@@ -624,7 +608,7 @@ export function AgentSecretAccessEditor({
                           });
                         }}
                         disabled={disabled || !selectedSecret}
-                        aria-label="Version"
+                        aria-label={i18nT("s.2da600bf94")}
                       >
                         <option value="latest">latest</option>
                         {selectedSecret
@@ -644,22 +628,18 @@ export function AgentSecretAccessEditor({
                       type="button"
                       onClick={() => removeRow(row.id)}
                       disabled={disabled}
-                      aria-label="Remove API access"
+                      aria-label={i18nT("s.e274d52269")}
                       className="mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
                     >
                       <Trash2 className="size-3.5" />
                     </button>
                   </div>
                   {aliasLooksLikeSecret ? (
-                    <p className="pl-0.5 text-(length:--text-micro) text-destructive">
-                      Looks like a secret value — enter an alias name (e.g. GH_TOKEN), not the token itself
-                    </p>
+                    <p className="ps-0.5 text-(length:--text-micro) text-destructive">{i18nT("s.760e927965")}</p>
                   ) : aliasInvalid ? (
-                    <p className="pl-0.5 text-(length:--text-micro) text-destructive">
-                      Invalid alias — use letters, digits and _
-                    </p>
+                    <p className="ps-0.5 text-(length:--text-micro) text-destructive">{i18nT("s.022b04f34a")}</p>
                   ) : aliasDuplicate ? (
-                    <p className="pl-0.5 text-(length:--text-micro) text-destructive">Duplicate alias</p>
+                    <p className="ps-0.5 text-(length:--text-micro) text-destructive">{i18nT("s.74d1641d3f")}</p>
                   ) : null}
                 </div>
               );
@@ -673,13 +653,11 @@ export function AgentSecretAccessEditor({
           disabled={disabled}
           className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
         >
-          <Plus className="size-3.5" />
-          Add API access
-        </button>
+          <Plus className="size-3.5" />{i18nT("s.31e177da6e")}</button>
       </div>
 
       <p className="text-(length:--text-micro) text-muted-foreground/70">
-        {deliveryModeDescription("api")} The agent reads them by alias through <code>GET /agents/me/secrets</code>.
+        {deliveryModeDescription("api")}{" "}{i18nT("s.2b76c9509d")}{" "}<code>GET /agents/me/secrets</code>.
       </p>
     </div>
   );

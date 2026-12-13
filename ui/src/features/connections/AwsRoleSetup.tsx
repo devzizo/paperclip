@@ -199,7 +199,7 @@ export function AwsRoleSetup({
             {agentProgress.error ? (
               <InlineBanner tone="warning" title="Live progress isn’t available">
                 {agentProgress.error} The prompt still works; your agent just won’t show its steps here.{" "}
-                <Button type="button" variant="outline" size="sm" className="ml-1" onClick={agentProgress.renew}>Try again</Button>
+                <Button type="button" variant="outline" size="sm" className="ms-1" onClick={agentProgress.renew}>Try again</Button>
               </InlineBanner>
             ) : null}
             {promptReady ? (
@@ -243,7 +243,7 @@ export function AwsRoleSetup({
             <CollapsibleContent className="mt-3 space-y-6">
               <section className="space-y-3" aria-labelledby="aws-role-cloudformation">
                 <h3 id="aws-role-cloudformation" className="text-sm font-medium text-foreground">With CloudFormation</h3>
-                <ol className="list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
+                <ol className="list-decimal space-y-2 ps-5 text-sm text-muted-foreground">
                   <li>
                     <span className="text-foreground">Download the template.</span>{" "}
                     {ready.accessLevel === "read_only"
@@ -251,7 +251,7 @@ export function AwsRoleSetup({
                       : "It is made for this connection; it only needs the access policy you choose in step 3."}
                     <div className="mt-2">
                       <Button type="button" variant="outline" size="sm" onClick={() => downloadTemplate(ready)}>
-                        <Download className="mr-2 h-4 w-4" /> Download template
+                        <Download className="me-2 h-4 w-4" /> Download template
                       </Button>
                     </div>
                   </li>
@@ -284,7 +284,7 @@ export function AwsRoleSetup({
 
               <section className="space-y-3" aria-labelledby="aws-role-manual">
                 <h3 id="aws-role-manual" className="text-sm font-medium text-foreground">In the IAM console or AWS CLI</h3>
-                <ol className="list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
+                <ol className="list-decimal space-y-2 ps-5 text-sm text-muted-foreground">
                   <li>Add an OpenID Connect identity provider with the provider URL and audience below, unless the account already has one for it.</li>
                   <li>
                     {ready.savedRoleArn ? "Update the role " : "Create the role "}
@@ -328,7 +328,7 @@ export function AwsRoleSetup({
       <div className="flex items-center justify-between pt-3">
         <Button variant="ghost" onClick={onBack} disabled={testing}>Back</Button>
         <Button onClick={() => onTest(trimmedArn)} disabled={testing || !ready || !trimmedArn || arnInvalid}>
-          {testing && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          {testing && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
           {testing ? "Testing…" : "Test connection"}
         </Button>
       </div>

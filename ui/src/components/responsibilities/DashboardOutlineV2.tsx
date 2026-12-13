@@ -83,7 +83,7 @@ function OutlineV2Row({
   return (
     <li
       data-responsibility-id={responsibility.id}
-      className="relative flex items-center justify-between gap-4 py-3 pl-11 pr-5 text-sm text-foreground transition-colors hover:bg-accent/50"
+      className="relative flex items-center justify-between gap-4 py-3 ps-11 pe-5 text-sm text-foreground transition-colors hover:bg-accent/50"
     >
       <Link
         to={outlineV2Href(responsibility.id)}
@@ -120,7 +120,7 @@ function OutlineV2Area({
   const canAdd = group.area?.status !== "archived";
   return (
     <Card elevation="low" className="gap-0 overflow-hidden py-0" data-outline-v2-area={group.key}>
-      <div className="relative flex items-center gap-2 py-3 pl-5 pr-3 transition-colors hover:bg-accent/50">
+      <div className="relative flex items-center gap-2 py-3 ps-5 pe-3 transition-colors hover:bg-accent/50">
         <h3 className="min-w-0 flex-1 text-lg font-semibold text-foreground">
           {/* The button's hit area covers the whole bar; the "+" sits above it. */}
           <button
@@ -128,7 +128,7 @@ function OutlineV2Area({
             aria-expanded={expanded}
             aria-controls={listId}
             onClick={onToggle}
-            className="flex w-full items-center gap-2 text-left after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+            className="flex w-full items-center gap-2 text-start after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
           >
             <ChevronRight
               aria-hidden="true"
@@ -161,7 +161,7 @@ function OutlineV2Area({
           <button
             type="button"
             onClick={onAdd}
-            className="block w-full border-t border-border py-3 pl-11 pr-5 text-left text-sm text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+            className="block w-full border-t border-border py-3 ps-11 pe-5 text-start text-sm text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
           >
             Add a responsibility
           </button>

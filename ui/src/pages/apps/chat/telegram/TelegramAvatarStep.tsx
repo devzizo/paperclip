@@ -121,7 +121,7 @@ export function TelegramAvatarContent({
               Telegram sets bot profile pictures through BotFather.
             </p>
           </div>
-          <ol className="list-decimal space-y-2.5 pl-5 text-sm">
+          <ol className="list-decimal space-y-2.5 ps-5 text-sm">
             <li>
               <a
                 href="https://t.me/BotFather"

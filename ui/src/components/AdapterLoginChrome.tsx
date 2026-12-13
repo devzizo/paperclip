@@ -106,7 +106,7 @@ export function OnboardingLoginCard({
           inert={loading}
           className={cn("flex flex-col gap-4", loading ? "invisible" : "onboarding-subscription-reveal")}
         >
-          <div className="pl-2 text-xs text-muted-foreground">{instruction}</div>
+          <div className="ps-2 text-xs text-muted-foreground">{instruction}</div>
           {children}
         </div>
         {loading && (
@@ -148,7 +148,7 @@ export function OnboardingLoginCard({
           fit however the row is divided, and two lines is a better failure
           than an overflow. */}
       <motion.div
-        className="flex items-center pl-2"
+        className="flex items-center ps-2"
         initial={{ opacity: 0, y: CARD_REVEAL_TRAVEL }}
         animate={{ opacity: 1, y: 0, transition: CARD_REVEAL_INSTRUCTION }}
       >
@@ -176,7 +176,7 @@ export function OnboardingLoginCard({
  */
 function LoginCardRow({ children }: { children: ReactNode }) {
   return (
-    <div className="flex h-(--sz-44px) items-center gap-2 rounded-lg bg-muted pl-5 pr-2.5">
+    <div className="flex h-(--sz-44px) items-center gap-2 rounded-lg bg-muted ps-5 pe-2.5">
       {children}
     </div>
   );
@@ -527,7 +527,7 @@ export function ProviderSubscriptionCard({
         <span>Your setup is saved.</span>
       </span>}>
         <div className="flex min-h-(--sz-44px) flex-col gap-3 sm:flex-row sm:items-center">
-          {retry && <Button type="button" className="gap-1 rounded-full py-0 pl-3 pr-6" onClick={retry}>
+          {retry && <Button type="button" className="gap-1 rounded-full py-0 ps-3 pe-6" onClick={retry}>
             <span className="size-(--sz-30px) shrink-0">{mark}</span>Retry sign in
           </Button>}
           {children}
@@ -555,7 +555,7 @@ export function ProviderSubscriptionCard({
                 <Loader2 className="size-4 motion-safe:animate-spin" />
                 {mode === "submitted_code" ? "Waiting for code…" : "Waiting…"}
               </Button>
-            ) : <Button type="button" disabled={!authorizationUrl} className="gap-1 rounded-full py-0 pl-3 pr-6" onClick={openAuthorizationLink}>
+            ) : <Button type="button" disabled={!authorizationUrl} className="gap-1 rounded-full py-0 ps-3 pe-6" onClick={openAuthorizationLink}>
               <span className="size-(--sz-30px) shrink-0">{mark}</span>Sign in
             </Button>}
             <div className="min-h-(--sz-44px) min-w-0 sm:flex-1">{children}</div>

@@ -259,7 +259,7 @@ function InstalledAppsSection({
                     <InlineBanner
                       tone="warning"
                       compact
-                      className="ml-7"
+                      className="ms-7"
                       actions={(
                         <Link
                           to={`/apps/${connection.id}/permissions`}
@@ -627,7 +627,7 @@ export function AgentToolsTab({ agent, companyId }: { agent: AgentDetailRecord; 
               <div className="max-w-full overflow-x-auto">
                 <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b border-border text-left text-xs text-muted-foreground">
+                  <tr className="border-b border-border text-start text-xs text-muted-foreground">
                     <th className="px-3 py-2 font-medium">Tool</th>
                     <th className="px-3 py-2 font-medium">Capability</th>
                     <th className="px-3 py-2 font-medium">Risk</th>

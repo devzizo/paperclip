@@ -54,7 +54,7 @@ export function CaseAttachmentsGallery({ attachments }: { attachments: CaseAttac
               disabled={!isImage}
               title={filename}
               className={cn(
-                "group relative flex aspect-square flex-col overflow-hidden rounded-lg border border-border bg-muted/40 text-left",
+                "group relative flex aspect-square flex-col overflow-hidden rounded-lg border border-border bg-muted/40 text-start",
                 isImage && "cursor-pointer hover:border-primary/50",
               )}
             >

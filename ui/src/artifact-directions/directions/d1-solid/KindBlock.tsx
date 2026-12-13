@@ -43,9 +43,9 @@ const PAD: Record<FaceSize, string> = { xs: "p-1.5", sm: "px-2 py-1.5", lg: "p-3
 /** The glyph sits in the top-right corner, at the plate's own inset. xs has no room for one. */
 const GLYPH: Record<FaceSize, string | null> = {
   xs: null,
-  sm: "top-1.5 right-2 size-5",
-  lg: "top-3 right-3 size-7",
-  plate: "top-1.5 right-2 size-5 @2xs/unit:top-3 @2xs/unit:right-3 @2xs/unit:size-7",
+  sm: "top-1.5 end-2 size-5",
+  lg: "top-3 end-3 size-7",
+  plate: "top-1.5 end-2 size-5 @2xs/unit:top-3 @2xs/unit:end-3 @2xs/unit:size-7",
 };
 const LABEL: Record<FaceSize, string> = { xs: "text-xs", sm: "text-xs", lg: "text-lg", plate: "text-xs @2xs/unit:text-2xl" };
 
@@ -85,7 +85,7 @@ const TAG_TEXT: Record<"sm" | "md", string> = { sm: "text-(length:--text-nano)",
 /** An ink tab in the bottom-left corner of a preview. The parent must be `relative overflow-hidden`. */
 export function CornerTag({ size = "md", className, children }: { size?: "sm" | "md"; className?: string; children: ReactNode }) {
   return (
-    <span className={cn("absolute bottom-0 left-0 flex items-center gap-1 rounded-tr-md", INK, RING, TAG[size], MONO_CAPS, TAG_TEXT[size], "leading-none", className)}>
+    <span className={cn("absolute bottom-0 start-0 flex items-center gap-1 rounded-se-md", INK, RING, TAG[size], MONO_CAPS, TAG_TEXT[size], "leading-none", className)}>
       {children}
     </span>
   );
@@ -114,7 +114,7 @@ export function KindTag({ artifact, size = "md", compact = false }: { artifact: 
  */
 export function KindDock({ artifact, size = "plate", compact = false }: { artifact: LabArtifact; size?: "sm" | "plate"; compact?: boolean }) {
   const Glyph = kindGlyph(artifact);
-  const dock = cn("absolute bottom-0 left-0 rounded-tr-md", INK, RING);
+  const dock = cn("absolute bottom-0 start-0 rounded-se-md", INK, RING);
   return (
     <>
       {compact ? (

@@ -80,9 +80,9 @@ function Prose({ artifact }: { artifact: LabArtifact }) {
 function Rows({ artifact }: { artifact: LabArtifact }) {
   const data = paperRows(artifact);
   if (!data) return <Prose artifact={artifact} />;
-  const cell = "whitespace-nowrap pr-(--hy-pg-gap) align-top";
+  const cell = "whitespace-nowrap pe-(--hy-pg-gap) align-top";
   return (
-    <table className="w-full border-collapse text-left font-mono text-(length:--hy-pg-mono) leading-(--hy-pg-lead-body) text-(--hy-paper-ink)">
+    <table className="w-full border-collapse text-start font-mono text-(length:--hy-pg-mono) leading-(--hy-pg-lead-body) text-(--hy-paper-ink)">
       <thead>
         <tr className="border-b-(length:--hy-pg-rule) border-(--hy-paper-rule)">
           {data.header.map((text, index) => (
@@ -153,10 +153,10 @@ export function PaperSheet({
         </span>
       </span>
       {/* The dog-ear: the cut corner laid back onto the sheet, lit from the top-left. */}
-      <span aria-hidden className="pointer-events-none absolute right-0 top-0 block size-(--hy-pg-ear)" style={{ filter: "var(--hy-paper-fold-shadow)" }}>
+      <span aria-hidden className="pointer-events-none absolute end-0 top-0 block size-(--hy-pg-ear)" style={{ filter: "var(--hy-paper-fold-shadow)" }}>
         <span className="block size-full bg-(image:--hy-paper-fold)" style={{ clipPath: "var(--hy-pg-clip-fold)" }} />
       </span>
-      {label ? <CornerLabel artifact={artifact} size={LABEL[size]} className="rounded-tl-(--hy-pg-r)" /> : null}
+      {label ? <CornerLabel artifact={artifact} size={LABEL[size]} className="rounded-ss-(--hy-pg-r)" /> : null}
     </span>
   );
 }

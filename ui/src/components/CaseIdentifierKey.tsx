@@ -40,7 +40,7 @@ export function CaseCopyableToken({
       <button
         type="button"
         className={cn(
-          "min-w-0 cursor-copy text-left transition-colors hover:text-foreground",
+          "min-w-0 cursor-copy text-start transition-colors hover:text-foreground",
           truncate ? "truncate" : "whitespace-normal break-all",
           className,
         )}

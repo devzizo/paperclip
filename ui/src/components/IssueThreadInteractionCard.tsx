@@ -700,7 +700,7 @@ function TaskTreeNode({
       <div
         className={cn(
           "relative border-b border-border/60 px-3 py-2.5 last:border-b-0",
-          depth > 0 && "before:absolute before:left-3 before:top-0 before:h-full before:w-px before:bg-border/70",
+          depth > 0 && "before:absolute before:start-3 before:top-0 before:h-full before:w-px before:bg-border/70",
         )}
         style={depth > 0 ? { paddingLeft: `${depth * 24 + 12}px` } : undefined}
       >
@@ -1063,7 +1063,7 @@ function SuggestTasksCard({
             </div>
 
             <DecisionCardFooter leading={footerSlot} className="w-full">
-              <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+              <div className="ms-auto flex flex-wrap items-center justify-end gap-2">
                 {/* The primary action sits right-most (PAP-775, UI4). */}
                 {selectedCount < totalTasks ? (
                   <Button
@@ -1090,7 +1090,7 @@ function SuggestTasksCard({
                 >
                   {working === "accept" ? (
                     <>
-                      <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
+                      <Loader2 className="me-2 h-3.5 w-3.5 animate-spin" />
                       Accepting...
                     </>
                   ) : (
@@ -1118,7 +1118,7 @@ function SuggestTasksCard({
                 >
                   {working === "reject" ? (
                     <>
-                      <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
+                      <Loader2 className="me-2 h-3.5 w-3.5 animate-spin" />
                       Saving...
                     </>
                   ) : (
@@ -1159,7 +1159,7 @@ function QuestionOptionButton({
       role={selectionMode === "single" ? "radio" : "checkbox"}
       aria-checked={selected}
       className={cn(
-        compact ? "flex w-full items-start gap-2.5 rounded-sm px-1 py-1 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring" : "w-full rounded-sm border px-4 py-3 text-left transition-colors outline-none focus-visible:border-ring focus-visible:ring-(length:--rad-3) focus-visible:ring-ring/50",
+        compact ? "flex w-full items-start gap-2.5 rounded-sm px-1 py-1 text-start transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring" : "w-full rounded-sm border px-4 py-3 text-start transition-colors outline-none focus-visible:border-ring focus-visible:ring-(length:--rad-3) focus-visible:ring-ring/50",
         compact ? (selected ? "text-foreground" : "text-muted-foreground hover:text-foreground") : selected
           ? "border-sky-500/80 bg-sky-500/10 text-sky-950 dark:border-sky-400/80 dark:bg-sky-400/15 dark:text-sky-50"
           : "border-border/70 bg-transparent text-foreground hover:border-sky-500/70 hover:bg-sky-500/10 dark:hover:border-sky-400/70 dark:hover:bg-sky-400/10",
@@ -1547,7 +1547,7 @@ function AskUserQuestionsCard({
                   >
                     {cancelling ? (
                       <>
-                        <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
+                        <Loader2 className="me-2 h-3.5 w-3.5 animate-spin" />
                         Cancelling...
                       </>
                     ) : (
@@ -1563,7 +1563,7 @@ function AskUserQuestionsCard({
                 >
                   {working ? (
                     <>
-                      <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
+                      <Loader2 className="me-2 h-3.5 w-3.5 animate-spin" />
                       Submitting...
                     </>
                   ) : (
@@ -1793,7 +1793,7 @@ function RequestConfirmationResolution({
           <RequestConfirmationTargetChip interaction={interaction} target={target} />
         </div>
         {interaction.result?.reason ? (
-          <div className="rounded-sm border-l-2 border-rose-500/70 bg-rose-500/10 px-3 py-2 text-sm leading-6 text-rose-900 dark:text-rose-100">
+          <div className="rounded-sm border-s-2 border-rose-500/70 bg-rose-500/10 px-3 py-2 text-sm leading-6 text-rose-900 dark:text-rose-100">
             <MarkdownBody>{interaction.result.reason}</MarkdownBody>
           </div>
         ) : null}
@@ -2057,13 +2057,13 @@ function RequestToolActionCard({
               {working === "reject" ? "Denying…" : "Deny"}
             </Button>
             <div className="inline-flex" role="group" aria-label="Approve request">
-              <Button size="sm" variant={payload.risk === "destructive" ? "destructive" : "default"} className={payload.rememberActionScope ? "rounded-r-none" : undefined} disabled={!onAcceptInteraction || working !== null} onClick={() => void decide("accept")}>
+              <Button size="sm" variant={payload.risk === "destructive" ? "destructive" : "default"} className={payload.rememberActionScope ? "rounded-e-none" : undefined} disabled={!onAcceptInteraction || working !== null} onClick={() => void decide("accept")}>
                 {working === "accept" || working === "always" ? <><Loader2 className="h-3.5 w-3.5 animate-spin" />{working === "always" ? "Saving…" : "Allowing…"}</> : "Allow once"}
               </Button>
               {payload.rememberActionScope ? (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button size="icon-sm" variant={payload.risk === "destructive" ? "destructive" : "default"} className="rounded-l-none border-l border-background/30" aria-label="Approval options" disabled={!onAcceptInteraction || working !== null}>
+                    <Button size="icon-sm" variant={payload.risk === "destructive" ? "destructive" : "default"} className="rounded-s-none border-s border-background/30" aria-label="Approval options" disabled={!onAcceptInteraction || working !== null}>
                       <ChevronDown className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
@@ -2111,13 +2111,13 @@ function RequestToolActionCard({
             {working === "reject" ? "Declining…" : "Decline"}
           </Button>
           <div className="inline-flex" role="group" aria-label="Approve request">
-            <Button size="sm" variant={variant} className={payload.rememberActionScope ? "rounded-r-none" : undefined} disabled={!onAcceptInteraction || working !== null} onClick={() => void decide("accept")}>
+            <Button size="sm" variant={variant} className={payload.rememberActionScope ? "rounded-e-none" : undefined} disabled={!onAcceptInteraction || working !== null} onClick={() => void decide("accept")}>
               {working === "accept" || working === "always" ? <><Loader2 className="h-3.5 w-3.5 animate-spin" />{working === "always" ? "Saving…" : "Approving…"}</> : "Approve & run"}
             </Button>
             {payload.rememberActionScope ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button size="icon-sm" variant={variant} className="rounded-l-none border-l border-background/30" aria-label="Approval options" disabled={!onAcceptInteraction || working !== null}>
+                  <Button size="icon-sm" variant={variant} className="rounded-s-none border-s border-background/30" aria-label="Approval options" disabled={!onAcceptInteraction || working !== null}>
                     <ChevronDown className="h-4 w-4" />
                   </Button>
                 </DropdownMenuTrigger>
@@ -2583,7 +2583,7 @@ function ConfirmationActionRow({
     >
       {working === "accept" ? (
         <>
-          <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
+          <Loader2 className="me-2 h-3.5 w-3.5 animate-spin" />
           Approving…
         </>
       ) : (
@@ -2615,7 +2615,7 @@ function ConfirmationActionRow({
     >
       {working === "reject" && !revising ? (
         <>
-          <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
+          <Loader2 className="me-2 h-3.5 w-3.5 animate-spin" />
           Rejecting…
         </>
       ) : (
@@ -2685,7 +2685,7 @@ function ConfirmationActionRow({
               >
                 {working === "reject" ? (
                   <>
-                    <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
+                    <Loader2 className="me-2 h-3.5 w-3.5 animate-spin" />
                     Sending…
                   </>
                 ) : (
@@ -2900,7 +2900,7 @@ function RequestConnectionAuthorizationCard({
                 <Button asChild size="sm" variant="cta" className="w-full sm:w-auto">
                   <a href={href} target="_blank" rel="noreferrer">
                     Connect {providerName}
-                    <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
+                    <ArrowUpRight className="ms-1.5 h-3.5 w-3.5" />
                   </a>
                 </Button>
                 <Button
@@ -2912,7 +2912,7 @@ function RequestConnectionAuthorizationCard({
                 >
                   {working ? (
                     <>
-                      <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
+                      <Loader2 className="me-2 h-3.5 w-3.5 animate-spin" />
                       Saving…
                     </>
                   ) : (
@@ -3219,7 +3219,7 @@ function RequestConfirmationCard({
                         <button
                           type="button"
                           aria-label={`Remove ${shot.name}`}
-                          className="absolute right-0.5 top-0.5 rounded-full bg-background/90 p-0.5 text-foreground opacity-0 transition-opacity group-hover:opacity-100"
+                          className="absolute end-0.5 top-0.5 rounded-full bg-background/90 p-0.5 text-foreground opacity-0 transition-opacity group-hover:opacity-100"
                           onClick={() =>
                             setShots((current) => current.filter((_, i) => i !== index))
                           }
@@ -3250,12 +3250,12 @@ function RequestConfirmationCard({
                 >
                   {uploading ? (
                     <>
-                      <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
+                      <Loader2 className="me-2 h-3.5 w-3.5 animate-spin" />
                       Uploading...
                     </>
                   ) : (
                     <>
-                      <ImagePlus className="mr-2 h-3.5 w-3.5" />
+                      <ImagePlus className="me-2 h-3.5 w-3.5" />
                       Attach screenshots
                     </>
                   )}
@@ -4582,7 +4582,7 @@ export function IssueThreadInteractionCard({
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <div className="rounded-sm border border-border/70 bg-transparent px-3 py-2 text-right text-xs text-muted-foreground">
+              <div className="rounded-sm border border-border/70 bg-transparent px-3 py-2 text-end text-xs text-muted-foreground">
                 <div className="font-medium text-foreground">{formatShortDate(interaction.createdAt)}</div>
                 <div>proposed by {createdByLabel}</div>
               </div>
@@ -4756,7 +4756,7 @@ function ResolvedByAgentChip() {
       <TooltipTrigger asChild>
         <Badge
           variant="outline"
-          className="ml-1 gap-1 border-indigo-500/50 py-0 text-[length:--text-micro] text-indigo-700 dark:text-indigo-200"
+          className="ms-1 gap-1 border-indigo-500/50 py-0 text-[length:--text-micro] text-indigo-700 dark:text-indigo-200"
           data-testid="interaction-resolved-by-agent-chip"
         >
           <Bot className="h-3 w-3" />

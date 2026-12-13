@@ -954,7 +954,7 @@ export function AgentDetail() {
             onClick={() => agentAction.mutate("approve")}
             disabled={agentAction.isPending}
           >
-            <CheckCircle2 className="h-3.5 w-3.5 sm:mr-1" />
+            <CheckCircle2 className="h-3.5 w-3.5 sm:me-1" />
             <span>Approve agent</span>
           </Button>
         </div>
@@ -962,7 +962,7 @@ export function AgentDetail() {
 
       {/* Floating Save/Cancel (desktop) */}
       {!isMobile && showConfigActionBar && (
-        <div className="fixed bottom-6 right-6 z-30">
+        <div className="fixed bottom-6 end-6 z-30">
           <div className="flex items-center gap-2 bg-background/90 backdrop-blur-sm border border-border rounded-lg px-3 py-1.5 shadow-lg">
             <Button
               variant="ghost"
@@ -1282,7 +1282,7 @@ function LatestRunCard({
               </Badge>
             </>
           )}
-          <span className="ml-auto text-xs text-muted-foreground">{relativeTime(run.createdAt)}</span>
+          <span className="ms-auto text-xs text-muted-foreground">{relativeTime(run.createdAt)}</span>
         </div>
 
         {summary && (
@@ -1429,11 +1429,11 @@ function CostsSection({
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-border bg-accent/20">
-                <th scope="col" className="text-left px-3 py-2 font-medium text-muted-foreground">Date</th>
-                <th scope="col" className="text-left px-3 py-2 font-medium text-muted-foreground">Run</th>
-                <th scope="col" className="text-right px-3 py-2 font-medium text-muted-foreground">Input</th>
-                <th scope="col" className="text-right px-3 py-2 font-medium text-muted-foreground">Output</th>
-                <th scope="col" className="text-right px-3 py-2 font-medium text-muted-foreground">Cost</th>
+                <th scope="col" className="text-start px-3 py-2 font-medium text-muted-foreground">Date</th>
+                <th scope="col" className="text-start px-3 py-2 font-medium text-muted-foreground">Run</th>
+                <th scope="col" className="text-end px-3 py-2 font-medium text-muted-foreground">Input</th>
+                <th scope="col" className="text-end px-3 py-2 font-medium text-muted-foreground">Output</th>
+                <th scope="col" className="text-end px-3 py-2 font-medium text-muted-foreground">Cost</th>
               </tr>
             </thead>
             <tbody>
@@ -1443,9 +1443,9 @@ function CostsSection({
                   <tr key={run.id} className="border-b border-border last:border-b-0">
                     <td className="px-3 py-2">{formatDate(run.createdAt)}</td>
                     <td className="px-3 py-2 font-mono">{run.id.slice(0, 8)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums">{formatTokens(metrics.input)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums">{formatTokens(metrics.output)}</td>
-                    <td className="px-3 py-2 text-right tabular-nums">
+                    <td className="px-3 py-2 text-end tabular-nums">{formatTokens(metrics.input)}</td>
+                    <td className="px-3 py-2 text-end tabular-nums">{formatTokens(metrics.output)}</td>
+                    <td className="px-3 py-2 text-end tabular-nums">
                       {metrics.cost > 0
                         ? `$${metrics.cost.toFixed(4)}`
                         : "-"
@@ -2456,7 +2456,7 @@ export function PromptsTab({
                 return (
                   <Tooltip>
                     <TooltipTrigger asChild>
-                      <span className="ml-3 shrink-0 rounded border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200 px-1.5 py-0.5 text-(length:--text-nano) uppercase tracking-wide cursor-help">
+                      <span className="ms-3 shrink-0 rounded border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-200 px-1.5 py-0.5 text-(length:--text-nano) uppercase tracking-wide cursor-help">
                         virtual file
                       </span>
                     </TooltipTrigger>
@@ -2467,7 +2467,7 @@ export function PromptsTab({
                 );
               }
               return (
-                <span className="ml-3 shrink-0 rounded border border-border text-muted-foreground px-1.5 py-0.5 text-(length:--text-nano) uppercase tracking-wide">
+                <span className="ms-3 shrink-0 rounded border border-border text-muted-foreground px-1.5 py-0.5 text-(length:--text-nano) uppercase tracking-wide">
                   {file.isEntryFile ? "entry" : `${file.size}b`}
                 </span>
               );
@@ -2643,7 +2643,7 @@ function RunListItem({ run, isSelected, agentId }: { run: HeartbeatRun; isSelect
     <Link
       to={isSelected ? `/agents/${agentId}/runs` : `/agents/${agentId}/runs/${run.id}`}
       className={cn(
-        "flex flex-col gap-1 w-full px-3 py-2.5 text-left border-b border-border last:border-b-0 transition-colors no-underline text-inherit",
+        "flex flex-col gap-1 w-full px-3 py-2.5 text-start border-b border-border last:border-b-0 transition-colors no-underline text-inherit",
         isSelected ? "bg-accent/40" : "hover:bg-accent/20",
       )}
     >
@@ -2662,17 +2662,17 @@ function RunListItem({ run, isSelected, agentId }: { run: HeartbeatRun; isSelect
           {sourceLabels[run.invocationSource] ?? run.invocationSource}
         </Badge>
         {sourceResolvedFold ? <SourceResolvedFoldBadge showIcon={false} className="shrink-0 text-(length:--text-nano) py-0" /> : null}
-        <span className="ml-auto text-(length:--text-micro) text-muted-foreground shrink-0">
+        <span className="ms-auto text-(length:--text-micro) text-muted-foreground shrink-0">
           {relativeTime(run.createdAt)}
         </span>
       </div>
       {summary && (
-        <span className="text-xs text-muted-foreground truncate pl-5.5">
+        <span className="text-xs text-muted-foreground truncate ps-5.5">
           {summary.slice(0, 60)}
         </span>
       )}
       {(metrics.totalTokens > 0 || metrics.cost > 0) && (
-        <div className="flex items-center gap-2 pl-5.5 text-(length:--text-micro) text-muted-foreground tabular-nums">
+        <div className="flex items-center gap-2 ps-5.5 text-(length:--text-micro) text-muted-foreground tabular-nums">
           {metrics.totalTokens > 0 && <span>{formatTokens(metrics.totalTokens)} tok</span>}
           {metrics.cost > 0 && <span>${metrics.cost.toFixed(3)}</span>}
         </div>
@@ -2760,7 +2760,7 @@ export function RunsTab({
 
       {/* Right: run detail — natural height, page scrolls */}
       {selectedRun && (
-        <div className="flex-1 min-w-0 pl-4">
+        <div className="flex-1 min-w-0 ps-4">
           <RunDetail key={selectedRun.id} run={selectedRun} agentRouteId={agentRouteId} adapterType={adapterType} adapterConfig={adapterConfig} />
         </div>
       )}
@@ -2953,7 +2953,7 @@ function RunDetail({ run: initialRun, agentRouteId, adapterType, adapterConfig }
                   onClick={() => resumeRun.mutate()}
                   disabled={resumeRun.isPending}
                 >
-                  <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                  <RotateCcw className="h-3.5 w-3.5 me-1" />
                   {resumeRun.isPending ? "Resuming…" : "Resume"}
                 </Button>
               )}
@@ -2965,7 +2965,7 @@ function RunDetail({ run: initialRun, agentRouteId, adapterType, adapterConfig }
                   onClick={() => retryRun.mutate()}
                   disabled={retryRun.isPending}
                 >
-                  <RotateCcw className="h-3.5 w-3.5 mr-1" />
+                  <RotateCcw className="h-3.5 w-3.5 me-1" />
                   {retryRun.isPending ? "Retrying…" : "Retry"}
                 </Button>
               )}
@@ -3038,7 +3038,7 @@ function RunDetail({ run: initialRun, agentRouteId, adapterType, adapterConfig }
             {runFailureMessage(run) && (
               <div className="text-xs">
                 <span className="text-destructive"><ProviderLimitMessage>{runFailureMessage(run)!}</ProviderLimitMessage></span>
-                {run.errorCode && <span className="text-muted-foreground ml-1">({run.errorCode})</span>}
+                {run.errorCode && <span className="text-muted-foreground ms-1">({run.errorCode})</span>}
               </div>
             )}
             {run.errorCode === "claude_auth_required" && adapterType === "claude_local" && (
@@ -3064,7 +3064,7 @@ function RunDetail({ run: initialRun, agentRouteId, adapterType, adapterConfig }
                     Login URL:
                     <a
                       href={claudeLoginResult.loginUrl}
-                      className="text-blue-600 underline underline-offset-2 ml-1 break-all dark:text-blue-400"
+                      className="text-blue-600 underline underline-offset-2 ms-1 break-all dark:text-blue-400"
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -3097,7 +3097,7 @@ function RunDetail({ run: initialRun, agentRouteId, adapterType, adapterConfig }
             {hasNonZeroExit && (
               <div className="text-xs text-red-600 dark:text-red-400">
                 Exit code {run.exitCode}
-                {run.signal && <span className="text-muted-foreground ml-1">(signal: {run.signal})</span>}
+                {run.signal && <span className="text-muted-foreground ms-1">(signal: {run.signal})</span>}
               </div>
             )}
             {retryState && (
@@ -3128,7 +3128,7 @@ function RunDetail({ run: initialRun, agentRouteId, adapterType, adapterConfig }
 
           {/* Right column: metrics */}
           {hasMetrics && (
-            <div className="border-t sm:border-t-0 sm:border-l border-border p-4 grid grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-3 content-center tabular-nums">
+            <div className="border-t sm:border-t-0 sm:border-s border-border p-4 grid grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-3 content-center tabular-nums">
               <div>
                 <div className="text-xs text-muted-foreground">Input</div>
                 <div className="text-sm font-medium font-mono">{formatTokens(metrics.input)}</div>
@@ -3158,7 +3158,7 @@ function RunDetail({ run: initialRun, agentRouteId, adapterType, adapterConfig }
             >
               <ChevronRight className={cn("h-3 w-3 transition-transform", sessionOpen && "rotate-90")} />
               Session
-              {sessionChanged && <span className="text-yellow-400 ml-1">(changed)</span>}
+              {sessionChanged && <span className="text-yellow-400 ms-1">(changed)</span>}
             </button>
             {sessionOpen && (
               <div className="px-4 pb-3 space-y-1 text-xs">
@@ -3217,13 +3217,13 @@ function RunDetail({ run: initialRun, agentRouteId, adapterType, adapterConfig }
               <Link
                 key={issue.issueId}
                 to={`/issues/${issue.identifier ?? issue.issueId}`}
-                className="flex items-center justify-between w-full px-3 py-2 text-xs hover:bg-accent/20 transition-colors text-left no-underline text-inherit"
+                className="flex items-center justify-between w-full px-3 py-2 text-xs hover:bg-accent/20 transition-colors text-start no-underline text-inherit"
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <StatusBadge status={issue.status} />
                   <span className="truncate">{issue.title}</span>
                 </div>
-                <span className="font-mono text-muted-foreground shrink-0 ml-2">{issue.identifier ?? issue.issueId.slice(0, 8)}</span>
+                <span className="font-mono text-muted-foreground shrink-0 ms-2">{issue.identifier ?? issue.issueId.slice(0, 8)}</span>
               </Link>
             ))}
           </div>
@@ -3372,7 +3372,7 @@ function KeysTab({ agentId, companyId }: { agentId: string; companyId?: string }
             onClick={() => createKey.mutate()}
             disabled={createKey.isPending}
           >
-            <Plus className="h-3.5 w-3.5 mr-1" />
+            <Plus className="h-3.5 w-3.5 me-1" />
             Create
           </Button>
         </div>
@@ -3395,7 +3395,7 @@ function KeysTab({ agentId, companyId }: { agentId: string; companyId?: string }
               <div key={key.id} className="flex items-center justify-between px-4 py-2.5">
                 <div>
                   <span className="text-sm font-medium">{key.name}</span>
-                  <span className="text-xs text-muted-foreground ml-3">
+                  <span className="text-xs text-muted-foreground ms-3">
                     Created {formatDate(key.createdAt)}
                   </span>
                 </div>
@@ -3425,7 +3425,7 @@ function KeysTab({ agentId, companyId }: { agentId: string; companyId?: string }
               <div key={key.id} className="flex items-center justify-between px-4 py-2.5">
                 <div>
                   <span className="text-sm line-through">{key.name}</span>
-                  <span className="text-xs text-muted-foreground ml-3">
+                  <span className="text-xs text-muted-foreground ms-3">
                     Revoked {key.revokedAt ? formatDate(key.revokedAt) : ""}
                   </span>
                 </div>

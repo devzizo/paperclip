@@ -63,11 +63,11 @@ export function FooterNav({
         <Button
           variant="ghost"
           size="lg"
-          className="rounded-full has-[>svg]:pl-4 has-[>svg]:pr-5"
+          className="rounded-full has-[>svg]:ps-4 has-[>svg]:pe-5"
           onClick={onBack}
           disabled={loading}
         >
-          <ArrowLeft className="mr-1 size-3.5" />
+          <ArrowLeft className="me-1 size-3.5" />
           Back
         </Button>
       ) : (
@@ -111,9 +111,9 @@ export function FooterNav({
             animate={{ opacity: 1 }}
             transition={CTA_LABEL_IN}
           >
-            {icon === "spinner" ? <Loader2 className="mr-1 size-4 animate-spin" /> : null}
+            {icon === "spinner" ? <Loader2 className="me-1 size-4 animate-spin" /> : null}
             {label}
-            {icon === "arrow" ? <ArrowRight className="ml-1 size-3.5" /> : null}
+            {icon === "arrow" ? <ArrowRight className="ms-1 size-3.5" /> : null}
           </motion.span>
         </Button>
       </motion.div>

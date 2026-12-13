@@ -334,7 +334,7 @@ export function FrontmatterPanel({
           <button
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
+            className="flex min-w-0 flex-1 items-center gap-1.5 text-start"
             aria-expanded={open}
             aria-controls="frontmatter-panel-body"
           >
@@ -386,7 +386,7 @@ export function FrontmatterPanel({
             </Tabs>
           ) : !readOnly ? (
             <Button variant="ghost" size="sm" onClick={addFrontmatter} data-testid="add-frontmatter">
-              <Plus className="mr-1 h-3.5 w-3.5" />
+              <Plus className="me-1 h-3.5 w-3.5" />
               Add frontmatter
             </Button>
           ) : null}
@@ -627,7 +627,7 @@ function MetadataRows({
       ))}
       {!readOnly ? (
         <Button variant="ghost" size="sm" onClick={add} className="text-xs">
-          <Plus className="mr-1 h-3.5 w-3.5" />
+          <Plus className="me-1 h-3.5 w-3.5" />
           add field
         </Button>
       ) : null}

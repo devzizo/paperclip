@@ -50,7 +50,7 @@ export function SidePanelFrame({
       data-resizing={resizing ? "true" : "false"}
       className={cn(
         "relative flex min-h-0 min-w-0 flex-col overflow-hidden bg-(--side-panel-bg) text-(--side-panel-fg)",
-        presentation === "docked" && "h-full border-l border-border",
+        presentation === "docked" && "h-full border-s border-border",
         presentation === "sheet" && "h-full w-full",
         presentation === "embedded" && "h-full rounded-xl border border-border",
         !open && "pointer-events-none opacity-0",

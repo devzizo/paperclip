@@ -272,7 +272,7 @@ function AreaTable({
             aria-expanded={expanded}
             aria-controls={listId}
             onClick={onToggle}
-            className="flex w-full flex-col gap-3 px-5 py-4 text-left transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring @3xl:flex-row @3xl:items-center @3xl:gap-6"
+            className="flex w-full flex-col gap-3 px-5 py-4 text-start transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring @3xl:flex-row @3xl:items-center @3xl:gap-6"
           >
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="truncate text-base font-semibold text-foreground">

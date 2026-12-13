@@ -675,7 +675,7 @@ function StudioNewSkillPanel({
               type="button"
               onClick={() => patchDraft({ sharingScope: scope })}
               className={cn(
-                "rounded-md border px-3 py-2 text-left text-sm",
+                "rounded-md border px-3 py-2 text-start text-sm",
                 draft.sharingScope === scope ? "border-foreground bg-accent/50" : "border-border",
               )}
             >
@@ -688,7 +688,7 @@ function StudioNewSkillPanel({
           <button
             type="button"
             disabled
-            className="rounded-md border border-dashed border-border px-3 py-2 text-left text-sm text-muted-foreground"
+            className="rounded-md border border-dashed border-border px-3 py-2 text-start text-sm text-muted-foreground"
           >
             <span className="block font-medium">Public</span>
             <span className="mt-1 block text-xs">Coming later.</span>
@@ -822,8 +822,8 @@ function StudioLanding({
             onSelectSkill={onSelectSkill}
             emptyLabel="Select skill"
           />
-          <Button variant="ghost" size="sm" className="ml-auto" onClick={onCreateNew}>
-            <Plus className="mr-1.5 h-3.5 w-3.5" />
+          <Button variant="ghost" size="sm" className="ms-auto" onClick={onCreateNew}>
+            <Plus className="me-1.5 h-3.5 w-3.5" />
             New skill
           </Button>
         </header>
@@ -889,7 +889,7 @@ function StudioLandingRow({
     <button
       type="button"
       onClick={onSelect}
-      className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-accent"
+      className="flex w-full items-center gap-3 px-3 py-2.5 text-start hover:bg-accent"
     >
       <SkillLandingIcon skill={skill} />
       <span className="flex min-w-0 flex-1 flex-col">
@@ -1090,7 +1090,7 @@ function StudioShell({
             }}
             onLayoutChanged={persistLayout}
           >
-            <ResizablePanel id="skill" minSize="280px" className="border-r border-border">
+            <ResizablePanel id="skill" minSize="280px" className="border-e border-border">
               {leftPane}
             </ResizablePanel>
             <ResizableHandle />
@@ -1099,7 +1099,7 @@ function StudioShell({
               minSize="240px"
               collapsible
               collapsedSize="40px"
-              className="border-r border-border"
+              className="border-e border-border"
             >
               {middlePane}
             </ResizablePanel>
@@ -1191,9 +1191,9 @@ function StudioHeader({
         />
       ) : null}
       <AgentsUsingSkillBadge companyId={companyId} skill={skill} />
-      <div className="ml-auto flex items-center gap-1">
+      <div className="ms-auto flex items-center gap-1">
         <Button variant="ghost" size="sm" onClick={onOpenVersions}>
-          <History className="mr-1.5 h-3.5 w-3.5" />
+          <History className="me-1.5 h-3.5 w-3.5" />
           Version history
         </Button>
         <DropdownMenu>
@@ -1204,7 +1204,7 @@ function StudioHeader({
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52">
             <DropdownMenuItem onClick={copyShareLink}>
-              <Share2 className="mr-2 h-4 w-4" /> Share link
+              <Share2 className="me-2 h-4 w-4" /> Share link
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -1558,7 +1558,7 @@ function SkillPane({
                 className="mt-2"
                 onClick={onEditACopy}
               >
-                <GitFork className="mr-1.5 h-3.5 w-3.5" />
+                <GitFork className="me-1.5 h-3.5 w-3.5" />
                 Make a copy
               </Button>
             </div>
@@ -2116,7 +2116,7 @@ function InputPane({
       {collapsed ? (
         <button
           type="button"
-          className="flex min-h-(--sz-32px) items-center gap-2 border-b border-border px-3 py-2 text-left text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+          className="flex min-h-(--sz-32px) items-center gap-2 border-b border-border px-3 py-2 text-start text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
           onClick={() => setCollapsed(false)}
         >
           <ChevronRight className="h-3.5 w-3.5" />
@@ -2173,14 +2173,14 @@ function InputPane({
                                 if (input) void copyWithToast(input.content, "Input content copied");
                               }}
                             >
-                              <Copy className="mr-2 h-4 w-4" /> Copy content
+                              <Copy className="me-2 h-4 w-4" /> Copy content
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
                               variant="destructive"
                               onClick={() => deleteMutation.mutate(id)}
                             >
-                              <Trash2 className="mr-2 h-4 w-4" /> Delete
+                              <Trash2 className="me-2 h-4 w-4" /> Delete
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -2202,7 +2202,7 @@ function InputPane({
             />
           </div>
           <div className="flex items-center gap-2 border-t border-border px-3 py-2">
-            <div className="mr-auto flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
+            <div className="me-auto flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
               <span className="truncate">
                 {selectedInput ? selectedInput.name : adHocMode ? "New input" : "No input selected"}
               </span>
@@ -2590,7 +2590,7 @@ function RunsPane({
                   disabled={gate.disabled || Boolean(templateGateReason) || createRunMutation.isPending}
                   onClick={() => createRunMutation.mutate()}
                 >
-                  <Play className="mr-1.5 h-3.5 w-3.5" /> Run
+                  <Play className="me-1.5 h-3.5 w-3.5" /> Run
                 </Button>
               </span>
             </TooltipTrigger>
@@ -2758,7 +2758,7 @@ function RunTemplateAdvancedPanel({
     <div className="border-b border-border">
       <button
         type="button"
-        className="flex min-h-(--sz-32px) w-full items-center gap-2 px-3 py-2 text-left text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+        className="flex min-h-(--sz-32px) w-full items-center gap-2 px-3 py-2 text-start text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
         onClick={() => onOpenChange(!open)}
       >
         {open ? (
@@ -2767,7 +2767,7 @@ function RunTemplateAdvancedPanel({
           <ChevronRight className="h-3.5 w-3.5" />
         )}
         <span className="font-semibold uppercase tracking-wide">Advanced</span>
-        <span className="ml-auto truncate">{selectedTemplateName}</span>
+        <span className="ms-auto truncate">{selectedTemplateName}</span>
       </button>
       {open ? (
         <div className="space-y-3 px-3 pb-3 pt-1">
@@ -3064,7 +3064,7 @@ function AgentPicker({
                     />
                     <AgentIdentity agent={agent} size="xs" />
                     {!selectable && (
-                      <Badge variant="secondary" className="ml-auto">
+                      <Badge variant="secondary" className="ms-auto">
                         Paused
                       </Badge>
                     )}
@@ -3194,7 +3194,7 @@ function RunDetailView({
           <span className="font-mono text-xs text-muted-foreground">
             v{detail.skillVersion.revisionNumber}
           </span>
-          <span className="ml-auto font-mono text-xs text-muted-foreground">
+          <span className="ms-auto font-mono text-xs text-muted-foreground">
             {formatCents(detail.cost.costCents)}
           </span>
         </div>
@@ -3291,7 +3291,7 @@ function RunDetailView({
             disabled={reRunMutation.isPending}
             onClick={() => reRunMutation.mutate()}
           >
-            <RotateCcw className="mr-1.5 h-3.5 w-3.5" /> Re-run
+            <RotateCcw className="me-1.5 h-3.5 w-3.5" /> Re-run
           </Button>
           {nonTerminal ? (
             <Button
@@ -3310,7 +3310,7 @@ function RunDetailView({
               disabled={deleteMutation.isPending}
               onClick={() => deleteMutation.mutate()}
             >
-              <Trash2 className="mr-1.5 h-3.5 w-3.5" /> Delete
+              <Trash2 className="me-1.5 h-3.5 w-3.5" /> Delete
             </Button>
           )}
           {taskLink.enabled && detail.harnessIssue ? (
@@ -3371,7 +3371,7 @@ function RunDocumentsSection({ documents }: { documents: IssueDocument[] }) {
               <span className="truncate font-medium text-foreground">
                 {document.title ?? document.key}
               </span>
-              <span className="ml-auto shrink-0">{relativeTime(document.updatedAt)}</span>
+              <span className="ms-auto shrink-0">{relativeTime(document.updatedAt)}</span>
             </div>
             <MarkdownBody className="paperclip-edit-in-place-content text-sm leading-7" softBreaks={false}>
               {document.body}
@@ -3672,7 +3672,7 @@ function PropRow({ label, value }: { label: string; value: string }) {
 function BackButton({ onBack }: { onBack: () => void }) {
   return (
     <Button variant="ghost" size="sm" onClick={onBack}>
-      <ArrowLeft className="mr-1.5 h-3.5 w-3.5" /> Back
+      <ArrowLeft className="me-1.5 h-3.5 w-3.5" /> Back
     </Button>
   );
 }

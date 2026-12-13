@@ -2,6 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { TaskChatComposerDock } from "./TaskChatComposerDock";
 import { taskChatComposerSurfaceClasses } from "./composer-surface";
+import { t as i18nT } from "@/i18n";
 
 export function TaskChatLoadingShell({ mobile, streamlined, coordinator }: {
   mobile: boolean;
@@ -11,7 +12,7 @@ export function TaskChatLoadingShell({ mobile, streamlined, coordinator }: {
   return <div
     data-testid="task-chat-loading-frame"
     role="status"
-    aria-label="Loading conversation"
+    aria-label={i18nT("s.22707c5d4f")}
     className="task-chat-loading-shell relative flex h-full min-h-0 w-full flex-1 flex-col overflow-hidden bg-background"
   >
     <div aria-hidden="true" className={cn(
@@ -41,7 +42,7 @@ export function TaskChatLoadingShell({ mobile, streamlined, coordinator }: {
         <div className="mt-2 flex h-8 items-center gap-2">
           <Skeleton className="h-8 w-8 rounded-md" />
           <Skeleton className="h-4 w-24" />
-          <Skeleton className="ml-auto h-8 w-8 rounded-md" />
+          <Skeleton className="ms-auto h-8 w-8 rounded-md" />
         </div>
       </div>
     </TaskChatComposerDock>

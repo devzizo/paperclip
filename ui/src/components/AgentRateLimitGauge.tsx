@@ -10,6 +10,7 @@ import { Link } from "@/lib/router";
 import { cn, formatDateTime } from "@/lib/utils";
 import { formatProviderLimitTime } from "@/lib/provider-limit-message";
 import { useProviderLimitClock } from "@/hooks/useProviderLimitMessage";
+import { t as i18nT } from "@/i18n";
 
 type Tone = ProviderRateLimitSummary["tone"];
 
@@ -29,7 +30,7 @@ function Bar({ pct, tone, className }: { pct: number; tone: Tone; className?: st
   const clamped = Math.min(100, Math.max(0, pct));
   return (
     <span className={cn("relative inline-block h-1.5 overflow-hidden rounded-full bg-muted", className)} aria-hidden>
-      <span className={cn("absolute inset-y-0 left-0 rounded-full", fillClass[tone])} style={{ width: `${clamped}%` }} />
+      <span className={cn("absolute inset-y-0 start-0 rounded-full", fillClass[tone])} style={{ width: `${clamped}%` }} />
     </span>
   );
 }
@@ -61,17 +62,17 @@ export function AgentRateLimitPanel({ snapshot, summary, now }: {
                 {Math.round(pct)}%
               </span>
             </div>
-            {window.resetsAt && <div className="text-xs tabular-nums text-muted-foreground">Resets {formatProviderLimitTime(window.resetsAt, now)}</div>}
+            {window.resetsAt && <div className="text-xs tabular-nums text-muted-foreground">{i18nT("s.da1a3c8018")}{" "}{formatProviderLimitTime(window.resetsAt, now)}</div>}
             <Bar pct={pct} tone={tone} className="w-full" />
           </div>
         );
       })}
       {summary.usingCredits && (
-        <div className="text-xs text-(--status-task-icon-todo)">Limit reached; work continues on account credits.</div>
+        <div className="text-xs text-(--status-task-icon-todo)">{i18nT("s.a88e312b34")}</div>
       )}
       {credits && (credits.unlimited || credits.balance !== null || credits.hasCredits === false) && (
         <div className="text-xs text-muted-foreground">
-          {credits.unlimited ? "Unlimited credits" : credits.hasCredits === false ? "No credits remaining" : `${credits.balance} credits`}
+          {credits.unlimited ? i18nT("s.5d56bede41") : credits.hasCredits === false ? i18nT("s.4b79bef796") : `${credits.balance} credits`}
         </div>
       )}
     </div>
@@ -124,11 +125,11 @@ export function AgentRateLimitPropertyValue({ snapshot, now: fixedNow, defaultOp
         </button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-72 space-y-3 p-3">
-        <div className="text-xs font-medium">{snapshot.provider === "openai" ? "Codex" : "Claude"} usage limits</div>
+        <div className="text-xs font-medium">{snapshot.provider === "openai" ? i18nT("s.2c5d5b8867") : i18nT("s.f60dab43e9")}{" "}{i18nT("s.980f63accb")}</div>
         <AgentRateLimitPanel snapshot={snapshot} summary={summary} now={now} />
         <div className="flex flex-wrap items-center justify-between gap-3 text-(length:--text-micro) text-muted-foreground">
-          <span>Reported {formatDateTime(snapshot.observedAt, { includeTimeZone: true })}</span>
-          {detailsHref && <Link to={detailsHref} className="shrink-0 hover:text-foreground hover:underline">View agent</Link>}
+          <span>{i18nT("s.73c20ded5e")}{" "}{formatDateTime(snapshot.observedAt, { includeTimeZone: true })}</span>
+          {detailsHref && <Link to={detailsHref} className="shrink-0 hover:text-foreground hover:underline">{i18nT("s.98f8d9f1a6")}</Link>}
         </div>
       </PopoverContent>
     </Popover>

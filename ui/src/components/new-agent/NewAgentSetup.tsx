@@ -1077,7 +1077,7 @@ function Setup({
                     }
                     onClick={() => step === "connect" && screen !== "connect" ? editConnection() : setScreen(step)}
                     className={cn(
-                      "flex w-full items-center gap-3 rounded-md px-3 py-3 text-left text-sm",
+                      "flex w-full items-center gap-3 rounded-md px-3 py-3 text-start text-sm",
                       step === screen
                         ? "bg-accent font-medium"
                         : "text-muted-foreground",

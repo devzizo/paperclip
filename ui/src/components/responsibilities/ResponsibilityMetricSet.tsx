@@ -160,7 +160,7 @@ export function MetricTile({
             ) : title}
             {caption ? <span className="text-xs text-muted-foreground">{caption}</span> : null}
           </div>
-          {menu ? <span className="-mr-1.5 -mt-1 flex shrink-0 items-center">{menu}</span> : null}
+          {menu ? <span className="-me-1.5 -mt-1 flex shrink-0 items-center">{menu}</span> : null}
         </div>
         <MetricVisual metric={metric} primary={primary} />
       </article>
@@ -179,7 +179,7 @@ export function MetricTile({
           <h3 id={titleId} className="min-w-0 text-sm font-medium text-foreground">{metric.title}</h3>
           {caption ? <span className="text-xs text-muted-foreground">{caption}</span> : null}
         </div>
-        <span className="-mr-1.5 -mt-1 flex shrink-0 items-center">
+        <span className="-me-1.5 -mt-1 flex shrink-0 items-center">
           {metric.description ? (
             <Button
               type="button"

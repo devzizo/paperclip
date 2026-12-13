@@ -303,7 +303,7 @@ function MarkdownWorkProductRow({
                 href={metadata.downloadPath}
                 aria-label={`Download ${workProduct.title}`}
                 title="Download"
-                className={face ? ROW_ACTION_CLASS : "shrink-0 py-1.5 pr-2 pl-0.5 text-muted-foreground hover:text-foreground"}
+                className={face ? ROW_ACTION_CLASS : "shrink-0 py-1.5 pe-2 ps-0.5 text-muted-foreground hover:text-foreground"}
               >
                 <Download className="h-3 w-3" />
               </a>
@@ -567,7 +567,7 @@ export function IssuePropertiesArtifactsTab({
     <div role="alert" className="px-1 py-3 text-sm text-muted-foreground">
       Some artifacts could not be loaded.
       <button
-        className="ml-2 underline"
+        className="ms-2 underline"
         onClick={() => {
           void refetchAttachments();
           void refetchProducts();

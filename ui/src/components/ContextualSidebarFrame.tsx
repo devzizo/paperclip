@@ -49,7 +49,7 @@ export function ContextualSidebarFrame({
           <button
             type="button"
             onClick={goBack}
-            className="flex items-center gap-1.5 rounded-md px-2 py-1 text-left text-xs text-muted-foreground transition-colors hover:bg-background hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex items-center gap-1.5 rounded-md px-2 py-1 text-start text-xs text-muted-foreground transition-colors hover:bg-background hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={`Back from ${title}`}
           >
             <ChevronLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

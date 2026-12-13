@@ -5,6 +5,7 @@ import { artifactsApi, type ArtifactKindFilter } from "@/api/artifacts";
 import { QueryErrorState, useQueryView } from "@/components/QueryView";
 import { ArtifactList, ArtifactListRow, ArtifactTaskListRow, subjectFromCompanyArtifact } from "@/components/artifacts/v1";
 import { queryKeys } from "@/lib/queryKeys";
+import { t as i18nT } from "@/i18n";
 
 type OpenTarget = (artifact: CompanyArtifact, siblings: CompanyArtifact[]) => { to?: string; onClick?: () => void };
 
@@ -34,11 +35,11 @@ function TaskGroup({ companyId, group, kind, query, openTarget }: { companyId: s
         <ArtifactListRow key={keyOf(artifact)} nested subject={subjectFromCompanyArtifact(artifact)} {...openTarget(artifact, artifacts)} />
       ))}
       {view.kind === "error" ? (
-        <li className="py-2 pl-18 pr-3">
+        <li className="py-2 ps-18 pe-3">
           <QueryErrorState error={children.error} action="load this task's artifacts" onRetry={view.retry} retrying={view.isFetching} />
         </li>
       ) : children.isFetching && !children.data ? (
-        <li className="py-2 pl-18 text-xs text-muted-foreground" role="status">Loading artifacts…</li>
+        <li className="py-2 ps-18 text-xs text-muted-foreground" role="status">{i18nT("s.344c46a94c")}</li>
       ) : null}
     </ArtifactTaskListRow>
   );

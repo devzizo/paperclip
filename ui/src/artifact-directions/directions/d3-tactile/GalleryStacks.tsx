@@ -79,7 +79,7 @@ function StackFolder({ group }: { group: LabGroup }) {
         size="shelf"
         pile={pileOf(group.count, peek.length)}
         contents={<FolderContents artifacts={peek} />}
-        tab={<span className="truncate pl-3.5 font-mono text-(length:--text-micro) font-medium tracking-wide text-(--tac-folder-ink)">{group.taskIdentifier}</span>}
+        tab={<span className="truncate ps-3.5 font-mono text-(length:--text-micro) font-medium tracking-wide text-(--tac-folder-ink)">{group.taskIdentifier}</span>}
         flag={review > 0 ? <StateFlag review="needs_review" count={review} /> : null}
       >
         <span className="flex min-h-0 flex-1 flex-col px-3.5 pb-3 pt-2.5">
@@ -118,14 +118,14 @@ function StackLone({ group }: { group: LabGroup }) {
       <span aria-hidden className={MAT} />
       {tall ? (
         <>
-          <span className="relative z-10 mb-(--tac-row-foot) ml-5 flex shrink-0 @max-2xs/lone:ml-3" style={STAND_CLIP}>
+          <span className="relative z-10 mb-(--tac-row-foot) ms-5 flex shrink-0 @max-2xs/lone:ms-3" style={STAND_CLIP}>
             <ArtifactObject artifact={artifact} size="gl" flag="top" />
           </span>
           <span aria-hidden className={cn(LIP_CLIP, "top-(--tac-mat-top) rounded-xl")}>
             <span className={LIP} />
           </span>
           {/* In a compact cell (under 18rem) the lines have about 5rem: smaller type, and the date may wrap. */}
-          <span className="relative ml-5 mr-4 flex min-w-0 flex-1 flex-col gap-1 pb-5 @max-2xs/lone:ml-3 @max-2xs/lone:mr-3 @max-2xs/lone:pb-4">
+          <span className="relative ms-5 me-4 flex min-w-0 flex-1 flex-col gap-1 pb-5 @max-2xs/lone:ms-3 @max-2xs/lone:me-3 @max-2xs/lone:pb-4">
             <span className={ID}>{group.taskIdentifier}</span>
             <span className="line-clamp-4 wrap-anywhere text-base font-semibold leading-5.5 text-foreground @max-2xs/lone:text-sm @max-2xs/lone:leading-5" title={group.title}>
               {group.title}

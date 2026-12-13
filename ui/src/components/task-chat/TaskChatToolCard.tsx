@@ -17,6 +17,7 @@ import { ProviderToolIcon, useProviderToolIcons } from "@/components/ProviderToo
 import type { ToolCallProgressSnapshot } from "@paperclipai/shared";
 import { TaskChatToolProgress, useToolCallProgress } from "./tool-call-progress";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 const STATUS_ICON = {
   pending: { Icon: Loader2, spin: false, tone: "text-muted-foreground" },
@@ -73,7 +74,7 @@ export function TaskChatToolCard({ item, progress: givenProgress }: {
         onClick={expandable ? () => setShowDetail((v) => !v) : undefined}
         aria-expanded={expandable ? showDetail : undefined}
         className={cn(
-          "group/tool -mx-1.5 flex min-h-6 w-full min-w-0 max-w-full items-center gap-2 overflow-hidden rounded-sm px-1.5 py-1 text-left leading-none text-muted-foreground",
+          "group/tool -mx-1.5 flex min-h-6 w-full min-w-0 max-w-full items-center gap-2 overflow-hidden rounded-sm px-1.5 py-1 text-start leading-none text-muted-foreground",
           expandable
             ? "cursor-pointer transition-colors hover:bg-muted/60 hover:text-foreground"
             : "cursor-default",
@@ -95,7 +96,7 @@ export function TaskChatToolCard({ item, progress: givenProgress }: {
             <ToolTarget text={item.target} />
           ) : null}
         </span>
-        <span className="ml-auto flex shrink-0 items-center gap-2">
+        <span className="ms-auto flex shrink-0 items-center gap-2">
           {item.diff && (item.diff.added > 0 || item.diff.removed > 0) ? (
             <TaskChatDiffCounts
               added={item.diff.added}
@@ -134,44 +135,42 @@ export function TaskChatToolCard({ item, progress: givenProgress }: {
             aria-hidden
           />
           {item.status === "interrupted" ? (
-            <span className="text-(length:--text-micro) text-muted-foreground">
-              Interrupted
-            </span>
+            <span className="text-(length:--text-micro) text-muted-foreground">{i18nT("s.50be3afcff")}</span>
           ) : null}
         </span>
       </button>
       {progress ? <TaskChatToolProgress progress={progress} /> : null}
       {item.target && showDetail && !item.diff?.lines?.length ? (
         <div
-          className="task-chat-expanded-line-wrap ml-1.5 mt-0.5 min-w-0 max-w-full overflow-hidden border-l-2 border-border py-1 pl-2.5 font-mono text-(length:--text-micro) leading-relaxed text-muted-foreground"
+          className="task-chat-expanded-line-wrap ms-1.5 mt-0.5 min-w-0 max-w-full overflow-hidden border-s-2 border-border py-1 ps-2.5 font-mono text-(length:--text-micro) leading-relaxed text-muted-foreground"
           data-testid="task-chat-tool-target-detail"
         >
           {item.target}
         </div>
       ) : null}
       {item.detail && showDetail ? (
-        <pre className={cn("task-chat-expanded-line-wrap ml-1.5 mt-0.5 min-w-0 max-w-full overflow-hidden whitespace-pre-wrap border-l-2 border-border py-1 pl-2.5 font-mono text-(length:--text-micro) leading-relaxed text-muted-foreground", ANALYTICS_MASK_CLASS)}>
+        <pre className={cn("task-chat-expanded-line-wrap ms-1.5 mt-0.5 min-w-0 max-w-full overflow-hidden whitespace-pre-wrap border-s-2 border-border py-1 ps-2.5 font-mono text-(length:--text-micro) leading-relaxed text-muted-foreground", ANALYTICS_MASK_CLASS)}>
           {item.detail}
         </pre>
       ) : null}
       {item.diff && showDetail ? (
         item.diff.lines && item.diff.lines.length > 0 ? (
-          <div className="ml-1.5 mt-1 min-w-0 max-w-full" data-testid="task-chat-tool-diff">
+          <div className="ms-1.5 mt-1 min-w-0 max-w-full" data-testid="task-chat-tool-diff">
             <TaskChatDiffView lines={item.diff.lines} truncated={item.diff.truncated} />
           </div>
         ) : (
           <div
-            className="ml-1.5 mt-0.5 border-l-2 border-border py-1 pl-2.5"
+            className="ms-1.5 mt-0.5 border-s-2 border-border py-1 ps-2.5"
             data-testid="task-chat-tool-change-summary"
           >
             <div className="flex min-w-0 items-center gap-2 text-(length:--text-micro) text-muted-foreground">
-              <span className="shrink-0">Changed</span>
+              <span className="shrink-0">{i18nT("s.cb5424f677")}</span>
               {item.diff.path ? (
                 <span className="min-w-0 truncate font-mono text-foreground">
                   {item.diff.path}
                 </span>
               ) : null}
-              <TaskChatDiffCounts added={item.diff.added} removed={item.diff.removed} className="ml-auto" />
+              <TaskChatDiffCounts added={item.diff.added} removed={item.diff.removed} className="ms-auto" />
             </div>
           </div>
         )

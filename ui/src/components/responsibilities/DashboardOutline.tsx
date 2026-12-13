@@ -100,7 +100,7 @@ function OutlineRow({ responsibility }: { responsibility: ResponsibilityWithRoll
     <li data-responsibility-id={responsibility.id}>
       <Link
         to={responsibilityPath(responsibility.id)}
-        className="flex items-center gap-4 py-3 pl-10 pr-5 transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        className="flex items-center gap-4 py-3 ps-10 pe-5 transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           {standard ? (
@@ -140,7 +140,7 @@ function OutlineArea({ group, onAddResponsibility }: { group: OutlineAreaGroup; 
             ))}
           </ul>
         ) : (
-          <p className="border-t border-border py-3 pl-10 pr-5 text-sm text-muted-foreground">Nothing you own is filed here yet.</p>
+          <p className="border-t border-border py-3 ps-10 pe-5 text-sm text-muted-foreground">Nothing you own is filed here yet.</p>
         )}
       </Card>
       {group.area?.status === "archived" ? null : (

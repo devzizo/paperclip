@@ -869,14 +869,14 @@ function TranscriptProviderActivity({ block, density }: { block: Extract<Transcr
   const sources = Array.isArray(block.payload.sources) ? block.payload.sources.map(asRecord).filter((value): value is Record<string, unknown> => value !== null) : [];
   const output = typeof block.payload.output === "string" ? block.payload.output.slice(-(8 * 1024)) : "";
   return <div className={cn("rounded-xl border p-2", block.status === "failed" ? "border-red-500/30 bg-red-500/[0.05]" : "border-border/70 bg-muted/20")} data-provider-family={block.family}>
-    <button type="button" className="flex min-h-8 w-full items-center gap-2 text-left" onClick={() => setOpen((value) => !value)} aria-expanded={open}>
+    <button type="button" className="flex min-h-8 w-full items-center gap-2 text-start" onClick={() => setOpen((value) => !value)} aria-expanded={open}>
       <span aria-hidden="true">{block.status === "running" ? "⏳" : block.status === "failed" ? "✕" : block.status === "interrupted" ? "■" : "✓"}</span>
       <strong className={cn("font-mono", density === "compact" ? "text-(length:--text-micro)" : "text-xs")}>{block.title}</strong>
       <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">{block.summary}</span>
       {open ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
     </button>
-    {open ? <div className="mt-2 space-y-2 border-l border-border pl-5 text-xs">
-      {steps.length > 0 ? <ol className="space-y-1">{steps.map((step, index) => <li key={String(step.stepId ?? index)}><span className="mr-2" aria-hidden="true">{step.status === "completed" ? "✓" : step.status === "blocked" ? "!" : "○"}</span>{String(step.body ?? "")}</li>)}</ol> : null}
+    {open ? <div className="mt-2 space-y-2 border-s border-border ps-5 text-xs">
+      {steps.length > 0 ? <ol className="space-y-1">{steps.map((step, index) => <li key={String(step.stepId ?? index)}><span className="me-2" aria-hidden="true">{step.status === "completed" ? "✓" : step.status === "blocked" ? "!" : "○"}</span>{String(step.body ?? "")}</li>)}</ol> : null}
       {children.length > 0 ? <ul className="space-y-1">{children.map((child, index) => <li key={String(child.childId ?? index)}><strong>{String(child.role ?? "Child agent")}</strong> · {String(child.status ?? "unknown")}<div className="text-muted-foreground">{String(child.summary ?? "")}</div></li>)}</ul> : null}
       {sources.length > 0 ? <ul className="space-y-1">{sources.map((source, index) => { const url = typeof source.url === "string" && /^https?:\/\//.test(source.url) ? source.url : null; return <li key={String(source.sourceId ?? index)}>{url ? <a className="underline" href={url} target="_blank" rel="noreferrer">{String(source.title ?? url)}</a> : String(source.title ?? "Unavailable source")} <span className="text-muted-foreground">Provider-reported</span></li>; })}</ul> : null}
       {output ? <pre className={cn("max-h-64 overflow-auto whitespace-pre-wrap rounded bg-background p-2 font-mono", ANALYTICS_MASK_CLASS)}>{output}</pre> : null}
@@ -1200,7 +1200,7 @@ function TranscriptCommandGroup({
               key={index}
               className={cn(
                 "inline-flex h-6 w-6 items-center justify-center rounded-full border shadow-sm",
-                index > 0 && "-ml-1.5",
+                index > 0 && "-ms-1.5",
                 isRunning
                   ? "border-blue-500/25 bg-blue-500/[0.08] text-blue-600 dark:text-blue-300"
                   : "border-border/70 bg-background text-foreground/55",
@@ -1338,7 +1338,7 @@ function TranscriptToolGroup({
                 key={`${item.ts}-${index}`}
                 className={cn(
                   "inline-flex h-6 w-6 items-center justify-center rounded-full border shadow-sm",
-                  index > 0 && "-ml-1.5",
+                  index > 0 && "-ms-1.5",
                   isItemRunning
                     ? "border-blue-500/25 bg-blue-500/[0.08] text-blue-600 dark:text-blue-300"
                     : isItemError
@@ -1405,7 +1405,7 @@ function TranscriptToolGroup({
                 </span>
                 <ToolDecisionBadge decision={findToolDecision(toolDecisionMaps, item)} />
               </div>
-              <div className={cn("grid gap-2 pl-7", compact ? "grid-cols-1" : "lg:grid-cols-2")}>
+              <div className={cn("grid gap-2 ps-7", compact ? "grid-cols-1" : "lg:grid-cols-2")}>
                 <div>
                   <div className="mb-0.5 text-(length:--text-nano) font-semibold uppercase tracking-(--tracking-caps) text-muted-foreground">Input</div>
                   <pre className={cn("overflow-x-auto whitespace-pre-wrap break-words font-mono text-(length:--text-micro) text-foreground/80", ANALYTICS_MASK_CLASS)}>
@@ -1424,7 +1424,7 @@ function TranscriptToolGroup({
                   </div>
                 )}
               </div>
-              <div className="pl-7">
+              <div className="ps-7">
                 <ToolDecisionDetails decision={findToolDecision(toolDecisionMaps, item)} compact={compact} />
               </div>
             </div>
@@ -1508,7 +1508,7 @@ function TranscriptEventRow({
               <span className="text-(length:--text-nano) font-semibold uppercase tracking-(--tracking-label) text-muted-foreground/70">
                 {block.label}
               </span>
-              {block.text ? <span className="ml-2">{block.text}</span> : null}
+              {block.text ? <span className="ms-2">{block.text}</span> : null}
             </div>
           )}
           {block.detail && (
@@ -1566,7 +1566,7 @@ function TranscriptDiffGroup({
       </div>
       {open && (
         <pre className={cn(ANALYTICS_MASK_CLASS, 
-          "mt-2 overflow-x-auto whitespace-pre-wrap break-words font-mono pl-5",
+          "mt-2 overflow-x-auto whitespace-pre-wrap break-words font-mono ps-5",
           compact ? "text-(length:--text-micro)" : "text-xs",
         )}>
           {block.hunks.map((hunk, i) => {
@@ -1575,7 +1575,7 @@ function TranscriptDiffGroup({
               case "remove":
                 return (
                   <span key={key} className="block bg-red-500/[0.10] text-red-700 dark:text-red-300 -mx-2 px-2">
-                    <span className="select-none mr-2 text-red-500/60 dark:text-red-400/50">-</span>
+                    <span className="select-none me-2 text-red-500/60 dark:text-red-400/50">-</span>
                     {hunk.text}
                     {"\n"}
                   </span>
@@ -1583,7 +1583,7 @@ function TranscriptDiffGroup({
               case "add":
                 return (
                   <span key={key} className="block bg-emerald-500/[0.10] text-emerald-700 dark:text-emerald-300 -mx-2 px-2">
-                    <span className="select-none mr-2 text-emerald-500/60 dark:text-emerald-400/50">+</span>
+                    <span className="select-none me-2 text-emerald-500/60 dark:text-emerald-400/50">+</span>
                     {hunk.text}
                     {"\n"}
                   </span>
@@ -1643,7 +1643,7 @@ function TranscriptStderrGroup({
         {open ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
       </div>
       {open && (
-        <pre className={cn("mt-2 overflow-x-auto whitespace-pre-wrap break-words font-mono text-(length:--text-micro) text-amber-700/80 dark:text-amber-300/80 pl-5", ANALYTICS_MASK_CLASS)}>
+        <pre className={cn("mt-2 overflow-x-auto whitespace-pre-wrap break-words font-mono text-(length:--text-micro) text-amber-700/80 dark:text-amber-300/80 ps-5", ANALYTICS_MASK_CLASS)}>
           {block.lines.map((line, i) => (
             <span key={`${line.ts}-${i}`}>
               <span className="select-none text-amber-500/50 dark:text-amber-400/40">{i > 0 ? "\n" : ""}</span>
@@ -1680,7 +1680,7 @@ function TranscriptSystemGroup({
         {open ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
       </div>
       {open && (
-        <pre className={cn("mt-2 overflow-x-auto whitespace-pre-wrap break-words font-mono text-(length:--text-micro) text-blue-700/80 dark:text-blue-300/80 pl-5", ANALYTICS_MASK_CLASS)}>
+        <pre className={cn("mt-2 overflow-x-auto whitespace-pre-wrap break-words font-mono text-(length:--text-micro) text-blue-700/80 dark:text-blue-300/80 ps-5", ANALYTICS_MASK_CLASS)}>
           {block.lines.map((line, i) => (
             <span key={`${line.ts}-${i}`}>
               <span className="select-none text-blue-500/40 dark:text-blue-400/30">{i > 0 ? "\n" : ""}</span>

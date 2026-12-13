@@ -19,7 +19,7 @@ export function SearchFilterChips({
   return (
     <div className="flex flex-wrap items-center gap-1.5" data-testid="search-filter-chips">
       {chips.map((chip) => (
-        <Badge key={chip.id} variant="secondary" className="gap-1 pr-1 font-normal">
+        <Badge key={chip.id} variant="secondary" className="gap-1 pe-1 font-normal">
           <span className="truncate">{chip.label}</span>
           <button
             type="button"

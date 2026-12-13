@@ -81,6 +81,7 @@ import {
 import { TaskChatPlanPreviewCard } from "./TaskChatPlanPreviewCard";
 import { TaskChatRichInput } from "./TaskChatRichInput";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 const TAKEOVER_TEXTAREA_CLASS =
   "min-h-16 resize-y border-0 bg-muted/35 text-sm shadow-none focus-visible:ring-0 focus-visible:ring-offset-0";
@@ -102,52 +103,52 @@ export interface TaskChatCompactInteractionCardProps extends SharedInteractionPr
 const KIND_COPY = {
   suggest_tasks: {
     fallbackTitle: "Suggested tasks",
-    label: "Tasks",
+    get label() { return i18nT("s.090ec5f560"); },
     icon: GitBranch,
   },
   ask_user_questions: {
     fallbackTitle: "Questions",
-    label: "Questions",
+    get label() { return i18nT("s.9a1fc1731f"); },
     icon: CircleHelp,
   },
   request_confirmation: {
     fallbackTitle: "Confirmation",
-    label: "Confirmation",
+    get label() { return i18nT("s.3424edc235"); },
     icon: CheckCircle2,
   },
   request_checkbox_confirmation: {
     fallbackTitle: "Choose options",
-    label: "Selection",
+    get label() { return i18nT("s.d1f8e5ea93"); },
     icon: ListChecks,
   },
   request_item_verdicts: {
     fallbackTitle: "Review items",
-    label: "Review",
+    get label() { return i18nT("s.e29a79fe0c"); },
     icon: MessageSquareQuote,
   },
   connection_intent: {
     fallbackTitle: "Connect service",
-    label: "Connection",
+    get label() { return i18nT("s.6512ee1541"); },
     icon: Plug,
   },
   suggest_routine: {
     fallbackTitle: "Routine offer",
-    label: "Routine",
+    get label() { return i18nT("s.482273d7cc"); },
     icon: Repeat,
   },
   propose_responsibility_bar: {
     fallbackTitle: "Proposed bar",
-    label: "Bar",
+    get label() { return i18nT("s.e496fd2013"); },
     icon: Target,
   },
   propose_automation: {
     fallbackTitle: "Proposed automation",
-    label: "Automation",
+    get label() { return i18nT("s.a15fde5173"); },
     icon: Zap,
   },
   propose_dashboard_changes: {
     fallbackTitle: "Proposed dashboard changes",
-    label: "Dashboard",
+    get label() { return i18nT("s.d87f47b47e"); },
     icon: LayoutList,
   },
 } as const;
@@ -236,7 +237,7 @@ function InteractionShell({
           <div className="min-w-0 flex-1">
             {title}
             {audienceLabel ? (
-              <p className="mt-0.5 pl-6 text-xs text-muted-foreground">
+              <p className="mt-0.5 ps-6 text-xs text-muted-foreground">
                 {audienceLabel}
               </p>
             ) : null}
@@ -273,8 +274,7 @@ function Details({ children }: { children?: ReactNode }) {
   return (
     <details className="mt-2">
       <summary className="flex cursor-pointer list-none items-center gap-1 text-xs font-medium text-muted-foreground">
-        <ChevronDown aria-hidden className="h-3.5 w-3.5" /> Details
-      </summary>
+        <ChevronDown aria-hidden className="h-3.5 w-3.5" />{" "}{i18nT("s.dc3decbb93")}</summary>
       <div className="mt-2 rounded-sm bg-muted/40 px-2.5 py-2 text-sm text-muted-foreground">
         {children}
       </div>
@@ -292,9 +292,9 @@ function ActionRow({
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2">
       {hint ? (
-        <span className="mr-auto text-xs text-muted-foreground">{hint}</span>
+        <span className="me-auto text-xs text-muted-foreground">{hint}</span>
       ) : (
-        <span className="mr-auto" />
+        <span className="me-auto" />
       )}
       {children}
     </div>
@@ -470,8 +470,7 @@ function ReceiptDisclosure({
                   {question.helpText}
                 </p>
               ) : null}
-              <p className="mt-1 text-sm font-medium text-foreground">
-                Answer: {values.length > 0 ? values.join(", ") : "No answer"}
+              <p className="mt-1 text-sm font-medium text-foreground">{i18nT("s.c36008d4bc")}{" "}{values.length > 0 ? values.join(", ") : i18nT("s.a9c16dd084")}
               </p>
             </div>
           );
@@ -489,11 +488,10 @@ function ReceiptDisclosure({
           {interaction.payload.prompt}
         </MarkdownBody>
         {interaction.status === "accepted" ? (
-          <p className="mt-1 text-sm font-medium text-foreground">
-            Answer:{" "}
+          <p className="mt-1 text-sm font-medium text-foreground">{i18nT("s.c36008d4bc")}{" "}
             {selectedLabels.length > 0
               ? selectedLabels.join(", ")
-              : "No options selected"}
+              : i18nT("s.79dd201966")}
           </p>
         ) : null}
         {interaction.payload.detailsMarkdown ? (
@@ -529,9 +527,7 @@ function ReceiptDisclosure({
             })}
           </ul>
         ) : (
-          <p className="mt-1 text-sm font-medium text-foreground">
-            No verdicts submitted
-          </p>
+          <p className="mt-1 text-sm font-medium text-foreground">{i18nT("s.a3a4e4b288")}</p>
         )}
         {interaction.payload.detailsMarkdown ? (
           <div className="mt-2 text-sm">
@@ -560,23 +556,20 @@ function ReceiptDisclosure({
             ))}
           </ul>
         ) : interaction.status === "accepted" ? (
-          <p className="text-sm font-medium text-foreground">
-            No tasks created
-          </p>
+          <p className="text-sm font-medium text-foreground">{i18nT("s.1f901c2e72")}</p>
         ) : null}
       </div>
     );
   } else if (interaction.kind === "connection_intent") {
     request = (
       <p className="text-sm text-foreground">
-        {interaction.payload.requestingAgentName} requested access to{" "}
+        {interaction.payload.requestingAgentName}{" "}{i18nT("s.87d7183bd7")}{" "}
         {interaction.payload.serviceName}.
       </p>
     );
   } else if (interaction.kind === "suggest_routine") {
     request = (
-      <p className="text-sm text-foreground">
-        Repeat {interaction.payload.title}: {interaction.payload.cadenceLabel}.
+      <p className="text-sm text-foreground">{i18nT("s.659eba1219")}{" "}{interaction.payload.title}: {interaction.payload.cadenceLabel}.
       </p>
     );
   } else if (interaction.kind === "propose_responsibility_bar") {
@@ -594,7 +587,7 @@ function ReceiptDisclosure({
   } else if (interaction.kind === "propose_dashboard_changes") {
     request = (
       <p className="text-sm text-foreground">
-        {interaction.payload.message ?? (interaction.payload.changes.length === 1 ? "1 change to the dashboard." : `${interaction.payload.changes.length} changes to the dashboard.`)}
+        {interaction.payload.message ?? (interaction.payload.changes.length === 1 ? i18nT("s.f940086066") : `${interaction.payload.changes.length} changes to the dashboard.`)}
       </p>
     );
   } else {
@@ -616,8 +609,7 @@ function ReceiptDisclosure({
               <strong>{interaction.payload.toolAction.toolDisplayName}</strong>{" "}
               · {interaction.payload.toolAction.risk} risk
             </p>
-            {interaction.payload.toolAction.expiresAt ? <p className="mt-1">
-              Expires{" "}
+            {interaction.payload.toolAction.expiresAt ? <p className="mt-1">{i18nT("s.a99be3da0c")}{" "}
               {new Date(
                 interaction.payload.toolAction.expiresAt,
               ).toLocaleString()}
@@ -636,22 +628,22 @@ function ReceiptDisclosure({
         {interaction.payload.secretProposal ? (
           <dl className="grid gap-1 rounded-sm bg-muted/45 px-3 py-2.5 text-sm">
             <div>
-              <dt className="text-xs text-muted-foreground">Secret</dt>
+              <dt className="text-xs text-muted-foreground">{i18nT("s.f4e7a8740d")}</dt>
               <dd>{interaction.payload.secretProposal.sourceSecretLabel}</dd>
             </div>
             <div>
-              <dt className="text-xs text-muted-foreground">Binding</dt>
+              <dt className="text-xs text-muted-foreground">{i18nT("s.7f0043e684")}</dt>
               <dd className="font-mono text-xs">
                 {interaction.payload.secretProposal.configPath} →{" "}
                 {interaction.payload.secretProposal.targetAgentName}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-muted-foreground">Why</dt>
+              <dt className="text-xs text-muted-foreground">{i18nT("s.21e2caea44")}</dt>
               <dd>{interaction.payload.secretProposal.justification}</dd>
             </div>
             <div>
-              <dt className="text-xs text-muted-foreground">Expires</dt>
+              <dt className="text-xs text-muted-foreground">{i18nT("s.a99be3da0c")}</dt>
               <dd>
                 {new Date(
                   interaction.payload.secretProposal.expiresAt,
@@ -668,14 +660,14 @@ function ReceiptDisclosure({
     <div
       className={
         compact
-          ? "space-y-3 pb-3 pl-7 pr-1"
+          ? "space-y-3 pb-3 ps-7 pe-1"
           : "mt-2 space-y-3 border-t border-border/60 pt-3"
       }
     >
       {request}
       {answerReason ? (
         <p className="text-sm text-muted-foreground">
-          <span className="font-medium">Reason:</span> {answerReason}
+          <span className="font-medium">{i18nT("s.2c25e64f53")}</span> {answerReason}
         </p>
       ) : null}
     </div>
@@ -713,7 +705,7 @@ function ReceiptDisclosure({
           <span>{summary}</span>
           <ChevronRight
             aria-hidden
-            className="ml-auto h-3 w-3 shrink-0 text-muted-foreground opacity-0 transition-[opacity,transform] group-hover:opacity-70 group-focus-visible:opacity-70 group-open:rotate-90"
+            className="ms-auto h-3 w-3 shrink-0 text-muted-foreground opacity-0 transition-[opacity,transform] group-hover:opacity-70 group-focus-visible:opacity-70 group-open:rotate-90"
             data-testid="task-chat-interaction-receipt-caret"
           />
         </summary>
@@ -724,9 +716,7 @@ function ReceiptDisclosure({
 
   return (
     <details className="mt-2">
-      <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
-        View original request and resolution
-      </summary>
+      <summary className="cursor-pointer text-xs font-medium text-muted-foreground">{i18nT("s.3736203f76")}</summary>
       {detail}
     </details>
   );
@@ -817,7 +807,7 @@ function ConfirmationCard({
         <div className="space-y-2">
           <MarkdownBody className="text-sm leading-5 text-foreground" externalReferences={externalReferences} mediaMode="reference">
             {isPlanConfirmation
-              ? "Do you accept this plan?"
+              ? i18nT("s.431cce9081")
               : interaction.payload.prompt}
           </MarkdownBody>
           {!isPlanConfirmation ? (
@@ -846,8 +836,7 @@ function ConfirmationCard({
             >
               {interaction.payload.toolAction.risk} risk
             </span>
-            {interaction.payload.toolAction.expiresAt ? <span className="ml-auto text-xs text-muted-foreground">
-              Expires{" "}
+            {interaction.payload.toolAction.expiresAt ? <span className="ms-auto text-xs text-muted-foreground">{i18nT("s.a99be3da0c")}{" "}
               {new Date(
                 interaction.payload.toolAction.expiresAt,
               ).toLocaleString()}
@@ -857,9 +846,7 @@ function ConfirmationCard({
             {interaction.payload.toolAction.previewMarkdown}
           </MarkdownBody>
           <details>
-            <summary className="cursor-pointer text-xs font-medium text-muted-foreground">
-              Arguments
-            </summary>
+            <summary className="cursor-pointer text-xs font-medium text-muted-foreground">{i18nT("s.cbb9fa252e")}</summary>
             <pre className={cn("mt-2 max-h-40 overflow-auto whitespace-pre-wrap break-words font-mono text-xs text-foreground", ANALYTICS_MASK_CLASS)}>
               {interaction.payload.toolAction.argumentsSummaryJson}
             </pre>
@@ -870,22 +857,22 @@ function ConfirmationCard({
       {interaction.payload.secretProposal ? (
         <dl className="mt-3 grid gap-2 rounded-sm bg-muted/45 px-3 py-2.5 text-sm">
           <div>
-            <dt className="text-xs text-muted-foreground">Secret</dt>
+            <dt className="text-xs text-muted-foreground">{i18nT("s.f4e7a8740d")}</dt>
             <dd>{interaction.payload.secretProposal.sourceSecretLabel}</dd>
           </div>
           <div>
-            <dt className="text-xs text-muted-foreground">Binding</dt>
+            <dt className="text-xs text-muted-foreground">{i18nT("s.7f0043e684")}</dt>
             <dd className="font-mono text-xs">
               {interaction.payload.secretProposal.configPath} →{" "}
               {interaction.payload.secretProposal.targetAgentName}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-muted-foreground">Why</dt>
+            <dt className="text-xs text-muted-foreground">{i18nT("s.21e2caea44")}</dt>
             <dd>{interaction.payload.secretProposal.justification}</dd>
           </div>
           <div>
-            <dt className="text-xs text-muted-foreground">Expires</dt>
+            <dt className="text-xs text-muted-foreground">{i18nT("s.a99be3da0c")}</dt>
             <dd>
               {new Date(
                 interaction.payload.secretProposal.expiresAt,
@@ -900,8 +887,8 @@ function ConfirmationCard({
             id={`${interaction.id}-reject-reason-label`}
             className="text-xs font-medium leading-4 text-foreground"
           >
-            {interaction.payload.rejectReasonLabel ?? "What should change?"}
-            {interaction.payload.rejectRequiresReason ? "" : " (optional)"}
+            {interaction.payload.rejectReasonLabel ?? i18nT("s.830f6137df")}
+            {interaction.payload.rejectRequiresReason ? "" : i18nT("s.32ee209b9b")}
           </p>
           {isPlanConfirmation ? (
             <TaskChatRichInput
@@ -951,9 +938,7 @@ function ConfirmationCard({
               onClick={() => {
                 setRejecting(false);
               }}
-            >
-              Back
-            </Button>
+            >{i18nT("s.b52b36b726")}</Button>
             <Button
               type="button"
               size="sm"
@@ -970,7 +955,7 @@ function ConfirmationCard({
               {working === "reject" ? (
                 <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
               ) : null}
-              {interaction.payload.rejectLabel ?? "Reject"}
+              {interaction.payload.rejectLabel ?? i18nT("s.2b03b59293")}
             </Button>
           </>
         ) : (
@@ -986,7 +971,7 @@ function ConfirmationCard({
                   : void resolve("reject")
               }
             >
-              {interaction.payload.rejectLabel ?? "Reject"}
+              {interaction.payload.rejectLabel ?? i18nT("s.2b03b59293")}
             </Button>
             <Button
               type="button"
@@ -997,7 +982,7 @@ function ConfirmationCard({
               {working === "accept" ? (
                 <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
               ) : null}
-              {interaction.payload.acceptLabel ?? "Approve"}
+              {interaction.payload.acceptLabel ?? i18nT("s.7b2c7f146a")}
             </Button>
           </>
         )}
@@ -1118,15 +1103,15 @@ function CheckboxConfirmationCard({
         {interaction.payload.options.length > 10 ? (
           <label className="relative mb-1 block">
             <Search
-              className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground"
+              className="pointer-events-none absolute start-2.5 top-2.5 h-4 w-4 text-muted-foreground"
               aria-hidden
             />
             <Input
               value={filter}
               onChange={(event) => setFilter(event.target.value)}
-              placeholder="Filter options"
-              aria-label="Filter options"
-              className="pl-8"
+              placeholder={i18nT("s.c3c949f932")}
+              aria-label={i18nT("s.c3c949f932")}
+              className="ps-8"
             />
           </label>
         ) : null}
@@ -1166,8 +1151,8 @@ function CheckboxConfirmationCard({
             htmlFor={`${interaction.id}-reject-reason`}
             className="text-xs font-medium text-foreground"
           >
-            {interaction.payload.rejectReasonLabel ?? "What should change?"}
-            {interaction.payload.rejectRequiresReason ? "" : " (optional)"}
+            {interaction.payload.rejectReasonLabel ?? i18nT("s.830f6137df")}
+            {interaction.payload.rejectRequiresReason ? "" : i18nT("s.32ee209b9b")}
           </label>
           <Textarea
             id={`${interaction.id}-reject-reason`}
@@ -1192,9 +1177,7 @@ function CheckboxConfirmationCard({
               variant="ghost"
               disabled={working !== null}
               onClick={() => setRejecting(false)}
-            >
-              Back
-            </Button>
+            >{i18nT("s.b52b36b726")}</Button>
             <Button
               type="button"
               size="sm"
@@ -1210,7 +1193,7 @@ function CheckboxConfirmationCard({
               {working === "reject" ? (
                 <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
               ) : null}
-              {interaction.payload.rejectLabel ?? "Decline"}
+              {interaction.payload.rejectLabel ?? i18nT("s.b59cf9ed55")}
             </Button>
           </>
         ) : (
@@ -1226,7 +1209,7 @@ function CheckboxConfirmationCard({
                   : void resolve("reject")
               }
             >
-              {interaction.payload.rejectLabel ?? "Decline"}
+              {interaction.payload.rejectLabel ?? i18nT("s.b59cf9ed55")}
             </Button>
             <Button
               type="button"
@@ -1237,7 +1220,7 @@ function CheckboxConfirmationCard({
               {working === "accept" ? (
                 <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
               ) : null}
-              {interaction.payload.acceptLabel ?? "Confirm selection"}
+              {interaction.payload.acceptLabel ?? i18nT("s.67f4c6c5d9")}
             </Button>
           </>
         )}
@@ -1277,13 +1260,12 @@ function SuggestedTaskRow({
           </span>
           {hiddenCount > 0 ? (
             <span className="block text-xs text-muted-foreground">
-              + {hiddenCount} hidden follow-up
-            </span>
+              + {hiddenCount}{" "}{i18nT("s.3ac9dfc2a7")}</span>
           ) : null}
         </span>
       </label>
       {node.children.length > 0 ? (
-        <ul className="ml-4 border-l border-border/80 pl-2">
+        <ul className="ms-4 border-s border-border/80 ps-2">
           {node.children.map((child) => (
             <SuggestedTaskRow
               key={child.task.clientKey}
@@ -1396,25 +1378,25 @@ function SuggestedTasksCard({
 
   return (
     <div>
-      {(!coordinator || interaction.payload.tasks.length > 1) ? <p className="text-sm leading-5 text-foreground">Select the tasks to create.</p> : null}
+      {(!coordinator || interaction.payload.tasks.length > 1) ? <p className="text-sm leading-5 text-foreground">{i18nT("s.215ce37162")}</p> : null}
       {interaction.payload.tasks.length > 10 ? (
         <label className="relative mt-3 block">
           <Search
-            className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground"
+            className="pointer-events-none absolute start-2.5 top-2.5 h-4 w-4 text-muted-foreground"
             aria-hidden
           />
           <Input
             value={filter}
             onChange={(event) => setFilter(event.target.value)}
-            placeholder="Filter suggested tasks"
-            aria-label="Filter suggested tasks"
-            className="pl-8"
+            placeholder={i18nT("s.f4df241f6a")}
+            aria-label={i18nT("s.f4df241f6a")}
+            className="ps-8"
           />
         </label>
       ) : null}
       <ul
         className="mt-2 max-h-(--sz-28dvh) overflow-y-auto scrollbar-auto-hide"
-        aria-label="Suggested tasks"
+        aria-label={i18nT("s.de89b41c17")}
       >
         {visibleRoots.map((node) => (
           <SuggestedTaskRow
@@ -1431,13 +1413,13 @@ function SuggestedTasksCard({
             htmlFor={`${interaction.id}-reject-reason`}
             className="text-xs font-medium text-foreground"
           >
-            {coordinator ? "What should change?" : "Why should these tasks change? (optional)"}
+            {coordinator ? i18nT("s.830f6137df") : i18nT("s.50c50853f3")}
           </label>
           <Textarea
             id={`${interaction.id}-reject-reason`}
             value={reason}
             onChange={(event) => setReason(event.target.value)}
-            placeholder="Add a short note"
+            placeholder={i18nT("s.9cd96be21f")}
             className={TAKEOVER_TEXTAREA_CLASS}
             autoFocus
           />
@@ -1459,7 +1441,7 @@ function SuggestedTasksCard({
               disabled={working !== null}
               onClick={() => setRejecting(false)}
             >
-              {coordinator ? "Cancel" : "Back"}
+              {coordinator ? i18nT("s.77dfd2135f") : i18nT("s.b52b36b726")}
             </Button>
             <Button
               type="button"
@@ -1471,13 +1453,13 @@ function SuggestedTasksCard({
               {working === "reject" ? (
                 <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
               ) : null}
-              {coordinator ? "Request revision" : "Send back"}
+              {coordinator ? i18nT("s.19b61d9a02") : i18nT("s.0aa2a5cc3f")}
             </Button>
           </>
         ) : (
           <>
             {coordinator ? <Button type="button" size="sm" variant="ghost" disabled={working !== null || !onRejectInteraction}
-              onClick={() => { setReason(""); void resolve("reject", ""); }}>Reject</Button> : null}
+              onClick={() => { setReason(""); void resolve("reject", ""); }}>{i18nT("s.2b03b59293")}</Button> : null}
             <Button
               type="button"
               size="sm"
@@ -1485,7 +1467,7 @@ function SuggestedTasksCard({
               disabled={working !== null || !onRejectInteraction}
               onClick={() => setRejecting(true)}
             >
-              {coordinator ? "Revise…" : "Revise"}
+              {coordinator ? i18nT("s.05bacc9765") : i18nT("s.b450347518")}
             </Button>
             <Button
               type="button"
@@ -1498,7 +1480,7 @@ function SuggestedTasksCard({
               {working === "accept" ? (
                 <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
               ) : null}
-              {coordinator ? "Create" : "Create selected"}
+              {coordinator ? i18nT("s.6e157c5da4") : i18nT("s.bd004d08cd")}
             </Button>
           </>
         )}
@@ -1579,9 +1561,7 @@ function ItemVerdictsCard({
   const item = items[page];
   if (!item)
     return (
-      <p className="text-sm text-muted-foreground">
-        No review items were provided.
-      </p>
+      <p className="text-sm text-muted-foreground">{i18nT("s.5459d15ed8")}</p>
     );
   const resolved = resolvedById.get(item.id);
   const draft = drafts.get(item.id);
@@ -1673,13 +1653,13 @@ function ItemVerdictsCard({
         <TaskChatComposerTakeoverControls>
           <nav
             className="flex shrink-0 items-center gap-1"
-            aria-label="Item pagination"
+            aria-label={i18nT("s.dd754bfde0")}
           >
             <Button
               type="button"
               size="icon-xs"
               variant="ghost"
-              aria-label="Previous item"
+              aria-label={i18nT("s.ffc04237a4")}
               disabled={working || page === 0}
               onClick={() => setPage((current) => current - 1)}
             >
@@ -1692,7 +1672,7 @@ function ItemVerdictsCard({
               type="button"
               size="icon-xs"
               variant="ghost"
-              aria-label="Next item"
+              aria-label={i18nT("s.7b48d8ed10")}
               disabled={
                 working ||
                 page === items.length - 1 ||
@@ -1717,16 +1697,14 @@ function ItemVerdictsCard({
           ) : null}
         </div>
         {itemHref && !itemHref.startsWith("/api/") && (itemHref.startsWith("/") || itemHref.startsWith("#")) ? (
-          <Link to={itemHref} disableIssueQuicklook className="text-xs font-medium text-primary hover:underline">Open</Link>
+          <Link to={itemHref} disableIssueQuicklook className="text-xs font-medium text-primary hover:underline">{i18nT("s.cf9b77061f")}</Link>
         ) : itemHref ? (
           <a
             href={itemHref}
             target="_blank"
             rel="noreferrer"
             className="text-xs font-medium text-primary hover:underline"
-          >
-            Open
-          </a>
+          >{i18nT("s.cf9b77061f")}</a>
         ) : null}
       </div>
       {item.previewMarkdown ? (
@@ -1784,13 +1762,13 @@ function ItemVerdictsCard({
             htmlFor={`${interaction.id}-${item.id}-reason`}
             className="text-xs font-medium text-foreground"
           >
-            {interaction.payload.reasonLabel ?? "Reason"}
+            {interaction.payload.reasonLabel ?? i18nT("s.f219cc0614")}
           </label>
           <Textarea
             id={`${interaction.id}-${item.id}-reason`}
             value={draft.reason}
             onChange={(event) => setReason(event.target.value)}
-            placeholder="Add a short reason"
+            placeholder={i18nT("s.2f6e68fc1e")}
             className={TAKEOVER_TEXTAREA_CLASS}
             autoFocus
           />
@@ -1801,9 +1779,7 @@ function ItemVerdictsCard({
               variant="outline"
               disabled={!draft.reason.trim() || working}
               onClick={confirmRejectionReason}
-            >
-              Submit rejection reason
-            </Button>
+            >{i18nT("s.2ccbb52892")}</Button>
           </div>
         </div>
       ) : null}
@@ -1826,7 +1802,7 @@ function ItemVerdictsCard({
           {working ? (
             <Loader2 aria-hidden className="h-4 w-4 animate-spin" />
           ) : null}
-          {drafts.size > 0 ? `Apply ${drafts.size}` : "Apply decisions"}
+          {drafts.size > 0 ? `Apply ${drafts.size}` : i18nT("s.98c561f92e")}
         </Button>
       </ActionRow>
     </div>
@@ -1892,7 +1868,7 @@ export function TaskChatCompactInteractionCard({
   if (coordinatorEnabled && interaction.kind === "suggest_tasks") {
     return <CoordinatorTaskCommitment interaction={interaction}>
       {interaction.status === "pending" ? <div className="p-4 space-y-3">
-        <h3 className="text-sm font-medium text-foreground">Suggested Task</h3>
+        <h3 className="text-sm font-medium text-foreground">{i18nT("s.66116d5e15")}</h3>
         {audienceLabel ? <p className="text-xs text-muted-foreground">{audienceLabel}</p> : null}
         <SuggestedTasksCard interaction={interaction} onAcceptInteraction={onAcceptInteraction}
           onRejectInteraction={onRejectInteraction} errorMessage={errorMessage} draftKey={draftKey} coordinator />

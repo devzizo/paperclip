@@ -276,7 +276,7 @@ export function MachineSignInSetup({
         <Button variant="ghost" onClick={onBack} disabled={busy !== null}>Back</Button>
         {!setup && method === "paperclip_key" ? (
           <Button onClick={() => void createDraft()} disabled={busy !== null || restoring || !canCreate}>
-            {busy === "creating" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {busy === "creating" && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
             {busy === "creating" ? "Creating key…" : "Create key"}
           </Button>
         ) : (
@@ -287,7 +287,7 @@ export function MachineSignInSetup({
             }}
             disabled={busy !== null || restoring || (setup ? !canTest : !canCreate)}
           >
-            {busy !== null && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {busy !== null && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
             {busy === "testing" ? "Testing…" : busy === "creating" ? "Saving…" : "Test connection"}
           </Button>
         )}

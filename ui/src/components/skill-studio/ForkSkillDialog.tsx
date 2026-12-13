@@ -241,7 +241,7 @@ export function ForkSkillDialog({
             onClick={() => forkMutation.mutate()}
             disabled={busy}
           >
-            {busy ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : null}
+            {busy ? <Loader2 className="me-1.5 h-4 w-4 animate-spin" /> : null}
             {reusableFork ? "Create another copy" : forkLabel}
           </Button>
         </DialogFooter>

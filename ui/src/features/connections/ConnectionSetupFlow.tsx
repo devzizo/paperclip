@@ -2850,7 +2850,7 @@ function StandardConnectionSetupFlow({
         guidance={entry && SIGN_IN_GUIDANCE_SLUGS.has(entry.slug) && accessStepMethod ? (
           <div className="space-y-3 text-sm text-muted-foreground">
             <p>{accessStepMethod.guidanceMd}</p>
-            <ul className="list-disc space-y-2 pl-5">
+            <ul className="list-disc space-y-2 ps-5">
               {accessStepMethod.warnings?.map((warning) => <li key={warning}>{warning}</li>)}
             </ul>
           </div>
@@ -3466,7 +3466,7 @@ export function OAuthConnectStateScreen({
               <Button type="button" variant="outline" asChild>
                 <a href={recoveryActions.installationUrl} target="_blank" rel="noreferrer">
                   Install Paperclip on GitHub
-                  <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
+                  <ArrowUpRight className="ms-1.5 h-3.5 w-3.5" />
                 </a>
               </Button>
             ) : null}
@@ -3492,7 +3492,7 @@ export function OAuthConnectStateScreen({
             <Button asChild>
               <a href={authorizationUrl} target="_blank" rel="noopener noreferrer" onClick={onOpenAuthorization}>
                 Open sign-in in a new tab
-                <ArrowUpRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+                <ArrowUpRight className="ms-1.5 h-4 w-4" aria-hidden="true" />
               </a>
             </Button>
           ) : (
@@ -3563,7 +3563,7 @@ function ZapierConnectStep({
           Back
         </Button>
         <Button onClick={onConnect} disabled={submitting || !isZapierLink}>
-          {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          {submitting && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
           {submitting ? "Checking…" : "Check link"}
         </Button>
       </div>
@@ -3664,7 +3664,7 @@ function GalleryStep({
               <Button asChild variant="outline" size="sm" className="shrink-0">
                 <a href={vercelConnectAvailability.manageUrl} target="_blank" rel="noreferrer">
                   Open Vercel Connect
-                  <ArrowUpRight className="ml-2 h-3.5 w-3.5" />
+                  <ArrowUpRight className="ms-2 h-3.5 w-3.5" />
                 </a>
               </Button>
             ) : null}
@@ -3680,12 +3680,12 @@ function GalleryStep({
       {!byoOnly && (
         <>
           <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search apps…"
-              className="h-11 pl-9"
+              className="h-11 ps-9"
             />
           </div>
 
@@ -3712,7 +3712,7 @@ function GalleryStep({
                   }
                   onClick={() => onPick(app)}
                   className={cn(
-                    "flex flex-col rounded-xl border border-border bg-card p-4 text-left transition-colors",
+                    "flex flex-col rounded-xl border border-border bg-card p-4 text-start transition-colors",
                     oauthBlocked || unavailable ? "cursor-not-allowed opacity-60" : "hover:border-foreground/30 hover:bg-accent/40",
                   )}
                 >
@@ -4164,7 +4164,7 @@ function KeyStep({
             Back
           </Button>
           <Button onClick={onConnect} disabled={submitting || !canConnect}>
-            {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            {submitting && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
             {submitting ? "Checking…" : "Connect"}
           </Button>
         </div>
@@ -4349,7 +4349,7 @@ function KeyStep({
           Back
         </Button>
         <Button onClick={onConnect} disabled={submitting || !settingsValid || !hasMethodSelection || !allFilled || !oauthClientFilled || !vercelConnectorFilled || !configFilled || !configRequirementMet}>
-          {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+          {submitting && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
           {submitting
             ? "Checking…"
             : usingVercel
@@ -4378,7 +4378,7 @@ function CopyValueButton({ value, ariaLabel }: { value: string; ariaLabel: strin
       aria-label={ariaLabel}
       onClick={() => void copy(value)}
     >
-      {copied ? <Check className="mr-2 h-4 w-4" /> : <Copy className="mr-2 h-4 w-4" />}
+      {copied ? <Check className="me-2 h-4 w-4" /> : <Copy className="me-2 h-4 w-4" />}
       {copied ? "Copied" : failed ? "Copy failed" : "Copy"}
     </Button>
   );
@@ -4943,7 +4943,7 @@ export function ConnectionAccessDefaults({
         <CollapsibleTrigger asChild><Button
           type="button"
           variant="link"
-          className="ml-auto h-auto shrink-0 p-0 text-xs font-semibold underline underline-offset-2"
+          className="ms-auto h-auto shrink-0 p-0 text-xs font-semibold underline underline-offset-2"
           disabled={disabled}
         >
           {expanded && !forceOpen ? "Done" : "Change"}
@@ -4985,8 +4985,8 @@ export function ConnectionAccessDefaults({
 function BotGroupIcon() {
   return (
     <span className="relative block h-4 w-5" aria-hidden="true">
-      <Bot className="absolute left-0 top-0 h-3.5 w-3.5" />
-      <Bot className="absolute bottom-0 right-0 h-3.5 w-3.5" />
+      <Bot className="absolute start-0 top-0 h-3.5 w-3.5" />
+      <Bot className="absolute bottom-0 end-0 h-3.5 w-3.5" />
     </span>
   );
 }
@@ -5080,7 +5080,7 @@ export function ConnectionSetupCompletionScreen({
           ) : null}
         </p>
       ) : null}
-      <dl className="mx-auto mt-6 max-w-xs space-y-1 text-left">
+      <dl className="mx-auto mt-6 max-w-xs space-y-1 text-start">
         {summary.map((line) => (
           <div key={line.label} className="flex items-baseline justify-between gap-4">
             <dt className="text-xs font-medium text-muted-foreground">{line.label}</dt>

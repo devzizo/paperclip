@@ -110,7 +110,7 @@ export function PathInstructionsModal({
         </ol>
 
         {current.tip && (
-          <p className="text-xs text-muted-foreground border-l-2 border-border pl-3">
+          <p className="text-xs text-muted-foreground border-s-2 border-border ps-3">
             {current.tip}
           </p>
         )}

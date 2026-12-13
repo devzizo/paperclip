@@ -10,6 +10,7 @@ import {
 import type { AdapterEnvironmentTestResult } from "@paperclipai/shared";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 export type TestState = "idle" | "running" | "pass" | "fail";
 
 const copy = {
@@ -75,9 +76,7 @@ function RuntimeTestDetails({
         <ChevronRight
           aria-hidden="true"
           className="size-3 transition-transform group-open:rotate-90"
-        />
-        Test details
-      </summary>
+        />{i18nT("s.bcfd44e513")}</summary>
       <ul className="space-y-3 px-4 pb-4">
         {checks.map((check) => (
           <li
@@ -160,7 +159,7 @@ export function RuntimeTestCard({
             : Play;
   return (
     <section
-      aria-label="Runtime test"
+      aria-label={i18nT("s.a614f20a7f")}
       data-agent-tile={tone === "tile" ? "" : undefined}
       className={cn(
         "rounded-lg",

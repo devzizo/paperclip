@@ -79,7 +79,7 @@ function SecretField({
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
-          className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground/50 hover:text-muted-foreground transition-colors"
+          className="absolute start-2 top-1/2 -translate-y-1/2 text-muted-foreground/50 hover:text-muted-foreground transition-colors"
           aria-label={visible ? `Hide ${label}` : `Show ${label}`}
         >
           {visible ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
@@ -89,7 +89,7 @@ function SecretField({
           onCommit={onCommit}
           immediate
           type={visible ? "text" : "password"}
-          className={inputClass + " pl-8"}
+          className={inputClass + " ps-8"}
           placeholder={stored ? "Stored secret; enter a new value to replace it" : placeholder}
         />
       </div>

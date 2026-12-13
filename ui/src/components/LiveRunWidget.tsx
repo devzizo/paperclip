@@ -150,7 +150,7 @@ export function LiveRunWidget({ issueId, companyId }: LiveRunWidgetProps) {
                 </div>
               </div>
 
-              <div className="max-h-(--sz-320px) overflow-y-auto pr-1">
+              <div className="max-h-(--sz-320px) overflow-y-auto pe-1">
                 <RunChatSurface
                   run={run}
                   transcript={transcript}

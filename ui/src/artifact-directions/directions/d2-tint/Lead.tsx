@@ -31,12 +31,12 @@ const FOLD: Record<FoldSize, { clip: string; flap: string; tab: string; play: st
   lg: { clip: "var(--tint-clip-fold-lg)", flap: "size-(--tint-fold-lg)", tab: "px-2 py-1 text-xs leading-none", play: "top-1/2 size-11", sheet: "px-3.5 pt-6 pb-3.5", room: { bottom: "pb-8", top: "pt-8" } },
 };
 
-const TAB_EDGE = { bottom: "bottom-0 rounded-tr-(--rad-4)", top: "top-0 rounded-br-(--rad-4)" } as const;
+const TAB_EDGE = { bottom: "bottom-0 rounded-se-(--rad-4)", top: "top-0 rounded-ee-(--rad-4)" } as const;
 
 /** The folded flap: the cut-off corner laid back, inner corner rounded. Square, scales with its box. */
 function FoldFlap({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 12 12" aria-hidden focusable="false" className={cn("pointer-events-none absolute right-0 top-0", className)}>
+    <svg viewBox="0 0 12 12" aria-hidden focusable="false" className={cn("pointer-events-none absolute end-0 top-0", className)}>
       <path d="M0 0 12 12H3.2Q0 12 0 8.8Z" className="fill-(--kind)" />
     </svg>
   );
@@ -45,7 +45,7 @@ function FoldFlap({ className }: { className?: string }) {
 function Tab({ artifact, fold, edge }: { artifact: LabArtifact; fold: FoldSize; edge: TabEdge }) {
   const label = glyphLabel(artifact);
   if (!label || edge === "none") return null;
-  return <span className={cn("pointer-events-none absolute left-0 bg-(--kind) font-sans font-bold text-(--kind-ink)", TAB_EDGE[edge], FOLD[fold].tab)}>{label}</span>;
+  return <span className={cn("pointer-events-none absolute start-0 bg-(--kind) font-sans font-bold text-(--kind-ink)", TAB_EDGE[edge], FOLD[fold].tab)}>{label}</span>;
 }
 
 /** The play mark on a video poster: white on a neutral scrim, never the kind hue. */

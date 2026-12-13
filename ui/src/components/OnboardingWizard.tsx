@@ -3694,13 +3694,13 @@ function OnboardingWizardInner({
                         >
                           {startingCloudTrial ? (
                             <>
-                              <Loader2 className="size-3.5 mr-1.5 animate-spin" />
+                              <Loader2 className="size-3.5 me-1.5 animate-spin" />
                               Starting…
                             </>
                           ) : (
                             <>
                               Start free
-                              <ArrowRight className="size-3.5 ml-1.5" />
+                              <ArrowRight className="size-3.5 ms-1.5" />
                             </>
                           )}
                         </Button>
@@ -3787,7 +3787,7 @@ function OnboardingWizardInner({
                       }}
                       transition={{ opacity: SOURCE_LINK_EXIT, height: MAKE_ROOM }}
                     >
-                      <div className="-ml-3 mt-1">
+                      <div className="-ms-3 mt-1">
                         <CredentialModeLink
                           mode={credentialMode}
                           onChange={(nextMode) => {
@@ -4097,7 +4097,7 @@ function OnboardingWizardInner({
                         <OnboardingGatewaySetup
                           companyId={createdCompanyId} agentId={setupAgentId ?? undefined} environmentId={resolvedLoginEnvironmentId ?? undefined}
                           adapterType={adapterType} disabled={loading || adapterEnvLoading}
-                          className="-ml-3"
+                          className="-ms-3"
                           onComplete={binding => {
                             setGatewayConnection({ companyId: createdCompanyId, adapterType, binding });
                             setApiKey("");

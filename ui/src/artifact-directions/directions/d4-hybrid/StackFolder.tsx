@@ -51,7 +51,7 @@ export function StackFolder({ group }: { group: LabGroup }) {
     <li data-unit="stack-folder" data-count={group.count} className="group/unit relative flex min-w-0 flex-col">
       <div className="flex h-6 shrink-0">
         {/* Pointer-only: the title below is the folder's link for the keyboard and for assistive technology. */}
-        <a href={action.href} tabIndex={-1} aria-hidden className="flex items-center rounded-tl-xl bg-(--hy-folder-back) pl-3.5 pr-1 font-mono text-(length:--text-micro) font-medium leading-none text-foreground">
+        <a href={action.href} tabIndex={-1} aria-hidden className="flex items-center rounded-ss-xl bg-(--hy-folder-back) ps-3.5 pe-1 font-mono text-(length:--text-micro) font-medium leading-none text-foreground">
           {group.taskIdentifier}
         </a>
         {/* The tab's shoulder: one curve from the tab's top down to the back panel's. */}
@@ -59,7 +59,7 @@ export function StackFolder({ group }: { group: LabGroup }) {
           <path d="M0 0C14 0 14 24 28 24H0Z" className="fill-(--hy-folder-back)" />
         </svg>
       </div>
-      <div className="flex flex-1 flex-col rounded-b-xl rounded-tr-xl bg-(--hy-folder-back)">
+      <div className="flex flex-1 flex-col rounded-b-xl rounded-se-xl bg-(--hy-folder-back)">
         {/* The mouth clips at the pocket's edge. Its contents rest 12px down and rise on hover, one after another (StackFace.tsx). */}
         <div aria-hidden data-mouth className="relative mx-8 mt-5 aspect-9/4 flex-auto overflow-hidden">
           <div className="absolute inset-x-0 -bottom-2 top-0 grid grid-cols-12 grid-rows-1 gap-2">
@@ -70,7 +70,7 @@ export function StackFolder({ group }: { group: LabGroup }) {
         </div>
         <div className={`flex flex-col rounded-b-xl rounded-t-lg bg-(--hy-slab) p-3.5 group-active/unit:bg-(--hy-slab-raised) ${MOTION}`}>
           <h3 className="line-clamp-2 wrap-anywhere text-sm font-medium leading-5 text-foreground">
-            <TitleAction action={action} stretch="after:top-6 after:rounded-xl after:rounded-tl-none" title={`${group.taskIdentifier} ${group.title}`}>
+            <TitleAction action={action} stretch="after:top-6 after:rounded-xl after:rounded-ss-none" title={`${group.taskIdentifier} ${group.title}`}>
               {group.title}
             </TitleAction>
           </h3>

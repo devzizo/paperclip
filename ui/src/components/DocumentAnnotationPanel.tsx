@@ -456,7 +456,7 @@ export function ThreadCard(props: {
             <span className="font-medium text-foreground">
               {thread.comments.length} comment{thread.comments.length === 1 ? "" : "s"}
             </span>
-            {latestComment ? <span className="ml-1">· {truncate(latestComment.body, 120)}</span> : null}
+            {latestComment ? <span className="ms-1">· {truncate(latestComment.body, 120)}</span> : null}
           </p>
         )}
       </article>

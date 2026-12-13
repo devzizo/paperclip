@@ -17,6 +17,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AppLogo } from "./AppLogo";
+import { t as i18nT } from "@/i18n";
 
 export type PluginTileState = "available" | "connected" | "attention";
 
@@ -84,7 +85,7 @@ export function PluginTile({
           <button
             type="button"
             title={name}
-            className="block max-w-full truncate text-left outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring"
+            className="block max-w-full truncate text-start outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-ring"
             onClick={onOpen}
           >
             {name}
@@ -127,9 +128,7 @@ export function PluginShelf({ id, title, count, onSeeAll, children }: { id: stri
           {count === undefined ? null : <span className="font-normal text-muted-foreground tabular-nums"> ({count.toLocaleString()})</span>}
         </h2>
         {onSeeAll ? (
-          <Button type="button" variant="ghost" size="sm" className="-mr-3 h-8 text-muted-foreground" aria-label={`See all ${title}`} onClick={onSeeAll}>
-            See all
-          </Button>
+          <Button type="button" variant="ghost" size="sm" className="-me-3 h-8 text-muted-foreground" aria-label={`See all ${title}`} onClick={onSeeAll}>{i18nT("s.2941c5ce61")}</Button>
         ) : null}
       </div>
       <div className={PLUGIN_GRID}>{children}</div>
@@ -141,15 +140,15 @@ export const PLUGIN_CATEGORY_ORDER = ["productivity", "developer", "communicatio
 export type PluginCategoryId = (typeof PLUGIN_CATEGORY_ORDER)[number];
 
 export const PLUGIN_CATEGORIES: Record<PluginCategoryId, { label: string; icon: LucideIcon }> = {
-  productivity: { label: "Productivity", icon: SquareCheck },
-  developer: { label: "Developer tools", icon: Code },
-  communication: { label: "Communication", icon: MessageCircle },
-  ai: { label: "AI models & agents", icon: Bot },
-  data: { label: "Data", icon: Database },
-  analytics: { label: "Analytics", icon: BarChart3 },
-  content: { label: "Content", icon: FileText },
-  commerce: { label: "Commerce", icon: ShoppingBag },
-  other: { label: "Other", icon: LayoutGrid },
+  productivity: { get label() { return i18nT("s.e140460ced"); }, icon: SquareCheck },
+  developer: { get label() { return i18nT("s.4fc1a48afb"); }, icon: Code },
+  communication: { get label() { return i18nT("s.ade0d50c92"); }, icon: MessageCircle },
+  ai: { get label() { return i18nT("s.6808be1c11"); }, icon: Bot },
+  data: { get label() { return i18nT("s.e5e429bcc9"); }, icon: Database },
+  analytics: { get label() { return i18nT("s.25bc962957"); }, icon: BarChart3 },
+  content: { get label() { return i18nT("s.4f9be057f0"); }, icon: FileText },
+  commerce: { get label() { return i18nT("s.d3440a6197"); }, icon: ShoppingBag },
+  other: { get label() { return i18nT("s.6e6a6f2086"); }, icon: LayoutGrid },
 };
 
 export const pluginCategoryId = (categories: readonly string[] | undefined): PluginCategoryId => {
@@ -166,9 +165,7 @@ export function PluginCategories({ categories, onOpen }: { categories: PluginCat
   if (categories.length === 0) return null;
   return (
     <nav aria-labelledby="plugins-categories-title" className="flex flex-col gap-3">
-      <h2 id="plugins-categories-title" className="text-base font-semibold text-foreground">
-        Categories
-      </h2>
+      <h2 id="plugins-categories-title" className="text-base font-semibold text-foreground">{i18nT("s.6ccb60071b")}</h2>
       <ul className="-mx-2 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
         {categories.map((id) => {
           const { label, icon: Icon } = PLUGIN_CATEGORIES[id];
@@ -176,7 +173,7 @@ export function PluginCategories({ categories, onOpen }: { categories: PluginCat
             <li key={id} className="min-w-0">
               <button
                 type="button"
-                className="flex h-10 w-full min-w-0 items-center gap-3 rounded-lg px-2 text-left text-sm text-foreground outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex h-10 w-full min-w-0 items-center gap-3 rounded-lg px-2 text-start text-sm text-foreground outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring"
                 onClick={() => onOpen(id)}
               >
                 <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />

@@ -13,6 +13,7 @@ import type {
   TaskChatProviderActivityItem,
   TaskChatWorkspaceChangeItem,
 } from "./task-chat-model";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Active-turn status docked above the composer.
@@ -218,7 +219,7 @@ function WorkspaceStats({ workspace, compact }: { workspace: WorkspaceSegment; c
 
 const ISLAND_CLASS_NAME = "mx-auto flex min-h-10 max-w-(--sz-turn-status-island) items-center overflow-hidden rounded-full border border-border bg-popover/95 px-4 py-2 text-foreground shadow-sm backdrop-blur";
 
-const ROW_BUTTON_CLASS_NAME = "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-muted-foreground hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const ROW_BUTTON_CLASS_NAME = "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm text-muted-foreground hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 function PlanRow({ row, onShowAll }: { row: TaskChatTurnPlanRow; onShowAll: () => void }) {
   if (row.kind === "earlier") {
@@ -228,7 +229,7 @@ function PlanRow({ row, onShowAll }: { row: TaskChatTurnPlanRow; onShowAll: () =
           {row.allCompleted
             ? <CheckCircle2 className="size-4 shrink-0 text-(--status-task-icon-done)" aria-hidden />
             : <Circle className="size-4 shrink-0" aria-hidden />}
-          <span>{row.count} earlier {row.count === 1 ? "step" : "steps"}{row.allCompleted ? " done" : ""}</span>
+          <span>{row.count} earlier {row.count === 1 ? "step" : "steps"}{row.allCompleted ? i18nT("s.d4baec04ac") : ""}</span>
         </button>
       </li>
     );
@@ -291,7 +292,7 @@ export function TaskChatTurnPlan({ plan, workspace = null, defaultCollapsed = fa
     <>
       {planHeaderIcon(plan)}
       <span
-        className={cn("min-w-0 flex-1 truncate text-left text-sm", !plan.complete && "font-medium")}
+        className={cn("min-w-0 flex-1 truncate text-start text-sm", !plan.complete && "font-medium")}
         aria-live="polite"
         aria-atomic="true"
         data-testid="task-chat-turn-plan-headline"
@@ -304,14 +305,14 @@ export function TaskChatTurnPlan({ plan, workspace = null, defaultCollapsed = fa
         data-testid="task-chat-turn-plan-progress"
       >
         <span aria-hidden>{completed}/{total}</span>
-        <span className="sr-only">{completed} of {total} steps done</span>
+        <span className="sr-only">{completed} of {total}{" "}{i18nT("s.f99ea488ba")}</span>
       </span>
     </>
   );
 
   return (
     <section
-      aria-label="Agent plan"
+      aria-label={i18nT("s.879d8bf08c")}
       className="mx-auto w-full max-w-(--sz-turn-status-island) overflow-hidden rounded-xl border border-border bg-popover/95 text-foreground shadow-sm backdrop-blur"
       data-testid="task-chat-turn-status-island"
       data-plan-state={plan.complete ? "complete" : problem ? "blocked" : "active"}
@@ -343,7 +344,7 @@ export function TaskChatTurnPlan({ plan, workspace = null, defaultCollapsed = fa
       <div
         className="h-0.5 w-full bg-muted"
         role="progressbar"
-        aria-label="Plan progress"
+        aria-label={i18nT("s.c3433cf3c8")}
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={completed}
@@ -359,7 +360,7 @@ export function TaskChatTurnPlan({ plan, workspace = null, defaultCollapsed = fa
       {expanded ? (
         <ol
           id={listId}
-          aria-label="Within-turn checklist"
+          aria-label={i18nT("s.93bb764820")}
           className="flex max-h-(--sz-turn-plan-list-max-h) flex-col gap-0.5 overflow-y-auto p-1.5"
         >
           {rows.map((row) => (
@@ -373,7 +374,7 @@ export function TaskChatTurnPlan({ plan, workspace = null, defaultCollapsed = fa
             <li>
               <button type="button" className={ROW_BUTTON_CLASS_NAME} onClick={() => setShowAll(false)}>
                 <Circle className="size-4 shrink-0 opacity-0" aria-hidden />
-                <span>Show fewer</span>
+                <span>{i18nT("s.d94dfbe577")}</span>
               </button>
             </li>
           ) : null}

@@ -908,7 +908,7 @@ function ProviderConnectStep({
               : "Create one dedicated Discord application and bot for this Paperclip agent."}
           </p>
         </div>
-      <ol className="list-decimal space-y-2 pl-5 text-sm">
+      <ol className="list-decimal space-y-2 ps-5 text-sm">
           <li>
             In Discord Developer Portal, create an application. Copy its
             Application ID from General Information.
@@ -979,7 +979,7 @@ function ProviderConnectStep({
               : "Create a bot with BotFather, then paste the token it gives you."}
           </p>
         </div>
-        <ol className="list-decimal space-y-2 pl-5 text-sm">
+        <ol className="list-decimal space-y-2 ps-5 text-sm">
           <li>
             Open BotFather and send <code>/newbot</code>.
           </li>
@@ -1044,7 +1044,7 @@ function ProviderConnectStep({
           commercial cloud tenants only; GCC, GCC High, DoD, and Microsoft 365
           operated by 21Vianet are not supported yet.
         </p>
-        <ol className="list-decimal space-y-2 pl-5 text-sm">
+        <ol className="list-decimal space-y-2 ps-5 text-sm">
           <li>
             In Microsoft Entra, create a single-tenant app registration. Copy
             its Application (client) ID and Directory (tenant) ID, then create a
@@ -1112,7 +1112,7 @@ function ProviderConnectStep({
               in all three places.
             </p>
           </div>
-          <ol className="list-decimal space-y-3 pl-5 text-sm">
+          <ol className="list-decimal space-y-3 ps-5 text-sm">
             <li>
               <strong>Microsoft Entra admin center · App registrations</strong>:
               select <strong>New registration</strong>, choose{" "}
@@ -1257,7 +1257,7 @@ function ProviderConnectStep({
           </p>
         </div>
         {!repairing && (
-          <ol className="list-decimal space-y-2 pl-5 text-sm">
+          <ol className="list-decimal space-y-2 ps-5 text-sm">
             <li>
               Under the target user or organization, create a new GitHub App.
               Give it a globally unique name (34 characters or fewer), use the
@@ -1318,7 +1318,7 @@ function ProviderConnectStep({
             {privateKeyVisible ? (
               <Textarea
                 id="github-private-key"
-                className="min-h-24 pr-11 font-mono text-xs"
+                className="min-h-24 pe-11 font-mono text-xs"
                 value={credentials.privateKey ?? ""}
                 onChange={(event) => replacePrivateKey(event.target.value)}
               />
@@ -1326,7 +1326,7 @@ function ProviderConnectStep({
               <Input
                 id="github-private-key"
                 type="password"
-                className="pr-11 font-mono text-xs"
+                className="pe-11 font-mono text-xs"
                 value={credentials.privateKey ?? ""}
                 onChange={(event) => replacePrivateKey(event.target.value)}
                 onPaste={(event) => {
@@ -1339,7 +1339,7 @@ function ProviderConnectStep({
               type="button"
               variant="ghost"
               size="icon"
-              className="absolute right-1 top-1"
+              className="absolute end-1 top-1"
               aria-label={
                 privateKeyVisible ? "Hide private key" : "Show private key"
               }
@@ -1491,7 +1491,7 @@ function ProviderConnectStep({
         </Button>
       </div>
     );
-  const slackRequestUrlInstructions = <ol className="list-decimal space-y-2 pl-5 text-sm">
+  const slackRequestUrlInstructions = <ol className="list-decimal space-y-2 ps-5 text-sm">
       <li><a className="underline underline-offset-4" href={endpoint.setup?.slackRegistration?.appId ? `https://api.slack.com/apps/${encodeURIComponent(endpoint.setup.slackRegistration.appId)}/event-subscriptions` : "https://api.slack.com/apps"} target="_blank" rel="noopener noreferrer">Open Slack app Settings <ExternalLink className="inline size-3" /></a> and choose <strong>{slackApp.appName}</strong>.</li>
       <li>Choose <strong>Event Subscriptions</strong>.</li>
       <li>Beside the prefilled <strong>Request URL</strong>, click <strong>Retry</strong> if it isn&apos;t verified. Save changes if Slack asks.</li>
@@ -1607,7 +1607,7 @@ function ProviderConnectStep({
           <Button variant="ghost" className="text-muted-foreground" onClick={() => void saveSlackAndExit()}>
             Save &amp; exit
           </Button>
-          <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+          <div className="ms-auto flex flex-wrap items-center justify-end gap-2">
             <Button variant="outline" disabled={openingSlackApp || !endpoint.setup?.webhookUrl || !slackValidation.success} onClick={onSlackAppCreated}>
               I already created the app
             </Button>
@@ -1654,7 +1654,7 @@ function ProviderConnectStep({
         )}
         <section className="space-y-3">
           <h2 className="text-sm font-semibold"><label htmlFor="slack-bot-token">Bot User OAuth Token</label></h2>
-          <ul id="slack-bot-token-help" className="list-disc space-y-1 pl-5 text-sm">
+          <ul id="slack-bot-token-help" className="list-disc space-y-1 ps-5 text-sm">
             <li>
               <a href="https://api.slack.com/apps" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                 Open Slack app Settings <ExternalLink className="inline size-3" />
@@ -1680,7 +1680,7 @@ function ProviderConnectStep({
         </section>
         <section className="space-y-3">
           <h2 className="text-sm font-semibold"><label htmlFor="slack-signing-secret">Signing Secret</label></h2>
-          <ul id="slack-signing-secret-help" className="list-disc space-y-1 pl-5 text-sm">
+          <ul id="slack-signing-secret-help" className="list-disc space-y-1 ps-5 text-sm">
             <li>
               <a href="https://api.slack.com/apps" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                 Open Slack app Settings <ExternalLink className="inline size-3" />
@@ -1709,7 +1709,7 @@ function ProviderConnectStep({
             Save &amp; exit
           </Button>
           <Button
-            className="ml-auto"
+            className="ms-auto"
             disabled={
               (!repairing && !slackCredentialsSaved && (!slackBotToken || !credentials.signingSecret?.trim())) ||
               !endpoint.setup?.webhookUrl || !slackValidation.success ||
@@ -1907,7 +1907,7 @@ function TryStep({
       {provider === "imessage-photon" && botUsername && <div className="space-y-2"><Button variant="outline" onClick={() => { void copyTextToClipboard(botUsername).then(() => { setNumberCopied(true); setCopyError(null); }, () => setCopyError("Could not copy the number. Select it in the instructions below.")); }}>{numberCopied ? "Number copied" : `Copy ${botUsername}`}</Button>{copyError && <p role="alert" className="text-sm text-destructive">{copyError}</p>}</div>}
       {provider === "slack" ? (
         <>
-          <ol className="list-decimal space-y-4 pl-5 text-sm">
+          <ol className="list-decimal space-y-4 ps-5 text-sm">
             <li>{slackAccount?.status === "linked" ? <Button asChild variant="outline"><a href={providerUrl ?? "https://app.slack.com"} target="_blank" rel="noopener noreferrer">{slackAccount.dmChannelId ? "Open your Slack DM" : "Open Slack"}<ExternalLink /></a></Button> : <>Open a channel and invite {botMention} if needed.</>}</li>
             <li>
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border p-3">
@@ -1926,7 +1926,7 @@ function TryStep({
           </SetupWizardFooter>
         </>
       ) : <>
-      <ol className="list-decimal space-y-2 pl-5 text-sm">
+      <ol className="list-decimal space-y-2 ps-5 text-sm">
         {instructions.map((item) => <li key={item}>{item}</li>)}
       </ol>
       <div className="flex flex-wrap gap-2">

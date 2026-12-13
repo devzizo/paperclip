@@ -79,7 +79,7 @@ export function SidebarNavItem({
           // the sidebar edges, rounded-lg matches the card anchor, px-2 gives
           // the icon breathing room inside the pill. Rows with hover menus
           // (agents/projects) reserve extra right padding via className.
-          "flex items-center gap-2.5 mx-2 rounded-lg px-2 py-1.5 pointer-coarse:py-1 text-left text-(length:--text-compact) font-medium transition-colors",
+          "flex items-center gap-2.5 mx-2 rounded-lg px-2 py-1.5 pointer-coarse:py-1 text-start text-(length:--text-compact) font-medium transition-colors",
           (active ?? isActive)
             ? "bg-sidebar-accent text-sidebar-accent-foreground"
             : "text-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
@@ -93,7 +93,7 @@ export function SidebarNavItem({
           {alert && (
             <span
               data-slot="sidebar-icon-alert-badge"
-              className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-red-500 shadow-(--shadow-sidebar-icon-badge)"
+              className="absolute -end-0.5 -top-0.5 h-2 w-2 rounded-full bg-red-500 shadow-(--shadow-sidebar-icon-badge)"
               aria-hidden="true"
             />
           )}
@@ -104,7 +104,7 @@ export function SidebarNavItem({
       {textBadge && (
         <Badge variant="ghost"
           className={cn(
-            "ml-auto px-1.5 text-(length:--text-nano) leading-none",
+            "ms-auto px-1.5 text-(length:--text-nano) leading-none",
             textBadgeTone === "amber"
               ? "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400"
               : "bg-muted text-muted-foreground",
@@ -114,7 +114,7 @@ export function SidebarNavItem({
         </Badge>
       )}
       {(hasLive || liveAccessory) && (
-        <span className="ml-auto flex shrink-0 items-center gap-1.5 whitespace-nowrap">
+        <span className="ms-auto flex shrink-0 items-center gap-1.5 whitespace-nowrap">
           {liveAccessory}
           {hasLive && (
             <>
@@ -131,7 +131,7 @@ export function SidebarNavItem({
         <Badge variant="ghost"
           aria-label={badgeLabel ? `${badge} ${badgeLabel}` : undefined}
           className={cn(
-            "ml-auto px-1.5 leading-none",
+            "ms-auto px-1.5 leading-none",
             badgeTone === "danger"
               ? "bg-red-600/90 text-red-50"
               : badgeTone === "warning"

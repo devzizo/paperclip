@@ -136,7 +136,7 @@ export function InstructionsBundleSettings({
           </div>
           <div className="flex flex-wrap items-center justify-end gap-3">
             {mode === "external" ? (
-              <Button variant="ghost" size="sm" className="mr-auto -ml-3" onClick={() => void switchToManaged()} disabled={busy || blocked}>
+              <Button variant="ghost" size="sm" className="me-auto -ms-3" onClick={() => void switchToManaged()} disabled={busy || blocked}>
                 Use managed bundle
               </Button>
             ) : null}

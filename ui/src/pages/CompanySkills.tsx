@@ -403,7 +403,7 @@ function SourceFilterMenu({
         >
           <Filter className="h-3.5 w-3.5" />
           {activeFilterCount > 0 ? (
-            <span className="absolute -right-0.5 -top-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-blue-600 text-(length:--text-nano) font-bold text-white">
+            <span className="absolute -end-0.5 -top-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-blue-600 text-(length:--text-nano) font-bold text-white">
               {activeFilterCount}
             </span>
           ) : null}
@@ -415,7 +415,7 @@ function SourceFilterMenu({
           {filters.map((filter) => (
             <DropdownMenuRadioItem key={filter} value={filter}>
               <span>{SOURCE_FILTER_LABELS[filter]}</span>
-              <span className="ml-auto text-xs text-muted-foreground">{counts[filter] ?? 0}</span>
+              <span className="ms-auto text-xs text-muted-foreground">{counts[filter] ?? 0}</span>
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
@@ -449,7 +449,7 @@ function CatalogFilterMenu({
         >
           <Filter className="h-3.5 w-3.5" />
           {activeFilterCount > 0 ? (
-            <span className="absolute -right-0.5 -top-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-blue-600 text-(length:--text-nano) font-bold text-white">
+            <span className="absolute -end-0.5 -top-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-blue-600 text-(length:--text-nano) font-bold text-white">
               {activeFilterCount}
             </span>
           ) : null}
@@ -855,7 +855,7 @@ function SkillCard({
       className={cn(
         // Quiet interactive-card affordance (DECISION-SHEET: one recipe for
         // clickable cards): pointer cursor, border darkens, slight lift.
-        "group flex h-full min-h-(--sz-11_5rem) flex-col rounded-lg border border-border bg-card p-4 text-left cursor-pointer transition-colors hover:border-foreground/20 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "group flex h-full min-h-(--sz-11_5rem) flex-col rounded-lg border border-border bg-card p-4 text-start cursor-pointer transition-colors hover:border-foreground/20 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         card.required && "bg-muted/30",
       )}
     >
@@ -889,7 +889,7 @@ function SkillCard({
               <Button
                 variant="ghost"
                 size="icon-sm"
-                className="-mr-1 -mt-1 opacity-70 group-hover:opacity-100"
+                className="-me-1 -mt-1 opacity-70 group-hover:opacity-100"
                 aria-label={`More actions for ${card.name}`}
                 onClick={(event) => event.stopPropagation()}
               >
@@ -971,12 +971,12 @@ function SkillCard({
             <SkillCategoryChip key={category} label={category} />
           ))}
           {card.required ? (
-            <Badge variant="outline" className="ml-auto border-border bg-muted/60 text-(length:--text-nano) text-muted-foreground">
+            <Badge variant="outline" className="ms-auto border-border bg-muted/60 text-(length:--text-nano) text-muted-foreground">
               <Lock className="h-3 w-3" aria-hidden="true" />
               Bundled
             </Badge>
           ) : card.sourceKind === "optional" ? (
-            <Badge variant="outline" className="ml-auto text-(length:--text-nano) text-muted-foreground">
+            <Badge variant="outline" className="ms-auto text-(length:--text-nano) text-muted-foreground">
               Optional
             </Badge>
           ) : null}
@@ -1023,7 +1023,7 @@ function CategoryNav({
           )}
         >
           <span className="truncate">{category.slug}</span>
-          <span className="ml-2 shrink-0 text-xs text-muted-foreground">{category.count}</span>
+          <span className="ms-2 shrink-0 text-xs text-muted-foreground">{category.count}</span>
         </button>
       ))}
     </nav>
@@ -1198,7 +1198,7 @@ export function DiscoveryGrid({
     // the natural page flow.
     <div className="flex min-h-(--sz-calc-30) md:h-(--sz-calc-33) md:min-h-0 md:overflow-hidden">
       {showFolderRail ? (
-        <div className="hidden shrink-0 pl-4 pt-4 md:block">
+        <div className="hidden shrink-0 ps-4 pt-4 md:block">
           <SkillFolderRail
             result={folderResult}
             selection={folderSelection}
@@ -1217,7 +1217,7 @@ export function DiscoveryGrid({
         </div>
       ) : null}
       {showBrowseRails ? (
-        <aside className={cn("hidden w-60 shrink-0 flex-col overflow-hidden border-r border-border md:flex", showFolderRail && "md:hidden")}>
+        <aside className={cn("hidden w-60 shrink-0 flex-col overflow-hidden border-e border-border md:flex", showFolderRail && "md:hidden")}>
           <div className="border-b border-border px-4 py-4">
             <h2 className="text-sm font-semibold text-foreground">Browse by category</h2>
             <p className="text-xs text-muted-foreground">
@@ -1347,7 +1347,7 @@ export function DiscoveryGrid({
                 <div className="mt-3 flex flex-col items-center gap-2">
                   {installedView ? (
                     <Button size="sm" onClick={onBrowseDiscover}>
-                      <Compass className="mr-1.5 h-3.5 w-3.5" /> Discover skills
+                      <Compass className="me-1.5 h-3.5 w-3.5" /> Discover skills
                     </Button>
                   ) : null}
                   <Button size="sm" variant="outline" asChild><Link to="/skills/sources/new">Import from GitHub</Link></Button>
@@ -1585,7 +1585,7 @@ function NewSkillWizard({
                   type="button"
                   onClick={() => patchDraft({ sharingScope: scope })}
                   className={cn(
-                    "rounded-md border px-3 py-2 text-left text-sm",
+                    "rounded-md border px-3 py-2 text-start text-sm",
                     draft.sharingScope === scope ? "border-foreground bg-accent/50" : "border-border",
                   )}
                 >
@@ -1598,7 +1598,7 @@ function NewSkillWizard({
               <button
                 type="button"
                 disabled
-                className="rounded-md border border-dashed border-border px-3 py-2 text-left text-sm text-muted-foreground"
+                className="rounded-md border border-dashed border-border px-3 py-2 text-start text-sm text-muted-foreground"
               >
                 <span className="block font-medium">Public link</span>
                 <span className="mt-1 block text-xs">Coming later.</span>
@@ -1705,7 +1705,7 @@ function CatalogList({
         >
           <Link
             to={catalogSkillRoute(skill.id)}
-            className="flex min-w-0 items-center self-stretch pr-2 text-left no-underline"
+            className="flex min-w-0 items-center self-stretch pe-2 text-start no-underline"
             onClick={() => onSelect(skill.id)}
           >
             <span className="flex min-w-0 items-center gap-2 self-center">
@@ -1821,7 +1821,7 @@ function CatalogDetailPane({
         <TooltipTrigger asChild>
           <span>
             <Button disabled>
-              <Download className="mr-1.5 h-3.5 w-3.5" />
+              <Download className="me-1.5 h-3.5 w-3.5" />
               Install skill
             </Button>
           </span>
@@ -1832,21 +1832,21 @@ function CatalogDetailPane({
   } else if (!isInstalled) {
     cta = (
       <Button onClick={onInstall} disabled={loadingPrimaryAction}>
-        {skill.trustLevel === "scripts_executables" ? <AlertTriangle className="mr-1.5 h-3.5 w-3.5" /> : <Download className="mr-1.5 h-3.5 w-3.5" />}
+        {skill.trustLevel === "scripts_executables" ? <AlertTriangle className="me-1.5 h-3.5 w-3.5" /> : <Download className="me-1.5 h-3.5 w-3.5" />}
         {loadingPrimaryAction ? "Preparing..." : "Install skill in this organization"}
       </Button>
     );
   } else if (hashOutOfSync) {
     cta = (
       <Button onClick={onUpdate} disabled={loadingPrimaryAction} className="border-amber-500/40 bg-amber-500/20 text-amber-900 dark:text-amber-100 hover:bg-amber-500/30">
-        <ArrowUpCircle className="mr-1.5 h-3.5 w-3.5" />
+        <ArrowUpCircle className="me-1.5 h-3.5 w-3.5" />
         Update from catalog
       </Button>
     );
   } else {
     cta = (
       <Button variant="ghost" onClick={() => installedSkillId && onOpenInstalled(installedSkillId)}>
-        <Check className="mr-1.5 h-3.5 w-3.5" />
+        <Check className="me-1.5 h-3.5 w-3.5" />
         Installed · Open in library
       </Button>
     );
@@ -2217,7 +2217,7 @@ function AttachAgentsPopover({
       onSave={(nextIds) => onSubmit(Array.from(nextIds), draftVersionId)}
       pending={pending}
       triggerLabel="Add to agent"
-      triggerIcon={<Plus className="mr-1.5 h-3.5 w-3.5" />}
+      triggerIcon={<Plus className="me-1.5 h-3.5 w-3.5" />}
       triggerVariant="default"
       triggerSize="sm"
       triggerFullWidth={fullWidth}
@@ -2291,13 +2291,13 @@ function SkillTree({
             <div key={node.path ?? node.name}>
               <div
                 className={cn(
-                  "group grid w-full grid-cols-(--gtc-3) items-center gap-x-1 pr-3 text-left text-sm text-muted-foreground hover:bg-accent/30 hover:text-foreground",
+                  "group grid w-full grid-cols-(--gtc-3) items-center gap-x-1 pe-3 text-start text-sm text-muted-foreground hover:bg-accent/30 hover:text-foreground",
                   SKILL_TREE_ROW_HEIGHT_CLASS,
                 )}
               >
                 <button
                   type="button"
-                  className="flex min-w-0 items-center gap-2 py-1 text-left"
+                  className="flex min-w-0 items-center gap-2 py-1 text-start"
                   style={{ paddingLeft: `${SKILL_TREE_BASE_INDENT + depth * SKILL_TREE_STEP_INDENT}px` }}
                   onClick={() => node.path && onToggleDir(node.path)}
                 >
@@ -2335,7 +2335,7 @@ function SkillTree({
           <Link
             key={node.path ?? node.name}
             className={cn(
-              "flex w-full items-center gap-2 pr-3 text-left text-sm text-muted-foreground hover:bg-accent/30 hover:text-foreground",
+              "flex w-full items-center gap-2 pe-3 text-start text-sm text-muted-foreground hover:bg-accent/30 hover:text-foreground",
               SKILL_TREE_ROW_HEIGHT_CLASS,
               node.path === selectedPath && "text-foreground",
             )}
@@ -2425,7 +2425,7 @@ function SkillList({
             >
               <Link
                 to={skillRoute(skill, skills)}
-                className="flex min-w-0 items-center self-stretch pr-2 text-left no-underline"
+                className="flex min-w-0 items-center self-stretch pe-2 text-start no-underline"
                 onClick={() => onSelectSkill(skill.id)}
               >
                 <span className="flex min-w-0 items-center gap-2 self-center">
@@ -2634,14 +2634,14 @@ function SkillVersionDiffDialog({
           </div>
         ) : null}
         <div className="flex min-h-0 flex-1 gap-3">
-          <aside className="hidden w-56 shrink-0 overflow-auto border-r border-border pr-3 md:block">
+          <aside className="hidden w-56 shrink-0 overflow-auto border-e border-border pe-3 md:block">
             {allPaths.map((path) => (
               <button
                 key={path}
                 type="button"
                 onClick={() => setSelectedPath(path)}
                 className={cn(
-                  "flex w-full items-center gap-2 px-2 py-1.5 text-left font-mono text-xs text-muted-foreground hover:bg-accent/40 hover:text-foreground",
+                  "flex w-full items-center gap-2 px-2 py-1.5 text-start font-mono text-xs text-muted-foreground hover:bg-accent/40 hover:text-foreground",
                   effectivePath === path && "bg-accent/50 text-foreground",
                 )}
               >
@@ -2668,8 +2668,8 @@ function SkillVersionDiffDialog({
                     key={`${row.kind}-${index}-${row.oldLineNumber ?? "x"}-${row.newLineNumber ?? "x"}`}
                     className={cn("grid grid-cols-(--gtc-1) gap-0 border-b border-border/30 px-3", lineClassesByKind[row.kind])}
                   >
-                    <span className="select-none border-r border-border/30 pr-3 text-right text-muted-foreground">{row.oldLineNumber ?? ""}</span>
-                    <span className="select-none border-r border-border/30 px-3 text-right text-muted-foreground">{row.newLineNumber ?? ""}</span>
+                    <span className="select-none border-e border-border/30 pe-3 text-end text-muted-foreground">{row.oldLineNumber ?? ""}</span>
+                    <span className="select-none border-e border-border/30 px-3 text-end text-muted-foreground">{row.newLineNumber ?? ""}</span>
                     <span className="select-none px-3 text-center text-muted-foreground">{markerByKind[row.kind]}</span>
                     <pre className={cn("overflow-x-auto whitespace-pre-wrap break-words px-3 py-0 text-inherit", ANALYTICS_MASK_CLASS)}>{row.text.length > 0 ? row.text : " "}</pre>
                   </div>
@@ -2712,12 +2712,12 @@ function SkillLocationCard({
             void copy(canonical);
           }}
         >
-          <Copy className="mr-1.5 h-3.5 w-3.5" />
+          <Copy className="me-1.5 h-3.5 w-3.5" />
           {copied ? "Copied" : failed ? "Copy failed" : "Copy path"}
         </Button>
         {onMove ? (
           <Button size="sm" variant="outline" onClick={onMove}>
-            <FolderInput className="mr-1.5 h-3.5 w-3.5" />
+            <FolderInput className="me-1.5 h-3.5 w-3.5" />
             Move
           </Button>
         ) : null}
@@ -2984,7 +2984,7 @@ export function SkillDetailPage({
   function renderFilesBody() {
     return (
       <div className="grid min-h-(--sz-560px) gap-0 lg:grid-cols-(--gtc-28)">
-        <aside className="border-b border-border pb-3 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-3">
+        <aside className="border-b border-border pb-3 lg:border-b-0 lg:border-e lg:pb-0 lg:pe-3">
           <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Files</div>
           <SkillTree
             nodes={buildTree(skill.fileInventory)}
@@ -2996,7 +2996,7 @@ export function SkillDetailPage({
             fileHref={(_, path) => skillRoute(skill, routeSkills ?? [skill], path)}
           />
         </aside>
-        <section className="min-w-0 lg:pl-5">
+        <section className="min-w-0 lg:ps-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
             <div className="min-w-0 truncate font-mono text-sm">{file?.path ?? selectedPath}</div>
             <div className="flex items-center gap-2">
@@ -3009,7 +3009,7 @@ export function SkillDetailPage({
                     <span className="flex items-center gap-1.5"><Eye className="h-3.5 w-3.5" /> View</span>
                   </button>
                   <button
-                    className={cn("border-l border-border px-3 py-1.5 text-sm", viewMode === "code" ? "text-foreground" : "text-muted-foreground")}
+                    className={cn("border-s border-border px-3 py-1.5 text-sm", viewMode === "code" ? "text-foreground" : "text-muted-foreground")}
                     onClick={() => setViewMode("code")}
                   >
                     <span className="flex items-center gap-1.5"><Code2 className="h-3.5 w-3.5" /> Code</span>
@@ -3021,13 +3021,13 @@ export function SkillDetailPage({
                   <>
                     <Button variant="ghost" size="sm" onClick={() => setEditMode(false)} disabled={savePending}>Cancel</Button>
                     <Button size="sm" onClick={onSave} disabled={savePending || !isDirty}>
-                      <Save className="mr-1.5 h-3.5 w-3.5" />
+                      <Save className="me-1.5 h-3.5 w-3.5" />
                       {savePending ? "Saving..." : "Save"}
                     </Button>
                   </>
                 ) : (
                   <Button variant="ghost" size="sm" onClick={() => setEditMode(true)}>
-                    <Pencil className="mr-1.5 h-3.5 w-3.5" /> Edit
+                    <Pencil className="me-1.5 h-3.5 w-3.5" /> Edit
                   </Button>
                 )
               ) : !skill.editable ? (
@@ -3038,7 +3038,7 @@ export function SkillDetailPage({
                   onClick={onFork}
                   title={skill.editableReason ?? "Fork this skill to edit it."}
                 >
-                  <GitFork className="mr-1.5 h-3.5 w-3.5" />
+                  <GitFork className="me-1.5 h-3.5 w-3.5" />
                   {skill.sourceType === "github" ? "Make a copy" : "Fork"}
                 </Button>
               ) : null}
@@ -3111,7 +3111,7 @@ export function SkillDetailPage({
                 <>
                   <span>Read only</span>
                   <Button type="button" variant="outline" size="xs" onClick={onFork}>
-                    <GitFork className="mr-1 h-3 w-3" />
+                    <GitFork className="me-1 h-3 w-3" />
                     {skill.sourceType === "github" ? "Make a copy" : "Fork"}
                   </Button>
                 </>
@@ -3137,7 +3137,7 @@ export function SkillDetailPage({
             onClick={() => openVersionDiff()}
             disabled={sortedVersions.length < 2}
           >
-            <History className="mr-1.5 h-3.5 w-3.5" /> Compare
+            <History className="me-1.5 h-3.5 w-3.5" /> Compare
           </Button>
         </div>
         <div className="border-y border-border">
@@ -3320,7 +3320,7 @@ export function SkillDetailPage({
           <div className="flex flex-wrap items-center justify-end gap-1">
             <Button variant="outline" size="sm" asChild>
               <Link to={resolvedStudioHref}>
-                <FlaskConical className="mr-1.5 h-3.5 w-3.5" />
+                <FlaskConical className="me-1.5 h-3.5 w-3.5" />
                 Open in Studio
               </Link>
             </Button>
@@ -3339,7 +3339,7 @@ export function SkillDetailPage({
                 type="button"
                 onClick={onToggleStar}
                 disabled={starPending}
-                className="inline-flex items-center gap-1.5 border-l border-border px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 border-s border-border px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground disabled:opacity-50"
                 title={detail.starredByCurrentActor ? "Unstar this skill" : "Star this skill"}
               >
                 <Star className={cn("h-3.5 w-3.5", detail.starredByCurrentActor && "fill-current text-yellow-400")} />
@@ -3349,7 +3349,7 @@ export function SkillDetailPage({
               <button
                 type="button"
                 onClick={onFork}
-                className="inline-flex items-center gap-1.5 border-l border-border px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground"
+                className="inline-flex items-center gap-1.5 border-s border-border px-2.5 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground"
                 title="Fork this skill"
               >
                 <GitFork className="h-3.5 w-3.5" />
@@ -3371,7 +3371,7 @@ export function SkillDetailPage({
                 const Icon = tab.icon;
                 return (
                   <TabsTrigger key={tab.value} value={tab.value} className="px-3">
-                    <Icon className="mr-1.5 h-3.5 w-3.5" />
+                    <Icon className="me-1.5 h-3.5 w-3.5" />
                     {tab.label}
                   </TabsTrigger>
                 );
@@ -3381,7 +3381,7 @@ export function SkillDetailPage({
           {tabBody}
         </main>
 
-        <aside className="min-w-0 space-y-6 border-t border-border pt-4 xl:border-l xl:border-t-0 xl:pl-5 xl:pt-0">
+        <aside className="min-w-0 space-y-6 border-t border-border pt-4 xl:border-s xl:border-t-0 xl:ps-5 xl:pt-0">
           <SkillSourceProvenance skill={detail} />
           <SkillLocationCard
             folderPath={folderDisplayPath ?? skillFolderPathDisplayFallback(detail.folderPath)}
@@ -3508,12 +3508,12 @@ export function SkillDetailPage({
                   <span className="truncate font-mono text-foreground">{currentPin ?? "untracked"}</span>
                 </div>
                 <Button variant="outline" size="sm" className="w-full" onClick={onCheckUpdates} disabled={checkUpdatesPending || updateStatusLoading}>
-                  <RefreshCw className={cn("mr-1.5 h-3.5 w-3.5", (checkUpdatesPending || updateStatusLoading) && "animate-spin")} />
+                  <RefreshCw className={cn("me-1.5 h-3.5 w-3.5", (checkUpdatesPending || updateStatusLoading) && "animate-spin")} />
                   Check for updates
                 </Button>
                 {updateStatus?.supported && updateStatus.hasUpdate ? (
                   <Button size="sm" className="w-full" onClick={onInstallUpdate} disabled={installUpdatePending}>
-                    <ArrowUpCircle className={cn("mr-1.5 h-3.5 w-3.5", installUpdatePending && "animate-spin")} />
+                    <ArrowUpCircle className={cn("me-1.5 h-3.5 w-3.5", installUpdatePending && "animate-spin")} />
                     Install update{latestPin ? ` ${latestPin}` : ""}
                   </Button>
                 ) : updateStatus?.supported && !updateStatus.hasUpdate && !updateStatusLoading ? (
@@ -3533,7 +3533,7 @@ export function SkillDetailPage({
                 setSettingsCategoryDraft(detail.categories.join(", "));
                 setSettingsOpen(true);
               }}
-              className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-muted-foreground transition-colors hover:bg-accent/30 hover:text-foreground"
+              className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-start text-sm text-muted-foreground transition-colors hover:bg-accent/30 hover:text-foreground"
             >
               <Settings className="h-4 w-4 shrink-0" />
               <span className="flex-1">Settings</span>
@@ -3559,7 +3559,7 @@ export function SkillDetailPage({
             Discard
           </Button>
           <Button size="sm" onClick={onSave} disabled={savePending}>
-            <Save className="mr-1.5 h-3.5 w-3.5" />
+            <Save className="me-1.5 h-3.5 w-3.5" />
             {savePending ? "Saving…" : "Save changes"}
           </Button>
         </div>
@@ -3615,7 +3615,7 @@ export function SkillDetailPage({
                 onClick={() => onUpdateSettings({ sharingScope: settingsSharingScope, categories: settingsCategories })}
                 disabled={!settingsDirty || updateSettingsPending}
               >
-                <Save className="mr-1.5 h-3.5 w-3.5" />
+                <Save className="me-1.5 h-3.5 w-3.5" />
                 {updateSettingsPending ? "Saving…" : "Save settings"}
               </Button>
             </div>
@@ -3632,7 +3632,7 @@ export function SkillDetailPage({
                     disabled={deletePending}
                     title={detail.usedByAgents.length > 0 ? "Detach this skill from all agents before removing it." : undefined}
                   >
-                    <Trash2 className="mr-1.5 h-3.5 w-3.5" />
+                    <Trash2 className="me-1.5 h-3.5 w-3.5" />
                     {deletePending ? "Removing…" : "Remove"}
                   </Button>
                 </div>
@@ -3736,7 +3736,7 @@ function SkillPane({
           <div className="flex flex-wrap items-center justify-end gap-2">
             <Button variant="outline" size="sm" asChild>
               <Link to={skillStudioRoute(detail.id)}>
-                <FlaskConical className="mr-1.5 h-3.5 w-3.5" />
+                <FlaskConical className="me-1.5 h-3.5 w-3.5" />
                 Open in Studio
               </Link>
             </Button>
@@ -3747,7 +3747,7 @@ function SkillPane({
               disabled={deletePending}
               title={removeDisabledReason ?? undefined}
             >
-              <Trash2 className="mr-1.5 h-3.5 w-3.5" />
+              <Trash2 className="me-1.5 h-3.5 w-3.5" />
               {deletePending ? "Removing..." : "Remove"}
             </Button>
             {detail.editable ? (
@@ -3806,7 +3806,7 @@ function SkillPane({
                   onClick={onCheckUpdates}
                   disabled={checkUpdatesPending || updateStatusLoading}
                 >
-                  <RefreshCw className={cn("mr-1.5 h-3.5 w-3.5", (checkUpdatesPending || updateStatusLoading) && "animate-spin")} />
+                  <RefreshCw className={cn("me-1.5 h-3.5 w-3.5", (checkUpdatesPending || updateStatusLoading) && "animate-spin")} />
                   Check for updates
                 </Button>
                 {updateStatus?.supported && updateStatus.hasUpdate && (
@@ -3815,7 +3815,7 @@ function SkillPane({
                     onClick={onInstallUpdate}
                     disabled={installUpdatePending}
                   >
-                    <RefreshCw className={cn("mr-1.5 h-3.5 w-3.5", installUpdatePending && "animate-spin")} />
+                    <RefreshCw className={cn("me-1.5 h-3.5 w-3.5", installUpdatePending && "animate-spin")} />
                     Install update{latestPin ? ` ${latestPin}` : ""}
                   </Button>
                 )}
@@ -3906,7 +3906,7 @@ function SkillPane({
                   </span>
                 </button>
                 <button
-                  className={cn("border-l border-border px-3 py-1.5 text-sm", viewMode === "code" && "text-foreground", viewMode !== "code" && "text-muted-foreground")}
+                  className={cn("border-s border-border px-3 py-1.5 text-sm", viewMode === "code" && "text-foreground", viewMode !== "code" && "text-muted-foreground")}
                   onClick={() => setViewMode("code")}
                 >
                   <span className="flex items-center gap-1.5">
@@ -3922,7 +3922,7 @@ function SkillPane({
                   Cancel
                 </Button>
                 <Button size="sm" onClick={onSave} disabled={savePending}>
-                  <Save className="mr-1.5 h-3.5 w-3.5" />
+                  <Save className="me-1.5 h-3.5 w-3.5" />
                   {savePending ? "Saving..." : "Save"}
                 </Button>
               </>
@@ -5610,7 +5610,7 @@ export function CompanySkills({ collectionView }: { collectionView?: "authored" 
             <EmptyState icon={Boxes} message="Catalog skill not found." />
           ) : (
             <div className="grid gap-0 xl:grid-cols-(--gtc-30)">
-              <aside className="border-b border-border px-3 py-4 xl:border-b-0 xl:border-r">
+              <aside className="border-b border-border px-3 py-4 xl:border-b-0 xl:border-e">
                 <div className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">Files</div>
                 <SkillTree
                   nodes={buildTree(selectedCatalogSkill.files.map((file) => ({ path: file.path, kind: file.kind })))}

@@ -145,10 +145,10 @@ export function FolderChip({
   const folder = result ? selectedFolderFromList(result.folders, selection) : null;
   return (
     <Button variant="outline" size="sm" className="max-w-full justify-start" onClick={onClick}>
-      {selection === "all" ? <FolderIcon className="mr-2 h-3.5 w-3.5" /> : <FolderSwatch color={folder?.color} className="mr-2" />}
+      {selection === "all" ? <FolderIcon className="me-2 h-3.5 w-3.5" /> : <FolderSwatch color={folder?.color} className="me-2" />}
       <span className="truncate">{selectionLabel({ folders: result?.folders ?? [], selection, allLabel })}</span>
-      <span className="ml-2 text-xs text-muted-foreground">{selectionCount(result, selection)}</span>
-      <ChevronDown className="ml-1 h-3.5 w-3.5 shrink-0" />
+      <span className="ms-2 text-xs text-muted-foreground">{selectionCount(result, selection)}</span>
+      <ChevronDown className="ms-1 h-3.5 w-3.5 shrink-0" />
     </Button>
   );
 }
@@ -208,7 +208,7 @@ export function FolderRail({
       <button
         type="button"
         className={cn(
-          "grid w-full grid-cols-(--gtc-folder-row-actions) items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-accent/40",
+          "grid w-full grid-cols-(--gtc-folder-row-actions) items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm transition-colors hover:bg-accent/40",
           active ? "bg-accent/60 text-foreground" : "text-muted-foreground",
         )}
         aria-current={active ? "page" : undefined}
@@ -223,7 +223,7 @@ export function FolderRail({
   }
 
   return (
-    <nav aria-label={`${itemLabelPlural} folders`} className="hidden w-(--sz-folder-rail) shrink-0 border-r border-border pr-3 md:block">
+    <nav aria-label={`${itemLabelPlural} folders`} className="hidden w-(--sz-folder-rail) shrink-0 border-e border-border pe-3 md:block">
       <div className="mb-2 flex items-center justify-between gap-2 px-2">
         <div className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">Folders</div>
         <Button variant="ghost" size="icon-sm" title="New folder" onClick={onCreate}>
@@ -303,7 +303,7 @@ export function FolderRailItem({
     >
       <button
         type="button"
-        className="col-span-2 flex min-w-0 items-center gap-2 text-left"
+        className="col-span-2 flex min-w-0 items-center gap-2 text-start"
         aria-current={active ? "page" : undefined}
         onClick={onSelect}
         onDoubleClick={onStartRename}
@@ -440,7 +440,7 @@ export function MobileFolderSheet({
           onSelect={select}
         />
         {node.children.length > 0 ? (
-          <div className="pl-3">
+          <div className="ps-3">
             {node.children.map((child) => renderBranch(child))}
           </div>
         ) : null}
@@ -486,7 +486,7 @@ export function MobileFolderSheet({
         </div>
         <div className="border-t border-border px-4 pt-3">
           <Button size="sm" variant="outline" className="w-full" onClick={onCreate}>
-            <Plus className="mr-2 h-3.5 w-3.5" />
+            <Plus className="me-2 h-3.5 w-3.5" />
             New folder
           </Button>
         </div>
@@ -515,7 +515,7 @@ function MobileFolderRow({
   return (
     <button
       type="button"
-      className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm hover:bg-accent/50"
+      className="flex w-full items-center gap-2 rounded-md px-2 py-2 text-start text-sm hover:bg-accent/50"
       onClick={() => onSelect(id)}
     >
       {all ? <FolderIcon className="h-3.5 w-3.5 text-muted-foreground" /> : <FolderSwatch color={color} />}
@@ -586,13 +586,13 @@ function MoveToMenuItems({
         <DropdownMenuItem onSelect={() => onMove(null)}>
           <FolderSwatch color={null} />
           Unfiled
-          {currentFolderId == null ? <Check className="ml-auto h-3.5 w-3.5" /> : null}
+          {currentFolderId == null ? <Check className="ms-auto h-3.5 w-3.5" /> : null}
         </DropdownMenuItem>
         {visibleFolders.map((folder) => (
           <DropdownMenuItem key={folder.id} onSelect={() => onMove(folder.id)}>
             <FolderSwatch color={folder.color} />
             <span className="min-w-0 flex-1 truncate">{folder.name}</span>
-            {currentFolderId === folder.id ? <Check className="ml-auto h-3.5 w-3.5" /> : null}
+            {currentFolderId === folder.id ? <Check className="ms-auto h-3.5 w-3.5" /> : null}
           </DropdownMenuItem>
         ))}
         {visibleFolders.length === 0 ? (
@@ -756,7 +756,7 @@ export function BulkBar({
   if (selectedCount === 0) return null;
   return (
     <div className="sticky top-2 z-10 flex flex-wrap items-center gap-2 rounded-md border border-border bg-background/95 px-3 py-2 shadow-sm backdrop-blur">
-      <span className="mr-auto text-sm text-muted-foreground">{selectedCount} selected</span>
+      <span className="me-auto text-sm text-muted-foreground">{selectedCount} selected</span>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button size="sm" variant="outline">Move to...</Button>

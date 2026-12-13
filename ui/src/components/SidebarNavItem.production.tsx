@@ -83,7 +83,7 @@ export function SidebarNavItem({
       <span className="relative shrink-0">
         {iconNode ?? (Icon ? <Icon className="h-4 w-4" /> : null)}
         {alert && (
-          <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-red-500 shadow-(--shadow-extract-12)" aria-hidden="true" />
+          <span className="absolute -end-0.5 -top-0.5 h-2 w-2 rounded-full bg-red-500 shadow-(--shadow-extract-12)" aria-hidden="true" />
         )}
       </span>
       <span className={cn("min-w-0 flex-1 truncate", labelClassName)}>{label}</span>
@@ -91,7 +91,7 @@ export function SidebarNavItem({
       {textBadge && (
         <Badge variant="ghost"
           className={cn(
-            "ml-auto px-1.5 text-(length:--text-nano) leading-none",
+            "ms-auto px-1.5 text-(length:--text-nano) leading-none",
             textBadgeTone === "amber"
               ? "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400"
               : "bg-muted text-muted-foreground",
@@ -101,7 +101,7 @@ export function SidebarNavItem({
         </Badge>
       )}
       {(hasLive || liveAccessory) && (
-        <span className="ml-auto flex items-center gap-1.5">
+        <span className="ms-auto flex items-center gap-1.5">
           {liveAccessory}
           {hasLive && (
             <>
@@ -117,7 +117,7 @@ export function SidebarNavItem({
       {hasBadge && (
         <Badge variant="ghost"
           className={cn(
-            "ml-auto px-1.5 leading-none",
+            "ms-auto px-1.5 leading-none",
             badgeTone === "danger"
               ? "bg-red-600/90 text-red-50"
               : badgeTone === "warning"

@@ -34,7 +34,7 @@ function pictureBox(aspect: number | undefined): string {
 }
 
 const PLAY_RING = "focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-(--tint-on-kind)";
-const DURATION = "absolute bottom-2 right-2 rounded-(--rad-4) bg-(--tint-scrim) px-1.5 py-1 font-mono text-(length:--text-micro) leading-none text-(--tint-on-kind)";
+const DURATION = "absolute bottom-2 end-2 rounded-(--rad-4) bg-(--tint-scrim) px-1.5 py-1 font-mono text-(length:--text-micro) leading-none text-(--tint-on-kind)";
 
 export function PanelPicture({ artifact, onError }: { artifact: LabArtifact; onError: () => void }) {
   const [playing, setPlaying] = useState(false);

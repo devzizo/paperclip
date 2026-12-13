@@ -17,7 +17,7 @@ export function FinanceBillerCard({ row }: FinanceBillerCardProps) {
               {row.eventCount} event{row.eventCount === 1 ? "" : "s"} across {row.kindCount} kind{row.kindCount === 1 ? "" : "s"}
             </CardDescription>
           </div>
-          <div className="text-right">
+          <div className="text-end">
             <div className="text-lg font-semibold tabular-nums">{formatCents(row.netCents, row.currency)}</div>
             <div className="text-(length:--text-micro) uppercase tracking-(--tracking-eyebrow) text-muted-foreground">net</div>
           </div>

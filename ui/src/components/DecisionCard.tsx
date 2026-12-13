@@ -457,7 +457,7 @@ export function DecisionCard({
                   disabled={disabled}
                   onClick={() => runOption(option)}
                   className={cn(
-                    "w-full rounded-sm border px-4 py-3 text-left transition-colors outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50",
+                    "w-full rounded-sm border px-4 py-3 text-start transition-colors outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/50",
                     disabled && "cursor-not-allowed opacity-60",
                     destructive
                       ? "border-rose-500/70 bg-rose-500/5 text-foreground hover:border-rose-500 hover:bg-rose-500/10"

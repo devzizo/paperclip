@@ -184,7 +184,7 @@ function AutomationSummary({
               disabled={counts[level] === 0 && !pressed}
               onClick={() => onToggle(level)}
               className={cn(
-                "flex min-w-0 flex-col gap-1 rounded-md border px-2 py-1.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:opacity-60",
+                "flex min-w-0 flex-col gap-1 rounded-md border px-2 py-1.5 text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:opacity-60",
                 pressed ? "border-ring bg-accent/60" : "border-transparent hover:bg-accent/40",
               )}
               data-level-count={level}
@@ -544,7 +544,7 @@ const AutomationRow = memo(function AutomationRow({
             <ul className="flex flex-col gap-2">
               {running.map((item) => <AutomationEntry key={item.id} item={item} agentName={agentName} now={now} />)}
               {moreRunning > 0 ? (
-                <li className="pl-5.5 text-xs text-muted-foreground">
+                <li className="ps-5.5 text-xs text-muted-foreground">
                   <Link to={path} className="hover:underline">and {moreRunning} more {moreRunning === 1 ? "automation" : "automations"}</Link>
                 </li>
               ) : null}

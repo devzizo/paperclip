@@ -102,7 +102,7 @@ export function ReportsToPicker({
           }}
         >
           <User className="size-5 shrink-0" aria-hidden />
-          <span className="min-w-0 flex-1 text-left">No manager</span>
+          <span className="min-w-0 flex-1 text-start">No manager</span>
           {value === null && <Check className="size-4 shrink-0" aria-hidden />}
         </button>
         {terminatedManager && (
@@ -135,7 +135,7 @@ export function ReportsToPicker({
             }}
           >
             <AgentAvatar agent={a} size={24} className="size-6 shrink-0"/>
-            <span className="min-w-0 flex-1 truncate text-left">{a.name}</span>
+            <span className="min-w-0 flex-1 truncate text-start">{a.name}</span>
             {a.id === value && <Check className="size-4 shrink-0" aria-hidden />}
           </button>
         ))}

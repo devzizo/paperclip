@@ -43,7 +43,7 @@ export function CompanySwitcher({ open: controlledOpen, onOpenChange }: CompanyS
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
-          className="w-full justify-between px-2 py-1.5 h-auto text-left"
+          className="w-full justify-between px-2 py-1.5 h-auto text-start"
         >
           <div className="flex items-center gap-2 min-w-0">
             {selectedCompany && (
@@ -65,7 +65,7 @@ export function CompanySwitcher({ open: controlledOpen, onOpenChange }: CompanyS
             onClick={() => setSelectedCompanyId(company.id)}
             className={company.id === selectedCompany?.id ? "bg-accent" : ""}
           >
-            <span className={`h-2 w-2 rounded-full shrink-0 mr-2 ${statusDotColor(company.status)}`} />
+            <span className={`h-2 w-2 rounded-full shrink-0 me-2 ${statusDotColor(company.status)}`} />
             <span className="truncate">{company.name}</span>
           </DropdownMenuItem>
         ))}
@@ -83,7 +83,7 @@ export function CompanySwitcher({ open: controlledOpen, onOpenChange }: CompanyS
                   void retryCompanies?.();
                 }}
               >
-                <RefreshCw className="h-4 w-4 mr-2" />
+                <RefreshCw className="h-4 w-4 me-2" />
                 Try again
               </DropdownMenuItem>
             </>
@@ -94,13 +94,13 @@ export function CompanySwitcher({ open: controlledOpen, onOpenChange }: CompanyS
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
           <Link to="/company/settings" className="no-underline text-inherit">
-            <Settings className="h-4 w-4 mr-2" />
+            <Settings className="h-4 w-4 me-2" />
             Settings
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link to="/companies" className="no-underline text-inherit">
-            <Plus className="h-4 w-4 mr-2" />
+            <Plus className="h-4 w-4 me-2" />
             Manage Organizations
           </Link>
         </DropdownMenuItem>

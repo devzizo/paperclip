@@ -696,7 +696,7 @@ function ActorGutter({ rows, height }: { rows: ReturnType<typeof computeLayout>[
       width={GEOM.gutter}
       height={height}
       viewBox={`0 0 ${GEOM.gutter} ${height}`}
-      className="sticky left-0 z-20 block bg-card"
+      className="sticky start-0 z-20 block bg-card"
     >
       <rect x={0} y={0} width={GEOM.gutter} height={height} fill="var(--color-card)" />
       {rows.map((row, i) => {
@@ -740,7 +740,7 @@ function TimeAxisOverlay({
     <div
       aria-hidden="true"
       data-testid="work-timeline-time-axis"
-      className="pointer-events-none absolute left-0 right-0 top-0 z-30 overflow-hidden bg-card"
+      className="pointer-events-none absolute start-0 end-0 top-0 z-30 overflow-hidden bg-card"
       style={{ height: AXIS_H }}
     >
       <svg
@@ -768,7 +768,7 @@ function TimeAxisOverlay({
         width={layout.gutter}
         height={AXIS_H}
         viewBox={`0 0 ${layout.gutter} ${AXIS_H}`}
-        className="absolute left-0 top-0 block bg-card"
+        className="absolute start-0 top-0 block bg-card"
       >
         <rect x={0} y={0} width={layout.gutter} height={AXIS_H} fill="var(--color-card)" />
         <line x1={layout.gutter} y1={0} x2={layout.gutter} y2={AXIS_H} stroke="var(--color-foreground)" strokeWidth={1.5} />

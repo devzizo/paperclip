@@ -106,7 +106,7 @@ export function SearchFilterMenu(props: SearchFilterMenuProps) {
         >
           <span className="truncate">{summarizeTrigger(label, selected, options)}</span>
           {active ? (
-            <span className="ml-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-(length:--text-nano) font-semibold tabular-nums text-primary-foreground">
+            <span className="ms-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-(length:--text-nano) font-semibold tabular-nums text-primary-foreground">
               {selected.length}
             </span>
           ) : (
@@ -163,12 +163,12 @@ export function SearchFilterMenu(props: SearchFilterMenuProps) {
         {searchable ? (
           <div className="px-3 pb-2">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute start-2 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={searchPlaceholder}
-                className="h-8 pl-7 text-xs"
+                className="h-8 ps-7 text-xs"
               />
             </div>
           </div>
@@ -184,7 +184,7 @@ export function SearchFilterMenu(props: SearchFilterMenuProps) {
                 <button
                   key={option.value}
                   type="button"
-                  className="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-left hover:bg-accent/50"
+                  className="flex w-full cursor-pointer items-center gap-2 px-3 py-1.5 text-start hover:bg-accent/50"
                   onClick={() => handleOptionClick(option.value)}
                 >
                   {props.multi ? (
@@ -204,7 +204,7 @@ export function SearchFilterMenu(props: SearchFilterMenuProps) {
                   ) : null}
                   <span className="min-w-0 flex-1 truncate text-sm">{option.label}</span>
                   {typeof option.count === "number" ? (
-                    <span className="ml-1 text-xs tabular-nums text-muted-foreground">{option.count}</span>
+                    <span className="ms-1 text-xs tabular-nums text-muted-foreground">{option.count}</span>
                   ) : null}
                 </button>
               );

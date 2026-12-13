@@ -84,7 +84,7 @@ export function Print({ artifact, size, player = false }: { artifact: LabArtifac
               </span>
               {/* Not in a folder: the pocket would cut it in half. */}
               {size !== "xs" && size !== "fd" && artifact.durationLabel ? (
-                <span className="absolute bottom-1 right-1 block rounded-(--tac-print-r) bg-(--tac-film) px-1 py-0.5 font-mono text-(length:--text-nano) leading-none text-(--tac-film-ink)">
+                <span className="absolute bottom-1 end-1 block rounded-(--tac-print-r) bg-(--tac-film) px-1 py-0.5 font-mono text-(length:--text-nano) leading-none text-(--tac-film-ink)">
                   {artifact.durationLabel}
                 </span>
               ) : null}

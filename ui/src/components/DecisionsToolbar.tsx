@@ -276,7 +276,7 @@ function FilterRow({
   return (
     <button
       type="button"
-      className="flex w-full items-center gap-2 rounded-sm px-1 py-1 text-left text-sm hover:bg-accent/50"
+      className="flex w-full items-center gap-2 rounded-sm px-1 py-1 text-start text-sm hover:bg-accent/50"
       onClick={onToggle}
     >
       <Checkbox checked={checked} className="pointer-events-none" tabIndex={-1} />

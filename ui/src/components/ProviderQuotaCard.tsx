@@ -152,7 +152,7 @@ export function ProviderQuotaCard({
               {" · "}
               <span className="font-mono">{formatTokens(totalOutputTokens)}</span> out
               {(totalApiRuns > 0 || totalSubRuns > 0) && (
-                <span className="ml-1.5">
+                <span className="ms-1.5">
                   ·{" "}
                   {totalApiRuns > 0 && `~${totalApiRuns} api`}
                   {totalApiRuns > 0 && totalSubRuns > 0 && " / "}
@@ -297,13 +297,13 @@ export function ProviderQuotaCard({
                     {/* token share bar */}
                     <div className="relative h-2 w-full border border-border overflow-hidden">
                       <div
-                        className="absolute inset-y-0 left-0 bg-primary/60 transition-(--tp-width) duration-150"
+                        className="absolute inset-y-0 start-0 bg-primary/60 transition-(--tp-width) duration-150"
                         style={{ width: `${tokenPct}%` }}
                         title={`${Math.round(tokenPct)}% of provider tokens`}
                       />
                       {/* cost share overlay — narrower, opaque, shows relative cost weight */}
                       <div
-                        className="absolute inset-y-0 left-0 bg-primary/85 transition-(--tp-width) duration-150"
+                        className="absolute inset-y-0 start-0 bg-primary/85 transition-(--tp-width) duration-150"
                         style={{ width: `${costPct}%` }}
                         title={`${Math.round(costPct)}% of provider cost`}
                       />

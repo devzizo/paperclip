@@ -394,7 +394,7 @@ const FieldWrapper = React.memo(({
         {label && (
           <Label className="text-sm font-medium">
             {label}
-            {required && <span className="ml-1 text-destructive">*</span>}
+            {required && <span className="ms-1 text-destructive">*</span>}
           </Label>
         )}
       </div>
@@ -461,7 +461,7 @@ const BooleanField = React.memo(({
           className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
         >
           {label}
-          {isRequired && <span className="ml-1 text-destructive">*</span>}
+          {isRequired && <span className="ms-1 text-destructive">*</span>}
         </Label>
       )}
       {description && (
@@ -654,7 +654,7 @@ const SecretField = React.memo(({
           onChange={(e) => onChange(e.target.value)}
           placeholder={String(defaultValue ?? "")}
           disabled={disabled}
-          className="min-h-(--sz-140px) pr-10 font-mono text-xs"
+          className="min-h-(--sz-140px) pe-10 font-mono text-xs"
           aria-invalid={!!error}
         />
       ) : (
@@ -673,7 +673,7 @@ const SecretField = React.memo(({
           readOnly
           placeholder={String(defaultValue ?? "")}
           disabled={disabled}
-          className="min-h-(--sz-140px) pr-10 font-mono text-xs italic text-muted-foreground"
+          className="min-h-(--sz-140px) pe-10 font-mono text-xs italic text-muted-foreground"
           aria-invalid={!!error}
         />
       )}
@@ -681,7 +681,7 @@ const SecretField = React.memo(({
         type="button"
         variant="ghost"
         size="sm"
-        className="absolute right-0 top-0 px-3 py-2 hover:bg-transparent"
+        className="absolute end-0 top-0 px-3 py-2 hover:bg-transparent"
         onClick={() => setIsVisible(!isVisible)}
         disabled={disabled}
       >
@@ -705,14 +705,14 @@ const SecretField = React.memo(({
         onChange={(e) => onChange(e.target.value)}
         placeholder={String(defaultValue ?? "")}
         disabled={disabled}
-        className="pr-10"
+        className="pe-10"
         aria-invalid={!!error}
       />
       <Button
         type="button"
         variant="ghost"
         size="sm"
-        className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+        className="absolute end-0 top-0 h-full px-3 py-2 hover:bg-transparent"
         onClick={() => setIsVisible(!isVisible)}
         disabled={disabled}
       >
@@ -974,7 +974,7 @@ const ArrayField = React.memo(({
             onChange([...items, newItem]);
           }}
         >
-          <Plus className="mr-2 h-4 w-4" />
+          <Plus className="me-2 h-4 w-4" />
           {isComplex ? "Add item" : "Add"}
         </Button>
       </div>
@@ -1099,7 +1099,7 @@ const ObjectField = React.memo(({
         className="flex w-full items-center justify-between"
         onClick={() => setIsCollapsed(!isCollapsed)}
       >
-        <div className="text-left">
+        <div className="text-start">
           <Label className="cursor-pointer text-sm font-semibold">
             {label}
           </Label>
@@ -1425,7 +1425,7 @@ export function JsonSchemaForm({
         <div className="space-y-3 rounded-lg border border-dashed">
           <button
             type="button"
-            className="flex w-full items-center justify-between px-4 py-3 text-left"
+            className="flex w-full items-center justify-between px-4 py-3 text-start"
             onClick={() => setIsAdvancedOpen((open) => !open)}
             aria-expanded={isAdvancedOpen}
           >

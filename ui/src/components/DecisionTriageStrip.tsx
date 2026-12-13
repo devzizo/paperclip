@@ -384,7 +384,7 @@ function QueuePicker({
               <button
                 key={queue.key}
                 type="button"
-                className="flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-left text-sm text-muted-foreground hover:bg-accent/50 hover:text-foreground"
+                className="flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-start text-sm text-muted-foreground hover:bg-accent/50 hover:text-foreground"
                 onClick={() => {
                   onAdd(queue.key);
                   setOpen(false);
@@ -392,7 +392,7 @@ function QueuePicker({
               >
                 <span className="truncate">{queue.title}</span>
                 {queue.itemCount > 0 && (
-                  <span className="ml-2 shrink-0 text-(length:--text-nano) tabular-nums text-muted-foreground">
+                  <span className="ms-2 shrink-0 text-(length:--text-nano) tabular-nums text-muted-foreground">
                     {queue.itemCount}
                   </span>
                 )}
@@ -401,7 +401,7 @@ function QueuePicker({
             <DropdownMenuSeparatorLike />
             <button
               type="button"
-              className="flex w-full items-center gap-1.5 rounded-sm px-2 py-1.5 text-left text-sm text-muted-foreground hover:bg-accent/50 hover:text-foreground"
+              className="flex w-full items-center gap-1.5 rounded-sm px-2 py-1.5 text-start text-sm text-muted-foreground hover:bg-accent/50 hover:text-foreground"
               onClick={() => setCreating(true)}
             >
               <Plus className="h-3.5 w-3.5" />

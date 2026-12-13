@@ -83,7 +83,7 @@ function BearingRow({ entry, automate }: { entry: BearingItem; automate?: Automa
         to={item.href}
         className={cn(
           "flex min-w-0 items-start gap-3 px-4 py-2 text-sm transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-          onMakeRoutine && "pr-18",
+          onMakeRoutine && "pe-18",
         )}
       >
         <span className="mt-0.5">
@@ -108,7 +108,7 @@ function BearingRow({ entry, automate }: { entry: BearingItem; automate?: Automa
         </span>
       </Link>
       {automate ? (
-        <span className="absolute right-3 top-2 flex items-center gap-0.5">
+        <span className="absolute end-3 top-2 flex items-center gap-0.5">
           <Button
             type="button"
             size="icon-xs"

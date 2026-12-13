@@ -112,7 +112,7 @@ export function TaskBrowserFooter({
       ) : (
         browser.status === "running" && <span>Browsing</span>
       )}
-      <div className="ml-auto flex items-center gap-1">
+      <div className="ms-auto flex items-center gap-1">
         {closingSoon && canExtend && (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -165,7 +165,7 @@ export function TaskBrowserFooter({
                 <DropdownMenuSubTrigger disabled={resizing || !resizeAvailable}>
                   <Monitor aria-hidden="true" />
                   <span>Browser size</span>
-                  <span className="ml-auto text-xs text-muted-foreground">
+                  <span className="ms-auto text-xs text-muted-foreground">
                     {sizeLabel}
                   </span>
                 </DropdownMenuSubTrigger>
@@ -209,7 +209,7 @@ export function TaskBrowserFooter({
                         }}
                       >
                         <span>{preset.label}</span>
-                        <span className="ml-auto font-mono text-xs tabular-nums text-muted-foreground">
+                        <span className="ms-auto font-mono text-xs tabular-nums text-muted-foreground">
                           {preset.width} × {preset.height}
                         </span>
                       </DropdownMenuRadioItem>

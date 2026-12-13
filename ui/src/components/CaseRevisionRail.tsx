@@ -86,7 +86,7 @@ function CaseDocumentDiffModal({
       <DialogContent className="!max-w-(--pct-90) flex max-h-(--sz-85vh) w-full flex-col overflow-hidden">
         <div className="flex min-w-0 flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <DialogHeader className="min-w-0">
-            <DialogTitle className="break-words pr-6">
+            <DialogTitle className="break-words pe-6">
               Diff - <span className="font-mono text-sm">{documentKey}</span>
             </DialogTitle>
           </DialogHeader>
@@ -142,10 +142,10 @@ function CaseDocumentDiffModal({
                   key={`${row.kind}-${index}-${row.oldLineNumber ?? "x"}-${row.newLineNumber ?? "x"}`}
                   className={cn("grid grid-cols-(--gtc-1) gap-0 border-b border-border/30 px-3", lineClassesByKind[row.kind])}
                 >
-                  <span className="select-none border-r border-border/30 pr-3 text-right text-muted-foreground">
+                  <span className="select-none border-e border-border/30 pe-3 text-end text-muted-foreground">
                     {row.oldLineNumber ?? ""}
                   </span>
-                  <span className="select-none border-r border-border/30 px-3 text-right text-muted-foreground">
+                  <span className="select-none border-e border-border/30 px-3 text-end text-muted-foreground">
                     {row.newLineNumber ?? ""}
                   </span>
                   <span className="select-none px-3 text-center text-muted-foreground">
@@ -251,7 +251,7 @@ export function CaseRevisionRail({
                 onClick={() => setSelectedId(rev.id)}
                 aria-current={rev.id === selected.id}
                 className={cn(
-                  "w-full rounded-md border px-2.5 py-1.5 text-left transition-colors",
+                  "w-full rounded-md border px-2.5 py-1.5 text-start transition-colors",
                   rev.id === selected.id
                     ? "border-primary bg-primary/5"
                     : "border-border hover:bg-accent/50",
@@ -261,7 +261,7 @@ export function CaseRevisionRail({
                   <span className="text-xs font-medium">
                     rev {rev.revisionNumber}
                     {index === 0 && (
-                      <span className="ml-1.5 rounded bg-muted px-1 py-0.5 text-(length:--text-nano) text-muted-foreground">
+                      <span className="ms-1.5 rounded bg-muted px-1 py-0.5 text-(length:--text-nano) text-muted-foreground">
                         latest
                       </span>
                     )}

@@ -53,7 +53,7 @@ export function HowSecretsWork() {
         </button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-80 text-sm">
-        <ol className="flex list-decimal flex-col gap-2 pl-4 text-muted-foreground">
+        <ol className="flex list-decimal flex-col gap-2 ps-4 text-muted-foreground">
           <li>Add a secret once. The organization provides one shared value, or each user adds their own.</li>
           <li>Choose which agents can use it, here or in an agent&apos;s settings. A project can set it for every task in that project.</li>
           <li>
@@ -85,7 +85,7 @@ export function ManagedSecretGroup({
     <div data-testid={`managed-secret-group-${group.id}`}>
       <button
         type="button"
-        className="flex w-full items-center gap-2.5 border-b border-border/60 px-3 py-2.5 text-left hover:bg-accent/40"
+        className="flex w-full items-center gap-2.5 border-b border-border/60 px-3 py-2.5 text-start hover:bg-accent/40"
         aria-expanded={open}
         onClick={onToggle}
       >
@@ -96,7 +96,7 @@ export function ManagedSecretGroup({
         <Icon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
         <span className="shrink-0 text-sm font-medium">{group.label}</span>
         <span className="hidden min-w-0 flex-1 truncate text-xs text-muted-foreground @min-[40rem]:inline">{group.detail}</span>
-        <span className="ml-auto shrink-0 text-sm tabular-nums text-muted-foreground">
+        <span className="ms-auto shrink-0 text-sm tabular-nums text-muted-foreground">
           {count} {count === 1 ? "secret" : "secrets"}
         </span>
       </button>

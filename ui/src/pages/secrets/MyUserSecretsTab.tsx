@@ -157,7 +157,7 @@ function MyUserSecretRow({
 
       {secret ? (
         <span className="flex items-center gap-1">
-          <span className="mr-2 flex items-center gap-1.5 text-sm text-muted-foreground">
+          <span className="me-2 flex items-center gap-1.5 text-sm text-muted-foreground">
             <Check className="size-3.5" aria-hidden />
             {replaced
               ? `Replaced ${relativeTime(replaced)}`

@@ -556,7 +556,7 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
       >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-(--z-200) focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-(--z-200) focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         Skip to Main Content
       </a>
@@ -705,14 +705,14 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
           data-mobile-drawer="true"
           inert={!sidebarOpen}
           className={cn(
-            "fixed inset-y-0 left-0 z-50 flex flex-col overflow-hidden bg-background pt-(--sz-safe-top) transition-transform duration-100 ease-out",
+            "fixed inset-y-0 start-0 z-50 flex flex-col overflow-hidden bg-background pt-(--sz-safe-top) transition-transform duration-100 ease-out",
             sidebarOpen ? "translate-x-0" : "-translate-x-full",
           )}
         >
           {hasSecondarySidebar ? (
             <div
               data-slot="mobile-drawer-switcher"
-              className="flex w-60 shrink-0 items-center gap-1 border-b border-r border-border bg-muted p-2"
+              className="flex w-60 shrink-0 items-center gap-1 border-b border-e border-border bg-muted p-2"
             >
               <button
                 type="button"

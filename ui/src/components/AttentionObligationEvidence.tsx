@@ -24,7 +24,7 @@ export function AttentionObligationEvidence({
     <ul
       aria-label="Part of this request"
       data-attention-obligation={item.obligationKey ?? undefined}
-      className={cn("space-y-1 border-l-2 border-border pl-3 text-xs leading-5 text-muted-foreground", className)}
+      className={cn("space-y-1 border-s-2 border-border ps-3 text-xs leading-5 text-muted-foreground", className)}
     >
       {evidence.map((entry) => {
         const { title, detail } = attentionEvidenceText(entry);

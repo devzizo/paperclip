@@ -270,11 +270,11 @@ function AgentPicker({
       <PopoverContent align="start" className={cn("w-80 p-0", ANALYTICS_MASK_CLASS)} disablePortal>
         <div className="border-b border-border p-2">
           <div className="relative">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+            <Search className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               aria-label="Search agents"
               placeholder="Search agents…"
-              className="h-8 pl-8 text-sm"
+              className="h-8 ps-8 text-sm"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               autoFocus
@@ -297,7 +297,7 @@ function AgentPicker({
                     setSearch("");
                   }}
                   className={cn(
-                    "flex w-full items-start gap-2 rounded-md px-2 py-2 text-left hover:bg-accent",
+                    "flex w-full items-start gap-2 rounded-md px-2 py-2 text-start hover:bg-accent",
                     agent.id === selectedAgent.id && "bg-accent",
                   )}
                 >
@@ -926,7 +926,7 @@ function PrettyPreview({ value }: { value: unknown }) {
     }
     return (
       <div className="overflow-x-auto rounded-md border border-border">
-        <table className="w-full text-left text-xs">
+        <table className="w-full text-start text-xs">
           <thead className="bg-muted/50 text-muted-foreground">
             <tr>
               {columns.map((col) => (
@@ -1080,7 +1080,7 @@ function ErrorResult({
       </div>
       <div className="mt-3">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">What to try</p>
-        <ul className="mt-1 list-disc space-y-0.5 pl-4 text-sm text-foreground">
+        <ul className="mt-1 list-disc space-y-0.5 ps-4 text-sm text-foreground">
           {hints.map((hint) => (
             <li key={hint}>{hint}</li>
           ))}

@@ -46,7 +46,7 @@ export function ToolbarFilterPopover({
             {active ? (
               <span
                 aria-hidden="true"
-                className="absolute -right-1 -top-1 flex size-3.5 items-center justify-center rounded-full bg-primary text-(length:--text-nano) font-semibold text-primary-foreground"
+                className="absolute -end-1 -top-1 flex size-3.5 items-center justify-center rounded-full bg-primary text-(length:--text-nano) font-semibold text-primary-foreground"
               >
                 {activeCount}
               </span>

@@ -420,14 +420,14 @@ export function AgentSkillsTab({ agent, companyId }: { agent: Agent; companyId?:
             unsaved={hasUnsavedChanges}
             error={syncSkills.isError && hasUnsavedChanges} // query-error-ok: syncSkills is a save mutation result, not a query read
           />
-          <div data-canonical-toolbar="agent-skills" role="toolbar" aria-label="Agent skills controls" className="ml-auto flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center">
+          <div data-canonical-toolbar="agent-skills" role="toolbar" aria-label="Agent skills controls" className="ms-auto flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center">
             <div className="relative w-full sm:w-auto">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search skills"
-                className="h-8 w-full pl-8 sm:w-56"
+                className="h-8 w-full ps-8 sm:w-56"
                 aria-label="Search skills"
               />
             </div>
@@ -511,7 +511,7 @@ export function AgentSkillsTab({ agent, companyId }: { agent: Agent; companyId?:
           {detectedRows.length > 0 ? (
             <Collapsible open={detectedOpen} onOpenChange={setDetectedOpen}>
               <div className="overflow-hidden rounded-lg border border-border">
-                <CollapsibleTrigger className="flex w-full items-center gap-2 bg-muted/50 px-3 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <CollapsibleTrigger className="flex w-full items-center gap-2 bg-muted/50 px-3 py-2 text-start outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <ChevronDown
                     className={cn(
                       "h-3.5 w-3.5 text-muted-foreground transition-transform",

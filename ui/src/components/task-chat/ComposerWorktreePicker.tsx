@@ -3,6 +3,7 @@ import { Folder, GitBranch, GitBranchPlus, Monitor } from "lucide-react";
 import type { ExecutionWorkspaceSummary } from "@paperclipai/shared";
 import { SearchableSelect, type SearchableSelectOption } from "@/components/SearchableSelect";
 import { orderReusableExecutionWorkspaces } from "@/lib/reusable-execution-workspaces";
+import { t as i18nT } from "@/i18n";
 
 interface WorktreeOption extends SearchableSelectOption {
   mode: string;
@@ -25,11 +26,11 @@ interface ComposerWorktreePickerProps {
 }
 
 const MODE_OPTIONS: WorktreeOption[] = [
-  { key: "isolated_workspace", value: "isolated_workspace", mode: "isolated_workspace", label: "New worktree", description: "Start in an isolated checkout." },
-  { key: "shared_workspace", value: "shared_workspace", mode: "shared_workspace", label: "Project workspace", description: "Use the project's shared checkout." },
-  { key: "operator_branch", value: "operator_branch", mode: "operator_branch", label: "New branch", description: "Create a branch in the project workspace." },
-  { key: "agent_default", value: "agent_default", mode: "agent_default", label: "Agent default", description: "Let the agent choose its workspace." },
-  { key: "inherit", value: "inherit", mode: "inherit", label: "Project default", description: "Use the project's worktree settings." },
+  { key: "isolated_workspace", value: "isolated_workspace", mode: "isolated_workspace", get label() { return i18nT("s.ee6b779cb0"); }, description: "Start in an isolated checkout." },
+  { key: "shared_workspace", value: "shared_workspace", mode: "shared_workspace", get label() { return i18nT("s.0fbbdbe387"); }, description: "Use the project's shared checkout." },
+  { key: "operator_branch", value: "operator_branch", mode: "operator_branch", get label() { return i18nT("s.0f0adf8cbf"); }, description: "Create a branch in the project workspace." },
+  { key: "agent_default", value: "agent_default", mode: "agent_default", get label() { return i18nT("s.0f5b544c7e"); }, description: "Let the agent choose its workspace." },
+  { key: "inherit", value: "inherit", mode: "inherit", get label() { return i18nT("s.832db23db1"); }, description: "Use the project's worktree settings." },
 ];
 
 /** Reuses the searchable selector and the existing workspace recency ordering. */
@@ -40,7 +41,7 @@ export function ComposerWorktreePicker({
   const groups = useMemo(() => [
     { id: "new", options: [MODE_OPTIONS[0]!] },
     {
-      id: "reuse", label: "Reuse a worktree",
+      id: "reuse", get label() { return i18nT("s.9c4c1832e3"); },
       options: orderReusableExecutionWorkspaces(workspaces).map((workspace): WorktreeOption => ({
         key: `reuse:${workspace.id}`, value: `reuse:${workspace.id}`,
         workspaceId: workspace.id, mode: "reuse_existing", label: workspace.name,
@@ -49,7 +50,7 @@ export function ComposerWorktreePicker({
       })),
     },
     {
-      id: "other", label: "Other options",
+      id: "other", get label() { return i18nT("s.d291165f3e"); },
       options: MODE_OPTIONS.filter((option) => option.mode === "shared_workspace"
         || (option.mode !== "isolated_workspace" && option.mode === mode)),
     },
@@ -61,11 +62,11 @@ export function ComposerWorktreePicker({
       value={value}
       groups={groups}
       onValueChange={(_, option) => onChange(option.mode, option.workspaceId ?? "")}
-      placeholder="Worktrees"
+      placeholder={i18nT("s.70a2c1f83e")}
       triggerAriaLabel="Worktrees"
       mobileTitle="Worktrees"
-      searchPlaceholder="Search worktrees..."
-      emptyMessage="No matching worktrees."
+      searchPlaceholder={i18nT("s.7ed97acb15")}
+      emptyMessage={i18nT("s.e59a0964e0")}
       disabled={disabled}
       modal={mobile}
       contentStyle={contentStyle}
@@ -76,8 +77,8 @@ export function ComposerWorktreePicker({
         <span className="flex min-w-0 items-center gap-1.5">
           <GitBranch className="size-3.5 shrink-0" aria-hidden />
           <span className="truncate">
-            <span className="hidden text-muted-foreground sm:inline">Worktrees · </span>
-            {option?.label ?? selectedWorkspaceLabel ?? "Select worktree"}
+            <span className="hidden text-muted-foreground sm:inline">{i18nT("s.b4daff8cd4")}{" "}</span>
+            {option?.label ?? selectedWorkspaceLabel ?? i18nT("s.eb130af77c")}
           </span>
         </span>
       )}
@@ -96,12 +97,10 @@ export function ComposerWorktreePicker({
       }}
       listFooter={loading || error || workspaces.length === 0 ? (
         <div className="border-t border-border px-3 py-2 text-xs text-muted-foreground" role="status">
-          {loading ? "Loading existing worktrees…" : error ? (
-            <span className="flex items-center justify-between gap-2">
-              Couldn't load worktrees.
-              <button type="button" className="rounded px-2 py-1 text-foreground hover:bg-accent" onClick={onRetry}>Retry</button>
+          {loading ? i18nT("s.79f1222283") : error ? (
+            <span className="flex items-center justify-between gap-2">{i18nT("s.0c3db8d725")}<button type="button" className="rounded px-2 py-1 text-foreground hover:bg-accent" onClick={onRetry}>{i18nT("s.9f5cd8a2e8")}</button>
             </span>
-          ) : "No existing worktrees yet. Choose New worktree to start one."}
+          ) : i18nT("s.54cceb3065")}
         </div>
       ) : undefined}
     />

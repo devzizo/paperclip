@@ -274,7 +274,7 @@ export function ActionsSection({
             <Button
               variant="ghost"
               size="sm"
-              className="-mr-2 h-8 text-muted-foreground"
+              className="-me-2 h-8 text-muted-foreground"
               onClick={onRefreshActions}
               disabled={refreshPending || disabled}
             >
@@ -302,11 +302,11 @@ export function ActionsSection({
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative min-w-(--sz-12rem) flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               aria-label="Find an action"
               placeholder="Find an action…"
-              className="pl-9"
+              className="ps-9"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />

@@ -164,7 +164,7 @@ export function StoredContentDeletionDialog({
                 deletion.mutate();
               }}
             >
-              {pending ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}
+              {pending ? <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" /> : null}
               Delete data
             </AlertDialogAction>
           ) : null}

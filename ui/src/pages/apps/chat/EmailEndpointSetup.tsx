@@ -658,7 +658,7 @@ export function EmailEndpointSettings({
           <h1 aria-label={inbox.address ?? undefined} className="min-w-0 break-all text-xl font-bold">
             {inbox.address ? (
               <CopyText text={inbox.address} ariaLabel="Copy email address" title="Copy email address"
-                containerClassName="max-w-full" className="flex min-w-0 items-center gap-2 rounded-md text-left">
+                containerClassName="max-w-full" className="flex min-w-0 items-center gap-2 rounded-md text-start">
                 <span className="min-w-0 break-all">{inbox.address}</span>
                 <Copy aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
               </CopyText>

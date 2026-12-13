@@ -307,7 +307,7 @@ export function AgentBasicsDialog({
                             <span className="text-xs text-muted-foreground">{antigravityCandidate ? "Candidate" : "Not available yet"}</span>
                           )}
                           {adapterType === adapter.type && (
-                            <Check className="absolute right-2 top-2 size-3.5" />
+                            <Check className="absolute end-2 top-2 size-3.5" />
                           )}
                         </span>
                       </label>

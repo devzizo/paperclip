@@ -341,7 +341,7 @@ export function IssueAttachmentsSection({
               ) : onDelete ? (
                 <button
                   type="button"
-                  className="absolute right-1.5 top-1.5 rounded-md bg-black/50 p-1 text-white opacity-0 transition-opacity hover:bg-destructive group-hover:opacity-100"
+                  className="absolute end-1.5 top-1.5 rounded-md bg-black/50 p-1 text-white opacity-0 transition-opacity hover:bg-destructive group-hover:opacity-100"
                   onClick={(event) => {
                     event.stopPropagation();
                     requestDelete(attachment.id);

@@ -67,7 +67,7 @@ export function RoutineActivityRow({ event }: { event: RoutineActivityEvent }) {
         aria-expanded={hasPayload ? expanded : undefined}
         onClick={() => setExpanded((value) => !value)}
         className={cn(
-          "flex min-w-0 w-full items-center gap-2 rounded-md px-2 py-2 text-left text-xs whitespace-nowrap",
+          "flex min-w-0 w-full items-center gap-2 rounded-md px-2 py-2 text-start text-xs whitespace-nowrap",
           hasPayload ? "hover:bg-accent/30" : "cursor-default",
         )}
       >

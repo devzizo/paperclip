@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import type { ToolConnection } from "@paperclipai/shared";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 export function ArcadeDiscoverySetup({ connection, onClose }: { connection: ToolConnection; onClose: () => void }) {
   const [apiKey, setApiKey] = useState("");
@@ -23,21 +24,21 @@ export function ArcadeDiscoverySetup({ connection, onClose }: { connection: Tool
     onSuccess: onClose,
   });
   return <Dialog open onOpenChange={open => { if (!open && !save.isPending) onClose(); }}><DialogContent className={ANALYTICS_MASK_CLASS}>
-    <DialogHeader><DialogTitle>Sync Arcade accounts</DialogTitle>
-      <DialogDescription>See apps available through <span className={ANALYTICS_MASK_CLASS}>“{connection.name}”</span>. Your gateway works without account sync.</DialogDescription>
+    <DialogHeader><DialogTitle>{i18nT("s.ca59b44630")}</DialogTitle>
+      <DialogDescription>{i18nT("s.6432b859ff")}{" "}<span className={ANALYTICS_MASK_CLASS}>“{connection.name}”</span>{i18nT("s.378cd73739")}</DialogDescription>
     </DialogHeader>
     <form className="space-y-4" onSubmit={event => { event.preventDefault(); save.mutate(); }}>
-      <div className="space-y-2"><Label htmlFor="arcade-discovery-key">Project API key</Label>
-        <p className="text-xs text-muted-foreground">Create a key in <a className="underline" href="https://app.arcade.dev" target="_blank" rel="noopener noreferrer">Arcade</a> for the same project as this gateway. The key is stored securely and used only for account sync.</p>
+      <div className="space-y-2"><Label htmlFor="arcade-discovery-key">{i18nT("s.c5a01e64d6")}</Label>
+        <p className="text-xs text-muted-foreground">{i18nT("s.7f6057b665")}{" "}<a className="underline" href="https://app.arcade.dev" target="_blank" rel="noopener noreferrer">{i18nT("s.bc727a101b")}</a>{" "}{i18nT("s.853f96ea83")}</p>
         <Input id="arcade-discovery-key" type="password" autoComplete="off" required value={apiKey} onChange={event => setApiKey(event.target.value)} />
       </div>
-      <div className="space-y-2"><Label htmlFor="arcade-discovery-user">Arcade user ID</Label>
-        <p className="text-xs text-muted-foreground">Use the end-user ID configured for this gateway’s sign-in. This may differ from your email address.</p>
+      <div className="space-y-2"><Label htmlFor="arcade-discovery-user">{i18nT("s.aff47d07cf")}</Label>
+        <p className="text-xs text-muted-foreground">{i18nT("s.f5c6f35670")}</p>
         <Input id="arcade-discovery-user" autoComplete="off" required value={userId} onChange={event => setUserId(event.target.value)} />
       </div>
       {save.error ? <p role="alert" className="text-sm text-destructive">{describeError(save.error).body}</p> : null}
-      <DialogFooter className="sm:justify-between"><Button type="button" variant="ghost" disabled={save.isPending} onClick={onClose}>Cancel</Button>
-        <Button type="submit" disabled={!settled || save.isPending || !apiKey.trim() || !userId.trim()}>{save.isPending ? "Saving…" : "Save and sync"}</Button>
+      <DialogFooter className="sm:justify-between"><Button type="button" variant="ghost" disabled={save.isPending} onClick={onClose}>{i18nT("s.77dfd2135f")}</Button>
+        <Button type="submit" disabled={!settled || save.isPending || !apiKey.trim() || !userId.trim()}>{save.isPending ? i18nT("s.56a2285c5b") : i18nT("s.d3d676ab9f")}</Button>
       </DialogFooter>
     </form>
   </DialogContent></Dialog>;

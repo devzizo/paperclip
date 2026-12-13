@@ -2,6 +2,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { hunkLabel } from "./diff-lines";
 import type { TaskChatDiffLine } from "./task-chat-model";
+import { t as i18nT } from "@/i18n";
 
 /** `+12 −3` in the diff hues. Unknown counts are omitted, not shown as zero. */
 export function TaskChatDiffCounts({
@@ -87,7 +88,7 @@ export function TaskChatDiffView({
                   <td
                     aria-hidden
                     className={cn(
-                      "w-4 select-none pl-2 align-top",
+                      "w-4 select-none ps-2 align-top",
                       line.kind === "add" && "text-(--diff-add-fg)",
                       line.kind === "remove" && "text-(--diff-remove-fg)",
                       line.kind === "context" && "text-muted-foreground",
@@ -97,11 +98,11 @@ export function TaskChatDiffView({
                   </td>
                   <td
                     className={cn(
-                      "whitespace-pre pr-3 align-top",
+                      "whitespace-pre pe-3 align-top",
                       line.kind === "context" ? "text-muted-foreground" : "text-foreground",
                     )}
                   >
-                    <span className="sr-only">{line.kind === "add" ? "Added: " : line.kind === "remove" ? "Removed: " : ""}</span>
+                    <span className="sr-only">{line.kind === "add" ? i18nT("s.170ec5e3bb") : line.kind === "remove" ? i18nT("s.af551166ec") : ""}</span>
                     {line.text || " "}
                   </td>
                 </tr>
@@ -117,11 +118,10 @@ export function TaskChatDiffView({
               type="button"
               className="text-foreground underline-offset-2 hover:underline"
               onClick={() => setShowAll(true)}
-            >
-              Show {hidden} more {hidden === 1 ? "line" : "lines"}
+            >{i18nT("s.d97d1ee339")}{" "}{hidden} more {hidden === 1 ? "line" : "lines"}
             </button>
           ) : null}
-          {truncated && hidden === 0 ? <span>Diff shortened for display.</span> : null}
+          {truncated && hidden === 0 ? <span>{i18nT("s.4eae5d8501")}</span> : null}
         </div>
       ) : null}
     </div>

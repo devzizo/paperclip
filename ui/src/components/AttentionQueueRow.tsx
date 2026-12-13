@@ -599,7 +599,7 @@ function ThumbnailStack({ images }: { images: AttentionDetailImage[] }) {
         ))}
       </div>
       {extra > 0 && (
-        <span className="ml-1 inline-flex h-6 items-center rounded-md border border-border bg-muted px-1.5 text-(length:--text-nano) font-medium text-muted-foreground">
+        <span className="ms-1 inline-flex h-6 items-center rounded-md border border-border bg-muted px-1.5 text-(length:--text-nano) font-medium text-muted-foreground">
           +{extra}
         </span>
       )}

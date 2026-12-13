@@ -227,7 +227,7 @@ export function DashboardChangesCard({
                 </div>
               )}
               {responsibilityChanges.length > 0 ? (
-                <ul aria-label={`Responsibilities in ${group.name}`} className="flex min-w-0 flex-col gap-3 pl-4 sm:pl-6">
+                <ul aria-label={`Responsibilities in ${group.name}`} className="flex min-w-0 flex-col gap-3 ps-4 sm:ps-6">
                   {responsibilityChanges.map(row)}
                 </ul>
               ) : null}

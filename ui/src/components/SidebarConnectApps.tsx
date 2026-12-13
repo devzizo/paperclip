@@ -10,6 +10,7 @@ import {
   type LocalAppBrandAssets,
 } from "@/lib/app-brand-assets";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export interface ConnectAppsLogoItem {
   readonly id: string;
@@ -29,24 +30,24 @@ export type ConnectAppsLogoGroup = readonly [
  */
 export const CONNECT_APPS_LOGO_GROUPS: readonly ConnectAppsLogoGroup[] = [
   [
-    { id: "slack", label: "Slack" },
-    { id: "gmail", label: "Gmail" },
-    { id: "notion", label: "Notion" },
+    { id: "slack", get label() { return i18nT("s.430b38bf6d"); } },
+    { id: "gmail", get label() { return i18nT("s.eabdf94e13"); } },
+    { id: "notion", get label() { return i18nT("s.486af5da11"); } },
   ],
   [
-    { id: "github", label: "GitHub" },
-    { id: "linear", label: "Linear" },
-    { id: "jira", label: "Jira" },
+    { id: "github", get label() { return i18nT("s.5442e2b64f"); } },
+    { id: "linear", get label() { return i18nT("s.af502f2b37"); } },
+    { id: "jira", get label() { return i18nT("s.23d3c1a487"); } },
   ],
   [
-    { id: "google-docs", label: "Google Docs" },
-    { id: "stripe", label: "Stripe" },
-    { id: "supabase", label: "Supabase" },
+    { id: "google-docs", get label() { return i18nT("s.f87b0e163c"); } },
+    { id: "stripe", get label() { return i18nT("s.4d08ec5874"); } },
+    { id: "supabase", get label() { return i18nT("s.d33b4ba313"); } },
   ],
   [
-    { id: "vercel", label: "Vercel" },
-    { id: "sentry", label: "Sentry" },
-    { id: "discord", label: "Discord" },
+    { id: "vercel", get label() { return i18nT("s.4a7b27e96b"); } },
+    { id: "sentry", get label() { return i18nT("s.17f228be7f"); } },
+    { id: "discord", get label() { return i18nT("s.bccc14ee7d"); } },
   ],
 ] as const;
 
@@ -421,7 +422,7 @@ export function SidebarConnectApps({
             )
           }
         >
-          <span className="min-w-0 truncate">Connect apps</span>
+          <span className="min-w-0 truncate">{i18nT("s.34537f2c78")}</span>
           <span
             ref={stackRef}
             className="sidebar-connect-apps-stack"

@@ -6,20 +6,21 @@ import { Button } from "@/components/ui/button";
 import { ToolbarSearch } from "@/components/ToolbarSearch";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export const ARTIFACT_KIND_FILTERS: { value: ArtifactKindFilter; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "image", label: "Images" },
-  { value: "video", label: "Videos" },
-  { value: "document", label: "Documents" },
-  { value: "text", label: "Text" },
-  { value: "file", label: "Files" },
+  { value: "all", get label() { return i18nT("s.6a72085653"); } },
+  { value: "image", get label() { return i18nT("s.09e871c98f"); } },
+  { value: "video", get label() { return i18nT("s.56b71e89fb"); } },
+  { value: "document", get label() { return i18nT("s.687c82861c"); } },
+  { value: "text", get label() { return i18nT("s.c3328c39b0"); } },
+  { value: "file", get label() { return i18nT("s.6ce6c512ea"); } },
 ];
 
 export const ARTIFACT_GROUP_OPTIONS: { value: ArtifactGroupBy; label: string }[] = [
-  { value: "none", label: "None" },
-  { value: "task", label: "Task" },
-  { value: "parent_task", label: "Parent task" },
+  { value: "none", get label() { return i18nT("s.6eef664840"); } },
+  { value: "task", get label() { return i18nT("s.7bb0ddf922"); } },
+  { value: "parent_task", get label() { return i18nT("s.fd4bcc33d9"); } },
 ];
 
 export function artifactGroupByLabel(value: ArtifactGroupBy): string {
@@ -28,20 +29,20 @@ export function artifactGroupByLabel(value: ArtifactGroupBy): string {
 
 /** Canonical collection filters; compact standalone, standard in the toolbar. */
 export function ArtifactKindFilters({ kind, onKindChange, size = "compact" }: { kind: ArtifactKindFilter; onKindChange: (value: ArtifactKindFilter) => void; size?: TabSize }) {
-  return <TabFilters items={ARTIFACT_KIND_FILTERS} value={kind} onValueChange={onKindChange} size={size} label="Filter artifacts by type" />;
+  return <TabFilters items={ARTIFACT_KIND_FILTERS} value={kind} onValueChange={onKindChange} size={size} label={i18nT("s.78525751e8")} />;
 }
 
 export type ArtifactsLayout = "grid" | "compact" | "list";
 
 const LAYOUTS: { value: ArtifactsLayout; label: string; icon: LucideIcon }[] = [
-  { value: "grid", label: "Grid view", icon: LayoutGrid },
-  { value: "compact", label: "Compact grid view", icon: Grid3x3 },
-  { value: "list", label: "List view", icon: List },
+  { value: "grid", get label() { return i18nT("s.d44ec861ff"); }, icon: LayoutGrid },
+  { value: "compact", get label() { return i18nT("s.a816eb56c1"); }, icon: Grid3x3 },
+  { value: "list", get label() { return i18nT("s.694bbd757a"); }, icon: List },
 ];
 
 export function ArtifactLayoutToggle({ layout, onLayoutChange }: { layout: ArtifactsLayout; onLayoutChange: (layout: ArtifactsLayout) => void }) {
   return (
-    <div className="design-view-toggle" role="group" aria-label="Artifact layout" data-testid="artifact-layout-toggle">
+    <div className="design-view-toggle" role="group" aria-label={i18nT("s.d6ad115cf4")} data-testid="artifact-layout-toggle">
       {LAYOUTS.map(({ value, label, icon: Icon }) => (
           <Button key={value} type="button" size="icon-sm" variant={layout === value ? "secondary" : "ghost"} className="design-toolbar-icon" onClick={() => onLayoutChange(value)} title={label} aria-label={label} aria-pressed={layout === value} data-testid={`artifact-layout-${value}`}>
             <Icon aria-hidden />
@@ -67,9 +68,9 @@ export interface ArtifactsToolbarProps {
 export function ArtifactsToolbar({ query: draftQuery, onQueryChange: setDraftQuery, groupBy, onGroupByChange: selectGroupBy, kind, onKindChange: selectKind, filters, viewControls }: ArtifactsToolbarProps) {
   const grouping = groupBy !== "none";
   return (
-    <div data-canonical-toolbar="artifacts" role="toolbar" aria-label="Artifacts controls" className="flex flex-col items-start gap-4">
+    <div data-canonical-toolbar="artifacts" role="toolbar" aria-label={i18nT("s.48efe85f23")} className="flex flex-col items-start gap-4">
       <div className="design-toolbar-controls flex w-full flex-wrap items-center gap-4">
-        <ToolbarSearch query={draftQuery} onQueryChange={setDraftQuery} label="Search artifacts" placeholder="Search artifacts…" clearLabel="Clear artifact search" />
+        <ToolbarSearch query={draftQuery} onQueryChange={setDraftQuery} label={i18nT("s.200f88f1c6")} placeholder={i18nT("s.de789d0bb7")} clearLabel="Clear artifact search" />
 
         {viewControls ?? <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -78,7 +79,7 @@ export function ArtifactsToolbar({ query: draftQuery, onQueryChange: setDraftQue
               variant="outline"
               size="icon"
               aria-label={`Group artifacts (currently ${artifactGroupByLabel(groupBy)})`}
-              title="Group artifacts"
+              title={i18nT("s.32de41bce6")}
               data-testid="artifact-group-control"
               data-group-by={groupBy}
               data-active={grouping}
@@ -88,7 +89,7 @@ export function ArtifactsToolbar({ query: draftQuery, onQueryChange: setDraftQue
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-44">
-            <DropdownMenuLabel>Group by</DropdownMenuLabel>
+            <DropdownMenuLabel>{i18nT("s.8f0d8d8348")}</DropdownMenuLabel>
             {ARTIFACT_GROUP_OPTIONS.map((option) => (
               <DropdownMenuItem
                 key={option.value}

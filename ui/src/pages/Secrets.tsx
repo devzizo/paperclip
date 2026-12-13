@@ -1930,7 +1930,7 @@ export function Secrets() {
             <Folder className="h-4 w-4 shrink-0 text-muted-foreground" />
             <span className="truncate font-medium text-foreground">{folder.name}</span>
           </div>
-          <div className="mt-0.5 pl-6 text-xs text-muted-foreground">
+          <div className="mt-0.5 ps-6 text-xs text-muted-foreground">
             {formatSecretPathCounts(folder.secretCount, folder.folderCount)}
           </div>
         </div>
@@ -2164,7 +2164,7 @@ export function Secrets() {
         <div role="cell">
           <UpdatedWithTooltip updatedAt={updatedAt} tooltip={updatedTooltip} />
         </div>
-        <div role="cell" className="text-right" onClick={(event) => event.stopPropagation()}>
+        <div role="cell" className="text-end" onClick={(event) => event.stopPropagation()}>
           {renderRowActions(row)}
         </div>
       </div>
@@ -2244,7 +2244,7 @@ export function Secrets() {
               </DropdownMenuContent>
             </DropdownMenu>
             <Button data-toolbar-primary onClick={openCreateSecret} size="sm">
-              <Plus className="mr-1 h-3.5 w-3.5" /> New secret
+              <Plus className="me-1 h-3.5 w-3.5" /> New secret
             </Button>
           </div>
         </div>
@@ -2293,12 +2293,12 @@ export function Secrets() {
         <TabsContent value="secrets" className="flex flex-col gap-3">
           <div data-canonical-toolbar="secrets" role="toolbar" aria-label="Secrets controls" className="flex flex-wrap items-center gap-2">
             <div className="relative w-full sm:w-64 md:w-80">
-              <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute start-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search all secrets"
-                className="pl-7 text-xs sm:text-sm"
+                className="ps-7 text-xs sm:text-sm"
                 aria-label="Search secrets"
                 data-page-search-target="true"
               />
@@ -2313,7 +2313,7 @@ export function Secrets() {
               onProvidedByChange={setProvidedByFilter}
             />
             {filterChips.map((chip) => (
-              <span key={chip.label} className="inline-flex h-8 items-center gap-1 rounded-md bg-accent pl-2.5 pr-1 text-sm">
+              <span key={chip.label} className="inline-flex h-8 items-center gap-1 rounded-md bg-accent ps-2.5 pe-1 text-sm">
                 {chip.label}
                 <button
                   type="button"
@@ -2456,7 +2456,7 @@ export function Secrets() {
                   <section aria-label="Managed by Paperclip" className="mt-6" data-testid="managed-secrets">
                     <button
                       type="button"
-                      className="flex w-full items-center gap-2 border-b border-border px-3 py-2.5 text-left hover:bg-accent/40"
+                      className="flex w-full items-center gap-2 border-b border-border px-3 py-2.5 text-start hover:bg-accent/40"
                       aria-expanded={managedExpanded}
                       onClick={() => setManagedOpen((current) => !current)}
                     >
@@ -2562,7 +2562,7 @@ export function Secrets() {
           {selectedSecret ? (
             <>
               <SheetHeader className="gap-3">
-                <SheetTitle className="flex min-w-0 items-center gap-2 pr-8 text-base">
+                <SheetTitle className="flex min-w-0 items-center gap-2 pe-8 text-base">
                   <span className="min-w-0 truncate">{selectedSecret.name}</span>
                   {selectedSecret.status !== "active" ? (
                     <span className="shrink-0">
@@ -2589,7 +2589,7 @@ export function Secrets() {
                 </div>
                 <div className="flex items-center gap-2">
                   <Button variant="outline" size="sm" onClick={() => openRotateSecret(selectedSecret)}>
-                    <RefreshCw className="mr-1 h-3.5 w-3.5" />
+                    <RefreshCw className="me-1 h-3.5 w-3.5" />
                     {rotateActionLabel(selectedSecret)}
                   </Button>
                   <DropdownMenu>
@@ -2688,7 +2688,7 @@ export function Secrets() {
           ) : selectedDefinition ? (
             <>
               <SheetHeader className="gap-3">
-                <SheetTitle className="flex min-w-0 items-center gap-2 pr-8 text-base">
+                <SheetTitle className="flex min-w-0 items-center gap-2 pe-8 text-base">
                   <span className="min-w-0 truncate">{selectedDefinition.name}</span>
                   {selectedDefinition.status !== "active" ? (
                     <span className="shrink-0">
@@ -2724,7 +2724,7 @@ export function Secrets() {
                     }
                     disabled={selectedDefinition.status !== "active"}
                   >
-                    <KeyRound className="mr-1 h-3.5 w-3.5" />
+                    <KeyRound className="me-1 h-3.5 w-3.5" />
                     {selectedDefinitionMyEntry?.secret ? "Update my value" : "Set my value"}
                   </Button>
                   <DropdownMenu>
@@ -2963,7 +2963,7 @@ export function Secrets() {
                     rows={2}
                     autoComplete="off"
                     spellCheck={false}
-                    className={cn("min-w-0 overflow-x-hidden break-all pr-10 font-mono text-sm", !createValueVisible && "secret-value-masked")}
+                    className={cn("min-w-0 overflow-x-hidden break-all pe-10 font-mono text-sm", !createValueVisible && "secret-value-masked")}
                     aria-invalid={createAttempted && Boolean(createValueError)}
                     aria-describedby="new-secret-value-hint"
                   />
@@ -2971,7 +2971,7 @@ export function Secrets() {
                     type="button"
                     variant="ghost"
                     size="icon-xs"
-                    className="absolute right-2 top-2"
+                    className="absolute end-2 top-2"
                     aria-label={createValueVisible ? "Hide value" : "Show value"}
                     aria-pressed={createValueVisible}
                     onClick={() => setCreateValueVisible((current) => !current)}
@@ -3135,7 +3135,7 @@ export function Secrets() {
                   {(agentsQuery.data ?? EMPTY_AGENTS)
                     .filter((agent) => createAgentIds.has(agent.id))
                     .map((agent) => (
-                      <span key={agent.id} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border pl-1.5 pr-1 text-sm">
+                      <span key={agent.id} className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border ps-1.5 pe-1 text-sm">
                         <AgentAvatar agent={agent} size={20} />
                         {agent.name}
                         <button
@@ -3255,7 +3255,7 @@ export function Secrets() {
                 Cancel
               </Button>
               <Button type="submit" disabled={createMutation.isPending}>
-                {createMutation.isPending ? <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" /> : null}
+                {createMutation.isPending ? <Loader2 className="me-1 h-3.5 w-3.5 animate-spin" /> : null}
                 {createMutation.isPending
                   ? "Saving…"
                   : editingDefinition
@@ -3401,7 +3401,7 @@ export function Secrets() {
                 Cancel
               </Button>
               <Button type="submit" disabled={saveVaultMutation.isPending}>
-                {saveVaultMutation.isPending ? <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" /> : null}
+                {saveVaultMutation.isPending ? <Loader2 className="me-1 h-3.5 w-3.5 animate-spin" /> : null}
                 {saveVaultMutation.isPending
                   ? "Saving…"
                   : editingVault
@@ -3500,7 +3500,7 @@ export function Secrets() {
           )}
           {rotateError ? <p className="text-xs text-destructive">{rotateError}</p> : null}
           <DialogFooter>
-            <Button variant="ghost" className="sm:mr-auto" onClick={() => setRotateOpen(false)}>
+            <Button variant="ghost" className="sm:me-auto" onClick={() => setRotateOpen(false)}>
               Cancel
             </Button>
             <Button
@@ -3516,7 +3516,7 @@ export function Secrets() {
                   : !rotateValue)
               }
             >
-              {rotateMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" /> : null}
+              {rotateMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin me-1" /> : null}
               {selectedSecret?.managedMode === "external_reference" && rotateMode === "reference"
                 ? "Save reference"
                 : "Save new value"}
@@ -3541,13 +3541,13 @@ export function Secrets() {
             <p role="status" className="text-sm text-muted-foreground">Checking where this secret is used…</p>
           ) : null}
           <DialogFooter>
-            <Button variant="ghost" className="sm:mr-auto" onClick={() => setDeleteConfirm(null)}>Cancel</Button>
+            <Button variant="ghost" className="sm:me-auto" onClick={() => setDeleteConfirm(null)}>Cancel</Button>
             <Button
               variant="destructive"
               onClick={() => deleteConfirm && deleteMutation.mutate(deleteConfirm.id)}
               disabled={deleteMutation.isPending || deleteUsageQuery.fetchStatus !== "idle" || !deleteUsageQuery.isSuccess}
             >
-              {deleteMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" /> : null}
+              {deleteMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin me-1" /> : null}
               Delete secret
             </Button>
           </DialogFooter>
@@ -3567,7 +3567,7 @@ export function Secrets() {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="ghost" className="sm:mr-auto" onClick={() => setDefinitionDeleteConfirm(null)}>Cancel</Button>
+            <Button variant="ghost" className="sm:me-auto" onClick={() => setDefinitionDeleteConfirm(null)}>Cancel</Button>
             <Button
               variant="destructive"
               onClick={() =>
@@ -3575,7 +3575,7 @@ export function Secrets() {
               }
               disabled={deleteDefinitionMutation.isPending}
             >
-              {deleteDefinitionMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" /> : null}
+              {deleteDefinitionMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin me-1" /> : null}
               Delete secret
             </Button>
           </DialogFooter>
@@ -3605,13 +3605,13 @@ export function Secrets() {
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="ghost" className="sm:mr-auto" onClick={() => setRemoveVaultConfirm(null)}>Cancel</Button>
+            <Button variant="ghost" className="sm:me-auto" onClick={() => setRemoveVaultConfirm(null)}>Cancel</Button>
             <Button
               variant="destructive"
               onClick={() => removeVaultConfirm && removeVaultMutation.mutate(removeVaultConfirm.id)}
               disabled={removeVaultMutation.isPending}
             >
-              {removeVaultMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" /> : null}
+              {removeVaultMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin me-1" /> : null}
               Remove vault
             </Button>
           </DialogFooter>
@@ -3673,7 +3673,7 @@ function SecretsFiltersPopover({
     <Popover>
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm">
-          <Filter className="mr-1 h-3.5 w-3.5" /> Filter
+          <Filter className="me-1 h-3.5 w-3.5" /> Filter
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="flex w-64 flex-col gap-4 p-3">
@@ -3847,7 +3847,7 @@ export function ProviderVaultsTab({
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm">
-              <Plus className="mr-1 h-3.5 w-3.5" /> Add vault
+              <Plus className="me-1 h-3.5 w-3.5" /> Add vault
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-64">
@@ -3858,7 +3858,7 @@ export function ProviderVaultsTab({
                   {providerId === "local_encrypted"
                     ? "Paperclip-encrypted vault"
                     : providerMap.get(providerId)?.label ?? providerId.replaceAll("_", " ")}
-                  {comingSoon ? <span className="ml-auto pl-4 text-xs text-muted-foreground">Coming soon</span> : null}
+                  {comingSoon ? <span className="ms-auto ps-4 text-xs text-muted-foreground">Coming soon</span> : null}
                 </DropdownMenuItem>
               );
             })}
@@ -3971,7 +3971,7 @@ function ProviderVaultCard({
               </Button>
             </p>
             {details?.guidance?.length ? (
-              <ul className="list-disc pl-9 text-xs">
+              <ul className="list-disc ps-9 text-xs">
                 {details.guidance.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -4147,9 +4147,9 @@ function AwsProviderVaultDiscoveryPanel({
           data-testid="aws-vault-discovery-button"
         >
           {loading ? (
-            <Loader2 className="h-3.5 w-3.5 animate-spin mr-1" />
+            <Loader2 className="h-3.5 w-3.5 animate-spin me-1" />
           ) : (
-            <Search className="h-3.5 w-3.5 mr-1" />
+            <Search className="h-3.5 w-3.5 me-1" />
           )}
           Check AWS
         </Button>
@@ -4734,7 +4734,7 @@ function AgentAccessSection({
                   disabled={!canGrant}
                   onClick={() => grantMutation.mutate({ agentId: selectedAgentId, key: effectiveEnvKey })}
                 >
-                  {grantMutation.isPending ? <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" /> : null}
+                  {grantMutation.isPending ? <Loader2 className="me-1 h-3.5 w-3.5 animate-spin" /> : null}
                   Give access
                 </Button>
               </div>
@@ -4818,7 +4818,7 @@ function SecretDetailsTab({
       <DetailRow label="Provided by">Organization</DetailRow>
       <DetailRow label={linked ? "Linked from" : "Stored in"}>
         {onManageVaults ? (
-          <button type="button" className="text-left hover:underline" onClick={onManageVaults}>
+          <button type="button" className="text-start hover:underline" onClick={onManageVaults}>
             {vault}
           </button>
         ) : (

@@ -441,7 +441,7 @@ function BranchFacet({
           <span className="text-xs italic text-muted-foreground">detached / unknown</span>
         )}
       </div>
-      <div className="mt-0.5 pl-5 font-mono text-(length:--text-micro) text-muted-foreground">
+      <div className="mt-0.5 ps-5 font-mono text-(length:--text-micro) text-muted-foreground">
         {shortSha ? `@ ${shortSha}` : "@ —"}
       </div>
     </div>
@@ -726,7 +726,7 @@ function RepairWorkspace({
             <dt className="shrink-0 text-muted-foreground">Live branch</dt>
             <dd className="min-w-0 truncate font-mono text-foreground/90">
               {divergence.liveBranch ?? "detached"}
-              <span className="ml-1 font-sans text-muted-foreground">(left untouched)</span>
+              <span className="ms-1 font-sans text-muted-foreground">(left untouched)</span>
             </dd>
           </div>
           <div className="flex items-center justify-between gap-2">
@@ -1377,7 +1377,7 @@ export function IssueRecoveryActionCard({
                       type="button"
                       onClick={() => onResolve?.(option.outcome)}
                       className={cn(
-                        "flex flex-col items-start gap-0.5 rounded-md px-2 py-1.5 text-left text-sm transition-colors",
+                        "flex flex-col items-start gap-0.5 rounded-md px-2 py-1.5 text-start text-sm transition-colors",
                         "hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
                         option.destructive ? "text-destructive" : null,
                       )}
@@ -1436,7 +1436,7 @@ export function IssueRecoveryActionCard({
                   {reissueRecommended ? (
                     <span
                       data-testid="recovery-reissue-recommended"
-                      className="ml-1 rounded-sm bg-background/25 px-1.5 py-0.5 text-(length:--text-nano) font-semibold uppercase tracking-(--tracking-label)"
+                      className="ms-1 rounded-sm bg-background/25 px-1.5 py-0.5 text-(length:--text-nano) font-semibold uppercase tracking-(--tracking-label)"
                     >
                       Recommended
                     </span>

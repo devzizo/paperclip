@@ -947,7 +947,7 @@ export function IssueRunLedgerContent({
                     </span>
                   ) : null}
                   {sourceResolvedFold ? <SourceResolvedFoldBadge /> : null}
-                  <span className="ml-auto shrink-0">
+                  <span className="ms-auto shrink-0">
                     {relativeTime(item.timestamp)}
                   </span>
                   <button

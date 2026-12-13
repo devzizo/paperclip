@@ -106,7 +106,7 @@ export function PanelCard({ artifact, section }: { artifact: LabArtifact; sectio
             </time>
           </p>
         </div>
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ms-auto flex items-center gap-1.5">
           {primary.href ? (
             <a href={primary.href} {...externalProps(primary)} {...button}>
               {face}

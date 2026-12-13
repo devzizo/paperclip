@@ -32,7 +32,7 @@ function PolicyRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-start justify-between gap-3 py-1.5 text-sm">
       <span className="shrink-0 text-xs text-muted-foreground">{label}</span>
-      <span className={cn("min-w-0 text-right", value === "-" && "text-muted-foreground")}>{value}</span>
+      <span className={cn("min-w-0 text-end", value === "-" && "text-muted-foreground")}>{value}</span>
     </div>
   );
 }
@@ -265,7 +265,7 @@ export function TrustPresetSection({
                   disabled={disabled}
                   onClick={() => (selected ? undefined : handlePresetChange(value))}
                   className={cn(
-                    "flex min-h-(--agent-detail-tile-min-h) flex-col gap-2 rounded-lg border bg-(--agent-detail-tile) p-(--agent-detail-module-inset) text-left transition-colors outline-none hover:bg-(--agent-detail-tile-hover) focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60",
+                    "flex min-h-(--agent-detail-tile-min-h) flex-col gap-2 rounded-lg border bg-(--agent-detail-tile) p-(--agent-detail-module-inset) text-start transition-colors outline-none hover:bg-(--agent-detail-tile-hover) focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60",
                     selected ? "border-foreground" : "border-transparent",
                   )}
                 >

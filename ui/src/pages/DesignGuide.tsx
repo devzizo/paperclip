@@ -502,7 +502,7 @@ function ComposerActionsExample() {
   return <div className="flex max-w-xl items-center gap-2 rounded-xl border border-border bg-card p-3">
     <ComposerAddMenu mode={mode} onModeChange={setMode} onAttachFile={() => {}} onGoal={() => {}} />
     <ComposerModeChip mode={mode} onRemove={() => setMode("standard")} />
-    <span className="ml-auto text-xs text-muted-foreground">Plus menu · removable mode chip</span>
+    <span className="ms-auto text-xs text-muted-foreground">Plus menu · removable mode chip</span>
   </div>;
 }
 
@@ -1764,7 +1764,7 @@ export function DesignGuide() {
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-md text-sm font-medium text-muted-foreground hover:bg-accent/50 hover:text-accent-foreground cursor-pointer">
               <CircleDot className="h-4 w-4" />
               Issues
-              <Badge variant="ghost" className="ml-auto bg-primary text-primary-foreground px-1.5">
+              <Badge variant="ghost" className="ms-auto bg-primary text-primary-foreground px-1.5">
                 12
               </Badge>
             </div>
@@ -1781,12 +1781,12 @@ export function DesignGuide() {
 
         <SubSection title="View toggle">
           <div className="flex items-center border border-border rounded-md w-fit">
-            <button className="px-3 py-1.5 text-xs font-medium bg-accent text-foreground rounded-l-md">
-              <ListTodo className="h-3.5 w-3.5 inline mr-1" />
+            <button className="px-3 py-1.5 text-xs font-medium bg-accent text-foreground rounded-s-md">
+              <ListTodo className="h-3.5 w-3.5 inline me-1" />
               List
             </button>
-            <button className="px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-accent/50 rounded-r-md">
-              <Target className="h-3.5 w-3.5 inline mr-1" />
+            <button className="px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-accent/50 rounded-e-md">
+              <Target className="h-3.5 w-3.5 inline me-1" />
               Org
             </button>
           </div>
@@ -1801,7 +1801,7 @@ export function DesignGuide() {
           <div className="flex items-center gap-2 px-4 py-2 bg-muted/50 rounded-t-md">
             <StatusIcon status="in_progress" />
             <span className="text-sm font-medium">In Progress</span>
-            <span className="text-xs text-muted-foreground ml-1">2</span>
+            <span className="text-xs text-muted-foreground ms-1">2</span>
           </div>
           <div className="border border-border rounded-b-md">
             {/* PAP-411: leading PriorityIcon hidden behind SHOW_TASK_PRIORITY_UI. */}
@@ -1858,9 +1858,9 @@ export function DesignGuide() {
           <table className="w-full text-xs">
             <thead className="border-b border-border bg-accent/20">
               <tr>
-                <th className="text-left px-3 py-2 font-medium text-muted-foreground">Model</th>
-                <th className="text-left px-3 py-2 font-medium text-muted-foreground">Tokens</th>
-                <th className="text-left px-3 py-2 font-medium text-muted-foreground">Cost</th>
+                <th className="text-start px-3 py-2 font-medium text-muted-foreground">Model</th>
+                <th className="text-start px-3 py-2 font-medium text-muted-foreground">Tokens</th>
+                <th className="text-start px-3 py-2 font-medium text-muted-foreground">Cost</th>
               </tr>
             </thead>
             <tbody>

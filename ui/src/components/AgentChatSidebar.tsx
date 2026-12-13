@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import type { Agent } from "@paperclipai/shared";
 import { agentRouteRef, cn } from "@/lib/utils";
 import { orderChatAgents } from "@/lib/recent-agent-chats";
+import { t as i18nT } from "@/i18n";
 export function AgentChatSidebar({
   activeId,
   starredIds,
@@ -35,7 +36,7 @@ export function AgentChatSidebar({
           iconNode={
             <AgentIcon icon={agent.icon} className="h-4 w-4 shrink-0" />
           }
-          className="pr-9"
+          className="pe-9"
         />
         <Button
           type="button"
@@ -48,7 +49,7 @@ export function AgentChatSidebar({
             event.stopPropagation();
             onToggleStar(agent.id);
           }}
-          className={cn("absolute right-2 top-(--pct-50) -translate-y-(--pct-50) text-muted-foreground opacity-0 transition-opacity hover:text-foreground group-hover/agent-chat:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100", pinned && "opacity-100")}
+          className={cn("absolute end-2 top-(--pct-50) -translate-y-(--pct-50) text-muted-foreground opacity-0 transition-opacity hover:text-foreground group-hover/agent-chat:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100", pinned && "opacity-100")}
         >
           <Star
             aria-hidden="true"
@@ -59,17 +60,17 @@ export function AgentChatSidebar({
     );
   };
   return (
-    <section aria-label="Chats" className="group/chats flex flex-col gap-0.5">
+    <section aria-label={i18nT("s.6c9e84c6c1")} className="group/chats flex flex-col gap-0.5">
       <div className="relative flex min-h-9 items-center px-4 py-1.5">
-        <span className="font-mono text-(length:--text-nano) font-medium uppercase tracking-widest text-muted-foreground/60">Chats</span>
+        <span className="font-mono text-(length:--text-nano) font-medium uppercase tracking-widest text-muted-foreground/60">{i18nT("s.6c9e84c6c1")}</span>
         <Button
           type="button"
           variant="ghost"
           size="icon-xs"
-          aria-label="Chat with an agent"
-          title="Chat with an agent"
+          aria-label={i18nT("s.b5e325e872")}
+          title={i18nT("s.b5e325e872")}
           onClick={onOpenChat}
-          className="absolute right-2 top-(--pct-50) -translate-y-(--pct-50) text-muted-foreground opacity-0 group-hover/chats:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
+          className="absolute end-2 top-(--pct-50) -translate-y-(--pct-50) text-muted-foreground opacity-0 group-hover/chats:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
         >
           <SquarePen aria-hidden="true" className="size-3.5" />
         </Button>

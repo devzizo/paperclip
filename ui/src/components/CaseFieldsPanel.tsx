@@ -98,7 +98,7 @@ function CopyableCompactValue({
     <span className="relative inline-flex min-w-0 max-w-full">
       <button
         type="button"
-        className={cn("min-w-0 max-w-full cursor-copy truncate text-left transition-colors hover:text-foreground", className)}
+        className={cn("min-w-0 max-w-full cursor-copy truncate text-start transition-colors hover:text-foreground", className)}
         title={text}
         onClick={handleCopy}
       >
@@ -335,7 +335,7 @@ export function CaseFieldsTable({ fields }: { fields: Record<string, unknown> })
       <tbody>
         {rows.map(({ id, path, value }) => (
           <tr key={id} className="even:bg-muted/50">
-            <th scope="row" className="w-1/3 break-all px-2 py-1 text-left align-top font-normal text-muted-foreground md:w-1/4">
+            <th scope="row" className="w-1/3 break-all px-2 py-1 text-start align-top font-normal text-muted-foreground md:w-1/4">
               {path}
             </th>
             <td className="break-all whitespace-pre-wrap px-2 py-1 align-top">
@@ -365,7 +365,7 @@ export function CaseFieldsPanel({ fields }: { fields: Record<string, unknown> })
             {entries.map(([key, value]) => (
               <div key={key} className="flex items-start justify-between gap-4 px-4 py-1.5">
                 <dt className="shrink-0 text-xs text-muted-foreground">{key}</dt>
-                <dd className="min-w-0 max-w-(--pct-70) text-right">
+                <dd className="min-w-0 max-w-(--pct-70) text-end">
                   <CaseFieldValue value={value} fieldKey={key} />
                 </dd>
               </div>

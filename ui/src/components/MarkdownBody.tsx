@@ -195,7 +195,7 @@ function MarkdownIssueLink({
     const suffix = href.match(/[?#].*$/)?.[0] ?? "";
     return <Link to={`${chatReference.href}${suffix}`} disableIssueQuicklook
       className="font-normal underline" data-mention-kind="chat" aria-label={chatReference.label}>
-      <MessageCircle aria-hidden className="relative -top-px mr-1 inline-block size-4 align-middle" />{chatReference.label}
+      <MessageCircle aria-hidden className="relative -top-px me-1 inline-block size-4 align-middle" />{chatReference.label}
     </Link>;
   }
   // Mention of an issue this viewer can't read → existence-only locked chip
@@ -246,7 +246,7 @@ function MarkdownIssueLink({
       aria-label={issueLabel}
     >
       {statusIconProps ? (
-        <StatusIcon {...statusIconProps} size="md" className="relative -top-px mr-1 inline-block h-4 w-4 align-middle" />
+        <StatusIcon {...statusIconProps} size="md" className="relative -top-px me-1 inline-block h-4 w-4 align-middle" />
       ) : null}
       {children}
     </Link>

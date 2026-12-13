@@ -11,6 +11,7 @@ import { isHtmlPreview } from "@/lib/html-preview";
 import { isMarkdownAttachment } from "@/lib/issue-attachments";
 import { isPatchFile } from "@/lib/patch";
 import { loadAttachmentText } from "@/lib/text-preview";
+import { t as i18nT } from "@/i18n";
 
 export type ArtifactPreviewKind = "media" | "text";
 
@@ -41,7 +42,7 @@ function TextFilePreview({ artifact, name }: { artifact: CompanyArtifact; name: 
   if (view.kind === "error") {
     return <QueryErrorState className="m-6" error={content.error} action="preview this file" onRetry={view.retry} retrying={view.isFetching} />;
   }
-  if (content.data === undefined) return <p className="p-6 text-sm text-muted-foreground" role="status">Loading file…</p>;
+  if (content.data === undefined) return <p className="p-6 text-sm text-muted-foreground" role="status">{i18nT("s.4ee4f59c7c")}</p>;
   const contentType = artifact.contentType ?? "";
   return (
     <TextAttachmentPreview
@@ -126,7 +127,7 @@ export function useArtifactPreview() {
         if (!next) setState(null);
       }}
       renderContent={renderContent}
-      title="Artifact preview"
+      title={i18nT("s.acbf276e7e")}
     />
   ) : null;
 

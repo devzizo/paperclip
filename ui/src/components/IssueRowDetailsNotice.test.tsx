@@ -37,8 +37,8 @@ describe("IssueRowDetailsNotice", () => {
       expect(classes).toContain("inset-x-4");
       expect(classes).toContain("bottom-(--mobile-nav-overlay-bottom)");
       expect(classes).toContain("md:bottom-4");
-      expect(classes).toContain("sm:left-auto");
-      expect(classes).toContain("sm:right-4");
+      expect(classes).toContain("sm:start-auto");
+      expect(classes).toContain("sm:end-4");
       expect(classes).toContain("flex-wrap");
 
       const retryButton = alert!.querySelector("button");

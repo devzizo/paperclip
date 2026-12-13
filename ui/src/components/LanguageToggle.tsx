@@ -30,7 +30,7 @@ export function LanguageToggle({ className, variant = "icon", onAfterToggle }: L
       <button
         type="button"
         className={cn(
-          "flex h-(--profile-popover-row-height) w-full items-center gap-(--profile-popover-row-gap) rounded-lg px-2.5 text-left text-(length:--text-compact) font-medium leading-(--profile-popover-label-line-height) text-foreground transition-colors hover:bg-accent",
+          "flex h-(--profile-popover-row-height) w-full items-center gap-(--profile-popover-row-gap) rounded-lg px-2.5 text-start text-(length:--text-compact) font-medium leading-(--profile-popover-label-line-height) text-foreground transition-colors hover:bg-accent",
           className,
         )}
         onClick={handleClick}
@@ -49,7 +49,7 @@ export function LanguageToggle({ className, variant = "icon", onAfterToggle }: L
       <button
         type="button"
         className={cn(
-          "flex w-full items-start gap-3 rounded-xl px-3 py-3 text-left transition-colors hover:bg-accent/60",
+          "flex w-full items-start gap-3 rounded-xl px-3 py-3 text-start transition-colors hover:bg-accent/60",
           className,
         )}
         onClick={handleClick}

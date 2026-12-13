@@ -416,7 +416,7 @@ export function IssueKvLabelsRow({
                         setEditingKey(key);
                         setEditingValue(value);
                       }}
-                      className="inline-flex max-w-full min-w-0 flex-wrap items-baseline gap-0.5 text-left hover:underline disabled:opacity-50"
+                      className="inline-flex max-w-full min-w-0 flex-wrap items-baseline gap-0.5 text-start hover:underline disabled:opacity-50"
                       aria-label={`Edit ${key} key-value`}
                     >
                       <span className="break-all text-muted-foreground">{key}</span>
@@ -436,7 +436,7 @@ export function IssueKvLabelsRow({
                       disabled={saving}
                       onClick={() => void handleDelete(key)}
                       aria-label={`Remove ${key} key-value`}
-                      className="ml-0.5 rounded p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50"
+                      className="ms-0.5 rounded p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-50"
                     >
                       <X className="h-2.5 w-2.5" aria-hidden="true" />
                     </button>
@@ -647,7 +647,7 @@ export function IssueClaimLeaseRow({
           title={summary}
         >
           <span
-            className="status-fill mr-1.5 inline-block h-2 w-2 shrink-0 animate-pulse rounded-full align-middle"
+            className="status-fill me-1.5 inline-block h-2 w-2 shrink-0 animate-pulse rounded-full align-middle"
             style={scStyle("--status-task-in_progress")}
             aria-hidden="true"
           />
@@ -693,7 +693,7 @@ export function IssueClaimLeaseRow({
         title={expiredSummary}
       >
         <span
-          className="status-fill mr-1.5 inline-block h-2 w-2 shrink-0 rounded-full align-middle"
+          className="status-fill me-1.5 inline-block h-2 w-2 shrink-0 rounded-full align-middle"
           style={scStyle("--status-task-todo")}
           aria-hidden="true"
         />

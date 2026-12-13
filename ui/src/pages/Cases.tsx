@@ -142,9 +142,9 @@ export function Cases() {
     <div className="mx-auto max-w-6xl space-y-4" data-testid="case-pages">
       <CollectionToolbar ariaLabel="Case controls" search={<div className="flex min-w-0 items-center gap-3">
         <div className="relative min-w-0 flex-1 sm:max-w-xs">
-          <Search aria-hidden className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+          <Search aria-hidden className="pointer-events-none absolute start-2 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input aria-label="Search cases" placeholder="Search cases…" value={query}
-            data-page-search-target="true" onChange={event => setFilter("q", event.target.value)} className="h-8 pl-8" />
+            data-page-search-target="true" onChange={event => setFilter("q", event.target.value)} className="h-8 ps-8" />
         </div>
         <p role="status" className="whitespace-nowrap text-xs text-muted-foreground">
           {casesWaiting ? "Loading cases…" : casesQuery.isFetching ? "Updating cases…"

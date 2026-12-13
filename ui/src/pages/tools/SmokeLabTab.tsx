@@ -204,7 +204,7 @@ export function SmokeLabTab({ companyId }: { companyId: string }) {
             href="https://github.com/paperclipai/paperclip/blob/master/doc/connections/SMOKE-LAB-TUTORIAL.md"
             target="_blank"
             rel="noreferrer"
-            className="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            className="ms-auto inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
           >
             <BookOpen className="h-4 w-4" /> Hands-on tutorial
           </a>
@@ -342,7 +342,7 @@ export function SmokeLabTab({ companyId }: { companyId: string }) {
           <table className="w-full border-collapse text-xs">
             <thead>
               <tr className="border-b border-border bg-muted/40">
-                <th className="sticky left-0 z-10 bg-muted/40 px-3 py-2 text-left font-semibold text-foreground">Path</th>
+                <th className="sticky start-0 z-10 bg-muted/40 px-3 py-2 text-start font-semibold text-foreground">Path</th>
                 {LIFECYCLE_STAGES.map((stage) => (
                   <th key={stage.key} className="px-2 py-2 text-center font-medium text-muted-foreground">
                     {stage.label}
@@ -353,9 +353,9 @@ export function SmokeLabTab({ companyId }: { companyId: string }) {
             <tbody>
               {SMOKE_PATHS.map((path) => (
                 <tr key={path} className="border-b border-border last:border-0">
-                  <th scope="row" className="sticky left-0 z-10 bg-card px-3 py-2 text-left">
+                  <th scope="row" className="sticky start-0 z-10 bg-card px-3 py-2 text-start">
                     <span className="font-mono font-semibold text-foreground">{path}</span>
-                    <span className="ml-2 text-foreground">{SMOKE_PATH_LABELS[path].title}</span>
+                    <span className="ms-2 text-foreground">{SMOKE_PATH_LABELS[path].title}</span>
                     <span className="block text-(length:--text-micro) font-normal text-muted-foreground">
                       {SMOKE_PATH_LABELS[path].detail}
                     </span>
@@ -415,7 +415,7 @@ export function SmokeLabTab({ companyId }: { companyId: string }) {
                       type="button"
                       onClick={() => setSelectedRunId(run.id)}
                       className={cn(
-                        "flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left transition-colors hover:bg-accent/50",
+                        "flex w-full items-center justify-between gap-2 px-3 py-2.5 text-start transition-colors hover:bg-accent/50",
                         isActive && "bg-accent",
                       )}
                     >

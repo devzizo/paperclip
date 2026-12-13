@@ -233,10 +233,10 @@ export function SearchableSelect<
           role="combobox"
           className={cn("w-full justify-between overflow-hidden", className, triggerClassName)}
         >
-          <span className={cn("min-w-0 flex-1 truncate text-left", !selectedOption && "text-muted-foreground")}>
+          <span className={cn("min-w-0 flex-1 truncate text-start", !selectedOption && "text-muted-foreground")}>
             {renderValue ? renderValue(selectedOption) : selectedOption?.label ?? placeholder}
           </span>
-          <ChevronsUpDown className="ml-2 size-4 opacity-50" />
+          <ChevronsUpDown className="ms-2 size-4 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -314,7 +314,7 @@ export function SearchableSelect<
                           {renderOption
                             ? renderOption(option, { selected })
                             : <span className="min-w-0 truncate">{option.label}</span>}
-                          <Check className={cn("ml-auto size-4", selected ? "opacity-100" : "opacity-0")} />
+                          <Check className={cn("ms-auto size-4", selected ? "opacity-100" : "opacity-0")} />
                         </CommandItem>
                       );
                     })}

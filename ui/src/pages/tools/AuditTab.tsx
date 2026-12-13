@@ -211,7 +211,7 @@ function ActivityRow({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-start gap-2.5 px-4 py-3 text-left hover:bg-accent/50"
+        className="flex w-full items-start gap-2.5 px-4 py-3 text-start hover:bg-accent/50"
       >
         {open ? (
           <ChevronDown className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
@@ -248,7 +248,7 @@ function ActivityRow({
       </button>
 
       {open ? (
-        <div className="space-y-3 border-t border-border bg-muted/30 px-4 py-3 pl-10 text-sm">
+        <div className="space-y-3 border-t border-border bg-muted/30 px-4 py-3 ps-10 text-sm">
           <p className="text-foreground">
             {plainReason(event)}
             {matchedRuleName ? (

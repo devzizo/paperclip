@@ -31,11 +31,11 @@ export function AppsToolsPanel({
         <div className="overflow-x-auto rounded-lg border border-border">
           <table className="w-full min-w-(--sz-32rem) text-sm">
             <thead>
-              <tr className="border-b border-border bg-muted/40 text-left text-(length:--text-micro) font-semibold uppercase tracking-wide text-muted-foreground">
+              <tr className="border-b border-border bg-muted/40 text-start text-(length:--text-micro) font-semibold uppercase tracking-wide text-muted-foreground">
                 <th className="px-4 py-2.5">App</th>
                 <th className="px-4 py-2.5">Tools</th>
                 <th className="px-4 py-2.5">Status</th>
-                <th className="px-4 py-2.5 text-right" />
+                <th className="px-4 py-2.5 text-end" />
               </tr>
             </thead>
             <tbody>
@@ -68,7 +68,7 @@ export function AppsToolsPanel({
                         {app.needsAttention ? "Needs attention" : "Healthy"}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="px-4 py-3 text-end">
                       <Link to={href} className="text-xs font-medium text-primary hover:underline">
                         Open →
                       </Link>

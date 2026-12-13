@@ -76,7 +76,7 @@ export function EmailMessageCard({
         <p className="text-sm font-medium">
           {message.from}
           {message.direction === "inbound" && (
-            <span className="ml-2 rounded-md bg-muted px-2 py-1 text-xs text-muted-foreground">
+            <span className="ms-2 rounded-md bg-muted px-2 py-1 text-xs text-muted-foreground">
               External
             </span>
           )}

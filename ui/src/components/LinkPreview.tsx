@@ -25,7 +25,7 @@ function PreviewCardContents({ target, preview, loading }: { target: LinkPreview
     <div className="flex items-center gap-2 text-xs text-muted-foreground">
       <Icon aria-hidden="true" className="link-preview-status size-4 shrink-0" data-state={state} />
       <span className="min-w-0 break-all font-mono">{target.label}</span>
-      {preview ? <span className="link-preview-status ml-auto shrink-0" data-state={state}>{linkPreviewStateLabel[state] ?? state}</span> : null}
+      {preview ? <span className="link-preview-status ms-auto shrink-0" data-state={state}>{linkPreviewStateLabel[state] ?? state}</span> : null}
     </div>
     {preview ? <>
       <p className="m-0 text-sm font-medium leading-snug">{preview.title}</p>

@@ -215,7 +215,7 @@ export function SearchFilterBar({
         selected={filters.updatedWithin ? [filters.updatedWithin] : []}
         onSelect={(value) => onChange({ ...filters, updatedWithin: value })}
       />
-      <div className="ml-auto">
+      <div className="ms-auto">
         <SearchSortMenu value={sort} onChange={onSortChange} />
       </div>
     </div>

@@ -86,7 +86,7 @@ function MockUserBubble({
         <div
           className={cn(
             "mb-1 px-1 text-sm font-medium text-foreground",
-            alignEnd ? "text-right" : "text-left",
+            alignEnd ? "text-end" : "text-start",
           )}
         >
           {authorName}
@@ -170,7 +170,7 @@ export function SystemNoticeUxLab() {
             </div>
           </div>
 
-          <aside className="border-t border-border/60 bg-background/70 p-6 lg:border-l lg:border-t-0">
+          <aside className="border-t border-border/60 bg-background/70 p-6 lg:border-s lg:border-t-0">
             <div className="mb-4 flex items-center gap-2 text-(length:--text-micro) font-semibold uppercase tracking-(--tracking-caps) text-muted-foreground">
               <ListChecks className="h-4 w-4 text-amber-700 dark:text-amber-300" />
               What this lab proves
@@ -305,7 +305,7 @@ export function SystemNoticeUxLab() {
                       <Sparkles className="mt-1 h-4 w-4 shrink-0 text-red-600 dark:text-red-300" />
                       <div className="min-w-0">
                         <p className="m-0 font-semibold">Successful run handoff missing</p>
-                        <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-(length:--text-compact) leading-5">
+                        <ul className="mt-1.5 list-disc space-y-0.5 ps-4 text-(length:--text-compact) leading-5">
                           <li>Source issue: PAP-3440</li>
                           <li>Source run: 9cdba892-c7ca-4d93-8604-4843873b127c</li>
                           <li>Recovery run: 61fdb79b-8012-4676-ac71-2971830e126a</li>

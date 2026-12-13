@@ -1075,7 +1075,7 @@ export function CommentThread({
           />
           <div className="flex items-center justify-end gap-3">
             {(imageUploadHandler || onAttachImage) && (
-              <div className="mr-auto flex items-center gap-3">
+              <div className="me-auto flex items-center gap-3">
                 <input
                   ref={attachInputRef}
                   type="file"

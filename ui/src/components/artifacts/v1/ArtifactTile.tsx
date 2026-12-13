@@ -33,7 +33,7 @@ function Facts({ facts }: { facts: string[] }) {
     <span className="flex items-center gap-1 text-xs leading-4 text-muted-foreground">
       {facts.map((fact, i) => (
         <span key={fact} className="whitespace-nowrap">
-          {i > 0 ? <span className="mr-1">·</span> : null}
+          {i > 0 ? <span className="me-1">·</span> : null}
           {fact}
         </span>
       ))}

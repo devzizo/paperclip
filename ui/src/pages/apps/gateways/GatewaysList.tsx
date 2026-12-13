@@ -160,17 +160,17 @@ export function GatewaysList() {
         <div className="space-y-4 pt-1">
           <div data-canonical-toolbar="gateways" role="toolbar" aria-label="Gateway controls" className="flex flex-wrap items-center justify-between gap-3">
             <div className="relative w-full max-w-sm">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search by name, app, or owner"
-                className="pl-9"
+                className="ps-9"
                 aria-label="Search gateways"
               />
             </div>
-            <Button data-toolbar-primary className="ml-auto" onClick={() => setCreating(true)}>
-              <Plus className="mr-1.5 h-4 w-4" />
+            <Button data-toolbar-primary className="ms-auto" onClick={() => setCreating(true)}>
+              <Plus className="me-1.5 h-4 w-4" />
               New gateway
             </Button>
           </div>
@@ -216,13 +216,13 @@ export function GatewaysList() {
                 <div className="hidden overflow-x-auto rounded-lg border border-border sm:block">
                   <table className="w-full min-w-(--sz-40rem) text-sm">
                     <thead>
-                      <tr className="border-b border-border bg-muted/40 text-left text-(length:--text-micro) font-semibold uppercase tracking-wide text-muted-foreground">
+                      <tr className="border-b border-border bg-muted/40 text-start text-(length:--text-micro) font-semibold uppercase tracking-wide text-muted-foreground">
                         <th className="whitespace-nowrap px-4 py-2.5">Gateway</th>
                         <th className="whitespace-nowrap px-4 py-2.5">Scope</th>
                         <th className="whitespace-nowrap px-4 py-2.5">Apps</th>
                         <th className="whitespace-nowrap px-4 py-2.5">Tokens</th>
                         <th className="whitespace-nowrap px-4 py-2.5">Last used</th>
-                        <th className="whitespace-nowrap px-4 py-2.5 text-right">On</th>
+                        <th className="whitespace-nowrap px-4 py-2.5 text-end">On</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -334,7 +334,7 @@ function EmptyGateways({ onCreate }: { onCreate: () => void }) {
         move.
       </p>
       <Button className="mt-5" onClick={onCreate}>
-        <Plus className="mr-1.5 h-4 w-4" />
+        <Plus className="me-1.5 h-4 w-4" />
         New gateway
       </Button>
     </div>

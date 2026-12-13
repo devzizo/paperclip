@@ -161,7 +161,7 @@ export function GitHubAppRecovery({ endpoint, reconnect, credentialFields, requi
       </div>}
       {needsPrivateKey && <div className="space-y-2">
         <CredentialLabel id="github-private-key" label="Private key" help="Upload the .pem file downloaded from this GitHub App, or paste its entire contents, including the BEGIN and END lines." />
-        <ol id="github-private-key-help" className="list-decimal space-y-2 pl-5 text-sm text-muted-foreground">
+        <ol id="github-private-key-help" className="list-decimal space-y-2 ps-5 text-sm text-muted-foreground">
           <li>In the same App’s settings, open <strong>Credentials → Key pairs → New key</strong>. On the older settings page, use <strong>Private keys → Generate a private key</strong>.</li>
           <li>Upload the downloaded <strong>.pem</strong> file below, or paste its entire contents.</li>
         </ol>

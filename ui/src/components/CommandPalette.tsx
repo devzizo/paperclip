@@ -262,11 +262,11 @@ export function CommandPalette() {
               className="bg-accent/40 border border-accent data-[selected=true]:bg-accent/60"
               data-testid="command-search-all"
             >
-              <Search className="mr-2 h-4 w-4" />
+              <Search className="me-2 h-4 w-4" />
               <span className="flex-1 truncate">
                 Search all for <span className="font-semibold">&ldquo;{searchQuery}&rdquo;</span>
               </span>
-              <span className="ml-auto inline-flex items-center gap-1 text-xs text-muted-foreground">
+              <span className="ms-auto inline-flex items-center gap-1 text-xs text-muted-foreground">
                 <span>open full search</span>
                 <kbd className="rounded border border-border bg-background px-1 py-0.5 text-(length:--text-nano)">↵</kbd>
               </span>
@@ -284,7 +284,7 @@ export function CommandPalette() {
               onSelect={() => setQuery((current) => current.trim() ? `${current.trim()} ${chip}` : chip)}
               data-testid="command-filter-chip"
             >
-              <Search className="mr-2 h-4 w-4" />
+              <Search className="me-2 h-4 w-4" />
               <span className="font-mono text-xs">{chip}</span>
             </CommandItem>
           ))}
@@ -302,10 +302,10 @@ export function CommandPalette() {
                   onSelect={() => go(projectUrl(project))}
                   data-testid="command-project-match"
                 >
-                  <Hexagon className="mr-2 h-4 w-4 shrink-0" />
+                  <Hexagon className="me-2 h-4 w-4 shrink-0" />
                   <span className="min-w-0 truncate">{project.name}</span>
                   {project.description ? (
-                    <span className="ml-2 hidden min-w-0 flex-1 truncate text-xs text-muted-foreground sm:inline">
+                    <span className="ms-2 hidden min-w-0 flex-1 truncate text-xs text-muted-foreground sm:inline">
                       {project.description}
                     </span>
                   ) : null}
@@ -323,9 +323,9 @@ export function CommandPalette() {
               openNewIssue();
             }}
           >
-            <SquarePen className="mr-2 h-4 w-4" />
+            <SquarePen className="me-2 h-4 w-4" />
             Create new task
-            <span className="ml-auto text-xs text-muted-foreground">C</span>
+            <span className="ms-auto text-xs text-muted-foreground">C</span>
           </CommandItem>
           {onIssueDetail && fileViewerEnabled && (
             <CommandItem
@@ -334,9 +334,9 @@ export function CommandPalette() {
                 window.dispatchEvent(new CustomEvent("paperclip:open-file-viewer"));
               }}
             >
-              <FileCode2 className="mr-2 h-4 w-4" />
+              <FileCode2 className="me-2 h-4 w-4" />
               Open file in this issue...
-              <span className="ml-auto text-xs text-muted-foreground">g f</span>
+              <span className="ms-auto text-xs text-muted-foreground">g f</span>
             </CommandItem>
           )}
           <CommandItem
@@ -345,11 +345,11 @@ export function CommandPalette() {
               openNewAgent();
             }}
           >
-            <Plus className="mr-2 h-4 w-4" />
+            <Plus className="me-2 h-4 w-4" />
             Create new agent
           </CommandItem>
           <CommandItem onSelect={() => go("/projects")}>
-            <Plus className="mr-2 h-4 w-4" />
+            <Plus className="me-2 h-4 w-4" />
             Create new project
           </CommandItem>
         </CommandGroup>
@@ -360,41 +360,41 @@ export function CommandPalette() {
           {/* One Dashboard: the Responsibilities home while that experiment is on, the classic one otherwise. */}
           {responsibilitiesEnabled ? (
             <CommandItem onSelect={() => go("/responsibilities")}>
-              <Compass className="mr-2 h-4 w-4" />
+              <Compass className="me-2 h-4 w-4" />
               Dashboard
             </CommandItem>
           ) : (
             <CommandItem onSelect={() => go("/dashboard")}>
-              <LayoutDashboard className="mr-2 h-4 w-4" />
+              <LayoutDashboard className="me-2 h-4 w-4" />
               Dashboard
             </CommandItem>
           )}
           <CommandItem onSelect={() => go(combinedInboxTasksEnabled ? "/issues?view=mine" : "/inbox")}>
-            <Inbox className="mr-2 h-4 w-4" />
+            <Inbox className="me-2 h-4 w-4" />
             {combinedInboxTasksEnabled ? "My work" : "Inbox"}
           </CommandItem>
           <CommandItem onSelect={() => go("/issues")}>
-            <CircleDot className="mr-2 h-4 w-4" />
+            <CircleDot className="me-2 h-4 w-4" />
             Tasks
           </CommandItem>
           <CommandItem onSelect={() => go("/projects")}>
-            <Hexagon className="mr-2 h-4 w-4" />
+            <Hexagon className="me-2 h-4 w-4" />
             Projects
           </CommandItem>
           <CommandItem onSelect={() => go("/goals")}>
-            <Target className="mr-2 h-4 w-4" />
+            <Target className="me-2 h-4 w-4" />
             Goals
           </CommandItem>
           <CommandItem onSelect={() => go("/agents")}>
-            <Bot className="mr-2 h-4 w-4" />
+            <Bot className="me-2 h-4 w-4" />
             Agents
           </CommandItem>
           <CommandItem onSelect={() => go("/costs")}>
-            <DollarSign className="mr-2 h-4 w-4" />
+            <DollarSign className="me-2 h-4 w-4" />
             Costs
           </CommandItem>
           <CommandItem onSelect={() => go("/activity")}>
-            <History className="mr-2 h-4 w-4" />
+            <History className="me-2 h-4 w-4" />
             Activity
           </CommandItem>
         </CommandGroup>
@@ -413,14 +413,14 @@ export function CommandPalette() {
                   }
                   onSelect={() => go(`/issues/${issue.identifier ?? issue.id}`)}
                 >
-                  <CircleDot className="mr-2 h-4 w-4" />
-                  <span className="text-muted-foreground mr-2 font-mono text-xs">
+                  <CircleDot className="me-2 h-4 w-4" />
+                  <span className="text-muted-foreground me-2 font-mono text-xs">
                     {issue.identifier ?? issue.id.slice(0, 8)}
                   </span>
                   <span className="flex-1 truncate">{issue.title}</span>
                   {issue.assigneeAgentId && (() => {
                     const name = agentName(issue.assigneeAgentId);
-                    return name ? <AgentIdentity agent={agents?.find((agent) => agent.id === issue.assigneeAgentId) ?? { id: issue.assigneeAgentId, name }} size="sm" className="ml-2 hidden sm:inline-flex" /> : null;
+                    return name ? <AgentIdentity agent={agents?.find((agent) => agent.id === issue.assigneeAgentId) ?? { id: issue.assigneeAgentId, name }} size="sm" className="ms-2 hidden sm:inline-flex" /> : null;
                   })()}
                 </CommandItem>
               ))}
@@ -434,9 +434,9 @@ export function CommandPalette() {
             <CommandGroup heading="Agents">
               {agents.slice(0, 10).map((agent) => (
                 <CommandItem key={agent.id} onSelect={() => go(agentUrl(agent))}>
-                  <Bot className="mr-2 h-4 w-4" />
+                  <Bot className="me-2 h-4 w-4" />
                   {agent.name}
-                  <span className="text-xs text-muted-foreground ml-2">{agent.role}</span>
+                  <span className="text-xs text-muted-foreground ms-2">{agent.role}</span>
                 </CommandItem>
               ))}
             </CommandGroup>
@@ -449,7 +449,7 @@ export function CommandPalette() {
             <CommandGroup heading="Projects">
               {projects.slice(0, 10).map((project) => (
                 <CommandItem key={project.id} onSelect={() => go(projectUrl(project))}>
-                  <Hexagon className="mr-2 h-4 w-4" />
+                  <Hexagon className="me-2 h-4 w-4" />
                   {project.name}
                 </CommandItem>
               ))}

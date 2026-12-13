@@ -34,7 +34,7 @@ export function SidebarProjectTasks({ project, userId, renderRow, className, ren
         aria-expanded={expanded}
         aria-controls={expanded ? contentId : undefined}
         onClick={() => setExpanded(previous => !previous)}
-        className={cn("design-sidebar-item design-sidebar-project-toggle flex items-center gap-2.5 rounded-lg py-1.5 text-left font-medium focus-visible:outline-ring", className)}
+        className={cn("design-sidebar-item design-sidebar-project-toggle flex items-center gap-2.5 rounded-lg py-1.5 text-start font-medium focus-visible:outline-ring", className)}
       >
         <FolderIcon aria-hidden className="size-4 shrink-0" />
         <TruncatedText className="min-w-0 flex-1 truncate">{project.name}</TruncatedText>

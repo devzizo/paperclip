@@ -494,7 +494,7 @@ function OwnedInlineEditor({
             finalizeMultilineBlurOrSubmit();
           }}
         />
-        <div className="flex min-h-4 items-center justify-end pr-1">
+        <div className="flex min-h-4 items-center justify-end pe-1">
           <span
             className={cn(
               "text-(length:--text-micro) transition-opacity duration-150",
@@ -505,7 +505,7 @@ function OwnedInlineEditor({
           >
             {autosave.label ?? "Idle"}
           </span>
-          {autosaveState === "stalled" ? <button type="button" className="ml-2 text-xs text-foreground underline" onClick={autosave.resendNow}>Retry saving</button> : null}
+          {autosaveState === "stalled" ? <button type="button" className="ms-2 text-xs text-foreground underline" onClick={autosave.resendNow}>Retry saving</button> : null}
         </div>
       </div>
     );

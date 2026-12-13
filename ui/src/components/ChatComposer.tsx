@@ -12,6 +12,7 @@ import {
 import { AlertTriangle, Check, Loader2, Paperclip, Send } from "lucide-react";
 import { cn } from "../lib/utils";
 import { applyTextareaListKeyDown } from "../lib/textarea-list-editing";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Shared chat composer (PAP-95a / PAP-96).
@@ -284,9 +285,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(fu
           className="pointer-events-none absolute inset-1.5 z-20 flex items-center justify-center rounded-lg border border-dashed border-muted-foreground/50 bg-background/80 text-xs text-muted-foreground backdrop-blur-(--blur-1px)"
         >
           <span className="inline-flex items-center gap-2">
-            <Paperclip className="h-3.5 w-3.5" />
-            Drop to attach
-          </span>
+            <Paperclip className="h-3.5 w-3.5" />{i18nT("s.38abf08e4d")}</span>
         </div>
       ) : null}
 
@@ -373,8 +372,8 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(fu
               type="button"
               onClick={triggerFilePicker}
               disabled={disabled || attaching}
-              aria-label="Attach files"
-              title="Attach files"
+              aria-label={i18nT("s.137135dbf6")}
+              title={i18nT("s.137135dbf6")}
               className="grid h-7 w-7 shrink-0 place-items-center rounded-md text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
             >
               {attaching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Paperclip className="h-4 w-4" />}

@@ -230,7 +230,7 @@ function KanbanColumn({
         <span className={cn("text-xs font-semibold uppercase tracking-wide", tone.header)}>
           {statusLabel(status)}
         </span>
-        <span className={cn("ml-auto text-xs tabular-nums", tone.count)}>
+        <span className={cn("ms-auto text-xs tabular-nums", tone.count)}>
           {issues.length}
         </span>
       </div>

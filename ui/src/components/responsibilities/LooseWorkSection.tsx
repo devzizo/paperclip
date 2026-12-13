@@ -178,7 +178,7 @@ export function LooseWorkSection({
           render={(project) => {
             const due = describeNextDue(project.targetDate, now);
             return (
-              <li key={project.id} className="flex items-center gap-1 pr-2">
+              <li key={project.id} className="flex items-center gap-1 pe-2">
                 <div className="min-w-0 flex-1">
                   <EntityRow
                     className="border-b-0"
@@ -203,7 +203,7 @@ export function LooseWorkSection({
           items={loose.tasks}
           note={taskNote}
           render={(task) => (
-            <li key={task.id} className="flex items-center gap-1 pr-2">
+            <li key={task.id} className="flex items-center gap-1 pe-2">
               <div className="min-w-0 flex-1">
                 <EntityRow
                   className="border-b-0"
@@ -225,7 +225,7 @@ export function LooseWorkSection({
           count={loose.routineCount}
           items={loose.routines}
           render={(routine) => (
-            <li key={routine.id} className="flex items-center gap-1 pr-2">
+            <li key={routine.id} className="flex items-center gap-1 pe-2">
               <div className="min-w-0 flex-1">
                 <EntityRow
                   className="border-b-0"

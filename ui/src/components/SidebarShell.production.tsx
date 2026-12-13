@@ -139,7 +139,7 @@ export function SidebarShell({
   return (
     <div className={cn("relative h-full shrink-0", className)} style={sidebarStyle}>
       <div
-        className="absolute inset-y-0 left-0 flex flex-col overflow-hidden z-0"
+        className="absolute inset-y-0 start-0 flex flex-col overflow-hidden z-0"
         style={sidebarStyle}
       >
         {children}
@@ -153,7 +153,7 @@ export function SidebarShell({
             aria-valuenow={width}
             tabIndex={0}
             className={cn(
-              "absolute inset-y-0 right-0 z-20 w-3 cursor-col-resize touch-none outline-none",
+              "absolute inset-y-0 end-0 z-20 w-3 cursor-col-resize touch-none outline-none",
               "before:absolute before:inset-y-0 before:left-1/2 before:w-px before:-translate-x-1/2 before:bg-transparent before:transition-colors",
               "hover:before:bg-border focus-visible:before:bg-ring",
               isResizing && "before:bg-ring",

@@ -122,7 +122,7 @@ export function AgentContextualSidebar(props: AgentContextualNavigationProps) {
       title={resolvedName}
       fallbackTo="/agents/all"
       showHeader={false}
-      className="border-r border-border bg-background"
+      className="border-e border-border bg-background"
     >
       <nav
         aria-label={`${resolvedName} navigation`}

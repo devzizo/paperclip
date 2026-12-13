@@ -135,7 +135,7 @@ function ProposalPreview({ interaction, agentsById }: { interaction: ProposeResp
               showReadLine={false}
               className="rounded-md border border-border px-3 py-2.5"
               menu={metric.role === "primary"
-                ? supporting > 0 ? <span className="pr-1.5 pt-1 text-xs text-muted-foreground" data-always-kept="">Always kept</span> : null
+                ? supporting > 0 ? <span className="pe-1.5 pt-1 text-xs text-muted-foreground" data-always-kept="">Always kept</span> : null
                 : (
                   <Button
                     type="button"

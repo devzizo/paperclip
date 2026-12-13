@@ -119,7 +119,7 @@ export function IssueColumnPicker({
           className={iconOnly ? "h-8 w-8 shrink-0" : "hidden h-8 shrink-0 px-2 text-xs sm:inline-flex"}
           title="Columns"
         >
-          <Columns3 className={iconOnly ? "h-3.5 w-3.5" : "mr-1 h-3.5 w-3.5"} />
+          <Columns3 className={iconOnly ? "h-3.5 w-3.5" : "me-1 h-3.5 w-3.5"} />
           {!iconOnly && "Columns"}
         </Button>
       </DropdownMenuTrigger>
@@ -141,7 +141,7 @@ export function IssueColumnPicker({
             checked={visibleColumnSet.has(column)}
             onSelect={(event) => event.preventDefault()}
             onCheckedChange={(checked) => onToggleColumn(column, checked === true)}
-            className="items-start rounded-lg px-3 py-2.5 pl-8"
+            className="items-start rounded-lg px-3 py-2.5 ps-8"
           >
             <span className="flex flex-col gap-0.5">
               <span className="text-sm font-medium text-foreground">
@@ -158,7 +158,7 @@ export function IssueColumnPicker({
             checked={showDateGroupSeparators}
             onSelect={(event) => event.preventDefault()}
             onCheckedChange={(checked) => onToggleDateGroupSeparators(checked === true)}
-            className="items-start rounded-lg px-3 py-2.5 pl-8"
+            className="items-start rounded-lg px-3 py-2.5 ps-8"
           >
             <span className="flex flex-col gap-0.5">
               <span className="text-sm font-medium text-foreground">
@@ -176,7 +176,7 @@ export function IssueColumnPicker({
           className="rounded-lg px-3 py-2 text-sm"
         >
           Reset defaults
-          <span className="ml-auto text-xs text-muted-foreground">status, id, updated</span>
+          <span className="ms-auto text-xs text-muted-foreground">status, id, updated</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -478,7 +478,7 @@ export function InboxIssueTrailingColumns({
                   <TooltipTrigger asChild>
                     <button
                       type="button"
-                      className="truncate rounded-sm text-left text-xs text-muted-foreground transition-colors hover:text-foreground hover:underline"
+                      className="truncate rounded-sm text-start text-xs text-muted-foreground transition-colors hover:text-foreground hover:underline"
                       onClick={(event) => {
                         event.preventDefault();
                         event.stopPropagation();
@@ -517,7 +517,7 @@ export function InboxIssueTrailingColumns({
 
         if (column === "updated") {
           return (
-            <span key={column} className="min-w-0 truncate text-right text-(length:--text-micro) font-medium text-muted-foreground">
+            <span key={column} className="min-w-0 truncate text-end text-(length:--text-micro) font-medium text-muted-foreground">
               {activityText}
             </span>
           );

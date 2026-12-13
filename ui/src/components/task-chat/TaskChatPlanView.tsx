@@ -1,6 +1,7 @@
 import { cn } from "@/lib/utils";
 import { Check, Circle, Loader2 } from "lucide-react";
 import type { TaskChatPlan, TaskChatPlanEntryStatus } from "./task-chat-model";
+import { t as i18nT } from "@/i18n";
 
 const STATUS_ICON: Record<TaskChatPlanEntryStatus, { Icon: typeof Check; spin: boolean; tone: string }> = {
   completed: { Icon: Check, spin: false, tone: "text-(--status-task-icon-done)" },
@@ -24,9 +25,9 @@ export function TaskChatPlanView({ plan }: { plan: TaskChatPlan }) {
   return (
     <div className="flex flex-col gap-2 py-2">
       <div className="flex items-center gap-2 px-1 text-xs text-muted-foreground">
-        <span className="font-medium text-foreground">Plan</span>
-        <span>· rev {plan.revision}</span>
-        <span className="ml-auto">
+        <span className="font-medium text-foreground">{i18nT("s.ae2f98a099")}</span>
+        <span>{i18nT("s.f933deb811")}{" "}{plan.revision}</span>
+        <span className="ms-auto">
           {done}/{plan.entries.length} done
         </span>
       </div>

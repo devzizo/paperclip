@@ -96,12 +96,12 @@ export function AgentCostsPanel({ agentId, agentName, companyId }: { agentId: st
                           {providerDisplayName(model.biller)} · {billingTypeDisplayName(model.billingType)}
                         </div>
                       </div>
-                      <div className="text-right tabular-nums">
+                      <div className="text-end tabular-nums">
                         <CostAmount
                           costCents={model.costCents}
                           eventCount={model.eventCount}
                           estimatedEventCount={model.estimatedEventCount}
-                          suffix={<span className="ml-1 font-normal text-muted-foreground">({share}%)</span>}
+                          suffix={<span className="ms-1 font-normal text-muted-foreground">({share}%)</span>}
                         />
                         <div className="text-xs text-muted-foreground">
                           {formatTokens(model.inputTokens + model.cachedInputTokens + model.outputTokens)} tok

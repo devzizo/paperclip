@@ -200,7 +200,7 @@ function AuditRow({
             <AuditEntityNode record={record} />
           </div>
           {excerpt ? (
-            <p className="line-clamp-2 border-l-2 border-border pl-2 text-muted-foreground">
+            <p className="line-clamp-2 border-s-2 border-border ps-2 text-muted-foreground">
               “{excerpt}”
             </p>
           ) : null}
@@ -566,11 +566,11 @@ export function AuditFeed({
           <Button
             variant="outline"
             size="sm"
-            className="ml-auto"
+            className="ms-auto"
             onClick={handleExport}
             disabled={exporting || feed.isLoading || items.length === 0}
           >
-            <Download className="mr-1.5 h-4 w-4" />
+            <Download className="me-1.5 h-4 w-4" />
             {exporting ? "Exporting…" : "Export CSV"}
           </Button>
         </div>

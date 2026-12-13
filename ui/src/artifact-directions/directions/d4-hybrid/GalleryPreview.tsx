@@ -103,7 +103,7 @@ function Named({ artifact, className }: { artifact: LabArtifact; className?: str
   );
 }
 
-const DURATION = "absolute bottom-2 right-2 rounded-(--rad-4) bg-(--hy-scrim) px-1.5 py-1 font-mono text-(length:--text-micro) leading-none text-(--hy-on-kind)";
+const DURATION = "absolute bottom-2 end-2 rounded-(--rad-4) bg-(--hy-scrim) px-1.5 py-1 font-mono text-(length:--text-micro) leading-none text-(--hy-on-kind)";
 
 export function GalleryPreview({ artifact, kind, onError, className }: { artifact: LabArtifact; kind: PreviewKind; onError: () => void; className?: string }) {
   if (kind === "paper") return <Paper artifact={artifact} className={className} />;

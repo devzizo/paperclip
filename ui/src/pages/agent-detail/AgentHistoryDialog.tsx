@@ -142,7 +142,7 @@ export function AgentHistoryDialog({
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="-mr-2.5 justify-self-end"
+                  className="-me-2.5 justify-self-end"
                   onClick={() => {
                     rollback.reset();
                     setPending(revision);

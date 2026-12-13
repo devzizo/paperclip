@@ -46,7 +46,7 @@ export function RadioCard({
       aria-checked={selected}
       data-state={selected ? "checked" : "unchecked"}
       className={cn(
-        "group relative flex w-full flex-col items-start gap-1 rounded-md border px-4 py-3 text-left transition-colors",
+        "group relative flex w-full flex-col items-start gap-1 rounded-md border px-4 py-3 text-start transition-colors",
         "motion-safe:transition-(--tp-border-color-background-color) motion-safe:duration-150",
         selected
           ? "border-primary bg-primary/5 ring-1 ring-primary"

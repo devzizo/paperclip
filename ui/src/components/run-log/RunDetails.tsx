@@ -215,7 +215,7 @@ export function RunInvocationCard({
             {Array.isArray(payload.commandNotes) && payload.commandNotes.length > 0 && (
               <div>
                 <div className="text-xs text-muted-foreground mb-1">Command notes</div>
-                <ul className="list-disc pl-5 space-y-1">
+                <ul className="list-disc ps-5 space-y-1">
                   {payload.commandNotes
                     .filter((value): value is string => typeof value === "string" && value.trim().length > 0)
                     .map((note, idx) => (

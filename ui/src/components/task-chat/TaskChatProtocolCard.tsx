@@ -59,6 +59,7 @@ import { parseUnifiedDiffLines } from "./diff-lines";
 import { useArtifactsV1Enabled } from "@/hooks/useArtifactsV1Enabled";
 import { ArtifactFileRow, ArtifactRow, fileRowSourceFromAttachment, fileRowSourceFromWorkProduct, subjectFromAttachment, subjectFromDocumentSummary, subjectFromWorkProduct, workProductStateBadge } from "@/components/artifacts/v1";
 import { ANALYTICS_MASK_CLASS, ANALYTICS_WORK_CONTENT_CLASS, chatReplayContent } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 export interface TaskChatProtocolCardProps {
   item: TaskChatProtocolItem;
@@ -247,7 +248,7 @@ function CardShell({
 function PlanSteps({ steps }: { steps: TaskChatProtocolStep[] }) {
   if (steps.length === 0) return null;
   return (
-    <ol className="flex flex-col gap-1.5" aria-label="Plan steps">
+    <ol className="flex flex-col gap-1.5" aria-label={i18nT("s.007446669e")}>
       {steps.map((step) => (
         <li key={step.id} className="flex items-start gap-2 text-sm">
           <StatusIcon status={step.status} className="mt-0.5 shrink-0" />
@@ -282,7 +283,7 @@ function PlanProposalCard({ item }: { item: TaskChatProviderActivityItem }) {
     <details className="group" data-testid="task-chat-plan-proposal">
       <summary className="flex cursor-pointer list-none items-center gap-2 rounded-sm px-1 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
         <FileText aria-hidden className="h-3.5 w-3.5 shrink-0" />
-        <span className="min-w-0 truncate">Proposed a plan · <span className="text-foreground">{title}</span></span>
+        <span className="min-w-0 truncate">{i18nT("s.a856d72ff4")}{" "}<span className="text-foreground">{title}</span></span>
       </summary>
       {item.output ? (
         <div className="mt-1 rounded-md border border-border bg-muted/25 px-4 py-3 text-sm" data-testid="task-chat-plan-proposal-body">
@@ -315,7 +316,7 @@ function ProviderActivityCard({
     >
       {item.steps.length > 0 ? <PlanSteps steps={item.steps} /> : null}
       {item.children.length > 0 ? (
-        <ul className="flex flex-col gap-2" aria-label="Delegated agents">
+        <ul className="flex flex-col gap-2" aria-label={i18nT("s.7350363321")}>
           {item.children.map((child) => (
             <li
               key={child.id}
@@ -326,7 +327,7 @@ function ProviderActivityCard({
                 <strong className="font-medium">{child.title}</strong>
                 <span
                   className={cn(
-                    "ml-auto text-xs capitalize",
+                    "ms-auto text-xs capitalize",
                     statusTone(child.status),
                   )}
                 >
@@ -348,7 +349,7 @@ function ProviderActivityCard({
         </ul>
       ) : null}
       {item.links.length > 0 ? (
-        <ul className="flex flex-col gap-2" aria-label="Research sources">
+        <ul className="flex flex-col gap-2" aria-label={i18nT("s.1805e80ba4")}>
           {item.links.map((link) => (
             <li key={link.href}>
               <a
@@ -379,8 +380,7 @@ function ProviderActivityCard({
           )}
         >
           <summary className="flex cursor-pointer list-none items-center gap-1 text-xs font-medium text-muted-foreground">
-            <ChevronDown aria-hidden className="h-3.5 w-3.5" /> Details
-          </summary>
+            <ChevronDown aria-hidden className="h-3.5 w-3.5" />{" "}{i18nT("s.dc3decbb93")}</summary>
           {item.details.length > 0 ? (
             <dl className="mt-2 flex min-w-0 flex-col gap-1.5 text-xs">
               {item.details.map((detail) => (
@@ -407,9 +407,7 @@ function ProviderActivityCard({
             </pre>
           ) : null}
           {item.outputTruncated ? (
-            <p className="mt-1 text-xs text-muted-foreground">
-              Output truncated to 8 KiB.
-            </p>
+            <p className="mt-1 text-xs text-muted-foreground">{i18nT("s.fdab169275")}</p>
           ) : null}
         </details>
       ) : null}
@@ -438,7 +436,7 @@ function WorkspaceChangeFileRow({
         aria-expanded={expandable ? open : undefined}
         disabled={!expandable}
         className={cn(
-          "group/file flex min-w-0 items-center gap-2 rounded-sm px-2 py-1 text-left text-xs",
+          "group/file flex min-w-0 items-center gap-2 rounded-sm px-2 py-1 text-start text-xs",
           expandable ? "hover:bg-muted/60" : "cursor-default",
         )}
         onClick={expandable ? onToggle : undefined}
@@ -456,7 +454,7 @@ function WorkspaceChangeFileRow({
         </span>
         {file.operation !== "modify" ? (
           <span className="shrink-0 text-(length:--text-micro) capitalize text-muted-foreground">
-            {file.binary ? "binary · " : ""}
+            {file.binary ? i18nT("s.74ab85d057") : ""}
             {OPERATION_LABEL[file.operation] ?? file.operation.replaceAll("_", " ")}
           </span>
         ) : file.binary ? (
@@ -466,15 +464,15 @@ function WorkspaceChangeFileRow({
       </button>
       {open ? (
         file.binary ? (
-          <p className="ml-7 mt-1 text-xs text-muted-foreground">Binary file; text diff is unavailable.</p>
+          <p className="ms-7 mt-1 text-xs text-muted-foreground">{i18nT("s.e9e994203c")}</p>
         ) : parsed?.lines.length ? (
           <TaskChatDiffView
-            className="ml-7 mt-1"
+            className="ms-7 mt-1"
             lines={parsed.lines}
             truncated={parsed.truncated || file.diffTruncated === true}
           />
         ) : (
-          <p className="ml-7 mt-1 text-xs text-muted-foreground">This patch is too large to show here.</p>
+          <p className="ms-7 mt-1 text-xs text-muted-foreground">{i18nT("s.a70d093caf")}</p>
         )
       ) : null}
     </div>
@@ -515,14 +513,14 @@ function WorkspaceChangeCard({ item }: { item: TaskChatWorkspaceChangeItem }) {
         {item.files.length > 1 ? (
           <button
             type="button"
-            className="ml-auto text-foreground underline-offset-2 hover:underline"
+            className="ms-auto text-foreground underline-offset-2 hover:underline"
             onClick={() =>
               setOpenPaths((current) =>
                 current.size > 0 ? new Set() : new Set(item.files.map((file) => file.path)),
               )
             }
           >
-            {openPaths.size > 0 ? "Collapse all" : "Expand all"}
+            {openPaths.size > 0 ? i18nT("s.ec898362fe") : i18nT("s.2af9d498f8")}
           </button>
         ) : null}
       </div>
@@ -544,14 +542,12 @@ function WorkspaceChangeCard({ item }: { item: TaskChatWorkspaceChangeItem }) {
           className="mt-1"
           onClick={() => setExpanded((value) => !value)}
         >
-          {expanded ? "Show fewer files" : `Show ${item.files.length - 5} more files`}
+          {expanded ? i18nT("s.19ee77cf2c") : `Show ${item.files.length - 5} more files`}
         </Button>
       ) : null}
       {fileCount > item.files.length ? (
         <p className="mt-1 px-2 text-xs text-muted-foreground" data-testid="task-chat-workspace-change-omitted">
-          {fileCount - item.files.length} more {fileCount - item.files.length === 1 ? "file" : "files"} changed.
-          This change set is too large to list them here.
-        </p>
+          {fileCount - item.files.length} more {fileCount - item.files.length === 1 ? "file" : "files"}{" "}{i18nT("s.440bd89143")}</p>
       ) : null}
     </CardShell>
   );
@@ -591,14 +587,12 @@ function WorkspaceFileCard({ item }: { item: TaskChatWorkspaceFileItem }) {
             label={item.path}
           />
           <Button
-            className="ml-auto"
+            className="ms-auto"
             type="button"
             size="sm"
             variant="outline"
             onClick={() => setOpen(true)}
-          >
-            Preview
-          </Button>
+          >{i18nT("s.f1fbb2b43d")}</Button>
         </div>
       </CardShell>
       <Dialog open={open} onOpenChange={setOpen}>
@@ -608,10 +602,7 @@ function WorkspaceFileCard({ item }: { item: TaskChatWorkspaceFileItem }) {
           </DialogHeader>
           <p className="font-mono text-xs text-muted-foreground">{item.path}</p>
           {item.preview == null ? (
-            <p className="rounded-sm bg-muted/50 p-3 text-sm text-muted-foreground">
-              Preview unavailable. The verified workspace reference is still
-              available above.
-            </p>
+            <p className="rounded-sm bg-muted/50 p-3 text-sm text-muted-foreground">{i18nT("s.8cfc278155")}</p>
           ) : item.presentation === "document" ? (
             <div className="max-h-(--sz-70vh) overflow-auto rounded-sm bg-muted/30 p-3">
               <MarkdownBody replayContent={chatReplayContent({ partial: item.previewTruncated })}>{item.preview}</MarkdownBody>
@@ -630,9 +621,7 @@ function WorkspaceFileCard({ item }: { item: TaskChatWorkspaceFileItem }) {
             </pre>
           )}
           {item.previewTruncated ? (
-            <p className="text-xs text-muted-foreground">
-              Preview truncated by the runner.
-            </p>
+            <p className="text-xs text-muted-foreground">{i18nT("s.6e54fed98a")}</p>
           ) : null}
         </DialogContent>
       </Dialog>
@@ -677,7 +666,7 @@ function RuntimeQuestionHistory({
           ))}
           <p className="text-xs text-muted-foreground">
             {item.status === "resolved"
-              ? "Answer details were not recorded by this older runtime."
+              ? i18nT("s.6cd95a6ee4")
               : `No answers were submitted; this request was ${item.status}.`}
           </p>
         </div>
@@ -715,14 +704,14 @@ function RuntimeQuestionReceipt({
         <span>{label}</span>
         <ChevronRight
           aria-hidden
-          className="ml-auto h-3 w-3 shrink-0 text-muted-foreground opacity-0 transition-[opacity,transform] group-hover:opacity-70 group-focus-visible:opacity-70 group-open:rotate-90"
+          className="ms-auto h-3 w-3 shrink-0 text-muted-foreground opacity-0 transition-[opacity,transform] group-hover:opacity-70 group-focus-visible:opacity-70 group-open:rotate-90"
           data-testid="task-chat-runtime-request-caret"
         />
       </summary>
-      <div className="pb-3 pl-7 pr-1">
+      <div className="pb-3 ps-7 pe-1">
         <div className="mb-3">
           <p className="text-sm font-medium text-foreground">
-            {item.questionSet?.title ?? "Runtime input"}
+            {item.questionSet?.title ?? i18nT("s.5e0e20e66b")}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">{item.prompt}</p>
         </div>
@@ -763,7 +752,7 @@ function RuntimeRequestCard({
   const fields =
     item.fields.length > 0
       ? item.fields
-      : [{ name: "answer", label: "Response", placeholder: null }];
+      : [{ name: "answer", get label() { return i18nT("s.6e617e4fc9"); }, placeholder: null }];
   const [values, setValues] = useState<Record<string, string>>(() =>
     draftKey ? loadStructuredDraft(draftKey, {}) : {},
   );
@@ -902,7 +891,7 @@ function RuntimeRequestCard({
               size="sm"
               disabled={!onDecision || submitting || !canSubmitInput}
             >
-              {submitting ? "Submitting…" : "Submit response"}
+              {submitting ? i18nT("s.25bdf9860e") : i18nT("s.a5f0c053b7")}
             </Button>
             {item.choices.some((choice) => choice.key === "decline") ? (
               <Button
@@ -911,9 +900,7 @@ function RuntimeRequestCard({
                 variant="outline"
                 disabled={!onDecision || submitting}
                 onClick={() => void submit({ action: "decline" })}
-              >
-                Deny
-              </Button>
+              >{i18nT("s.53577bb5df")}</Button>
             ) : null}
             {presentation === "timeline" ? (
               <Button
@@ -922,9 +909,7 @@ function RuntimeRequestCard({
                 variant="outline"
                 disabled={!onDecision || submitting}
                 onClick={() => void submit({ action: "cancel" })}
-              >
-                Cancel
-              </Button>
+              >{i18nT("s.77dfd2135f")}</Button>
             ) : null}
           </div>
         </form>
@@ -955,15 +940,13 @@ function RuntimeRequestCard({
                   }
                 }}
               >
-                {submitting ? "Submitting…" : choice.label}
+                {submitting ? i18nT("s.25bdf9860e") : choice.label}
               </Button>
             ))}
         </div>
       ) : null}
       {item.status === "pending" && !onDecision ? (
-        <p className="mt-2 text-xs text-muted-foreground">
-          Resolve this request in the active runtime session.
-        </p>
+        <p className="mt-2 text-xs text-muted-foreground">{i18nT("s.027dd047a3")}</p>
       ) : null}
       {error ? (
         <p className="mt-2 text-xs text-destructive" role="alert">
@@ -1004,7 +987,7 @@ function ResultCard({
   return (
     <CardShell
       icon={PackageCheck}
-      title="Run result"
+      title={i18nT("s.f1760ebedc")}
       status={item.disposition}
       summary={item.summary}
       testId="task-chat-run-result"
@@ -1013,7 +996,7 @@ function ResultCard({
         <div className="flex flex-col gap-3 text-sm">
           {item.blocker ? (
             <div className="rounded-sm bg-muted/50 p-2">
-              <strong>Blocked: {item.blocker.reasonCode}</strong>
+              <strong>{i18nT("s.3111b3db9e")}{" "}{item.blocker.reasonCode}</strong>
               <p className="mt-1 text-muted-foreground">
                 {item.blocker.unblockAction}
               </p>
@@ -1022,7 +1005,7 @@ function ResultCard({
           {item.verification.length > 0 ? (
             <ul
               className="flex flex-col gap-1"
-              aria-label="Verification results"
+              aria-label={i18nT("s.41b3bea1e3")}
             >
               {item.verification.map((check, index) => (
                 <li
@@ -1048,11 +1031,11 @@ function ResultCard({
             </ul>
           ) : null}
           {item.remainingWork.length > 0 ? (
-            <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
+            <ul className="list-disc space-y-1 ps-5 text-muted-foreground">
               {item.remainingWork.map((work, index) => (
                 <li key={`${work.description}:${index}`}>
                   {work.description}
-                  {work.blocksCompletion ? " · blocks completion" : ""}
+                  {work.blocksCompletion ? i18nT("s.1786552fac") : ""}
                 </li>
               ))}
             </ul>
@@ -1083,7 +1066,7 @@ function TerminalCard({
   return (
     <CardShell
       icon={TerminalSquare}
-      title="Run ended"
+      title={i18nT("s.0704cf6158")}
       status={item.runState}
       summary={[item.disposition.replaceAll("_", " "), item.stopReason]
         .filter(Boolean)

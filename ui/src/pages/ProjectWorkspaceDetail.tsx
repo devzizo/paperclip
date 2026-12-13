@@ -221,7 +221,7 @@ function Field({
     <label className="space-y-1.5">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <span className="text-xs font-medium uppercase tracking-(--tracking-eyebrow) text-muted-foreground">{label}</span>
-        {hint ? <span className="text-(length:--text-micro) leading-relaxed text-muted-foreground sm:text-right">{hint}</span> : null}
+        {hint ? <span className="text-(length:--text-micro) leading-relaxed text-muted-foreground sm:text-end">{hint}</span> : null}
       </div>
       {children}
     </label>
@@ -439,7 +439,7 @@ export function ProjectWorkspaceDetail() {
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="ghost" size="sm" asChild>
           <Link to={`/projects/${canonicalProjectRef}/workspaces`}>
-            <ArrowLeft className="mr-1 h-4 w-4" />
+            <ArrowLeft className="me-1 h-4 w-4" />
             Back to workspaces
           </Link>
         </Button>
@@ -460,8 +460,8 @@ export function ProjectWorkspaceDetail() {
             onClick={() => setPrimaryWorkspace.mutate()}
           >
             {setPrimaryWorkspace.isPending
-              ? <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              : <Check className="mr-2 h-4 w-4" />}
+              ? <Loader2 className="me-2 h-4 w-4 animate-spin" />
+              : <Check className="me-2 h-4 w-4" />}
             Make primary
           </Button>
         ) : (
@@ -651,7 +651,7 @@ export function ProjectWorkspaceDetail() {
 
             <div className="mt-5 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Button className="w-full sm:w-auto" disabled={!isDirty || updateWorkspace.isPending} onClick={saveChanges}>
-                {updateWorkspace.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                {updateWorkspace.isPending ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : null}
                 Save changes
               </Button>
               <Button

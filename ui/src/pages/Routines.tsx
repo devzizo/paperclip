@@ -60,6 +60,7 @@ import {
 } from "../components/folders/FolderControls";
 import { useUpdateIssueMutation } from "../hooks/useUpdateIssueMutation";
 import { useRecordRoutineRunInRecents } from "@/hooks/useRecordRoutineRunInRecents";
+import { t as i18nT } from "@/i18n";
 
 type RoutinesTab = "routines" | "runs";
 
@@ -161,7 +162,7 @@ export function buildRoutineSections(
     .filter((group) => group.items.length > 0)
     .map((group) => (
       builtInRoutines.length > 0 && groupByValue === "none" && group.key === "__all"
-        ? { ...group, label: "Custom routines" }
+        ? { ...group, get label() { return i18nT("s.db4ab450fc"); } }
         : group
     ));
 
@@ -171,7 +172,7 @@ export function buildRoutineSections(
     ...customGroups,
     {
       key: builtInRoutineGroupKey,
-      label: "Built-in routines",
+      get label() { return i18nT("s.02be902ede"); },
       items: builtInRoutines,
     },
   ];
@@ -227,7 +228,7 @@ export function Routines() {
   const folderSelection = normalizeFolderSelection(searchParams.get("folder"));
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Routines" }]);
+    setBreadcrumbs([{ get label() { return i18nT("s.a445e5ad1f"); } }]);
   }, [setBreadcrumbs]);
 
   const routinesQuery = useQuery({
@@ -550,15 +551,11 @@ export function Routines() {
       <div className="min-w-0 max-w-full space-y-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-1">
-            <h1 className="text-2xl font-semibold tracking-tight">Routines</h1>
-            <p className="text-sm text-muted-foreground">
-              Recurring work definitions that materialize into auditable execution tasks.
-            </p>
+            <h1 className="text-2xl font-semibold tracking-tight">{i18nT("s.a445e5ad1f")}</h1>
+            <p className="text-sm text-muted-foreground">{i18nT("s.e3053a17cb")}</p>
           </div>
           <Button onClick={openCreateRoutine}>
-            <Plus className="mr-2 h-4 w-4" />
-            Create routine
-          </Button>
+            <Plus className="me-2 h-4 w-4" />{i18nT("s.ff3a765b12")}</Button>
         </div>
         <Tabs value={activeTab} onValueChange={handleLegacyTabChange}>
           <PageTabBar
@@ -566,8 +563,8 @@ export function Routines() {
             value={activeTab}
             onValueChange={handleLegacyTabChange}
             items={[
-              { value: "routines", label: "Routines" },
-              { value: "runs", label: "Recent Runs" },
+              { value: "routines", get label() { return i18nT("s.a445e5ad1f"); } },
+              { value: "runs", get label() { return i18nT("s.37f4a7b751"); } },
             ]}
           />
         </Tabs>
@@ -591,7 +588,7 @@ export function Routines() {
   const emptyList = sortedRoutines.length === 0;
   return (
     <div className={cn("min-w-0 max-w-full space-y-6", emptyList && "empty-state-page")}>
-      <h1 className="sr-only">Routines</h1>
+      <h1 className="sr-only">{i18nT("s.a445e5ad1f")}</h1>
       <RoutinesToolbar
         query={query} onQueryChange={query => updateRoutineView({ query })}
         sortField={routineViewState.sortField} sortDir={routineViewState.sortDir} groupBy={routineViewState.groupBy}
@@ -611,8 +608,8 @@ export function Routines() {
             value={activeTab}
             onValueChange={handleLegacyTabChange}
             items={[
-              { value: "routines", label: "Routines" },
-              { value: "runs", label: "Recent Runs" },
+              { value: "routines", get label() { return i18nT("s.a445e5ad1f"); } },
+              { value: "runs", get label() { return i18nT("s.37f4a7b751"); } },
             ]}
           />
         </Tabs>
@@ -748,7 +745,7 @@ export function Routines() {
                                     : `Moved "${routine.title}" to Unfiled.`,
                                   tone: "success",
                                   action: {
-                                    label: "Undo",
+                                    get label() { return i18nT("s.39fc721248"); },
                                     onClick: () => moveRoutineToFolder.mutate({ itemId: routine.id, folderId: previousFolderId }),
                                   },
                                 });

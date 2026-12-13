@@ -90,12 +90,12 @@ export function ActivityRow({ event, agentMap, userProfileMap, entityNameMap, en
                 </span>
               )}
             </p>
-            <span className="ml-auto shrink-0 truncate text-right font-mono text-(length:--text-micro) text-muted-foreground @xl:w-(--dashboard-list-id-width)">
+            <span className="ms-auto shrink-0 truncate text-end font-mono text-(length:--text-micro) text-muted-foreground @xl:w-(--dashboard-list-id-width)">
               {event.entityType === "issue" ? name : null}
             </span>
           </div>
           <div className="flex min-h-6 min-w-0 items-center @xl:contents">
-            <span className="ml-auto w-(--dashboard-list-time-width) shrink-0 whitespace-nowrap text-right text-xs text-muted-foreground">
+            <span className="ms-auto w-(--dashboard-list-time-width) shrink-0 whitespace-nowrap text-end text-xs text-muted-foreground">
               {timeAgo(event.createdAt)}
             </span>
           </div>
@@ -148,9 +148,9 @@ function RefreshedActivityRow({ event, avatar, actorName, verb, subject, identif
         {actorName} {verb}{subject ? ` ${subject}` : ""}
       </CellMarquee>
     </span>
-    <span data-slot="task-row-trailing" className="ml-auto flex shrink-0 items-center">
-      {identifier ? <span data-slot="task-row-identifier" data-marquee-cell="identifier" className="shrink-0 text-right text-muted-foreground"><CellMarquee cell="identifier">{identifier}</CellMarquee></span> : null}
-      <span data-slot="task-row-timestamp" data-marquee-cell="timestamp" className="shrink-0 text-right text-muted-foreground"><CellMarquee cell="timestamp">{timeAgo(event.createdAt)}</CellMarquee></span>
+    <span data-slot="task-row-trailing" className="ms-auto flex shrink-0 items-center">
+      {identifier ? <span data-slot="task-row-identifier" data-marquee-cell="identifier" className="shrink-0 text-end text-muted-foreground"><CellMarquee cell="identifier">{identifier}</CellMarquee></span> : null}
+      <span data-slot="task-row-timestamp" data-marquee-cell="timestamp" className="shrink-0 text-end text-muted-foreground"><CellMarquee cell="timestamp">{timeAgo(event.createdAt)}</CellMarquee></span>
     </span>
   </>;
   return <HoveredCellContext.Provider value={hoveredCell}>

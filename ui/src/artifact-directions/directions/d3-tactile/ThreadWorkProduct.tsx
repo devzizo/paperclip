@@ -62,12 +62,12 @@ export function ThreadWorkProduct({ artifact }: { artifact: LabArtifact }) {
       <article
         aria-label={artifact.title}
         data-tac-row={artifact.kind}
-        className="group/object @container relative flex min-h-18 w-full max-w-(--tac-tray-max) items-center gap-3 rounded-xl bg-(--tac-tray) bg-(image:--tac-ground-grain) pb-(--tac-row-pb) pl-2.5 pr-2 pt-1.5 shadow-(--tac-tray-rim) transition-(--tac-tp-lift) duration-(--motion-duration-fast) ease-(--motion-ease-standard) hover:bg-(--tac-tray-hover) active:bg-(--tac-tray-press) @max-3xl/col:max-w-none"
+        className="group/object @container relative flex min-h-18 w-full max-w-(--tac-tray-max) items-center gap-3 rounded-xl bg-(--tac-tray) bg-(image:--tac-ground-grain) pb-(--tac-row-pb) ps-2.5 pe-2 pt-1.5 shadow-(--tac-tray-rim) transition-(--tac-tp-lift) duration-(--motion-duration-fast) ease-(--motion-ease-standard) hover:bg-(--tac-tray-hover) active:bg-(--tac-tray-press) @max-3xl/col:max-w-none"
       >
         {/* The object's place in the row; the object itself hangs from the tray's bottom edge, whatever the row's height. */}
         <span aria-hidden className="block w-21 shrink-0" />
         {/* Above the action's hit-area overlay, so the focus ring passes behind the standing sheet; clicks fall through. */}
-        <span className="pointer-events-none absolute bottom-(--tac-row-foot) left-2.5 z-10 flex w-21 justify-center" style={STAND_CLIP}>
+        <span className="pointer-events-none absolute bottom-(--tac-row-foot) start-2.5 z-10 flex w-21 justify-center" style={STAND_CLIP}>
           <ArtifactObject artifact={artifact} size="xs" flag="none" />
         </span>
         <span aria-hidden className={cn(LIP_CLIP, "rounded-xl")}>
@@ -86,7 +86,7 @@ export function ThreadWorkProduct({ artifact }: { artifact: LabArtifact }) {
           ) : null}
         </div>
         {/* Above the hit-area overlay too; clicks fall through. */}
-        {artifact.review ? <StateFlag review={artifact.review} className="pointer-events-none absolute -top-2 right-4 z-10" /> : null}
+        {artifact.review ? <StateFlag review={artifact.review} className="pointer-events-none absolute -top-2 end-4 z-10" /> : null}
         <div className="flex shrink-0 items-center gap-0.5">
           {secondary ? <RowAction action={secondary} title={artifact.title} primary={false} /> : null}
           <RowAction action={primaryAction(artifact)} title={artifact.title} primary />

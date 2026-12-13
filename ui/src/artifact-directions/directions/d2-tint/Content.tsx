@@ -58,8 +58,8 @@ function useCells<T extends HTMLElement>() {
   return [ref, fit] as const;
 }
 
-const FIRST_CELL = "w-full max-w-0 truncate pr-2";
-const VALUE_CELL = "whitespace-nowrap pl-3 text-right";
+const FIRST_CELL = "w-full max-w-0 truncate pe-2";
+const VALUE_CELL = "whitespace-nowrap ps-3 text-end";
 
 export function SheetTable({
   artifact,
@@ -83,7 +83,7 @@ export function SheetTable({
   ].filter(Boolean);
   return (
     <div ref={ref} data-excerpt className={cn("relative min-w-0 overflow-hidden font-mono", className)}>
-      <table className="w-full border-collapse text-left">
+      <table className="w-full border-collapse text-start">
         <thead>
           <tr className="text-(--tint-ink-2)">
             {preview.header.map((cell, index) => (

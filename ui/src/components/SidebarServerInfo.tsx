@@ -59,7 +59,7 @@ function ServerInfoRow({
   dateTime?: string | null;
 }) {
   return (
-    <div className="flex w-full items-start gap-3 rounded-xl px-3 py-3 text-left">
+    <div className="flex w-full items-start gap-3 rounded-xl px-3 py-3 text-start">
       <span className="mt-0.5 rounded-lg border border-border bg-background/70 p-2 text-muted-foreground">
         <Icon className="size-4" />
       </span>

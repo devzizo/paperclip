@@ -148,7 +148,7 @@ export function SetMyUserSecretDialog({
                     value={value}
                     onChange={(event) => setValue(event.target.value)}
                     placeholder="Paste your token or key"
-                    className={`min-h-(--sz-80px) pr-11 font-mono text-sm${showValue ? "" : " secret-value-masked"}`}
+                    className={`min-h-(--sz-80px) pe-11 font-mono text-sm${showValue ? "" : " secret-value-masked"}`}
                     autoComplete="off"
                     spellCheck={false}
                     autoFocus
@@ -157,7 +157,7 @@ export function SetMyUserSecretDialog({
                     type="button"
                     variant="ghost"
                     size="icon-xs"
-                    className="absolute right-2 top-2"
+                    className="absolute end-2 top-2"
                     aria-label={showValue ? "Hide value" : "Show value"}
                     aria-pressed={showValue}
                     onClick={() => setShowValue((current) => !current)}

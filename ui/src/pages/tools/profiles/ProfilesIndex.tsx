@@ -128,11 +128,11 @@ export function ProfilesIndex({
       actions={
         <>
           <Button variant="outline" onClick={() => setResolverOpen(true)}>
-            <ShieldCheck className="mr-1.5 h-4 w-4" />
+            <ShieldCheck className="me-1.5 h-4 w-4" />
             Check an agent's access
           </Button>
           <Button onClick={() => navigate(newProfileHref())}>
-            <Plus className="mr-1.5 h-4 w-4" />
+            <Plus className="me-1.5 h-4 w-4" />
             New profile
           </Button>
         </>
@@ -221,7 +221,7 @@ export function ProfilesIndex({
               <col className="w-10" />
             </colgroup>
             <thead>
-              <tr className="border-b border-border bg-muted/40 text-left text-xs font-medium text-muted-foreground">
+              <tr className="border-b border-border bg-muted/40 text-start text-xs font-medium text-muted-foreground">
                 <th className="px-3 py-2 font-medium">Profile</th>
                 <th className="px-3 py-2 font-medium">Allows</th>
                 <th className="px-3 py-2 font-medium">Assigned to</th>
@@ -245,7 +245,7 @@ export function ProfilesIndex({
                         type="button"
                         onClick={open}
                         title={profile.name}
-                        className="block w-full truncate text-left font-medium text-foreground hover:underline"
+                        className="block w-full truncate text-start font-medium text-foreground hover:underline"
                       >
                         {profile.name}
                       </button>
@@ -264,7 +264,7 @@ export function ProfilesIndex({
                       {assigned.unassigned ? (
                         <span className="text-muted-foreground">
                           {assigned.text}
-                          <span className="ml-1 text-xs text-muted-foreground/70">— does not change access</span>
+                          <span className="ms-1 text-xs text-muted-foreground/70">— does not change access</span>
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 text-foreground">
@@ -292,7 +292,7 @@ export function ProfilesIndex({
                     <td className="px-3 py-1.5">
                       <RelativeTime value={profile.updatedAt} />
                     </td>
-                    <td className="px-3 py-1.5 text-right">
+                    <td className="px-3 py-1.5 text-end">
                       <RowMenu
                         onEdit={open}
                         onDuplicate={() => duplicate.mutate(profile)}
@@ -361,7 +361,7 @@ function RowMenu({
         <DropdownMenuItem onSelect={onDuplicate}>Duplicate</DropdownMenuItem>
         {onRestore ? (
           <DropdownMenuItem onSelect={onRestore}>
-            <ArchiveRestore className="mr-1.5 h-4 w-4" />
+            <ArchiveRestore className="me-1.5 h-4 w-4" />
             Restore
           </DropdownMenuItem>
         ) : (
@@ -393,7 +393,7 @@ function EmptyTemplatePicker({ onPick }: { onPick: (key: TemplateKey) => void })
             type="button"
             onClick={() => onPick(template.key)}
             className={cn(
-              "flex flex-col items-start gap-1 rounded-md border border-border bg-card px-4 py-3 text-left transition-colors",
+              "flex flex-col items-start gap-1 rounded-md border border-border bg-card px-4 py-3 text-start transition-colors",
               "hover:border-primary hover:bg-primary/5",
             )}
           >

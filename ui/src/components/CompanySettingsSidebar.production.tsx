@@ -84,7 +84,7 @@ export function CompanySettingsSidebar() {
   const sidebarPlugins = (plugins ?? []).filter((plugin) => !isSandboxProviderOnly(plugin));
 
   return (
-    <aside className="w-full h-full min-h-0 border-r border-border bg-background flex flex-col">
+    <aside className="w-full h-full min-h-0 border-e border-border bg-background flex flex-col">
       <div className="flex flex-col gap-1 px-3 py-3 shrink-0">
         <Link
           to="/dashboard"
@@ -181,7 +181,7 @@ export function CompanySettingsSidebar() {
             />
           )}
           {showPlugins && sidebarPlugins.length > 0 ? (
-            <div className="ml-4 mt-1 flex flex-col gap-0.5 border-l border-border/70 pl-3">
+            <div className="ms-4 mt-1 flex flex-col gap-0.5 border-s border-border/70 ps-3">
               {sidebarPlugins.map((plugin) => (
                 <NavLink
                   key={plugin.id}

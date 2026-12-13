@@ -52,6 +52,7 @@ import { useResponsibilitiesEnabled } from "@/hooks/useResponsibilitiesEnabled";
 import { queryKeys } from "@/lib/queryKeys";
 import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from "@/lib/router";
 import { useRecordRoutineRunInRecents } from "@/hooks/useRecordRoutineRunInRecents";
+import { t as i18nT } from "@/i18n";
 
 /** Tasks shown per History page; "Load more" fetches the next page. */
 export const ROUTINE_HISTORY_PAGE_SIZE = 20;
@@ -404,9 +405,9 @@ function RoutineDetailPage({ companyId, routineId, view }: { companyId: string; 
     if (!routineTitle) return;
     setBreadcrumbs(
       view === "routine"
-        ? [{ label: "Routines", href: "/routines" }, { label: routineTitle }]
+        ? [{ get label() { return i18nT("s.a445e5ad1f"); }, href: "/routines" }, { label: routineTitle }]
         : [
-            { label: "Routines", href: "/routines" },
+            { get label() { return i18nT("s.a445e5ad1f"); }, href: "/routines" },
             { label: routineTitle, href: routinePath(routineId) },
             { label: view === "history" ? "Version history" : "Audit log" },
           ],

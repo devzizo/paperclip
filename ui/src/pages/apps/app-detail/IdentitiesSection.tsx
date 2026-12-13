@@ -230,7 +230,7 @@ export function IdentitiesSection({
           ) : "Dedicated to one agent"}
           actions={!agentGrant && dedicatedAgent && capabilities?.canConfigure ? (
             <Button size="sm" disabled={connectPending} onClick={() => onConnectAgent(dedicatedAgent.id)}>
-              {connectPending ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}
+              {connectPending ? <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" /> : null}
               Connect dedicated account
             </Button>
           ) : null}
@@ -299,7 +299,7 @@ export function IdentitiesSection({
               detail="Personal identity"
               actions={capabilities?.canConnectAsCurrentUser ? (
                   <Button size="sm" disabled={connectPending} onClick={onConnectAsMe}>
-                    {connectPending ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}
+                    {connectPending ? <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" /> : null}
                     Connect as me
                   </Button>
                 ) : null}
@@ -628,7 +628,7 @@ export function AudienceDialog({
             disabled={pending || !canSave}
             onClick={() => onSave(scope === "all" ? [] : [...selected])}
           >
-            {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+            {pending ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : null}
             Save audience
           </Button>
         </DialogFooter>

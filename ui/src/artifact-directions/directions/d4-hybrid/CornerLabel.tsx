@@ -36,7 +36,7 @@ export function CornerLabel({ artifact, size, className }: { artifact: LabArtifa
   return (
     <span
       data-corner-label
-      className={cn("pointer-events-none absolute left-0 top-0 z-10 rounded-tl-(--hy-radius-glyph) rounded-br-(--rad-4) bg-(--kind) font-sans font-bold text-(--kind-ink)", SIZE[size], className)}
+      className={cn("pointer-events-none absolute start-0 top-0 z-10 rounded-ss-(--hy-radius-glyph) rounded-ee-(--rad-4) bg-(--kind) font-sans font-bold text-(--kind-ink)", SIZE[size], className)}
     >
       {label}
     </span>

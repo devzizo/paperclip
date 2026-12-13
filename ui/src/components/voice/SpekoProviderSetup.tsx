@@ -33,7 +33,7 @@ export function SpekoProviderSetup({ agentName, onSaveExit, credentials, onChang
       <h1 className="text-xl font-bold">Connect {agentName} to Speko</h1>
       <p className="mt-1 text-sm text-muted-foreground">Choose a dedicated Speko voice persona. Paperclip uses its voice while {agentName} keeps its existing runtime, tools, and task context.</p>
     </div>
-    <ol className="list-decimal space-y-2 pl-5 text-sm">
+    <ol className="list-decimal space-y-2 ps-5 text-sm">
       <li>Create a dedicated agent in Speko and choose its voice. Keep only Speko’s default tools; Paperclip adds the task connection.</li>
       <li>Copy its agent ID and a Speko API key below.</li>
       <li>Review recording and retention settings in your Speko workspace before testing.</li>

@@ -52,7 +52,7 @@ function Cell({ artifact }: { artifact: LabArtifact }) {
   const name = artifact.filename ?? artifact.title;
   const picture = Boolean(artifact.thumbnailUrl);
   return (
-    <li data-kind={artifact.kind} data-unit="thread-attachment" data-cell={picture ? "picture" : "file"} className={`${CELL} ${picture ? "row-span-2 gap-3 p-1.5 pr-3" : "gap-2.5 p-1.5 pr-3"}`}>
+    <li data-kind={artifact.kind} data-unit="thread-attachment" data-cell={picture ? "picture" : "file"} className={`${CELL} ${picture ? "row-span-2 gap-3 p-1.5 pe-3" : "gap-2.5 p-1.5 pe-3"}`}>
       {!picture ? (
         <KindGlyph kind={artifact.kind} label={glyphLabel(artifact)} size="xs" />
       ) : failed ? (
@@ -82,7 +82,7 @@ export function ThreadAttachments({ artifacts }: { artifacts: LabArtifact[] }) {
       <p className="text-xs leading-4 text-(--hy-ink-2)">
         Attachments · <span className="font-mono text-(length:--text-micro)">{artifacts.length}</span>
         {pictures.length > 0 && files.length > 0 ? (
-          <span className="ml-2 font-mono text-(length:--text-micro)">
+          <span className="ms-2 font-mono text-(length:--text-micro)">
             {count(pictures.length, "image")}
             <span className="mx-(--hy-meta-gap)">·</span>
             {count(files.length, "file")}

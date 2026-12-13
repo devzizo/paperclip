@@ -35,7 +35,7 @@ function AttachmentSlab({ artifact }: { artifact: LabArtifact }) {
     "aria-label": [`Open ${name}`, artifact.review ? STATE[artifact.review].label : null].filter(Boolean).join(", "),
     title: [name, artifact.title === name ? null : artifact.title].filter(Boolean).join(" — "),
     className: cn(
-      "group/slab flex size-full min-w-0 cursor-pointer gap-2.5 p-2 pr-3 text-left focus-visible:bg-(--solid-slab-hover)",
+      "group/slab flex size-full min-w-0 cursor-pointer gap-2.5 p-2 pe-3 text-start focus-visible:bg-(--solid-slab-hover)",
       picture ? "items-stretch" : "items-center",
       SLAB,
       SLAB_HOVER,

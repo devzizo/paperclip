@@ -96,7 +96,7 @@ export function TaskChatStatusNotice({
         <span className={chipClass}>{chip}</span>
       )}
       {expandable && open ? (
-        <div id={detailId} className="ml-3 flex min-w-0 flex-col gap-1 border-l border-border pl-3 text-xs text-muted-foreground">
+        <div id={detailId} className="ms-3 flex min-w-0 flex-col gap-1 border-s border-border ps-3 text-xs text-muted-foreground">
           {expandedText ? <p className="whitespace-pre-wrap break-words text-foreground">{expandedText}</p> : null}
           <DetailList details={extra} />
         </div>

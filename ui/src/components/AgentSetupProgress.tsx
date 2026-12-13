@@ -17,6 +17,7 @@ import { queryKeys } from "@/lib/queryKeys";
 import { cn } from "@/lib/utils";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { agentSetupHandoffStorageKey, storeAgentSetupHandoff, storedAgentSetupHandoff } from "@/lib/agent-setup-handoff-storage";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Live setup progress from a person's own agent. A page that offers "Set it up
@@ -237,14 +238,14 @@ export function AgentSetupProgressPanel({
     >
       <div className="space-y-1">
         <h3 id={headingId} className="text-sm font-medium text-foreground">
-          {expired ? "This setup prompt expired" : heading}
+          {expired ? i18nT("s.32891b56ca") : heading}
         </h3>
         <p className={cn("text-sm text-muted-foreground", ANALYTICS_MASK_CLASS)}>
           {expired
-            ? "Its progress link stopped working before your agent finished. Start again for a new prompt, then give it to your agent."
+            ? i18nT("s.acec25acfe")
             : status === "waiting"
-            ? "Paste the prompt into your agent. Its steps appear here as it works."
-            : progress?.summary ?? (status === "done" ? "Every step is done." : "Keep your agent running; its steps update here.")}
+            ? i18nT("s.c911be48d4")
+            : progress?.summary ?? (status === "done" ? i18nT("s.54a08927ce") : i18nT("s.cbdc6b38c7"))}
         </p>
       </div>
 
@@ -260,27 +261,26 @@ export function AgentSetupProgressPanel({
               </div>
               {ITEM_LABEL[item.status] ? (
                 <span className="shrink-0 text-xs text-muted-foreground">{ITEM_LABEL[item.status]}</span>
-              ) : <span className="sr-only">Not started</span>}
+              ) : <span className="sr-only">{i18nT("s.db2c45d557")}</span>}
             </li>
           ))}
         </ol>
       ) : null}
 
       {progress && status !== "waiting" ? (
-        <p className="text-xs text-muted-foreground">Last update {timeAgo(progress.updatedAt)}</p>
+        <p className="text-xs text-muted-foreground">{i18nT("s.cf1b91677c")}{" "}{timeAgo(progress.updatedAt)}</p>
       ) : null}
       {refreshError ? (
-        <p className="flex flex-wrap items-center gap-2 text-xs text-destructive" role="alert">
-          Couldn’t refresh your agent’s progress: {refreshError}
-          {onRetryRefresh ? <Button type="button" variant="outline" size="sm" onClick={onRetryRefresh}>Retry</Button> : null}
+        <p className="flex flex-wrap items-center gap-2 text-xs text-destructive" role="alert">{i18nT("s.3c519bd2f9")}{" "}{refreshError}
+          {onRetryRefresh ? <Button type="button" variant="outline" size="sm" onClick={onRetryRefresh}>{i18nT("s.9f5cd8a2e8")}</Button> : null}
         </p>
       ) : null}
       {(expired || status === "failed") && onRenew ? (
         <div className="space-y-1">
           {status === "failed" && !expired ? (
-            <p className="text-xs text-muted-foreground">Fix what stopped it, then start again for a new prompt.</p>
+            <p className="text-xs text-muted-foreground">{i18nT("s.127acc05c8")}</p>
           ) : null}
-          <Button type="button" variant="outline" size="sm" onClick={onRenew}>Start again</Button>
+          <Button type="button" variant="outline" size="sm" onClick={onRenew}>{i18nT("s.b6fffc5ab7")}</Button>
         </div>
       ) : null}
     </section>

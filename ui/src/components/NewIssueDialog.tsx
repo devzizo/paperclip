@@ -1648,7 +1648,7 @@ function AccountNewIssueDialog({ ignoreDefaults }: { ignoreDefaults: boolean }) 
                               <span className="font-medium text-foreground">{parentIssueLabel}</span>
                             </div>
                             {newIssueDefaults.parentTitle ? (
-                              <div className="pl-5 text-foreground/80 truncate">{newIssueDefaults.parentTitle}</div>
+                              <div className="ps-5 text-foreground/80 truncate">{newIssueDefaults.parentTitle}</div>
                             ) : null}
                           </div>
                         </div>

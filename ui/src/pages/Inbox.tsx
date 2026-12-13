@@ -434,7 +434,7 @@ export function FailedRunInboxRow({
 
   return (
     <div className={cn(
-      "group py-2.5 pl-4 pr-2 sm:py-2",
+      "group py-2.5 ps-4 pe-2 sm:py-2",
       className,
     )}>
       <div className="flex items-start gap-2 sm:items-center">
@@ -477,7 +477,7 @@ export function FailedRunInboxRow({
             <span className="line-clamp-2 text-sm font-medium sm:truncate sm:line-clamp-none">
               {issue ? (
                 <>
-                  <span className="font-mono text-muted-foreground mr-1.5">
+                  <span className="font-mono text-muted-foreground me-1.5">
                     {issue.identifier ?? issue.id.slice(0, 8)}
                   </span>
                   {issue.title}
@@ -506,7 +506,7 @@ export function FailedRunInboxRow({
             onClick={onRetry}
             disabled={isRetrying}
           >
-            <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
+            <RotateCcw className="me-1.5 h-3.5 w-3.5" />
             {isRetrying ? "Thinking" : "Retry"}
           </Button>}
           {!showUnreadSlot && (
@@ -530,7 +530,7 @@ export function FailedRunInboxRow({
           onClick={onRetry}
           disabled={isRetrying}
         >
-          <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
+          <RotateCcw className="me-1.5 h-3.5 w-3.5" />
           {isRetrying ? "Thinking" : "Retry"}
         </Button>}
         {!showUnreadSlot && (
@@ -583,7 +583,7 @@ function ApprovalInboxRow({
 
   return (
     <div className={cn(
-      "group py-2.5 pl-4 pr-2 sm:py-2",
+      "group py-2.5 ps-4 pe-2 sm:py-2",
       className,
     )}>
       <div className="flex items-start gap-2 sm:items-center">
@@ -716,7 +716,7 @@ function JoinRequestInboxRow({
 
   return (
     <div className={cn(
-      "group py-2.5 pl-4 pr-2 sm:py-2",
+      "group py-2.5 ps-4 pe-2 sm:py-2",
       className,
     )}>
       <div className="flex items-start gap-2 sm:items-center">
@@ -2796,8 +2796,8 @@ function StreamlinedInbox({
           </Tabs>
         )}
         search={(
-          <div className="relative ml-auto w-full sm:w-(--sz-220px)">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+          <div className="relative ms-auto w-full sm:w-(--sz-220px)">
+            <Search className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
               placeholder={`Search ${surfaceLabel.toLowerCase()}…`}
@@ -2820,7 +2820,7 @@ function StreamlinedInbox({
                   e.currentTarget.blur();
                 }
               }}
-              className="h-8 w-full pl-8 text-xs"
+              className="h-8 w-full ps-8 text-xs"
               data-page-search-target="true"
             />
           </div>
@@ -3257,7 +3257,7 @@ function StreamlinedInbox({
                         </>
                       ) : undefined}
                       titleSuffix={hasChildren && !isExpanded ? (
-                        <span className="ml-1.5 text-xs text-muted-foreground">
+                        <span className="ms-1.5 text-xs text-muted-foreground">
                           ({childCount} sub-task{childCount !== 1 ? "s" : ""})
                         </span>
                       ) : undefined}
@@ -3364,7 +3364,7 @@ function StreamlinedInbox({
                             task chevrons. Read rows no longer reserve a
                             mark-read column, so inbox rows sit at pl-1 before
                             their chevron — same as the tasks list. */}
-                        <div className={cn("rounded-lg px-3 sm:pl-0 sm:pr-4", isGroupSelected ? "bg-accent/50" : "hover:bg-accent/50")}>
+                        <div className={cn("rounded-lg px-3 sm:ps-0 sm:pe-4", isGroupSelected ? "bg-accent/50" : "hover:bg-accent/50")}>
                         <IssueGroupHeader
                           label={group.label}
                           collapsible
@@ -3374,7 +3374,7 @@ function StreamlinedInbox({
                             <Button
                               variant="ghost"
                               size="icon-xs"
-                              className="-mr-2 text-muted-foreground"
+                              className="-me-2 text-muted-foreground"
                               title={`New task in ${group.label}`}
                               aria-label={`New task in ${group.label}`}
                               onClick={(event) => {
@@ -3423,7 +3423,7 @@ function StreamlinedInbox({
                       elements.push(
                         <div
                           key={`date-divider-${group.key}-${currentDateGroup}-${index}`}
-                          className="flex items-center gap-3 px-3 py-1.5 sm:pl-0 sm:pr-4"
+                          className="flex items-center gap-3 px-3 py-1.5 sm:ps-0 sm:pe-4"
                           data-testid="inbox-date-group"
                           role="separator"
                           aria-label={dateGroupLabel}

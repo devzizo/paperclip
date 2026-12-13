@@ -35,6 +35,7 @@ import {
   ToggleField,
 } from "../components/agent-config-primitives";
 import { InstanceGeneralSettings } from "./InstanceGeneralSettings";
+import { t as i18nT } from "@/i18n";
 
 export function CompanySettings() {
   const {
@@ -244,15 +245,13 @@ export function CompanySettings() {
   useEffect(() => {
     setBreadcrumbs([
       { label: selectedCompany?.name ?? "Company", href: "/dashboard" },
-      { label: "Settings" }
+      { get label() { return i18nT("s.c7f73bb54d"); } }
     ]);
   }, [setBreadcrumbs, selectedCompany?.name]);
 
   if (!selectedCompany) {
     return (
-      <div className="text-sm text-muted-foreground">
-        No organization selected. Select an organization from the switcher above.
-      </div>
+      <div className="text-sm text-muted-foreground">{i18nT("s.1601359d50")}</div>
     );
   }
 
@@ -267,16 +266,14 @@ export function CompanySettings() {
     <div className="max-w-6xl space-y-8">
       <div className="flex items-center gap-2">
         <SlidersHorizontal className="h-5 w-5 text-muted-foreground" />
-        <h1 className="text-lg font-semibold">General</h1>
+        <h1 className="text-lg font-semibold">{i18nT("s.9239ee2cda")}</h1>
       </div>
 
       {/* General */}
       <div className="max-w-2xl space-y-4">
-        <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          General
-        </div>
+        <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{i18nT("s.9239ee2cda")}</div>
         <div className="space-y-3">
-          <Field label="Organization name" hint="The display name for your organization.">
+          <Field label={i18nT("s.9eab9ee8ca")} hint={i18nT("s.cabcc0a74e")}>
             <input
               className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none"
               type="text"
@@ -284,21 +281,18 @@ export function CompanySettings() {
               onChange={(e) => setCompanyName(e.target.value)}
             />
             {isCloudManaged && (
-              <p className="mt-1 text-xs text-muted-foreground">
-                Renaming can change this company's task ID prefix. Existing task IDs are
-                renumbered and old task links stop resolving.
-              </p>
+              <p className="mt-1 text-xs text-muted-foreground">{i18nT("s.f94fbe4724")}</p>
             )}
           </Field>
           <Field
-            label="Description"
-            hint="Optional description shown in the organization profile."
+            label={i18nT("s.55f8ebc805")}
+            hint={i18nT("s.5f7f6eb246")}
           >
             <input
               className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none"
               type="text"
               value={description}
-              placeholder="Optional organization description"
+              placeholder={i18nT("s.db1d7718e6")}
               onChange={(e) => setDescription(e.target.value)}
             />
           </Field>
@@ -307,9 +301,7 @@ export function CompanySettings() {
 
       {/* Appearance */}
       <div className="max-w-2xl space-y-4">
-        <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Appearance
-        </div>
+        <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{i18nT("s.41def7a0fe")}</div>
         <div className="space-y-3">
           <div className="flex flex-wrap items-start gap-4">
             <div className="shrink-0">
@@ -321,15 +313,15 @@ export function CompanySettings() {
             </div>
             <div className="min-w-0 flex-1 space-y-3">
               <Field
-                label="Logo"
-                hint="Upload a PNG, JPEG, WEBP, GIF, or SVG logo image."
+                label={i18nT("s.83fce83274")}
+                hint={i18nT("s.cde5cc04c3")}
               >
                 <div className="space-y-2">
                   <input
                     type="file"
                     accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
                     onChange={handleLogoFileChange}
-                    className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none file:mr-4 file:rounded-md file:border-0 file:bg-muted file:px-2.5 file:py-1 file:text-xs"
+                    className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none file:me-4 file:rounded-md file:border-0 file:bg-muted file:px-2.5 file:py-1 file:text-xs"
                   />
                   {logoUrl && (
                     <div className="flex items-center gap-2">
@@ -339,7 +331,7 @@ export function CompanySettings() {
                         onClick={handleClearLogo}
                         disabled={clearLogoMutation.isPending}
                       >
-                        {clearLogoMutation.isPending ? "Removing..." : "Remove logo"}
+                        {clearLogoMutation.isPending ? i18nT("s.2a76d43172") : i18nT("s.a42817a09e")}
                       </Button>
                     </div>
                   )}
@@ -354,7 +346,7 @@ export function CompanySettings() {
                     </span>
                   )}
                   {logoUploadMutation.isPending && (
-                    <span className="text-xs text-muted-foreground">Uploading logo...</span>
+                    <span className="text-xs text-muted-foreground">{i18nT("s.5b3e69498f")}</span>
                   )}
                 </div>
               </Field>
@@ -371,10 +363,10 @@ export function CompanySettings() {
             onClick={handleSaveGeneral}
             disabled={generalMutation.isPending || !companyName.trim()}
           >
-            {generalMutation.isPending ? "Saving..." : "Save changes"}
+            {generalMutation.isPending ? i18nT("s.ae7e887517") : i18nT("s.179359b39e")}
           </Button>
           {generalMutation.isSuccess && (
-            <span className="text-xs text-muted-foreground">Saved</span>
+            <span className="text-xs text-muted-foreground">{i18nT("s.c0ae8f6ea8")}</span>
           )}
           {generalMutation.error && (
             <span className="text-xs text-destructive">
@@ -386,13 +378,11 @@ export function CompanySettings() {
 
       {/* Hiring */}
       <div className="max-w-2xl space-y-4" data-testid="company-settings-team-section">
-        <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Hiring
-        </div>
+        <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{i18nT("s.9ce5d63261")}</div>
         <div>
           <ToggleField
-            label="Require approval for new hires"
-            hint="An authorized user must approve each hire before the agent can run."
+            label={i18nT("s.d2821b6dae")}
+            hint={i18nT("s.3cdeb1bbea")}
             checked={!!selectedCompany.requireBoardApprovalForNewAgents}
             onChange={(v) => settingsMutation.mutate(v)}
             toggleTestId="company-settings-team-approval-toggle"
@@ -403,17 +393,13 @@ export function CompanySettings() {
       {/* Decisions */}
       <div className="max-w-2xl space-y-4" data-testid="company-settings-decisions-section">
         <div className="space-y-1">
-          <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-            Decisions
-          </div>
-          <p className="text-xs text-muted-foreground">
-            Each owner saves as soon as you choose it.
-          </p>
+          <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{i18nT("s.af2f32cc92")}</div>
+          <p className="text-xs text-muted-foreground">{i18nT("s.6652a1d204")}</p>
         </div>
         {membersView.kind === "error" ? <QueryErrorState error={membersView.error} onRetry={membersView.retry} /> : null}
         <DecisionOwnerField
-          label="Default decision owner"
-          hint="When a card needs a person but has no explicit owner, it goes to this user's For you list. Leave as Unassigned to keep ownerless cards in the claimable pool."
+          label={i18nT("s.70e62f0b1e")}
+          hint={i18nT("s.d50de92a98")}
           testId="company-settings-default-decision-owner"
           unsetLabel="Unassigned (no default owner)"
           savedUserId={selectedCompany.defaultDecisionOwnerUserId ?? null}
@@ -423,8 +409,8 @@ export function CompanySettings() {
           save={saveDefaultDecisionOwner}
         />
         <DecisionOwnerField
-          label="Budget owner"
-          hint="A budget hard stop also goes to this user's For you list, with Raise limit and Keep paused. The Company view still shows it to every operator."
+          label={i18nT("s.611ec5a7d0")}
+          hint={i18nT("s.c4a438007b")}
           testId="company-settings-budget-owner"
           unsetLabel="No budget owner (Company view only)"
           savedUserId={selectedCompany.budgetOwnerUserId ?? null}
@@ -457,14 +443,9 @@ export function CompanySettings() {
 
       {/* Danger Zone */}
       <div className="space-y-4">
-        <div className="text-xs font-medium text-destructive uppercase tracking-wide">
-          Danger Zone
-        </div>
+        <div className="text-xs font-medium text-destructive uppercase tracking-wide">{i18nT("s.8fc83aac97")}</div>
         <div className="space-y-3 bg-destructive/5 px-4 py-4">
-          <p className="text-sm text-muted-foreground">
-            Archive this organization to hide it from the sidebar. This persists in
-            the database.
-          </p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.e66ae491df")}</p>
           <div className="flex items-center gap-2">
             <Button
               size="sm"
@@ -483,10 +464,10 @@ export function CompanySettings() {
               }}
             >
               {archiveMutation.isPending
-                ? "Archiving..."
+                ? i18nT("s.c47aa09004")
                 : selectedCompany.status === "archived"
-                ? "Already archived"
-                : "Archive organization"}
+                ? i18nT("s.0c389d943e")
+                : i18nT("s.26b2c4c29b")}
             </Button>
             {archiveMutation.error && (
               <span className="text-xs text-destructive">
@@ -567,7 +548,7 @@ function DecisionOwnerField({
         </p>
       ) : (
         <p role="status" className="min-h-4 text-xs text-muted-foreground">
-          {mutation.isPending ? "Saving…" : mutation.isSuccess ? "Saved" : null}
+          {mutation.isPending ? i18nT("s.56a2285c5b") : mutation.isSuccess ? i18nT("s.c0ae8f6ea8") : null}
         </p>
       )}
     </div>

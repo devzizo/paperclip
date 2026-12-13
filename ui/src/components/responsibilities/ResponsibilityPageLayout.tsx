@@ -126,7 +126,7 @@ function RemoveLinkButton({ label, pending, onRemove }: { label: string; pending
 /** One row: the shared entity row for the item, with actions beside it (not inside the link). */
 function WorkRow({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
   return (
-    <li className="flex items-center gap-1 pr-3">
+    <li className="flex items-center gap-1 pe-3">
       <div className="min-w-0 flex-1">{children}</div>
       {actions ? <div className="flex shrink-0 items-center gap-1">{actions}</div> : null}
     </li>
@@ -215,7 +215,7 @@ export function ResponsibilityPageLayout({
           trailing={task.status === "blocked" ? <span className="text-xs text-(--status-task-icon-blocked)">Blocked</span> : null}
         />
         {viaProject ? (
-          <p className="pb-2 pl-12 text-xs text-muted-foreground">
+          <p className="pb-2 ps-12 text-xs text-muted-foreground">
             Here through{" "}
             <Link to={projectUrl(viaProject)} className="underline-offset-4 hover:underline">
               {viaProject.name}

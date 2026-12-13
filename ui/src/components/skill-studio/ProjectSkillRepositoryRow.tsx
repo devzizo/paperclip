@@ -26,7 +26,7 @@ export function ProjectSkillRepositoryRow({ repository, pending, backgroundPendi
         {actionPending ? 'Importing…' : repository.status === 'error' ? 'Retry import' : backgroundPending ? 'Import remaining skills' : 'Import skills'}
       </Button>
     </div>
-    {importing && <p role="status" className="ml-8 text-xs text-muted-foreground">{pending ? 'Starting import…' : repository.importState === 'importing'
+    {importing && <p role="status" className="ms-8 text-xs text-muted-foreground">{pending ? 'Starting import…' : repository.importState === 'importing'
       ? 'Checking repository for skills… This can take a few minutes for large repositories.' : 'Import queued. Skills will appear here when ready.'}</p>}
     {repository.lastError && <p role="alert" className="text-sm text-destructive">{repository.lastError}</p>}
   </section>;

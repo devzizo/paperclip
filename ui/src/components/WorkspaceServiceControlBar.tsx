@@ -324,7 +324,7 @@ function SingleServiceBar({
   return (
     <div className={cn("flex w-full flex-col items-stretch gap-1 sm:w-auto sm:items-end", className)}>
       <div className="rounded-lg border border-border bg-background">
-        <div className="flex h-9 items-center pl-3 pr-1.5">
+        <div className="flex h-9 items-center ps-3 pe-1.5">
           <div className="flex items-center gap-2 sm:min-w-24">
             <StatusIndicator entry={entry} />
             <span className="whitespace-nowrap text-xs font-medium text-foreground">{meta.label}</span>
@@ -334,7 +334,7 @@ function SingleServiceBar({
             <UrlSegment entry={entry} />
           </div>
           <div className="mx-3 hidden h-5 w-px bg-border sm:block" />
-          <div className="ml-auto flex items-center gap-1 pl-3 sm:pl-0">
+          <div className="ms-auto flex items-center gap-1 ps-3 sm:ps-0">
             <ActionSlots
               entry={entry}
               onAction={(action) => onAction(action, entry.key)}
@@ -449,12 +449,12 @@ function MultiServiceBar({
   return (
     <div className={cn("flex w-full flex-col items-stretch gap-1 sm:w-auto sm:items-end", className)}>
       <div className="rounded-lg border border-border bg-background">
-        <div className="flex h-9 items-center pl-3 pr-1.5">
+        <div className="flex h-9 items-center ps-3 pe-1.5">
           <Popover open={open} onOpenChange={setOpen}>
             <PopoverTrigger asChild>
               <button
                 type="button"
-                className="flex h-full items-center gap-2 rounded-l-lg pr-1 text-xs font-medium text-foreground hover:bg-accent"
+                className="flex h-full items-center gap-2 rounded-s-lg pe-1 text-xs font-medium text-foreground hover:bg-accent"
                 aria-label={`${runningCount} of ${services.length} services running — show services`}
               >
                 <StatusIndicator entry={aggregateEntry} />
@@ -479,7 +479,7 @@ function MultiServiceBar({
                   <Button
                     variant="link"
                     size="xs"
-                    className="ml-auto text-muted-foreground"
+                    className="ms-auto text-muted-foreground"
                     onClick={onManageServices}
                   >
                     Manage in Services tab →
@@ -492,7 +492,7 @@ function MultiServiceBar({
           <div className="hidden min-w-0 items-center gap-0.5 sm:flex">
             {primary ? (
               <>
-                <span className="mr-1 shrink-0 text-xs text-muted-foreground">{primary.name}</span>
+                <span className="me-1 shrink-0 text-xs text-muted-foreground">{primary.name}</span>
                 <UrlSegment entry={primary} />
               </>
             ) : (
@@ -500,7 +500,7 @@ function MultiServiceBar({
             )}
           </div>
           <div className="mx-3 hidden h-5 w-px bg-border sm:block" />
-          <div className="ml-auto flex items-center gap-1 pl-3 sm:pl-0">
+          <div className="ms-auto flex items-center gap-1 ps-3 sm:ps-0">
             <ActionSlots
               entry={{ state: aggregateEntry.state, canStart: true }}
               onAction={(action) => onAction(action, null)}

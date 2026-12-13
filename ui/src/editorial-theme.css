@@ -215,3 +215,21 @@ html:not(.dark) [data-canonical-toolbar] button:is([data-toolbar-primary], .desi
   background: var(--editorial-forest-hover);
   color: var(--primary-foreground);
 }
+
+/* ── Right-to-left (Arabic) ─────────────────────────────────────────────
+ * Layout classes are logical (ms/me/ps/pe/start/end/text-start), so the
+ * shell mirrors on its own. Directional glyphs need an explicit flip, and
+ * code stays left-to-right inside Arabic pages.
+ */
+[dir="rtl"] :is(.lucide-chevron-right, .lucide-chevron-left, .lucide-arrow-right, .lucide-arrow-left, .lucide-chevrons-right, .lucide-chevrons-left, .lucide-arrow-up-right, .lucide-panel-left, .lucide-panel-right, .lucide-panel-left-close, .lucide-panel-left-open, .lucide-corner-down-right, .lucide-undo-2, .lucide-redo-2, .lucide-reply) {
+  transform: scaleX(-1);
+}
+/* A rotated chevron is a disclosure arrow pointing down; flipping it would point it up. */
+[dir="rtl"] :is(.lucide-chevron-right, .lucide-chevron-left):is(.rotate-90, .-rotate-90, [class*="rotate-90"]) {
+  transform: none;
+}
+[dir="rtl"] :is(pre, code, kbd, .cm-editor, .font-mono[data-ltr]) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+[dir="rtl"] pre { text-align: left; }

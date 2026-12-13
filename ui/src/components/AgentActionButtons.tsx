@@ -50,6 +50,7 @@ import type {
   AgentInstructionsFileSummary,
   HeartbeatRun,
 } from "@paperclipai/shared";
+import { t as i18nT } from "@/i18n";
 
 export function RunButton({
   onClick,
@@ -64,7 +65,7 @@ export function RunButton({
 }) {
   return (
     <Button variant="outline" size={size} onClick={onClick} disabled={disabled}>
-      <Play className="h-3.5 w-3.5 sm:mr-1" />
+      <Play className="h-3.5 w-3.5 sm:me-1" />
       <span className="hidden sm:inline">{label}</span>
     </Button>
   );
@@ -86,16 +87,16 @@ export function PauseResumeButton({
   if (isPaused) {
     return (
       <Button variant="outline" size={size} onClick={onResume} disabled={disabled}>
-        <Play className="h-3.5 w-3.5 sm:mr-1" />
-        <span className="hidden sm:inline">Resume</span>
+        <Play className="h-3.5 w-3.5 sm:me-1" />
+        <span className="hidden sm:inline">{i18nT("s.b3bd0b5a70")}</span>
       </Button>
     );
   }
 
   return (
     <Button variant="outline" size={size} onClick={onPause} disabled={disabled}>
-      <Pause className="h-3.5 w-3.5 sm:mr-1" />
-      <span className="hidden sm:inline">Pause</span>
+      <Pause className="h-3.5 w-3.5 sm:me-1" />
+      <span className="hidden sm:inline">{i18nT("s.781961bc81")}</span>
     </Button>
   );
 }
@@ -116,10 +117,10 @@ export function ClearErrorButton({
       onClick={onClick}
       disabled={disabled}
       className="border-destructive/60 text-destructive hover:bg-destructive/10 hover:text-destructive dark:border-destructive/50"
-      aria-label="Clear error and return agent to idle"
+      aria-label={i18nT("s.4f83451508")}
     >
-      <CheckCircle2 className="h-3.5 w-3.5 sm:mr-1" />
-      <span className="hidden sm:inline">Clear error</span>
+      <CheckCircle2 className="h-3.5 w-3.5 sm:me-1" />
+      <span className="hidden sm:inline">{i18nT("s.ce945f73b3")}</span>
     </Button>
   );
 }
@@ -394,10 +395,8 @@ export function AgentActionButtons({
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={() => agentAction.mutate("pause")}>
-            Pause anyway
-          </AlertDialogAction>
+          <AlertDialogCancel>{i18nT("s.77dfd2135f")}</AlertDialogCancel>
+          <AlertDialogAction onClick={() => agentAction.mutate("pause")}>{i18nT("s.5cd20ca1d3")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -406,29 +405,25 @@ export function AgentActionButtons({
     <AlertDialog open={terminateConfirmOpen} onOpenChange={setTerminateConfirmOpen}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Terminate {agent.name}?</AlertDialogTitle>
-          <AlertDialogDescription>
-            This terminates the agent and removes it from active agent lists. It also revokes the agent&apos;s API keys. Run history and configuration are kept, but the board has no restore action.
-          </AlertDialogDescription>
+          <AlertDialogTitle>{i18nT("s.77517bd07e")}{" "}{agent.name}?</AlertDialogTitle>
+          <AlertDialogDescription>{i18nT("s.ddadc37100")}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>{i18nT("s.77dfd2135f")}</AlertDialogCancel>
           <AlertDialogAction
             className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             onClick={() => {
               if (onTerminateSuccess && !confirmNavigationStart(agentActionStartedDirtyRef)) return;
               agentAction.mutate("terminate");
             }}
-          >
-            Terminate agent
-          </AlertDialogAction>
+          >{i18nT("s.e35d0cfd8b")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
   ) : null;
 
   if (workActionsInMenu) {
-    const item = "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-sm transition-colors hover:bg-accent disabled:pointer-events-none disabled:opacity-50";
+    const item = "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-start text-sm transition-colors hover:bg-accent disabled:pointer-events-none disabled:opacity-50";
     const icon = "size-4 shrink-0 text-muted-foreground";
     const select = (action: () => void) => () => {
       setMoreOpen(false);
@@ -439,11 +434,9 @@ export function AgentActionButtons({
         {persistentProviderTrace ? (
           <span
             className="hidden items-center gap-1 rounded-md border border-primary/30 bg-primary/10 px-2 py-1 text-xs font-medium text-primary lg:inline-flex"
-            title="Exact provider traffic will be captured for future runs and retained for up to 24 hours."
+            title={i18nT("s.7e5e6424b2")}
           >
-            <Bug className="h-3.5 w-3.5" />
-            Raw tracing on
-          </span>
+            <Bug className="h-3.5 w-3.5" />{i18nT("s.538c8532fa")}</span>
         ) : null}
         {children}
         <Popover open={moreOpen} onOpenChange={setMoreOpen}>
@@ -484,17 +477,13 @@ export function AgentActionButtons({
                 type="button"
                 className={cn(item, "text-destructive")}
                 disabled={clearErrorDisabled}
-                aria-label="Clear error and return agent to idle"
+                aria-label={i18nT("s.4f83451508")}
                 onClick={select(() => agentAction.mutate("clear_error"))}
               >
-                <CheckCircle2 className={cn(icon, "text-destructive")} />
-                Clear error
-              </button>
+                <CheckCircle2 className={cn(icon, "text-destructive")} />{i18nT("s.ce945f73b3")}</button>
             ) : isPaused ? (
               <button type="button" className={item} disabled={pauseResumeDisabled} onClick={select(() => agentAction.mutate("resume"))}>
-                <Play className={icon} />
-                Resume
-              </button>
+                <Play className={icon} />{i18nT("s.b3bd0b5a70")}</button>
             ) : (
               <button
                 type="button"
@@ -502,9 +491,7 @@ export function AgentActionButtons({
                 disabled={pauseResumeDisabled}
                 onClick={select(() => (pauseConfirm ? setPauseConfirmOpen(true) : agentAction.mutate("pause")))}
               >
-                <Pause className={icon} />
-                Pause
-              </button>
+                <Pause className={icon} />{i18nT("s.781961bc81")}</button>
             )}
             <div role="separator" className="-mx-1 my-1 h-px bg-border" />
             {menuItems.map(({ label, icon: Icon, onSelect, disabled: itemDisabled }) => (
@@ -514,9 +501,7 @@ export function AgentActionButtons({
               </button>
             ))}
             <button type="button" className={item} disabled={duplicateAgent.isPending} onClick={handleDuplicateAgent}>
-              {duplicateAgent.isPending ? <Loader2 className={cn(icon, "animate-spin")} /> : <Copy className={icon} />}
-              Duplicate agent
-            </button>
+              {duplicateAgent.isPending ? <Loader2 className={cn(icon, "animate-spin")} /> : <Copy className={icon} />}{i18nT("s.a62aaa7860")}</button>
             <button
               type="button"
               className={item}
@@ -526,13 +511,9 @@ export function AgentActionButtons({
                 });
               })}
             >
-              <Copy className={icon} />
-              Copy agent ID
-            </button>
+              <Copy className={icon} />{i18nT("s.e1704fd994")}</button>
             <button type="button" className={item} onClick={select(() => resetTaskSession.mutate())}>
-              <RotateCcw className={icon} />
-              Reset sessions
-            </button>
+              <RotateCcw className={icon} />{i18nT("s.7236f6c6eb")}</button>
             {hideTerminate ? null : (
               <>
                 <div role="separator" className="-mx-1 my-1 h-px bg-border" />
@@ -541,23 +522,17 @@ export function AgentActionButtons({
                   className={cn(item, "text-destructive")}
                   onClick={select(() => setTerminateConfirmOpen(true))}
                 >
-                  <Trash2 className={cn(icon, "text-destructive")} />
-                  Terminate
-                </button>
+                  <Trash2 className={cn(icon, "text-destructive")} />{i18nT("s.77517bd07e")}</button>
               </>
             )}
           </PopoverContent>
         </Popover>
-        {showChat && <Button variant="outline" size={size} aria-label={`Chat with ${agent.name}`} title="Chat with this agent"
+        {showChat && <Button variant="outline" size={size} aria-label={`Chat with ${agent.name}`} title={i18nT("s.a124f25954")}
           disabled={disabled} onClick={() => { if (!onBeforeNavigate || onBeforeNavigate()) navigate(`/chats/${canonicalAgentRef}`); }}>
-          <MessagesSquare className="size-4" />
-          Chat
-        </Button>}
+          <MessagesSquare className="size-4" />{i18nT("s.2ced57f125")}</Button>}
         {needsSetup ? (
           <Button size={size} disabled={disabled} onClick={finishSetup}>
-            <Play className="size-4" />
-            Finish setup
-          </Button>
+            <Play className="size-4" />{i18nT("s.c516d2dfc8")}</Button>
         ) : (
           <Button
             size={size}
@@ -580,11 +555,9 @@ export function AgentActionButtons({
       {persistentProviderTrace ? (
         <span
           className="hidden items-center gap-1 rounded-md border border-primary/30 bg-primary/10 px-2 py-1 text-xs font-medium text-primary lg:inline-flex"
-          title="Exact provider traffic will be captured for future runs and retained for up to 24 hours."
+          title={i18nT("s.7e5e6424b2")}
         >
-          <Bug className="h-3.5 w-3.5" />
-          Raw tracing on
-        </span>
+          <Bug className="h-3.5 w-3.5" />{i18nT("s.538c8532fa")}</span>
       ) : null}
       <Button
         variant="outline"
@@ -593,7 +566,7 @@ export function AgentActionButtons({
         disabled={assignAndRunDisabled}
         title={workActionsDisabled ? workActionsDisabledReason : undefined}
       >
-        <Plus className="h-3.5 w-3.5 sm:mr-1" />
+        <Plus className="h-3.5 w-3.5 sm:me-1" />
         <span className="hidden sm:inline">{assignLabel}</span>
       </Button>
       {needsSetup ? (
@@ -605,7 +578,7 @@ export function AgentActionButtons({
             ...(agent.adapterType === "paperclip_runner" ? { runner: "paperclip" } : ["codex_local", "claude_local", "opencode_local", "pi_local"].includes(agent.adapterType) ? { runner: "legacy" } : {}),
             ...pendingAgentSetupChoice(agent),
           })}`);
-        }}>Finish setup</Button>
+        }}>{i18nT("s.c516d2dfc8")}</Button>
       ) : showRun && <RunButton
         onClick={() => {
           if (navigateToRunOnInvoke && !confirmNavigationStart(agentActionStartedDirtyRef)) return;
@@ -640,10 +613,8 @@ export function AgentActionButtons({
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
-              <AlertDialogAction onClick={() => agentAction.mutate("pause")}>
-                Pause anyway
-              </AlertDialogAction>
+              <AlertDialogCancel>{i18nT("s.77dfd2135f")}</AlertDialogCancel>
+              <AlertDialogAction onClick={() => agentAction.mutate("pause")}>{i18nT("s.5cd20ca1d3")}</AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
@@ -671,9 +642,7 @@ export function AgentActionButtons({
               <Loader2 className="h-3 w-3 animate-spin" />
             ) : (
               <Copy className="h-3 w-3" />
-            )}
-            Duplicate Agent
-          </button>
+            )}{i18nT("s.f9e2341da4")}</button>
           <button
             className="flex items-center gap-2 w-full px-2 py-1.5 text-xs rounded hover:bg-accent/50"
             onClick={() => {
@@ -683,9 +652,7 @@ export function AgentActionButtons({
               setMoreOpen(false);
             }}
           >
-            <Copy className="h-3 w-3" />
-            Copy Agent ID
-          </button>
+            <Copy className="h-3 w-3" />{i18nT("s.ed9257bf33")}</button>
           <button
             className="flex items-center gap-2 w-full px-2 py-1.5 text-xs rounded hover:bg-accent/50"
             onClick={() => {
@@ -693,9 +660,7 @@ export function AgentActionButtons({
               setMoreOpen(false);
             }}
           >
-            <RotateCcw className="h-3 w-3" />
-            Reset Sessions
-          </button>
+            <RotateCcw className="h-3 w-3" />{i18nT("s.4a8e88ab4c")}</button>
           {!hideTerminate && (
             <button
               className="flex items-center gap-2 w-full px-2 py-1.5 text-xs rounded hover:bg-accent/50 text-destructive"
@@ -704,9 +669,7 @@ export function AgentActionButtons({
                 setTerminateConfirmOpen(true);
               }}
             >
-              <Trash2 className="h-3 w-3" />
-              Terminate
-            </button>
+              <Trash2 className="h-3 w-3" />{i18nT("s.77517bd07e")}</button>
           )}
         </PopoverContent>
       </Popover>

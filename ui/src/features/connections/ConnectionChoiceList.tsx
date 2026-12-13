@@ -15,7 +15,7 @@ export function ConnectionChoiceList({ choices, selectedId, pendingId, disabled,
     {choices.map((choice) => <button
       key={choice.id}
       type="button"
-      className="flex w-full items-center justify-between gap-4 rounded-lg border border-border bg-card p-4 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+      className="flex w-full items-center justify-between gap-4 rounded-lg border border-border bg-card p-4 text-start transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
       aria-label={choice.name}
       aria-pressed={selectedId === undefined ? undefined : selectedId === choice.id}
       disabled={disabled || Boolean(pendingId) || choice.disabled}

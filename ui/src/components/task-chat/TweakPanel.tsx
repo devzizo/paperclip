@@ -10,6 +10,7 @@ import {
   parseCssTimeMs,
   type MotionTokenDef,
 } from "./motion-tokens";
+import { t as i18nT } from "@/i18n";
 
 const POS_KEY = "tc-tweak-pos";
 const OVERRIDES_KEY = "tc-tweak-overrides";
@@ -139,9 +140,9 @@ export function TweakPanel() {
         onPointerUp={onHeaderPointerUp}
       >
         <GripHorizontal className="h-3.5 w-3.5 text-muted-foreground" />
-        <span>Motion tweak panel</span>
-        <div className="ml-auto flex items-center gap-1">
-          <button type="button" title="Reset all" onClick={resetAll} className="rounded p-0.5 hover:bg-accent">
+        <span>{i18nT("s.60e156816d")}</span>
+        <div className="ms-auto flex items-center gap-1">
+          <button type="button" title={i18nT("s.a21b0fec07")} onClick={resetAll} className="rounded p-0.5 hover:bg-accent">
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
           <button
@@ -165,7 +166,7 @@ export function TweakPanel() {
                   <div key={t.name} data-token={t.name} className="flex flex-col gap-1">
                     <div className="flex items-center justify-between text-(length:--text-micro)">
                       <span className="truncate font-mono text-muted-foreground">{t.name.replace("--motion-", "")}</span>
-                      <span className="ml-2 shrink-0 tabular-nums">
+                      <span className="ms-2 shrink-0 tabular-nums">
                         {t.kind === "time" ? `${Math.round(parseCssTimeMs(values[t.name] ?? "0"))}ms` : ""}
                       </span>
                     </div>
@@ -209,9 +210,7 @@ export function TweakPanel() {
               onClick={buildExport}
               className="flex flex-1 items-center justify-center gap-1 rounded border border-border px-2 py-1 text-xs hover:bg-accent"
             >
-              <Copy className="h-3.5 w-3.5" />
-              Copy as @theme
-            </button>
+              <Copy className="h-3.5 w-3.5" />{i18nT("s.c55d8c1409")}</button>
           </div>
 
           {exportText ? (
@@ -229,10 +228,10 @@ export function TweakPanel() {
               {/* Focusing the box copies it silently; say so, or the click looks inert. */}
               <p className="mt-1 text-(length:--text-nano) text-muted-foreground" aria-live="polite">
                 {exportCopy.copied
-                  ? "Copied to clipboard"
+                  ? i18nT("s.0e73834873")
                   : exportCopy.failed
-                    ? "Copy failed — select the text and copy it manually"
-                    : "Click the box to copy"}
+                    ? i18nT("s.a5eb10261f")
+                    : i18nT("s.f560fd8ffb")}
               </p>
             </>
           ) : null}

@@ -78,7 +78,7 @@ export function ResponsibilityStandingSummary({
               aria-pressed={active}
               onClick={() => onSelect(active ? null : health)}
               className={cn(
-                "flex min-w-0 flex-col items-start gap-1 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "flex min-w-0 flex-col items-start gap-1 rounded-md px-2 py-1.5 text-start transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 active && "bg-accent",
               )}
             >

@@ -155,7 +155,7 @@ const MASKED_SURFACES: Array<{ file: string; content: string }> = [
   { file: "pages/AgentDetail.tsx", content: "{run.stdoutExcerpt}</pre>" },
   { file: "pages/ExecutionWorkspaceDetail.tsx", content: "{operation.stderrExcerpt}</div>" },
   { file: "pages/ExecutionWorkspaceDetail.tsx", content: "{operation.stdoutExcerpt}</div>" },
-  { file: "components/RunnerInspector.tsx", content: "<Search className=\"absolute left-2.5" },
+  { file: "components/RunnerInspector.tsx", content: "<Search className=\"absolute start-2.5" },
   { file: "pages/apps/chat/GitHubConnectionComplete.tsx", content: "{endpoint.providerAccountLabel}\n" },
   { file: "components/chat/AgentChannelsPanel.tsx", content: "{endpoint.botLabel ??" },
   { file: "pages/apps/Connections.tsx", content: "<table className=\"w-full text-sm\">" },

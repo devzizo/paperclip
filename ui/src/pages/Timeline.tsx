@@ -229,7 +229,7 @@ function Segmented<T extends string>({
           aria-pressed={value === opt.value}
           className={cn(
             "px-3 py-1.5 text-xs transition-colors",
-            i > 0 && "border-l border-border",
+            i > 0 && "border-s border-border",
             value === opt.value
               ? "bg-primary text-primary-foreground"
               : "bg-card text-foreground hover:bg-muted",
@@ -436,7 +436,7 @@ export function Timeline({ embedded = false }: { embedded?: boolean } = {}) {
   const toolbar = (
     <div className="flex flex-wrap items-start gap-3">
       {summary && <TimelineSummaryStats summary={summary} />}
-      <div data-canonical-toolbar="timeline-zoom" role="toolbar" className="ml-auto flex items-center gap-1 pt-3" aria-label="Timeline zoom controls">
+      <div data-canonical-toolbar="timeline-zoom" role="toolbar" className="ms-auto flex items-center gap-1 pt-3" aria-label="Timeline zoom controls">
         <Button
           type="button"
           variant="outline"

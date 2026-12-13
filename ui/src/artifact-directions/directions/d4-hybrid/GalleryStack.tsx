@@ -26,7 +26,7 @@ function Caption({ group }: { group: LabGroup }) {
     <div data-stack-caption className="flex min-w-0 flex-wrap items-center gap-x-5 gap-y-2 px-1">
       <KindTally artifacts={group.artifacts} named />
       <ReviewTally count={countReview(group.artifacts)} />
-      <MetaLine wrap parts={[artifactCount(group.count), `Updated ${group.updatedLabel}`]} className="ml-auto" />
+      <MetaLine wrap parts={[artifactCount(group.count), `Updated ${group.updatedLabel}`]} className="ms-auto" />
     </div>
   );
 }

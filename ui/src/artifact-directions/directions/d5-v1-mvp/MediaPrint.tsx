@@ -49,7 +49,7 @@ export function MediaPrint({ artifact, size, style, front }: { artifact: LabArti
           className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full"
           style={{ width: 44, height: 44, background: "rgba(250, 250, 250, 0.9)", color: "var(--v1-ink)" }}
         >
-          <Play className="ml-0.5" style={{ width: 20, height: 20 }} fill="currentColor" strokeWidth={0} />
+          <Play className="ms-0.5" style={{ width: 20, height: 20 }} fill="currentColor" strokeWidth={0} />
         </span>
       ) : null}
     </div>

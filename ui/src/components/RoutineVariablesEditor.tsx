@@ -20,6 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { t as i18nT } from "@/i18n";
 
 const variableTypes: RoutineVariable["type"][] = ["text", "textarea", "number", "boolean", "select", "date"];
 
@@ -93,12 +94,10 @@ export function RoutineVariablesEditor({
 
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="overflow-hidden rounded-lg border border-border/70">
-      <CollapsibleTrigger className="flex w-full items-center justify-between px-3 py-2 text-left">
+      <CollapsibleTrigger className="flex w-full items-center justify-between px-3 py-2 text-start">
         <div>
-          <p className="text-sm font-medium">Variables</p>
-          <p className="text-xs text-muted-foreground">
-            Detected from `{"{{name}}"}` placeholders in the title and instructions.
-          </p>
+          <p className="text-sm font-medium">{i18nT("s.ac018db1f7")}</p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.c2ef92e430")}{"{{name}}"}{i18nT("s.b626dc2acb")}</p>
         </div>
         {open ? <ChevronDown className="h-4 w-4 text-muted-foreground" /> : <ChevronRight className="h-4 w-4 text-muted-foreground" />}
       </CollapsibleTrigger>
@@ -109,14 +108,12 @@ export function RoutineVariablesEditor({
               <Badge variant="outline" className="font-mono text-xs">
                 {`{{${variable.name}}}`}
               </Badge>
-              <span className="text-xs text-muted-foreground">
-                Prompt the user for this value before each manual run.
-              </span>
+              <span className="text-xs text-muted-foreground">{i18nT("s.c5e9a55d73")}</span>
             </div>
 
             <div className="grid gap-3 md:grid-cols-2">
               <div className="space-y-1.5">
-                <Label className="text-xs">Label</Label>
+                <Label className="text-xs">{i18nT("s.74341e3c27")}</Label>
                 <Input
                   value={variable.label ?? ""}
                   onChange={(event) => onChange(updateVariableList(syncedVariables, variable.name, (current) => ({
@@ -128,7 +125,7 @@ export function RoutineVariablesEditor({
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs">Type</Label>
+                <Label className="text-xs">{i18nT("s.3deb745651")}</Label>
                 <Select
                   value={variable.type}
                   onValueChange={(type) => onChange(updateVariableList(syncedVariables, variable.name, (current) => ({
@@ -151,7 +148,7 @@ export function RoutineVariablesEditor({
 
               <div className="space-y-1.5 md:col-span-2">
                 <div className="flex items-center justify-between gap-3">
-                  <Label className="text-xs">Default value</Label>
+                  <Label className="text-xs">{i18nT("s.bdffe654f8")}</Label>
                   <label className="flex items-center gap-2 text-xs text-muted-foreground">
                     <input
                       type="checkbox"
@@ -160,9 +157,7 @@ export function RoutineVariablesEditor({
                         ...current,
                         required: event.target.checked,
                       })))}
-                    />
-                    Required
-                  </label>
+                    />{i18nT("s.eed6bfb410")}</label>
                 </div>
 
                 {variable.type === "textarea" ? (
@@ -186,15 +181,15 @@ export function RoutineVariablesEditor({
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="__unset__">No default</SelectItem>
-                      <SelectItem value="true">True</SelectItem>
-                      <SelectItem value="false">False</SelectItem>
+                      <SelectItem value="__unset__">{i18nT("s.0cd213a32f")}</SelectItem>
+                      <SelectItem value="true">{i18nT("s.88b33e4e12")}</SelectItem>
+                      <SelectItem value="false">{i18nT("s.97cdbdc7fe")}</SelectItem>
                     </SelectContent>
                   </Select>
                 ) : variable.type === "select" ? (
                   <div className="grid gap-3 md:grid-cols-2">
                     <div className="space-y-1.5">
-                      <Label className="text-xs">Options</Label>
+                      <Label className="text-xs">{i18nT("s.6bf5da9c08")}</Label>
                       <Input
                         value={variable.options.join(", ")}
                         onChange={(event) => {
@@ -208,11 +203,11 @@ export function RoutineVariablesEditor({
                                 : null,
                           })));
                         }}
-                        placeholder="high, medium, low"
+                        placeholder={i18nT("s.f5b1be2155")}
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-xs">Default option</Label>
+                      <Label className="text-xs">{i18nT("s.d374a0b008")}</Label>
                       <Select
                         value={typeof variable.defaultValue === "string" ? variable.defaultValue : "__unset__"}
                         onValueChange={(next) => onChange(updateVariableList(syncedVariables, variable.name, (current) => ({
@@ -221,10 +216,10 @@ export function RoutineVariablesEditor({
                         })))}
                       >
                         <SelectTrigger>
-                          <SelectValue placeholder="No default" />
+                          <SelectValue placeholder={i18nT("s.0cd213a32f")} />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="__unset__">No default</SelectItem>
+                          <SelectItem value="__unset__">{i18nT("s.0cd213a32f")}</SelectItem>
                           {variable.options.map((option) => (
                             <SelectItem key={option} value={option}>{option}</SelectItem>
                           ))}
@@ -278,13 +273,13 @@ function CompactVariableRows({
   onPatch: (name: string, mutate: (variable: RoutineVariable) => RoutineVariable) => void;
 }) {
   return (
-    <div className="flex flex-col gap-2" role="group" aria-label="Variables">
-      <Label>Variables</Label>
+    <div className="flex flex-col gap-2" role="group" aria-label={i18nT("s.ac018db1f7")}>
+      <Label>{i18nT("s.ac018db1f7")}</Label>
       <div className="hidden items-center gap-2 text-xs text-muted-foreground sm:flex" aria-hidden="true">
-        <span className={compactColumns.name}>Name</span>
-        <span className={compactColumns.type}>Type</span>
-        <span className={compactColumns.defaultValue}>Default</span>
-        <span className={compactColumns.required}>Required</span>
+        <span className={compactColumns.name}>{i18nT("s.709a23220f")}</span>
+        <span className={compactColumns.type}>{i18nT("s.3deb745651")}</span>
+        <span className={compactColumns.defaultValue}>{i18nT("s.808d7dca8a")}</span>
+        <span className={compactColumns.required}>{i18nT("s.eed6bfb410")}</span>
       </div>
       {variables.map((variable) => {
         const patch = (change: Partial<RoutineVariable>) => onPatch(variable.name, (current) => ({ ...current, ...change }));
@@ -322,9 +317,9 @@ function CompactVariableRows({
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="__unset__">No default</SelectItem>
-                      <SelectItem value="true">True</SelectItem>
-                      <SelectItem value="false">False</SelectItem>
+                      <SelectItem value="__unset__">{i18nT("s.0cd213a32f")}</SelectItem>
+                      <SelectItem value="true">{i18nT("s.88b33e4e12")}</SelectItem>
+                      <SelectItem value="false">{i18nT("s.97cdbdc7fe")}</SelectItem>
                     </SelectContent>
                   </Select>
                 ) : variable.type === "select" ? (
@@ -333,10 +328,10 @@ function CompactVariableRows({
                     onValueChange={(next) => patch({ defaultValue: next === "__unset__" ? null : next })}
                   >
                     <SelectTrigger className="w-full" aria-label={`Default for ${variable.name}`}>
-                      <SelectValue placeholder="No default" />
+                      <SelectValue placeholder={i18nT("s.0cd213a32f")} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="__unset__">No default</SelectItem>
+                      <SelectItem value="__unset__">{i18nT("s.0cd213a32f")}</SelectItem>
                       {variable.options.map((option) => (
                         <SelectItem key={option} value={option}>{option}</SelectItem>
                       ))}
@@ -347,7 +342,7 @@ function CompactVariableRows({
                     rows={1}
                     aria-label={`Default for ${variable.name}`}
                     value={variable.defaultValue == null ? "" : String(variable.defaultValue)}
-                    placeholder="No default"
+                    placeholder={i18nT("s.0cd213a32f")}
                     onChange={(event) => patch({ defaultValue: event.target.value || null })}
                   />
                 ) : (
@@ -355,7 +350,7 @@ function CompactVariableRows({
                     type={variable.type === "number" ? "number" : variable.type === "date" ? "date" : "text"}
                     aria-label={`Default for ${variable.name}`}
                     value={variable.defaultValue == null ? "" : String(variable.defaultValue)}
-                    placeholder="No default"
+                    placeholder={i18nT("s.0cd213a32f")}
                     onChange={(event) => patch({ defaultValue: event.target.value || null })}
                   />
                 )}
@@ -367,7 +362,7 @@ function CompactVariableRows({
                   aria-label={`${variable.name} is required`}
                   onChange={(event) => patch({ required: event.target.checked })}
                 />
-                <span className="sm:hidden">Required</span>
+                <span className="sm:hidden">{i18nT("s.eed6bfb410")}</span>
               </label>
             </div>
             {variable.type === "select" ? (
@@ -377,7 +372,7 @@ function CompactVariableRows({
                 className="min-w-0 flex-1"
                 aria-label={`Options for ${variable.name}`}
                 value={variable.options.join(", ")}
-                placeholder="Options, separated by commas: high, medium, low"
+                placeholder={i18nT("s.cbedd45f1a")}
                 onChange={(event) => {
                   const options = parseSelectOptions(event.target.value);
                   onPatch(variable.name, (current) => ({
@@ -425,14 +420,12 @@ export function RoutineVariablesHint() {
   return (
     <>
       <div className="flex items-center justify-between gap-2 rounded-lg border border-dashed border-border/70 px-3 py-2 text-xs text-muted-foreground">
-        <span>
-          Use `{"{{variable_name}}"}` placeholders in the title or instructions to prompt for inputs when the routine runs.
-        </span>
+        <span>{i18nT("s.2cd949b2a5")}{"{{variable_name}}"}{i18nT("s.d2378baf90")}</span>
         <button
           type="button"
           onClick={() => setHelpOpen(true)}
           className="shrink-0 rounded-full p-0.5 text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          aria-label="Show variable help"
+          aria-label={i18nT("s.0072905c98")}
         >
           <HelpCircle className="h-3.5 w-3.5" />
         </button>
@@ -441,49 +434,35 @@ export function RoutineVariablesHint() {
       <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
         <DialogContent className="sm:max-w-xl">
           <DialogHeader>
-            <DialogTitle>Routine variables</DialogTitle>
-            <DialogDescription>
-              How to prompt for inputs and which variables Paperclip fills in automatically.
-            </DialogDescription>
+            <DialogTitle>{i18nT("s.1c42067809")}</DialogTitle>
+            <DialogDescription>{i18nT("s.50fab3f461")}</DialogDescription>
           </DialogHeader>
 
           <div className="space-y-5 text-sm">
             <section className="space-y-2">
-              <h3 className="text-xs font-semibold uppercase tracking-(--tracking-caps) text-muted-foreground">
-                Custom variables
-              </h3>
-              <p className="text-muted-foreground">
-                Type{" "}
+              <h3 className="text-xs font-semibold uppercase tracking-(--tracking-caps) text-muted-foreground">{i18nT("s.0ef05ac8e8")}</h3>
+              <p className="text-muted-foreground">{i18nT("s.3deb745651")}{" "}
                 <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs text-foreground">
                   {"{{variable_name}}"}
-                </code>{" "}
-                anywhere in the title or instructions. Paperclip detects each placeholder, lists it
-                under <span className="font-medium text-foreground">Variables</span>, and prompts
-                for a value before each run.
-              </p>
-              <ul className="list-disc space-y-1 pl-5 text-muted-foreground">
-                <li>Names must start with a letter and may use letters, numbers, and underscores.</li>
-                <li>Pick a type (text, textarea, number, boolean, select, date), default value, and whether it is required.</li>
-                <li>Variable names ending in capital Date, such as startDate, are created as date variables by default.</li>
-                <li>The same name reused across the title and instructions is treated as one variable.</li>
+                </code>{" "}{i18nT("s.f12f0c539b")}{" "}<span className="font-medium text-foreground">{i18nT("s.ac018db1f7")}</span>{i18nT("s.7de7f085fa")}</p>
+              <ul className="list-disc space-y-1 ps-5 text-muted-foreground">
+                <li>{i18nT("s.133b4c3d5f")}</li>
+                <li>{i18nT("s.c1fd626189")}</li>
+                <li>{i18nT("s.397ef8a06b")}</li>
+                <li>{i18nT("s.af77f9f7ed")}</li>
               </ul>
             </section>
 
             <section className="space-y-2">
-              <h3 className="text-xs font-semibold uppercase tracking-(--tracking-caps) text-muted-foreground">
-                Built-in variables
-              </h3>
-              <p className="text-muted-foreground">
-                These are filled in automatically — no setup needed and they will not appear in the
-                Variables list.
-              </p>
+              <h3 className="text-xs font-semibold uppercase tracking-(--tracking-caps) text-muted-foreground">{i18nT("s.f346e66e32")}</h3>
+              <p className="text-muted-foreground">{i18nT("s.d53dc4aef2")}</p>
               <div className="max-w-full overflow-x-auto rounded-lg border border-border/70">
-                <table className="w-full text-left text-xs">
+                <table className="w-full text-start text-xs">
                   <thead className="bg-muted/40 text-muted-foreground">
                     <tr>
-                      <th className="px-3 py-2 font-medium">Placeholder</th>
-                      <th className="px-3 py-2 font-medium">Example</th>
-                      <th className="px-3 py-2 font-medium">Description</th>
+                      <th className="px-3 py-2 font-medium">{i18nT("s.ed212fa164")}</th>
+                      <th className="px-3 py-2 font-medium">{i18nT("s.0f01ed56a1")}</th>
+                      <th className="px-3 py-2 font-medium">{i18nT("s.55f8ebc805")}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/70">

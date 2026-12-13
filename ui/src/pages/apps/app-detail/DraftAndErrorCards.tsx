@@ -120,7 +120,7 @@ export function FinishSetupCard({
           {isOAuth ? (
             permissionsLoading ? (
               <Button type="button" size="sm" disabled>
-                <Loader2 className="mr-1.5 size-3.5 animate-spin" aria-hidden />
+                <Loader2 className="me-1.5 size-3.5 animate-spin" aria-hidden />
                 Sign in to {appName}
               </Button>
             ) : canSignIn ? (
@@ -130,7 +130,7 @@ export function FinishSetupCard({
                 disabled={signInPending || missingDedicatedAgent}
                 onClick={onSignIn}
               >
-                {signInPending ? <Loader2 className="mr-1.5 size-3.5 animate-spin" aria-hidden /> : null}
+                {signInPending ? <Loader2 className="me-1.5 size-3.5 animate-spin" aria-hidden /> : null}
                 {signInPending ? "Opening sign-in…" : `Sign in to ${appName}`}
               </Button>
             ) : (
@@ -168,7 +168,7 @@ export function FinishSetupCard({
                 disabled={removing}
                 onClick={onRemove}
               >
-                {removing ? <Loader2 className="mr-1.5 size-3.5 animate-spin" aria-hidden /> : null}
+                {removing ? <Loader2 className="me-1.5 size-3.5 animate-spin" aria-hidden /> : null}
                 Yes, remove it
               </Button>
             </div>
@@ -223,12 +223,12 @@ export function CatalogErrorActions({
       <div className="flex flex-wrap items-center gap-2">
         {authFailure && canReconnect && onReconnect ? (
           <Button type="button" size="sm" disabled={reconnectPending} onClick={onReconnect}>
-            {reconnectPending ? <Loader2 className="mr-1.5 size-3.5 animate-spin" aria-hidden /> : null}
+            {reconnectPending ? <Loader2 className="me-1.5 size-3.5 animate-spin" aria-hidden /> : null}
             {reconnectPending ? "Opening sign-in…" : "Reconnect"}
           </Button>
         ) : (
           <Button type="button" size="sm" variant="outline" disabled={retrying} onClick={onRetry}>
-            {retrying ? <Loader2 className="mr-1.5 size-3.5 animate-spin" aria-hidden /> : null}
+            {retrying ? <Loader2 className="me-1.5 size-3.5 animate-spin" aria-hidden /> : null}
             Retry
           </Button>
         )}

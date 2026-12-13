@@ -58,8 +58,8 @@ export function MarkdownUrlLink({ href, children, title, style, knownState, exte
   const target = recognizeLinkPreview(href);
   const render = (state: LinkPreviewState = knownState ?? "unknown", describedBy?: string, preview?: Preview | null) => {
     const StateIcon = target ? linkPreviewStateIcon[state] ?? linkPreviewStateIcon.unknown : Icon;
-    const leadingIcon = github ? <StateIcon aria-hidden="true" className="mr-1 inline h-3.5 w-3.5 align-(--va-0_125em)" /> : null;
-    const trailingIcon = external && !github ? <ExternalLink aria-hidden="true" className="ml-1 inline h-3 w-3 align-(--va-0_125em)" /> : null;
+    const leadingIcon = github ? <StateIcon aria-hidden="true" className="me-1 inline h-3.5 w-3.5 align-(--va-0_125em)" /> : null;
+    const trailingIcon = external && !github ? <ExternalLink aria-hidden="true" className="ms-1 inline h-3 w-3 align-(--va-0_125em)" /> : null;
     return <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : { rel: "noreferrer" })}

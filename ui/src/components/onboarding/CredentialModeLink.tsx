@@ -53,7 +53,7 @@ function ModeLink({ destination, onClick, modes }: {
         // and overlap during the swap. Same padding as the checkbox row this
         // stands in for, so switching between the two alternates moves nothing
         // else on the step.
-        "group grid cursor-pointer px-3 py-2 text-left text-sm font-medium",
+        "group grid cursor-pointer px-3 py-2 text-start text-sm font-medium",
         "rounded-md outline-none focus-visible:ring-ring/50 focus-visible:ring-(length:--rad-3)",
       )}
     >

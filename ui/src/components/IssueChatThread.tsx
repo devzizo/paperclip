@@ -1276,7 +1276,7 @@ function IssueChatChainOfThought({
     <div>
       <button
         type="button"
-        className="group flex w-full items-start gap-2.5 rounded-lg px-1 py-2 text-left transition-colors hover:bg-accent/5"
+        className="group flex w-full items-start gap-2.5 rounded-lg px-1 py-2 text-start transition-colors hover:bg-accent/5"
         onClick={() => hasContent && setExpanded((v) => !v)}
       >
         <div className="min-w-0 flex-1">
@@ -1311,7 +1311,7 @@ function IssueChatChainOfThought({
           <IssueChatLiveRunStatusLine
             custom={custom}
             active={isActive}
-            className="pl-6"
+            className="ps-6"
           />
         </div>
         {hasContent ? (
@@ -1407,7 +1407,7 @@ function IssueChatVerboseLiveReasoningPart({ text }: { text: string }) {
           pinnedToBottomRef.current =
             node.scrollHeight - node.scrollTop - node.clientHeight < 24;
         }}
-        className="min-w-0 flex-1 max-h-40 space-y-0.5 overflow-y-auto pr-1"
+        className="min-w-0 flex-1 max-h-40 space-y-0.5 overflow-y-auto pe-1"
       >
         {lines.map((line, index) => (
           <p
@@ -1545,7 +1545,7 @@ function CopyablePreBlock({
       <button
         type="button"
         className={cn(
-          "absolute right-1.5 top-1.5 inline-flex h-6 w-6 items-center justify-center rounded-md bg-background/80 text-muted-foreground opacity-0 backdrop-blur-sm transition-opacity hover:text-foreground group-hover/pre:opacity-100",
+          "absolute end-1.5 top-1.5 inline-flex h-6 w-6 items-center justify-center rounded-md bg-background/80 text-muted-foreground opacity-0 backdrop-blur-sm transition-opacity hover:text-foreground group-hover/pre:opacity-100",
           copied && "opacity-100",
         )}
         title="Copy"
@@ -1643,13 +1643,13 @@ function IssueChatToolPart({
       <div className="min-w-0 flex-1">
         <button
           type="button"
-          className="flex w-full items-center gap-2 rounded-md py-0.5 text-left transition-colors hover:bg-accent/5"
+          className="flex w-full items-center gap-2 rounded-md py-0.5 text-start transition-colors hover:bg-accent/5"
           onClick={() => setOpen((current) => !current)}
         >
           <span className="min-w-0 flex-1 truncate text-(length:--text-compact) text-muted-foreground/80">
             {title}
             {!intentDetail && summary ? (
-              <span className="ml-1.5 text-muted-foreground/50">{summary}</span>
+              <span className="ms-1.5 text-muted-foreground/50">{summary}</span>
             ) : null}
           </span>
           {result === undefined ? (
@@ -1770,14 +1770,14 @@ function IssueChatProviderActivity({
       <div className="min-w-0 flex-1">
         <button
           type="button"
-          className="flex w-full items-center gap-2 rounded-md py-0.5 text-left hover:bg-accent/5"
+          className="flex w-full items-center gap-2 rounded-md py-0.5 text-start hover:bg-accent/5"
           onClick={onToggle}
           aria-expanded={open}
         >
           <span className="min-w-0 flex-1 truncate text-(length:--text-compact) text-muted-foreground/80">
             {title}
             {summary ? (
-              <span className="ml-1.5 text-muted-foreground/50">{summary}</span>
+              <span className="ms-1.5 text-muted-foreground/50">{summary}</span>
             ) : null}
           </span>
           {running ? (
@@ -2111,7 +2111,7 @@ function IssueChatUserMessage({
           "min-w-0 max-w-full overflow-hidden break-all rounded-2xl px-4 py-2.5",
           // Tail-hugging corner: flatten the bottom corner nearest the avatar so
           // the bubble points at it (bottom-right for the right-aligned human).
-          isCurrentUser ? "rounded-br-(--rad-4)" : "rounded-bl-(--rad-4)",
+          isCurrentUser ? "rounded-ee-(--rad-4)" : "rounded-es-(--rad-4)",
           queued
             ? "bg-amber-50/80 dark:bg-amber-500/10"
             : deleted
@@ -2534,7 +2534,7 @@ function IssueChatAssistantMessage({
               });
             }}
           >
-            <Copy className="mr-2 h-3.5 w-3.5" />
+            <Copy className="me-2 h-3.5 w-3.5" />
             Copy message
           </DropdownMenuItem>
           {canStopRun && onStopRun && runId ? (
@@ -2550,9 +2550,9 @@ function IssueChatAssistantMessage({
               }}
             >
               {stopRunVariant === "pause" ? (
-                <PauseCircle className="mr-2 h-3.5 w-3.5" />
+                <PauseCircle className="me-2 h-3.5 w-3.5" />
               ) : (
-                <Square className="mr-2 h-3.5 w-3.5 fill-current" />
+                <Square className="me-2 h-3.5 w-3.5 fill-current" />
               )}
               {isStoppingRun ? stoppingRunLabel : stopRunLabel}
             </DropdownMenuItem>
@@ -2560,7 +2560,7 @@ function IssueChatAssistantMessage({
           {runHref ? (
             <DropdownMenuItem asChild>
               <Link to={runHref} target="_blank" rel="noreferrer noopener">
-                <Search className="mr-2 h-3.5 w-3.5" />
+                <Search className="me-2 h-3.5 w-3.5" />
                 View run
               </Link>
             </DropdownMenuItem>
@@ -2664,7 +2664,7 @@ function IssueChatAssistantMessage({
           {isFoldable ? (
             <button
               type="button"
-              className="group flex w-full items-center gap-2 py-0.5 text-left"
+              className="group flex w-full items-center gap-2 py-0.5 text-start"
               onClick={() => setFolded((v) => !v)}
             >
               <span className="text-sm font-medium text-foreground">
@@ -2685,7 +2685,7 @@ function IssueChatAssistantMessage({
                 )}
               />
               {message.createdAt ? (
-                <span className="ml-auto text-(length:--text-micro) text-muted-foreground/50">
+                <span className="ms-auto text-(length:--text-micro) text-muted-foreground/50">
                   {commentDateLabel(message.createdAt)}
                 </span>
               ) : null}
@@ -2747,7 +2747,7 @@ function IssueChatAssistantMessage({
                     <IssueChatLiveRunStatusLine
                       custom={custom}
                       active={isRunning}
-                      className="pl-6"
+                      className="ps-6"
                     />
                   </div>
                 ) : null}
@@ -3090,7 +3090,7 @@ function ExpiredRequestConfirmationActivity({
         <p
           className={cn(
             "mt-1 text-xs text-muted-foreground",
-            isCurrentUser && "text-right",
+            isCurrentUser && "text-end",
           )}
         >
           {summary}
@@ -3344,7 +3344,7 @@ function StaleDispositionWarningDetails({
   }
 
   return (
-    <div className="space-y-3 text-left">
+    <div className="space-y-3 text-start">
       {sections.map((section) => (
         <div key={metadataSectionKey(section)} className="space-y-1.5">
           {section.title ? (
@@ -3392,13 +3392,13 @@ function StaleDispositionWarningRow({
             type="button"
             aria-expanded={open}
             aria-controls={detailsId}
-            className="group flex w-full items-center gap-2 py-0.5 text-left"
+            className="group flex w-full items-center gap-2 py-0.5 text-start"
             onClick={() => setOpen((value) => !value)}
           >
             <span className="text-sm font-medium text-foreground/80">
               Stale disposition warning
             </span>
-            <span className="ml-auto flex items-center gap-1.5">
+            <span className="ms-auto flex items-center gap-1.5">
               {message.createdAt ? (
                 <span
                   data-testid="stale-disposition-warning-time"
@@ -3467,7 +3467,7 @@ function CompactSystemNoticeRow({
             type="button"
             aria-expanded={open}
             aria-controls={detailsId}
-            className="-mx-1 flex w-full items-center gap-2 rounded-md px-1 py-0.5 text-left transition-colors hover:bg-accent/5"
+            className="-mx-1 flex w-full items-center gap-2 rounded-md px-1 py-0.5 text-start transition-colors hover:bg-accent/5"
             onClick={() => setOpen((value) => !value)}
           >
             <span
@@ -3487,7 +3487,7 @@ function CompactSystemNoticeRow({
             ) : null}
             {/* Trailing meta never shrinks — keeps the timestamp on one line so the
                 collapsed row stays a single quiet line on narrow / mobile widths. */}
-            <span className="ml-auto flex shrink-0 items-center gap-1.5">
+            <span className="ms-auto flex shrink-0 items-center gap-1.5">
               {message.createdAt ? (
                 <span
                   data-testid="compact-system-notice-time"
@@ -3740,7 +3740,7 @@ function IssueChatMetadataRow({
 }) {
   return (
     <div id={anchorId} data-testid={testid}>
-      <div className="ml-3 flex items-start gap-2.5 border-l-2 border-border/50 py-0.5 pl-3">
+      <div className="ms-3 flex items-start gap-2.5 border-s-2 border-border/50 py-0.5 ps-3">
         <span className="mt-px flex size-(--sz-18px) shrink-0 items-center justify-center rounded-full border border-border/70 bg-muted/30 text-muted-foreground/60">
           {icon}
         </span>
@@ -5511,7 +5511,7 @@ const IssueChatComposer = forwardRef<
           data-testid="issue-chat-composer-drop-overlay"
           className="pointer-events-none absolute inset-2 z-30 flex items-center justify-center rounded-sm border border-dashed border-primary/55 bg-background/75 px-4 py-3 text-center shadow-sm backdrop-blur-(--blur-2px) dark:bg-background/65"
         >
-          <div className="flex max-w-md items-center gap-3 rounded-md bg-background/80 px-3 py-2 text-left shadow-sm ring-1 ring-border/60">
+          <div className="flex max-w-md items-center gap-3 rounded-md bg-background/80 px-3 py-2 text-start shadow-sm ring-1 ring-border/60">
             <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
               <Paperclip className="h-4 w-4" />
             </span>
@@ -5569,7 +5569,7 @@ const IssueChatComposer = forwardRef<
         }
         fileDropTarget="parent"
         bordered={false}
-        contentClassName="max-h-(--sz-28dvh) overflow-y-auto pr-1 pb-2 text-sm scrollbar-auto-hide"
+        contentClassName="max-h-(--sz-28dvh) overflow-y-auto pe-1 pb-2 text-sm scrollbar-auto-hide"
       />
 
       {coachVisible && plainNameCandidate ? (
@@ -5678,7 +5678,7 @@ const IssueChatComposer = forwardRef<
       ) : null}
 
       <div className="flex flex-wrap items-center justify-end gap-3">
-        <div className="mr-auto flex items-center gap-2">
+        <div className="me-auto flex items-center gap-2">
           {canAcceptFiles ? (
             <input ref={attachInputRef} type="file" className="hidden" onChange={handleAttachFile} />
           ) : null}

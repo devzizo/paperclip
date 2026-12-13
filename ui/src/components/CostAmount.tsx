@@ -18,7 +18,7 @@ export function CostAmount({
 }) {
   const entirelyUnpriced = costCents === 0 && (eventCount ?? 0) > 0 && unpricedEventCount === eventCount;
   return (
-    <div className="flex flex-col items-end gap-1 text-right">
+    <div className="flex flex-col items-end gap-1 text-end">
       <div className="whitespace-nowrap font-mono font-medium tabular-nums">
         {entirelyUnpriced ? "—" : formatCents(costCents)}
         {suffix}

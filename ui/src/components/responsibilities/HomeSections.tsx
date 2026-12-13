@@ -104,7 +104,7 @@ export function OtherAreas({ areas, actions }: { areas: readonly AreaRef[]; acti
         {areas.length === 1 ? "1 more area in the company" : `${areas.length} more areas in the company`}
       </Button>
       {open ? (
-        <div className="flex flex-col gap-1 pl-2">
+        <div className="flex flex-col gap-1 ps-2">
           <p className="text-xs text-muted-foreground">Areas the company cares about where you own nothing yet.</p>
           <ul className="flex flex-col">
             {areas.map((area) => (

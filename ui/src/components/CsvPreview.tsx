@@ -26,12 +26,12 @@ export function CsvPreview({ text, title }: { text: string; title: string }) {
         <table className="w-full border-collapse text-sm">
           <caption className="sr-only">{title} — first record used as column headers</caption>
           <thead className="sticky top-0 z-10 bg-muted">
-            <tr><th scope="col" className="w-10 border-b border-border px-3 py-3 text-right font-mono text-xs text-muted-foreground"><span className="sr-only">Row</span>#</th>
-              {columns.map((column) => <th key={column} scope="col" className="whitespace-nowrap border-b border-border px-4 py-3 text-left font-medium">{header[column] || `Column ${column + 1}`}</th>)}
+            <tr><th scope="col" className="w-10 border-b border-border px-3 py-3 text-end font-mono text-xs text-muted-foreground"><span className="sr-only">Row</span>#</th>
+              {columns.map((column) => <th key={column} scope="col" className="whitespace-nowrap border-b border-border px-4 py-3 text-start font-medium">{header[column] || `Column ${column + 1}`}</th>)}
             </tr>
           </thead>
           <tbody>{rows.slice(0, MAX_VISIBLE_ROWS).map((row, index) => <tr key={index} className="even:bg-muted/30 hover:bg-accent/50">
-            <th scope="row" className="border-b border-border/50 px-3 py-2 text-right font-mono text-xs font-normal text-muted-foreground">{index + 1}</th>
+            <th scope="row" className="border-b border-border/50 px-3 py-2 text-end font-mono text-xs font-normal text-muted-foreground">{index + 1}</th>
             {columns.map((column) => <td key={column} className="whitespace-pre-wrap border-b border-border/50 px-4 py-2 align-top">{row[column] ?? ""}</td>)}
           </tr>)}</tbody>
         </table>

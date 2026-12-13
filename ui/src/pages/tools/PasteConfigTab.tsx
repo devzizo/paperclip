@@ -442,7 +442,7 @@ function DraftCard({
         </div>
         {onCheck ? (
           <Button size="sm" className="shrink-0" onClick={onCheck} disabled={checking || !canCheck}>
-            {checking ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}
+            {checking ? <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" /> : null}
             Check actions
           </Button>
         ) : null}
@@ -537,7 +537,7 @@ function CatalogReview({
           </p>
         </div>
         <Button size="sm" onClick={onFinish} disabled={finishing || enabledCount === 0 || Boolean(activatedName)}>
-          {finishing ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}
+          {finishing ? <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" /> : null}
           Activate {enabledCount} of {total}
         </Button>
       </div>

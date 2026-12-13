@@ -597,7 +597,7 @@ function CompanyInvitesPreview() {
             </div>
             <button
               type="button"
-              className="w-full rounded-md border border-border bg-muted/60 px-3 py-2 text-left text-sm break-all"
+              className="w-full rounded-md border border-border bg-muted/60 px-3 py-2 text-start text-sm break-all"
             >
               https://paperclip.local/invite/new-token
             </button>
@@ -627,7 +627,7 @@ function CompanyInvitesPreview() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="overflow-x-auto rounded-2xl border border-border">
-            <table className="min-w-full text-left text-sm">
+            <table className="min-w-full text-start text-sm">
               <thead>
                 <tr className="border-b border-border">
                   <th className="px-5 py-3 font-medium text-muted-foreground">State</th>
@@ -635,7 +635,7 @@ function CompanyInvitesPreview() {
                   <th className="px-5 py-3 font-medium text-muted-foreground">Invited by</th>
                   <th className="px-5 py-3 font-medium text-muted-foreground">Created</th>
                   <th className="px-5 py-3 font-medium text-muted-foreground">Join request</th>
-                  <th className="px-5 py-3 text-right font-medium text-muted-foreground">Action</th>
+                  <th className="px-5 py-3 text-end font-medium text-muted-foreground">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -661,7 +661,7 @@ function CompanyInvitesPreview() {
                         <span className="text-muted-foreground">{invite.relatedLabel}</span>
                       )}
                     </td>
-                    <td className="px-5 py-3 text-right align-top">
+                    <td className="px-5 py-3 text-end align-top">
                       {invite.action === "Revoke" ? (
                         <Button type="button" size="sm" variant="outline">
                           Revoke
@@ -724,7 +724,7 @@ export function InviteUxLab() {
             </div>
           </div>
 
-          <aside className="border-t border-border/60 bg-background/70 p-6 lg:border-l lg:border-t-0">
+          <aside className="border-t border-border/60 bg-background/70 p-6 lg:border-s lg:border-t-0">
             <div className="mb-4 text-(length:--text-micro) font-semibold uppercase tracking-(--tracking-caps) text-muted-foreground">
               Covered states
             </div>

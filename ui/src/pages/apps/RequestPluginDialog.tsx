@@ -12,6 +12,7 @@ import { useCompany } from "@/context/CompanyContext";
 import { queryKeys } from "@/lib/queryKeys";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { captureProductAnalyticsEvent } from "@/lib/analytics/product-analytics";
+import { t as i18nT } from "@/i18n";
 
 interface PluginRequestSubmission {
   idempotencyKey: string;
@@ -49,18 +50,18 @@ export function RequestPluginDialog({ searchedName }: { searchedName: string }) 
       }
       setOpen(next);
     }}>
-      <DialogTrigger asChild><Button size="sm">Request plugin/tool</Button></DialogTrigger>
+      <DialogTrigger asChild><Button size="sm">{i18nT("s.0bf2cd102e")}</Button></DialogTrigger>
       <DialogContent className={ANALYTICS_MASK_CLASS} showCloseButton={!submission.isPending}>
         {submission.isSuccess ? <>
           <DialogHeader>
-            <DialogTitle>Request submitted</DialogTitle>
-            <DialogDescription>Your request was saved as company task {submission.data.identifier}.</DialogDescription>
+            <DialogTitle>{i18nT("s.43dc47b255")}</DialogTitle>
+            <DialogDescription>{i18nT("s.bfce8ef619")}{" "}{submission.data.identifier}.</DialogDescription>
           </DialogHeader>
-          <DialogFooter><DialogClose asChild><Button>Done</Button></DialogClose></DialogFooter>
+          <DialogFooter><DialogClose asChild><Button>{i18nT("s.e9b450d14b")}</Button></DialogClose></DialogFooter>
         </> : <>
         <DialogHeader>
-          <DialogTitle>Request a plugin or tool</DialogTitle>
-          <DialogDescription>Your request will be saved as a company task.</DialogDescription>
+          <DialogTitle>{i18nT("s.53e419d106")}</DialogTitle>
+          <DialogDescription>{i18nT("s.e7c886fb1d")}</DialogDescription>
         </DialogHeader>
         <form className="grid gap-5" onSubmit={(event) => {
           event.preventDefault();
@@ -87,28 +88,27 @@ export function RequestPluginDialog({ searchedName }: { searchedName: string }) 
           });
         }}>
           <div className="grid gap-2">
-            <Label htmlFor="requested-plugin-name">Plugin or tool name</Label>
+            <Label htmlFor="requested-plugin-name">{i18nT("s.2b1d1da235")}</Label>
             <Input id="requested-plugin-name" name="name" defaultValue={searchedName.trim()} />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor="requested-plugin-url">Website (optional)</Label>
+            <Label htmlFor="requested-plugin-url">{i18nT("s.e397cb2490")}</Label>
             <Input id="requested-plugin-url" name="url" type="url" placeholder="https://example.com" />
           </div>
           <div className="flex items-center gap-2">
             <Checkbox id="requested-plugin-notify" checked={notify} onCheckedChange={(checked) => setNotify(checked === true)} />
-            <Label htmlFor="requested-plugin-notify">Email me when this integration is available</Label>
+            <Label htmlFor="requested-plugin-notify">{i18nT("s.ebca840826")}</Label>
           </div>
           {notify && <div className="grid gap-2">
-            <Label htmlFor="requested-plugin-email">Notification email</Label>
+            <Label htmlFor="requested-plugin-email">{i18nT("s.be5effc384")}</Label>
             <Input id="requested-plugin-email" name="email" type="email" autoComplete="email" required />
           </div>}
-          {submission.error && <p role="alert" className="text-sm text-destructive">
-            Couldn’t submit your request. {describeError(submission.error).body}
+          {submission.error && <p role="alert" className="text-sm text-destructive">{i18nT("s.dea6416e3a")}{" "}{describeError(submission.error).body}
           </p>}
           <DialogFooter className="flex-row items-center justify-between sm:justify-between">
-            <DialogClose asChild><Button type="button" variant="ghost" disabled={submission.isPending}>Cancel</Button></DialogClose>
+            <DialogClose asChild><Button type="button" variant="ghost" disabled={submission.isPending}>{i18nT("s.77dfd2135f")}</Button></DialogClose>
             <Button type="submit" disabled={!selectedCompanyId || submission.isPending}>
-              {submission.isPending ? "Submitting…" : "Submit request"}
+              {submission.isPending ? i18nT("s.25bdf9860e") : i18nT("s.8a9051c613")}
             </Button>
           </DialogFooter>
         </form>

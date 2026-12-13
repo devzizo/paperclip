@@ -1,3 +1,4 @@
+import { t as i18nT } from "@/i18n";
 import { createUuid } from "@/lib/uuid";
 import { invalidateInteractionRecordViews } from "@/lib/attention-record-views";
 import { companyProjectsQuery } from "@/lib/company-projects-query";
@@ -944,7 +945,7 @@ function ChatBubbleSkeleton({
       <Skeleton
         className={cn(
           "max-w-(--pct-85)",
-          isHuman ? "rounded-2xl rounded-br-sm" : "rounded-2xl rounded-bl-sm",
+          isHuman ? "rounded-2xl rounded-ee-sm" : "rounded-2xl rounded-es-sm",
           className,
         )}
       />
@@ -1156,7 +1157,7 @@ function InboxMobileToolbar({
         <ArrowLeft className="h-5 w-5" />
       </Button>
 
-      <div className="ml-auto flex items-center gap-0.5">
+      <div className="ms-auto flex items-center gap-0.5">
         {issueIdProp && !issueHidden && (
           <Button
             variant="ghost"
@@ -3210,7 +3211,7 @@ function IssueDetailActivityTab({
                       currentUserId,
                     })}
                   </span>
-                  <span className="ml-auto shrink-0">
+                  <span className="ms-auto shrink-0">
                     {relativeTime(evt.createdAt)}
                   </span>
                 </div>
@@ -6272,7 +6273,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
   }, [breadcrumbParentRef, resolvedIssueDetailState, location.state, location.search]);
   useEffect(() => {
     if (isAgentChatRoute) {
-      setBreadcrumbs([{ label: "Chat" }]);
+      setBreadcrumbs([{ label: i18nT("nav.chat") }]);
       return;
     }
     setBreadcrumbs([
@@ -7878,7 +7879,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
           attachmentDragActive && "border-primary bg-primary/5",
         )}
       >
-        <Paperclip className="h-3.5 w-3.5 mr-1.5" />
+        <Paperclip className="h-3.5 w-3.5 me-1.5" />
         {uploadAttachment.isPending || importMarkdownDocument.isPending ? (
           "Uploading..."
         ) : (
@@ -7961,8 +7962,8 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
       {streamlinedTaskDetailEnabled ? (
         <div
           className={cn(
-            "flex min-w-0 items-start gap-2 md:items-center md:pr-8",
-            !(isMobile && isFromInbox) ? "pr-16" : "pr-8",
+            "flex min-w-0 items-start gap-2 md:items-center md:pe-8",
+            !(isMobile && isFromInbox) ? "pe-16" : "pe-8",
           )}
         >
           {!proposedTaskHeader ? (
@@ -8000,7 +8001,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
         className={cn(
           "flex min-w-0 flex-wrap items-center gap-2",
           streamlinedTaskDetailEnabled &&
-            (proposedTaskHeader ? "gap-x-6 gap-y-2" : "gap-x-3 gap-y-2 md:gap-x-6 md:pl-7"),
+            (proposedTaskHeader ? "gap-x-6 gap-y-2" : "gap-x-3 gap-y-2 md:gap-x-6 md:ps-7"),
         )}
       >
         {proposedTaskHeader ? (
@@ -8169,7 +8170,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
         )}
 
         {!streamlinedTaskDetailEnabled && !(isMobile && isFromInbox) && (
-          <div className="ml-auto flex items-center gap-0.5 md:hidden shrink-0">
+          <div className="ms-auto flex items-center gap-0.5 md:hidden shrink-0">
             <Button
               variant="ghost"
               size="icon-xs"
@@ -8193,7 +8194,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
           </div>
         )}
 
-        <div className="hidden md:flex items-center md:ml-auto shrink-0">
+        <div className="hidden md:flex items-center md:ms-auto shrink-0">
           {!streamlinedTaskDetailEnabled && canArchiveFromInbox && (
             <Button
               variant="ghost"
@@ -8252,9 +8253,9 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
           className={cn(
             "flex shrink-0 items-center gap-0.5",
             streamlinedTaskDetailEnabled
-              ? "absolute right-0 top-0 h-7"
+              ? "absolute end-0 top-0 h-7"
               : isMobile && isFromInbox
-                ? "ml-auto md:ml-0"
+                ? "ms-auto md:ms-0"
                 : undefined,
           )}
         >
@@ -8679,7 +8680,7 @@ export function TaskDetailSurface({ conversation, tasksTab }: { tasksTab?: TaskS
                 onClick={openNewSubIssue}
                 className="shrink-0 shadow-none"
               >
-                <Plus className="mr-1.5 h-3.5 w-3.5" />
+                <Plus className="me-1.5 h-3.5 w-3.5" />
                 New Sub-task
               </Button>
             </div>

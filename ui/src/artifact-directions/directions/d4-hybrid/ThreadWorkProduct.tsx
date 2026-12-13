@@ -40,7 +40,7 @@ export function ThreadWorkProduct({ artifact }: { artifact: LabArtifact }) {
     <article
       data-kind={artifact.kind}
       data-unit="thread-row"
-      className={`group/unit @container relative flex min-w-0 items-center gap-3 rounded-lg bg-(--hy-card) p-2 pr-3.5 hover:[--hy-card:var(--kind-wash)] active:[--hy-card:var(--kind-wash-pressed)] ${MOTION}`}
+      className={`group/unit @container relative flex min-w-0 items-center gap-3 rounded-lg bg-(--hy-card) p-2 pe-3.5 hover:[--hy-card:var(--kind-wash)] active:[--hy-card:var(--kind-wash-pressed)] ${MOTION}`}
     >
       <Lead artifact={artifact} />
       <div className="min-w-0 flex-1">
@@ -50,7 +50,7 @@ export function ThreadWorkProduct({ artifact }: { artifact: LabArtifact }) {
           <MetaLine parts={metaParts(artifact, { address: false })} className={address ? "shrink-0" : "max-w-full @lg:shrink-0"} />
           {address ? (
             // The address truncates on its own, and sits above the stretched link so it can be selected and copied.
-            <span data-address className="relative z-10 -ml-2 min-w-0 cursor-text select-text truncate font-mono text-(length:--text-micro) leading-4 text-(--hy-ink-2) @lg:max-w-1/2">
+            <span data-address className="relative z-10 -ms-2 min-w-0 cursor-text select-text truncate font-mono text-(length:--text-micro) leading-4 text-(--hy-ink-2) @lg:max-w-1/2">
               <span className="mx-(--hy-meta-gap)">·</span>
               {address}
             </span>
@@ -63,7 +63,7 @@ export function ThreadWorkProduct({ artifact }: { artifact: LabArtifact }) {
               </span>
             </>
           ) : null}
-          <StateMark review={artifact.review} className="ml-auto @lg:hidden" />
+          <StateMark review={artifact.review} className="ms-auto @lg:hidden" />
         </div>
         {summary ? (
           <p data-summary className="mt-1 line-clamp-2 wrap-anywhere text-xs leading-4 text-(--hy-ink-2) @lg:hidden">

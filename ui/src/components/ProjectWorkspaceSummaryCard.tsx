@@ -120,11 +120,11 @@ export function ProjectWorkspaceSummaryCard({
                 }
               >
                 {runtimeActionKey === actionKey ? (
-                  <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />
+                  <Loader2 className="me-2 h-3.5 w-3.5 animate-spin" />
                 ) : hasRunningServices ? (
-                  <Square className="mr-2 h-3.5 w-3.5" />
+                  <Square className="me-2 h-3.5 w-3.5" />
                 ) : (
-                  <Play className="mr-2 h-3.5 w-3.5" />
+                  <Play className="me-2 h-3.5 w-3.5" />
                 )}
                 {hasRunningServices ? "Stop services" : "Start services"}
               </Button>
@@ -157,7 +157,7 @@ export function ProjectWorkspaceSummaryCard({
                     <CopyText
                       text={summary.branchName}
                       containerClassName="min-w-0"
-                      className="min-w-0 break-all text-left font-mono text-xs text-foreground"
+                      className="min-w-0 break-all text-start font-mono text-xs text-foreground"
                       copiedLabel="Branch copied"
                     >
                       {summary.branchName}
@@ -190,7 +190,7 @@ export function ProjectWorkspaceSummaryCard({
                       text={summary.cwd}
                       title={summary.cwd}
                       containerClassName="min-w-0"
-                      className="min-w-0 break-all text-left font-mono text-xs text-foreground"
+                      className="min-w-0 break-all text-start font-mono text-xs text-foreground"
                       copiedLabel="Path copied"
                     >
                       {truncatePath(summary.cwd)}

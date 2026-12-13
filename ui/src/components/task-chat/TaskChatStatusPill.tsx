@@ -348,7 +348,7 @@ export function TaskChatStatusPill({
             <span className="min-w-0 truncate font-mono text-(length:--text-micro)">{item.detail}</span>
           ) : null}
           {item.tokens ? (
-            <span className="ml-auto shrink-0 font-mono text-(length:--text-micro)">
+            <span className="ms-auto shrink-0 font-mono text-(length:--text-micro)">
               {item.tokens.used.toLocaleString()}/{item.tokens.size.toLocaleString()} ctx
             </span>
           ) : null}
@@ -389,7 +389,7 @@ export function TaskChatStatusPill({
             type="button"
             onClick={onToggle}
             aria-expanded={chevronOpen}
-            className="-mx-1.5 block w-full rounded-sm px-1.5 text-left transition-colors hover:bg-muted/60"
+            className="-mx-1.5 block w-full rounded-sm px-1.5 text-start transition-colors hover:bg-muted/60"
             data-testid="task-chat-live-turn"
           >
             {statusLine}
@@ -411,7 +411,7 @@ export function TaskChatStatusPill({
       <div className="flex min-w-0 items-center gap-2">
         <Icon className={cn("h-4 w-4 shrink-0", tone, spin && "animate-spin")} />
         <span className="min-w-0 truncate font-medium">{item.label}</span>
-        <span className="ml-auto flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
+        <span className="ms-auto flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
           {elapsed ? <span>{elapsed}</span> : null}
           {item.tokens ? (
             <span>

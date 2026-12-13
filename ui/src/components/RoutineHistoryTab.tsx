@@ -40,6 +40,7 @@ import { MarkdownBody } from "./MarkdownBody";
 import { Badge } from "@/components/ui/badge";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 type AgentLookup = Map<string, { id: string; name: string }>;
 type ProjectLookup = Map<string, { id: string; name: string }>;
@@ -243,10 +244,7 @@ export function RoutineHistoryTab({
               icon={HistoryIcon}
               message="No edits yet"
             />
-            <p className="text-center text-xs text-muted-foreground">
-              Revision 1 is the only history this routine has. Saving an edit creates the first
-              additional revision.
-            </p>
+            <p className="text-center text-xs text-muted-foreground">{i18nT("s.503c470677")}</p>
           </div>
         ) : (
           selectedRevision && (
@@ -336,22 +334,13 @@ function HistoricalPreviewBanner({
     <div className="rounded-md border border-amber-500/30 bg-amber-500/5 px-4 py-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1">
-          <p className="text-sm font-medium text-amber-800 dark:text-amber-200">
-            Viewing revision {revisionNumber} (read-only)
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Restoring this revision creates a new revision {nextRevisionNumber} with the same content.
-            History stays append-only.
-          </p>
+          <p className="text-sm font-medium text-amber-800 dark:text-amber-200">{i18nT("s.d3e1124571")}{" "}{revisionNumber}{" "}{i18nT("s.7610313735")}</p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.cc32cc02de")}{" "}{nextRevisionNumber}{" "}{i18nT("s.dd48246eb5")}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" size="sm" onClick={onReturn} disabled={pending}>
-            Return to current
-          </Button>
+          <Button variant="outline" size="sm" onClick={onReturn} disabled={pending}>{i18nT("s.f12c89b5a8")}</Button>
           <Button size="sm" onClick={onRestore} disabled={pending}>
-            <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-            Restore as new revision
-          </Button>
+            <RotateCcw className="me-1.5 h-3.5 w-3.5" />{i18nT("s.4141349002")}</Button>
         </div>
       </div>
     </div>
@@ -375,19 +364,12 @@ function ConflictBanner({
     <div className="rounded-md border border-amber-500/30 bg-amber-500/5 px-4 py-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1">
-          <p className="text-sm font-medium text-amber-800 dark:text-amber-200">Unsaved routine edits</p>
-          <p className="text-xs text-muted-foreground">
-            You changed {fieldsText} but haven&apos;t saved yet. Save or discard before previewing or
-            restoring an older revision.
-          </p>
+          <p className="text-sm font-medium text-amber-800 dark:text-amber-200">{i18nT("s.c20fdd6a04")}</p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.1c478974b8")}{" "}{fieldsText}{" "}{i18nT("s.d5188a9754")}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" size="sm" onClick={onDiscard}>
-            Discard changes
-          </Button>
-          <Button size="sm" onClick={onSave}>
-            Save and continue
-          </Button>
+          <Button variant="outline" size="sm" onClick={onDiscard}>{i18nT("s.fa8fc04321")}</Button>
+          <Button size="sm" onClick={onSave}>{i18nT("s.3b033f4c0b")}</Button>
         </div>
       </div>
       {dirtyFields.length > 0 && (
@@ -428,9 +410,7 @@ function RevisionList({
   return (
     <aside className="space-y-1">
       <header className="flex items-center justify-between pb-2">
-        <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">
-          Revisions
-        </p>
+        <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">{i18nT("s.2dba79611a")}</p>
         <span className="text-(length:--text-micro) text-muted-foreground">{totalRevisions} total</span>
       </header>
       {revisions.map((revision) => {
@@ -439,7 +419,7 @@ function RevisionList({
         const isHistorical = !isCurrent;
         const isHighlighted = revision.id === highlightedRevisionId;
         const blockedByEdits = isEditDirty && isHistorical;
-        const baseClass = "w-full rounded-md border px-3 py-2 text-left transition-colors";
+        const baseClass = "w-full rounded-md border px-3 py-2 text-start transition-colors";
         const stateClass = isHighlighted
           ? "border-emerald-500/40 bg-emerald-500/10"
           : isSelected && isHistorical
@@ -461,14 +441,10 @@ function RevisionList({
             <div className="flex items-center gap-2 text-sm font-medium">
               <span>rev {revision.revisionNumber}</span>
               {isCurrent && (
-                <Badge variant="outline" className="border-border px-1.5 text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow) text-muted-foreground">
-                  Current
-                </Badge>
+                <Badge variant="outline" className="border-border px-1.5 text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow) text-muted-foreground">{i18nT("s.4fc0e2bc80")}</Badge>
               )}
               {revision.restoredFromRevisionId && (
-                <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 px-1.5 text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow) text-amber-800 dark:text-amber-200">
-                  Restored
-                </Badge>
+                <Badge variant="outline" className="border-amber-500/40 bg-amber-500/10 px-1.5 text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow) text-amber-800 dark:text-amber-200">{i18nT("s.b54d624624")}</Badge>
               )}
             </div>
             <div className="text-xs text-muted-foreground truncate">
@@ -479,9 +455,7 @@ function RevisionList({
         );
       })}
       {totalRevisions > revisions.length && !showOlder && (
-        <Button variant="ghost" size="sm" className="w-full" onClick={onShowOlder}>
-          Show {totalRevisions - revisions.length} older…
-        </Button>
+        <Button variant="ghost" size="sm" className="w-full" onClick={onShowOlder}>{i18nT("s.d97d1ee339")}{" "}{totalRevisions - revisions.length}{" "}{i18nT("s.e3b2b57373")}</Button>
       )}
     </aside>
   );
@@ -523,49 +497,49 @@ function RevisionPreview({
   const fieldRows: Array<{ key: string; label: string; value: string; differs: boolean }> = [
     {
       key: "title",
-      label: "Title",
+      get label() { return i18nT("s.768e0c1c69"); },
       value: snapshot.title,
       differs: !!currentSnapshot && currentSnapshot.title !== snapshot.title,
     },
     {
       key: "priority",
-      label: "Priority",
+      get label() { return i18nT("s.886cbff9d9"); },
       value: snapshot.priority,
       differs: !!currentSnapshot && currentSnapshot.priority !== snapshot.priority,
     },
     {
       key: "status",
-      label: "Status",
+      get label() { return i18nT("s.bae7d5be70"); },
       value: snapshot.status,
       differs: !!currentSnapshot && currentSnapshot.status !== snapshot.status,
     },
     {
       key: "assigneeAgentId",
-      label: "Default agent",
+      get label() { return i18nT("s.2fbfec3f00"); },
       value: resolveAgentName(snapshot.assigneeAgentId, agents),
       differs: !!currentSnapshot && currentSnapshot.assigneeAgentId !== snapshot.assigneeAgentId,
     },
     {
       key: "projectId",
-      label: "Project",
+      get label() { return i18nT("s.f6f4da8d93"); },
       value: resolveProjectName(snapshot.projectId, projects),
       differs: !!currentSnapshot && currentSnapshot.projectId !== snapshot.projectId,
     },
     {
       key: "concurrencyPolicy",
-      label: "Concurrency",
+      get label() { return i18nT("s.2ec390bfae"); },
       value: snapshot.concurrencyPolicy.replaceAll("_", " "),
       differs: !!currentSnapshot && currentSnapshot.concurrencyPolicy !== snapshot.concurrencyPolicy,
     },
     {
       key: "catchUpPolicy",
-      label: "Catch-up",
+      get label() { return i18nT("s.5b8ae5ca0b"); },
       value: snapshot.catchUpPolicy.replaceAll("_", " "),
       differs: !!currentSnapshot && currentSnapshot.catchUpPolicy !== snapshot.catchUpPolicy,
     },
     {
       key: "env",
-      label: "Env",
+      get label() { return i18nT("s.a256269081"); },
       value: envSummary,
       differs: envDiffers,
     },
@@ -577,16 +551,13 @@ function RevisionPreview({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1 min-w-0">
             <p className="text-sm font-medium">rev {revision.revisionNumber}</p>
-            <p className="text-xs text-muted-foreground truncate">
-              Saved {relativeTime(revision.createdAt)} by {getActorLabel(revision)}
+            <p className="text-xs text-muted-foreground truncate">{i18nT("s.c0ae8f6ea8")}{" "}{relativeTime(revision.createdAt)} by {getActorLabel(revision)}
               {revision.changeSummary ? ` · ${revision.changeSummary}` : ""}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" onClick={onCompare}>
-              <Search className="mr-1.5 h-3.5 w-3.5" />
-              Compare with current
-            </Button>
+              <Search className="me-1.5 h-3.5 w-3.5" />{i18nT("s.54049e54e8")}</Button>
             <Button
               size="sm"
               onClick={onRestore}
@@ -594,7 +565,7 @@ function RevisionPreview({
               aria-label={restoreLabel}
               className={!isHistorical ? "text-muted-foreground/60" : undefined}
             >
-              <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
+              <RotateCcw className="me-1.5 h-3.5 w-3.5" />
               {restoreLabel}
             </Button>
           </div>
@@ -602,9 +573,7 @@ function RevisionPreview({
       </header>
 
       <div className={`${cardWrapper} p-3`}>
-        <p className="pb-2 text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">
-          Structured fields
-        </p>
+        <p className="pb-2 text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">{i18nT("s.95d3d08cd5")}</p>
         <div className="grid gap-3 md:grid-cols-2 divide-y md:divide-y-0 divide-border">
           {fieldRows.map((row) => (
             <div key={row.key} className="space-y-1 p-2">
@@ -612,9 +581,7 @@ function RevisionPreview({
               <p className="text-sm">
                 {row.value || <span className="text-muted-foreground">—</span>}
                 {row.differs && (
-                  <Badge variant="outline" className="ml-2 border-amber-500/40 bg-amber-500/10 px-1.5 text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow) text-amber-800 dark:text-amber-200">
-                    differs from current
-                  </Badge>
+                  <Badge variant="outline" className="ms-2 border-amber-500/40 bg-amber-500/10 px-1.5 text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow) text-amber-800 dark:text-amber-200">{i18nT("s.390f09b0ac")}</Badge>
                 )}
               </p>
             </div>
@@ -623,24 +590,21 @@ function RevisionPreview({
       </div>
 
       <div className={`${cardWrapper} p-3 space-y-2`}>
-        <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">
-          Description
-        </p>
+        <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">{i18nT("s.55f8ebc805")}</p>
         <div className="rounded-md bg-background/40 p-3 text-sm leading-7">
           {snapshot.description ? (
             <MarkdownBody>{snapshot.description}</MarkdownBody>
           ) : (
-            <span className="text-muted-foreground">No description</span>
+            <span className="text-muted-foreground">{i18nT("s.f354c94fcf")}</span>
           )}
         </div>
       </div>
 
       <div className={`${cardWrapper} p-3 space-y-2`}>
-        <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">
-          Triggers ({triggers.length})
+        <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">{i18nT("s.7583524890")}{triggers.length})
         </p>
         {triggers.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No triggers in this revision.</p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.aa68f47055")}</p>
         ) : (
           <ul className="divide-y divide-border">
             {triggers.map((trigger) => (
@@ -653,7 +617,7 @@ function RevisionPreview({
                   {summarizeTriggerSnapshot(trigger)}
                 </span>
                 <span
-                  className={`ml-auto text-xs ${trigger.enabled ? "text-emerald-400" : "text-muted-foreground"}`}
+                  className={`ms-auto text-xs ${trigger.enabled ? "text-emerald-400" : "text-muted-foreground"}`}
                 >
                   {trigger.enabled ? "enabled" : "disabled"}
                 </span>
@@ -661,23 +625,18 @@ function RevisionPreview({
             ))}
           </ul>
         )}
-        <p className="text-xs text-muted-foreground">
-          Webhook secrets are not stored in revisions. If a restored webhook trigger needs re-creation,
-          Paperclip mints fresh secret material at restore time.
-        </p>
+        <p className="text-xs text-muted-foreground">{i18nT("s.204a08237e")}</p>
       </div>
 
       {snapshot.variables.length > 0 && (
         <div className={`${cardWrapper} p-3 space-y-2`}>
-          <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">
-            Variables ({snapshot.variables.length})
+          <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">{i18nT("s.70b4ff599f")}{snapshot.variables.length})
           </p>
           <ul className="divide-y divide-border">
             {snapshot.variables.map((variable) => (
               <li key={variable.name} className="py-2 flex items-center justify-between text-sm">
                 <span className="font-mono text-xs">{variable.name}</span>
-                <span className="text-xs text-muted-foreground">
-                  default: {formatVariableDefault(variable)}
+                <span className="text-xs text-muted-foreground">{i18nT("s.71b822126e")}{" "}{formatVariableDefault(variable)}
                 </span>
               </li>
             ))}
@@ -716,54 +675,39 @@ function RestoreConfirmDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Restore revision {target.revisionNumber}?</DialogTitle>
-          <DialogDescription>
-            This creates a new revision {newRevisionNumber} with the same content as revision{" "}
-            {target.revisionNumber}. Revisions {target.revisionNumber}–{currentRevisionNumber} stay
-            in history and are not modified.
-          </DialogDescription>
+          <DialogTitle>{i18nT("s.7d5288e26b")}{" "}{target.revisionNumber}?</DialogTitle>
+          <DialogDescription>{i18nT("s.2fa0c22733")}{" "}{newRevisionNumber}{" "}{i18nT("s.fdcd0bb555")}{" "}
+            {target.revisionNumber}{i18nT("s.04ba0d99b8")}{" "}{target.revisionNumber}–{currentRevisionNumber}{" "}{i18nT("s.68a5827583")}</DialogDescription>
         </DialogHeader>
         <ul className="space-y-2 text-sm">
           <li className="flex items-start gap-2">
-            <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            Routine field values, variables, and schedule cron will revert.
-          </li>
+            <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />{i18nT("s.ded0c9828e")}</li>
           {envDiffCounts.total > 0 && (
             <li className="flex items-start gap-2">
-              <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              Routine secrets will revert: {formatEnvDiffCounts(envDiffCounts)}.
+              <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />{i18nT("s.801341e6ff")}{" "}{formatEnvDiffCounts(envDiffCounts)}.
             </li>
           )}
           <li className="flex items-start gap-2">
-            <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            Previous run history is preserved.
-          </li>
+            <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />{i18nT("s.d387130362")}</li>
           {recreatedWebhookLabels.map((label) => (
             <li key={label} className="flex items-start gap-2 text-amber-800 dark:text-amber-200">
-              <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-amber-400" />
-              The webhook trigger {label} will be recreated with a new URL and secret. Paperclip will
-              show the secret once after restore — copy it before closing.
-            </li>
+              <span className="mt-1 inline-block h-1.5 w-1.5 rounded-full bg-amber-400" />{i18nT("s.006239d5ec")}{" "}{label}{" "}{i18nT("s.7e4cde5989")}</li>
           ))}
         </ul>
         <div className="space-y-1.5">
-          <Label htmlFor="restore-change-summary" className="text-xs">
-            Change summary (optional)
-          </Label>
+          <Label htmlFor="restore-change-summary" className="text-xs">{i18nT("s.5ba05f43ad")}</Label>
           <Input
             id="restore-change-summary"
             value={changeSummary}
-            placeholder="Why are you restoring? Visible in history."
+            placeholder={i18nT("s.63427f2593")}
             onChange={(event) => onChangeSummaryChange(event.target.value)}
           />
         </div>
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={pending}>
-            Cancel
-          </Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={pending}>{i18nT("s.77dfd2135f")}</Button>
           <Button onClick={onConfirm} disabled={pending}>
-            <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-            {pending ? "Restoring…" : `Restore as revision ${newRevisionNumber}`}
+            <RotateCcw className="me-1.5 h-3.5 w-3.5" />
+            {pending ? i18nT("s.90190b48d6") : `Restore as revision ${newRevisionNumber}`}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -821,18 +765,18 @@ function RoutineRevisionDiffModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="!max-w-(--pct-90) w-full max-h-(--sz-85vh) overflow-hidden flex flex-col">
         <DialogHeader>
-          <DialogTitle>Compare routine revisions</DialogTitle>
+          <DialogTitle>{i18nT("s.e1e6a0519b")}</DialogTitle>
         </DialogHeader>
         <div className="flex flex-wrap items-center gap-3">
           <RevisionPicker
-            label="Old"
+            label={i18nT("s.fbb3c38f71")}
             value={leftId}
             onChange={setLeftId}
             revisions={revisions}
             tone="red"
           />
           <RevisionPicker
-            label="New"
+            label={i18nT("s.6403f2b7eb")}
             value={rightId}
             onChange={setRightId}
             revisions={revisions}
@@ -841,19 +785,17 @@ function RoutineRevisionDiffModal({
         </div>
         <div className="overflow-auto flex-1 space-y-4">
           <section className="space-y-2">
-            <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">
-              Field changes
-            </p>
+            <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">{i18nT("s.eb9f9bd3ac")}</p>
             {fieldChanges.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No structural field changes.</p>
+              <p className="text-sm text-muted-foreground">{i18nT("s.f3114a400c")}</p>
             ) : (
               <div className="max-w-full overflow-x-auto rounded-md border border-border">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="text-xs uppercase tracking-wide bg-muted/30 text-muted-foreground">
-                      <th className="px-3 py-2 text-left">Field</th>
-                      <th className="px-3 py-2 text-left">Old value</th>
-                      <th className="px-3 py-2 text-left">New value</th>
+                      <th className="px-3 py-2 text-start">{i18nT("s.c326a4660b")}</th>
+                      <th className="px-3 py-2 text-start">{i18nT("s.037c1b0e22")}</th>
+                      <th className="px-3 py-2 text-start">{i18nT("s.520d572d79")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -874,21 +816,15 @@ function RoutineRevisionDiffModal({
             )}
           </section>
           <section className="space-y-2">
-            <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">
-              Description diff
-            </p>
+            <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">{i18nT("s.f9b6e21292")}</p>
             <DiffTable rows={descriptionDiff} />
           </section>
         </div>
         <DialogFooter className="justify-between sm:justify-between">
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Close
-          </Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>{i18nT("s.bbfa773e5a")}</Button>
           {leftIsHistorical && left && (
             <Button onClick={() => onRestore(left)}>
-              <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
-              Restore rev {left.revisionNumber} as new revision
-            </Button>
+              <RotateCcw className="me-1.5 h-3.5 w-3.5" />{i18nT("s.efd902068c")}{" "}{left.revisionNumber}{" "}{i18nT("s.e2b7b1577a")}</Button>
           )}
         </DialogFooter>
       </DialogContent>
@@ -937,10 +873,10 @@ function RevisionPicker({
 
 function DiffTable({ rows }: { rows: DiffRow[] }) {
   if (rows.length === 0) {
-    return <p className="text-sm text-muted-foreground">No description on either revision.</p>;
+    return <p className="text-sm text-muted-foreground">{i18nT("s.10af0d5cab")}</p>;
   }
   if (rows.every((row) => row.kind === "context")) {
-    return <p className="text-sm text-muted-foreground">Descriptions are identical.</p>;
+    return <p className="text-sm text-muted-foreground">{i18nT("s.e80c0b7bf8")}</p>;
   }
   const lineClassesByKind: Record<DiffRow["kind"], string> = {
     context: "bg-transparent",
@@ -955,20 +891,20 @@ function DiffTable({ rows }: { rows: DiffRow[] }) {
   return (
     <div className="max-w-full overflow-x-auto rounded-md border border-border text-xs font-mono leading-6">
       <div className="grid grid-cols-(--gtc-1) border-b border-border/60 bg-muted/30 px-3 py-2 text-(length:--text-micro) uppercase tracking-wide text-muted-foreground">
-        <span>Old</span>
-        <span>New</span>
+        <span>{i18nT("s.fbb3c38f71")}</span>
+        <span>{i18nT("s.6403f2b7eb")}</span>
         <span />
-        <span>Content</span>
+        <span>{i18nT("s.4f9be057f0")}</span>
       </div>
       {rows.map((row, index) => (
         <div
           key={`${row.kind}-${index}-${row.oldLineNumber ?? "x"}-${row.newLineNumber ?? "x"}`}
           className={`grid grid-cols-(--gtc-1) gap-0 border-b border-border/30 px-3 ${lineClassesByKind[row.kind]}`}
         >
-          <span className="select-none border-r border-border/30 pr-3 text-right text-muted-foreground">
+          <span className="select-none border-e border-border/30 pe-3 text-end text-muted-foreground">
             {row.oldLineNumber ?? ""}
           </span>
-          <span className="select-none border-r border-border/30 px-3 text-right text-muted-foreground">
+          <span className="select-none border-e border-border/30 px-3 text-end text-muted-foreground">
             {row.newLineNumber ?? ""}
           </span>
           <span className="select-none px-3 text-center text-muted-foreground">

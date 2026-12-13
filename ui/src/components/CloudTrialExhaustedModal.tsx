@@ -197,7 +197,7 @@ export function CloudTrialExhaustedModal({
               )}
             </div>
             <div className="min-w-0 flex-1 space-y-1">
-              <DialogHeader className="text-left">
+              <DialogHeader className="text-start">
                 <DialogTitle className="text-base font-semibold">
                   {headerTitle}
                 </DialogTitle>
@@ -207,7 +207,7 @@ export function CloudTrialExhaustedModal({
               </DialogDescription>
               {phase !== "done" && isWorkRequiresModel && heldIssues.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5 pt-2">
-                  <span className="text-xs text-muted-foreground mr-1">
+                  <span className="text-xs text-muted-foreground me-1">
                     Waiting to run:
                   </span>
                   {heldIssues.map((issue) => (
@@ -225,7 +225,7 @@ export function CloudTrialExhaustedModal({
               )}
               {phase !== "done" && status.trialAgents.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5 pt-2">
-                  <span className="text-xs text-muted-foreground mr-1">
+                  <span className="text-xs text-muted-foreground me-1">
                     {canMigrate ? "Will update:" : "Waiting on provider:"}
                   </span>
                   {status.trialAgents.map((agent) => (
@@ -313,7 +313,7 @@ export function CloudTrialExhaustedModal({
                 </Button>
                 {lastBinding && (
                   <Button onClick={() => migrateMutation.mutate(lastBinding)}>
-                    <RotateCcw className="size-3.5 mr-1.5" />
+                    <RotateCcw className="size-3.5 me-1.5" />
                     Retry update
                   </Button>
                 )}
@@ -368,7 +368,7 @@ export function CloudTrialExhaustedModal({
               <div className="flex justify-end">
                 <Button onClick={() => onOpenChange?.(false)}>
                   Continue to workspace
-                  <ArrowRight className="size-3.5 ml-1.5" />
+                  <ArrowRight className="size-3.5 ms-1.5" />
                 </Button>
               </div>
             </div>

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 export function SetupWizardSidebar() {
   const sidebar = useSetupWizardSidebar();
   return (
-    <aside className="flex h-full min-h-0 w-full flex-col border-r border-border bg-background">
+    <aside className="flex h-full min-h-0 w-full flex-col border-e border-border bg-background">
       <div ref={sidebar?.setTarget} className="overflow-y-auto px-4 py-6" />
     </aside>
   );
@@ -48,7 +48,7 @@ export function SetupWizardNavigation({
           <li key={label}>
             {index > 0 && (
               <div aria-hidden="true" className="flex w-8 justify-center py-1">
-                <span className="h-4 border-l border-border" />
+                <span className="h-4 border-s border-border" />
               </div>
             )}
             <button
@@ -59,7 +59,7 @@ export function SetupWizardNavigation({
                 onSelect(index);
                 if (isMobile) setSidebarOpen(false);
               }}
-              className="flex w-full items-center gap-3 rounded-md text-left outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:hover:bg-transparent"
+              className="flex w-full items-center gap-3 rounded-md text-start outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:hover:bg-transparent"
             >
               <span className={cn(
                 "flex size-8 shrink-0 items-center justify-center rounded-full border font-medium",
@@ -92,6 +92,6 @@ export function SetupWizardSidebarOutlet({ children }: { children: ReactNode }) 
 export function SetupWizardFooter({ onSaveExit, children, disabled = false }: { onSaveExit: () => void; children: ReactNode; disabled?: boolean }) {
   return <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
     <Button type="button" variant="ghost" className="text-muted-foreground" onClick={onSaveExit} disabled={disabled}>Save &amp; exit</Button>
-    <div className="ml-auto flex flex-wrap items-center gap-2">{children}</div>
+    <div className="ms-auto flex flex-wrap items-center gap-2">{children}</div>
   </div>;
 }

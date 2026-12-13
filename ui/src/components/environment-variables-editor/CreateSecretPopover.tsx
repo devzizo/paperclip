@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ANALYTICS_NO_CAPTURE_CLASS } from "@/lib/analytics/privacy";
 import { PopoverTitle, PopoverDescription } from "@/components/ui/popover";
+import { t as i18nT } from "@/i18n";
 
 const SECRET_NAME_RE = /^[a-z][a-z0-9_]*$/;
 
@@ -162,22 +163,20 @@ export function SecretPopoverForm({
       <div className="space-y-1">
         <PopoverTitle className="text-sm font-medium">{heading}</PopoverTitle>
         {mode === "store" ? (
-          <PopoverDescription className="text-(length:--text-micro) text-muted-foreground">
-            Moves the typed value into an encrypted organization secret and binds{" "}
-            <span className="font-mono">{initialName || "this variable"}</span> to it.
-          </PopoverDescription>
+          <PopoverDescription className="text-(length:--text-micro) text-muted-foreground">{i18nT("s.9cd5b5ec53")}{" "}
+            <span className="font-mono">{initialName || i18nT("s.bb7d6ce3dd")}</span>{" "}{i18nT("s.19170daea7")}</PopoverDescription>
         ) : null}
       </div>
 
       <label className="block space-y-1">
-        <span className="text-(length:--text-micro) font-medium text-muted-foreground">Name</span>
+        <span className="text-(length:--text-micro) font-medium text-muted-foreground">{i18nT("s.709a23220f")}</span>
         <input
           className={cn(fieldClass, nameError && "border-destructive focus-visible:ring-destructive/40")}
           value={name}
           autoFocus
           spellCheck={false}
           placeholder="secret_name"
-          aria-label="Secret name"
+          aria-label={i18nT("s.a3321681d4")}
           aria-invalid={nameError ? true : undefined}
           onChange={(event) => {
             setName(event.target.value);
@@ -198,10 +197,7 @@ export function SecretPopoverForm({
         <div className="space-y-2 rounded-md border border-border bg-muted/40 p-2.5">
           {ambiguousMatches.length > 1 ? (
             <>
-              <p className="text-(length:--text-micro) text-foreground">
-                Multiple secrets match <span className="font-mono font-medium">{trimmedName}</span> with different
-                casing. Choose which secret to use, or enter a different name:
-              </p>
+              <p className="text-(length:--text-micro) text-foreground">{i18nT("s.2e086f1239")}{" "}<span className="font-mono font-medium">{trimmedName}</span>{" "}{i18nT("s.ab03047218")}</p>
               <div className="flex flex-col gap-1">
                 {ambiguousMatches.map((candidate) => {
                   const isSelected = matchingSecret?.id === candidate.id;
@@ -212,14 +208,14 @@ export function SecretPopoverForm({
                       onClick={() => setSelectedAmbiguousId(candidate.id)}
                       aria-pressed={isSelected}
                       className={cn(
-                        "flex items-center justify-between rounded border px-2 py-1 text-left text-(length:--text-micro) font-mono transition-colors",
+                        "flex items-center justify-between rounded border px-2 py-1 text-start text-(length:--text-micro) font-mono transition-colors",
                         isSelected
                           ? "border-primary bg-primary/10 text-foreground"
                           : "border-border bg-background/60 text-muted-foreground hover:text-foreground",
                       )}
                     >
                       <span className="truncate">{candidate.name}</span>
-                      <span className="ml-2 shrink-0 font-sans text-muted-foreground">
+                      <span className="ms-2 shrink-0 font-sans text-muted-foreground">
                         {candidate.status === "active" ? `v${candidate.latestVersion}` : candidate.status}
                       </span>
                     </button>
@@ -232,17 +228,15 @@ export function SecretPopoverForm({
             <>
               {existingIsActive ? (
                 <p className="text-(length:--text-micro) text-foreground">
-                  <span className="font-mono font-medium">{matchingSecret.name}</span> already exists (v
-                  {matchingSecret.latestVersion}).{" "}
+                  <span className="font-mono font-medium">{matchingSecret.name}</span>{" "}{i18nT("s.c4651592bf")}{matchingSecret.latestVersion}).{" "}
                   {canRotateExisting
-                    ? "Reuse it, save this value as a new version, or choose a different name."
-                    : "Reuse it or choose a different name."}
+                    ? i18nT("s.ae9ba3e8fe")
+                    : i18nT("s.20e1206f41")}
                 </p>
               ) : (
                 <p className="text-(length:--text-micro) text-foreground">
-                  <span className="font-mono font-medium">{matchingSecret.name}</span> already exists, but it is{" "}
-                  {matchingSecret.status}. Re-enable it in Secrets before reusing it, or choose a different name.
-                </p>
+                  <span className="font-mono font-medium">{matchingSecret.name}</span>{" "}{i18nT("s.070a6c7a6a")}{" "}
+                  {matchingSecret.status}{i18nT("s.a87843cd9f")}</p>
               )}
               <div className="flex flex-wrap gap-1.5">
                 {onSelectExisting ? (
@@ -252,9 +246,7 @@ export function SecretPopoverForm({
                     size="sm"
                     onClick={() => void handleUseExisting()}
                     disabled={submitting || !existingIsActive}
-                  >
-                    Use existing secret
-                  </Button>
+                  >{i18nT("s.6a5d255eed")}</Button>
                 ) : null}
                 {canRotateExisting ? (
                   <Button
@@ -263,9 +255,7 @@ export function SecretPopoverForm({
                     onClick={() => void handleRotateExisting()}
                     disabled={submitting}
                   >
-                    {submitting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
-                    Save as new version
-                  </Button>
+                    {submitting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}{i18nT("s.95073fe0b8")}</Button>
                 ) : null}
               </div>
             </>
@@ -274,22 +264,22 @@ export function SecretPopoverForm({
       ) : null}
 
       <label className="block space-y-1">
-        <span className="text-(length:--text-micro) font-medium text-muted-foreground">Value</span>
+        <span className="text-(length:--text-micro) font-medium text-muted-foreground">{i18nT("s.8dce170de2")}</span>
         <div className="relative">
           <input
-            className={cn(fieldClass, "pr-8", ANALYTICS_NO_CAPTURE_CLASS, valueError && "border-destructive focus-visible:ring-destructive/40")}
+            className={cn(fieldClass, "pe-8", ANALYTICS_NO_CAPTURE_CLASS, valueError && "border-destructive focus-visible:ring-destructive/40")}
             type={reveal ? "text" : "password"}
             value={value}
             readOnly={mode === "store"}
             spellCheck={false}
             placeholder={mode === "create" ? "value" : undefined}
-            aria-label="Secret value"
+            aria-label={i18nT("s.50fbacc038")}
             aria-invalid={valueError ? true : undefined}
             onChange={mode === "create" ? (event) => setValue(event.target.value) : undefined}
           />
           <button
             type="button"
-            className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:text-foreground"
+            className="absolute end-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:text-foreground"
             aria-label={reveal ? "Hide value" : "Show value"}
             onClick={() => setReveal((prev) => !prev)}
           >
@@ -302,9 +292,7 @@ export function SecretPopoverForm({
       {error ? <p className="text-(length:--text-micro) text-destructive">{error}</p> : null}
 
       <div className="flex items-center justify-end gap-2 pt-0.5">
-        <Button type="button" variant="ghost" size="sm" onClick={onCancel} disabled={submitting}>
-          Cancel
-        </Button>
+        <Button type="button" variant="ghost" size="sm" onClick={onCancel} disabled={submitting}>{i18nT("s.77dfd2135f")}</Button>
         <Button type="button" size="sm" onClick={() => void handleSubmit()} disabled={!canSubmit}>
           {submitting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
           {ctaLabel}

@@ -89,7 +89,7 @@ function ProjectProgress({ progress }: { progress: NonNullable<ResponsibilityPro
   const percent = Math.round((Math.min(progress.done, progress.total) / progress.total) * 100);
   return (
     <span role="img" aria-label={label} title={label} className="relative block h-1 w-16 overflow-hidden rounded-full bg-muted" data-project-progress={percent}>
-      <span className="absolute inset-y-0 left-0 rounded-full bg-muted-foreground" style={{ width: `${percent}%` }} />
+      <span className="absolute inset-y-0 start-0 rounded-full bg-muted-foreground" style={{ width: `${percent}%` }} />
     </span>
   );
 }

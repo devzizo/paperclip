@@ -240,7 +240,7 @@ export const AgentRunCard = memo(function AgentRunCard({
         )}
         <time
           dateTime={run.finishedAt ?? run.startedAt ?? run.createdAt}
-          className="text-right font-sans text-xs text-muted-foreground/70"
+          className="text-end font-sans text-xs text-muted-foreground/70"
         >
           {timestamp}
         </time>

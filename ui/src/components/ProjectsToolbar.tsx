@@ -28,7 +28,7 @@ export function ProjectsToolbar({ query, onQueryChange, sortField, sortDir, onSo
     <Popover>
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm" title="Sort">
-          <ArrowUpDown className="h-3.5 w-3.5 sm:h-3 sm:w-3 sm:mr-1" />
+          <ArrowUpDown className="h-3.5 w-3.5 sm:h-3 sm:w-3 sm:me-1" />
           <span>Sort: {sortLabel}</span>
         </Button>
       </PopoverTrigger>
@@ -63,7 +63,7 @@ export function ProjectsToolbar({ query, onQueryChange, sortField, sortDir, onSo
     </Popover>
     <div className="design-toolbar-actions">
       <Button size="sm" variant="outline" data-toolbar-primary onClick={openNewProject}>
-          <Plus className="h-4 w-4 mr-1" />
+          <Plus className="h-4 w-4 me-1" />
           Create project
       </Button>
     </div>

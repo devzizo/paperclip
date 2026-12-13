@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/lib/router";
 import { timeAgo } from "@/lib/timeAgo";
 import { useProviderLimitMessage } from "@/hooks/useProviderLimitMessage";
+import { t as i18nT } from "@/i18n";
 
 const VARIANT_ICON = {
   session_start: CircleDot,
@@ -51,16 +52,13 @@ export function TaskChatMarker({
         className="tc-enter-marker flex w-full items-start gap-3 rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm">
         <KeyRound className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden />
         <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <p className="font-semibold text-destructive">{agentName} couldn’t start</p>
+          <p className="font-semibold text-destructive">{agentName}{" "}{i18nT("s.c90efe5ddd")}</p>
           <p className="break-words font-medium text-foreground">
-            {agentName} is configured to use {credentialName || "an AI credential"}, but {deniedUser === "you" ? "you don’t" : `${deniedUser} doesn’t`} have access to that credential.
-          </p>
-          <p className="text-muted-foreground">
-            Choose an AI connection {deniedUser === "you" ? "you can" : `${deniedUser} can`} use, or ask an administrator to update {agentName}’s connection. Then try again.
-          </p>
+            {agentName}{" "}{i18nT("s.bdf8a69e18")}{" "}{credentialName || i18nT("s.aa43e25bf1")}{i18nT("s.dede3fcec9")}{" "}{deniedUser === "you" ? i18nT("s.8c0c5ebd1d") : `${deniedUser} doesn’t`}{" "}{i18nT("s.5ef4b02757")}</p>
+          <p className="text-muted-foreground">{i18nT("s.6802cc3fb2")}{" "}{deniedUser === "you" ? i18nT("s.978e592f7a") : `${deniedUser} can`}{" "}{i18nT("s.8106e503dd")}{" "}{agentName}{i18nT("s.47b37cdfba")}</p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <Button asChild variant="outline" size="sm"><Link to={settingsHref}>Change AI connection</Link></Button>
-            {item.runHref && <Button asChild variant="ghost" size="sm"><Link to={item.runHref}>View run</Link></Button>}
+            <Button asChild variant="outline" size="sm"><Link to={settingsHref}>{i18nT("s.0a8a53ca2a")}</Link></Button>
+            {item.runHref && <Button asChild variant="ghost" size="sm"><Link to={item.runHref}>{i18nT("s.c8005bd393")}</Link></Button>}
           </div>
         </div>
       </div>
@@ -109,7 +107,7 @@ export function TaskChatMarker({
               disabled={tryAgainPending}
               data-testid="task-chat-run-failed-try-again"
             >
-              {tryAgainPending ? "Trying again..." : "Try again"}
+              {tryAgainPending ? i18nT("s.f42d9966d9") : i18nT("s.042c862e44")}
             </Button>
           ) : null}
         </div>
@@ -117,7 +115,7 @@ export function TaskChatMarker({
           <div
             id={detailsId}
             data-testid="task-chat-collapsible-marker-details"
-            className="mt-1 w-full max-w-(--pct-85) overflow-hidden rounded-lg border border-border bg-muted/25 text-left text-sm dark:bg-muted/15"
+            className="mt-1 w-full max-w-(--pct-85) overflow-hidden rounded-lg border border-border bg-muted/25 text-start text-sm dark:bg-muted/15"
           >
             {detail ? (
               <div className="px-3 py-2.5 text-foreground/90">
@@ -128,12 +126,12 @@ export function TaskChatMarker({
               <div className="flex items-center justify-end gap-2 border-t border-border/70 bg-background/50 px-3 py-2 dark:bg-background/30">
                 {item.planHref ? (
                   <Button asChild variant="ghost" size="xs">
-                    <Link to={item.planHref}>View saved plan</Link>
+                    <Link to={item.planHref}>{i18nT("s.8c6185939c")}</Link>
                   </Button>
                 ) : null}
                 {item.runHref ? (
                   <Button asChild variant="ghost" size="xs">
-                    <Link to={item.runHref}>View run</Link>
+                    <Link to={item.runHref}>{i18nT("s.c8005bd393")}</Link>
                   </Button>
                 ) : null}
                 {onTryAgain ? (
@@ -144,7 +142,7 @@ export function TaskChatMarker({
                     disabled={tryAgainPending}
                     data-testid="task-chat-run-failed-try-again"
                   >
-                    {tryAgainPending ? "Trying again..." : "Try again"}
+                    {tryAgainPending ? i18nT("s.f42d9966d9") : i18nT("s.042c862e44")}
                   </Button>
                 ) : null}
               </div>
@@ -183,7 +181,7 @@ export function TaskChatMarker({
             disabled={tryAgainPending}
             data-testid="task-chat-run-failed-try-again"
           >
-            {tryAgainPending ? "Trying again..." : "Try again"}
+            {tryAgainPending ? i18nT("s.f42d9966d9") : i18nT("s.042c862e44")}
           </Button>
         ) : null}
       </span>

@@ -109,13 +109,13 @@ function Table({ csv, rows, single, mono, className }: { csv: string; rows: numb
         <thead>
           <tr>
             {head.map((cell, index) => (
-              <th key={index} scope="col" className={cn("truncate pr-2 text-left font-medium text-foreground", COLUMN[index])}>
+              <th key={index} scope="col" className={cn("truncate pe-2 text-start font-medium text-foreground", COLUMN[index])}>
                 {cell}
               </th>
             ))}
             {notes.map((note) =>
               total > note.columns ? (
-                <th key={note.columns} className={cn("w-7 text-right font-normal whitespace-nowrap @2xs:w-14", note.when)}>
+                <th key={note.columns} className={cn("w-7 text-end font-normal whitespace-nowrap @2xs:w-14", note.when)}>
                   +{total - note.columns}
                   <span className="hidden @2xs:inline"> {total - note.columns === 1 ? "col" : "cols"}</span>
                 </th>
@@ -127,7 +127,7 @@ function Table({ csv, rows, single, mono, className }: { csv: string; rows: numb
           {body.map((row, index) => (
             <tr key={index}>
               {row.map((cell, column) => (
-                <td key={column} className={cn("truncate pr-2", COLUMN[column])}>
+                <td key={column} className={cn("truncate pe-2", COLUMN[column])}>
                   {cell}
                 </td>
               ))}

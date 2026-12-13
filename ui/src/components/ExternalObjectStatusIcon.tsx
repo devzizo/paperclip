@@ -27,7 +27,7 @@ interface ExternalObjectStatusIconProps {
   /** Tailwind size class — defaults to `h-3.5 w-3.5` (compact pill use). */
   sizeClassName?: string;
   /**
-   * When true the icon renders inline at 12 px with the `mr-1`/`align`
+   * When true the icon renders inline at 12 px with the `me-1`/`align`
    * adjustments used by `MarkdownIssueLink`. Used by the markdown decorator.
    */
   inline?: boolean;
@@ -71,7 +71,7 @@ export function ExternalObjectStatusIcon({
   // The clock overlay needs a positioned wrapper. Inline mode keeps the icon
   // tight to the surrounding text; pill mode expects to size by sizeClassName.
   const wrapperBase = inline
-    ? "relative mr-1 inline-flex shrink-0 align-(--va-0_125em)"
+    ? "relative me-1 inline-flex shrink-0 align-(--va-0_125em)"
     : "relative inline-flex shrink-0";
   const iconSize = inline ? "h-3 w-3" : sizeClassName;
   const isSpinner = category === "running";
@@ -91,7 +91,7 @@ export function ExternalObjectStatusIcon({
         <Clock
           aria-hidden="true"
           className={cn(
-            "absolute -bottom-0.5 -right-0.5 h-2 w-2 rounded-full bg-background text-muted-foreground",
+            "absolute -bottom-0.5 -end-0.5 h-2 w-2 rounded-full bg-background text-muted-foreground",
             inline ? "" : "p-px",
           )}
         />

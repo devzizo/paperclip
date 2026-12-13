@@ -75,7 +75,7 @@ function ReferenceLines({ lines, domain }: { lines: { value: number; label: stri
       {lines.map((line) => (
         <span
           key={line.label}
-          className="pointer-events-none absolute left-0 -translate-y-full rounded-sm bg-card/80 px-1 text-xs leading-none text-muted-foreground"
+          className="pointer-events-none absolute start-0 -translate-y-full rounded-sm bg-card/80 px-1 text-xs leading-none text-muted-foreground"
           style={{ top: percent(topShare(yFor(domain, line.value))) }}
           data-reference-line=""
         >

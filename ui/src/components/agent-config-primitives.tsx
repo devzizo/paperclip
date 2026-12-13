@@ -65,6 +65,7 @@ export const help: Record<string, string> = {
 };
 
 import { getAdapterLabels } from "../adapters/adapter-display-registry";
+import { t as i18nT } from "@/i18n";
 
 export const adapterLabels = getAdapterLabels();
 
@@ -389,56 +390,47 @@ export function ChoosePathButton() {
         type="button"
         className="inline-flex items-center rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground hover:bg-accent/50 transition-colors shrink-0"
         onClick={() => setOpen(true)}
-      >
-        Choose
-      </button>
+      >{i18nT("s.78b7c9f6d6")}</button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Specify path manually</DialogTitle>
-            <DialogDescription>
-              Browser security blocks apps from reading full local paths via a file picker.
-              Copy the absolute path and paste it into the input.
-            </DialogDescription>
+            <DialogTitle>{i18nT("s.69e3ccf65a")}</DialogTitle>
+            <DialogDescription>{i18nT("s.518ee87d0f")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 text-sm">
             <section className="space-y-1.5">
-              <p className="font-medium">macOS (Finder)</p>
-              <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
-                <li>Find the folder in Finder.</li>
-                <li>Hold <kbd>Option</kbd> and right-click the folder.</li>
-                <li>Click "Copy &lt;folder name&gt; as Pathname".</li>
-                <li>Paste the result into the path input.</li>
+              <p className="font-medium">{i18nT("s.3062366dfb")}</p>
+              <ol className="list-decimal space-y-1 ps-5 text-muted-foreground">
+                <li>{i18nT("s.104cd52e7c")}</li>
+                <li>{i18nT("s.3bd3283228")}{" "}<kbd>Option</kbd>{" "}{i18nT("s.bb9f12a9ca")}</li>
+                <li>{i18nT("s.32393ab7b6")}</li>
+                <li>{i18nT("s.17b3e1f6a2")}</li>
               </ol>
               <p className="rounded-md bg-muted px-2 py-1 font-mono text-xs">
                 /Users/yourname/Documents/project
               </p>
             </section>
             <section className="space-y-1.5">
-              <p className="font-medium">Windows (File Explorer)</p>
-              <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
-                <li>Find the folder in File Explorer.</li>
-                <li>Hold <kbd>Shift</kbd> and right-click the folder.</li>
-                <li>Click "Copy as path".</li>
-                <li>Paste the result into the path input.</li>
+              <p className="font-medium">{i18nT("s.4301ae38c1")}</p>
+              <ol className="list-decimal space-y-1 ps-5 text-muted-foreground">
+                <li>{i18nT("s.90ba575473")}</li>
+                <li>{i18nT("s.3bd3283228")}{" "}<kbd>Shift</kbd>{" "}{i18nT("s.bb9f12a9ca")}</li>
+                <li>{i18nT("s.752e3bffda")}</li>
+                <li>{i18nT("s.17b3e1f6a2")}</li>
               </ol>
-              <p className="rounded-md bg-muted px-2 py-1 font-mono text-xs">
-                C:\Users\yourname\Documents\project
-              </p>
+              <p className="rounded-md bg-muted px-2 py-1 font-mono text-xs">{i18nT("s.a3deabf8a5")}</p>
             </section>
             <section className="space-y-1.5">
-              <p className="font-medium">Terminal fallback (macOS/Linux)</p>
-              <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
-                <li>Run <code>cd /path/to/folder</code>.</li>
-                <li>Run <code>pwd</code>.</li>
-                <li>Copy the output and paste it into the path input.</li>
+              <p className="font-medium">{i18nT("s.ed492ceda6")}</p>
+              <ol className="list-decimal space-y-1 ps-5 text-muted-foreground">
+                <li>{i18nT("s.b1b392607d")}{" "}<code>cd /path/to/folder</code>.</li>
+                <li>{i18nT("s.b1b392607d")}{" "}<code>pwd</code>.</li>
+                <li>{i18nT("s.a1b1947e82")}</li>
               </ol>
             </section>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>
-              OK
-            </Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>{i18nT("s.9ce3bd4224")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -456,7 +448,7 @@ export function InlineField({ label, hint, children }: { label: string; hint?: s
         <label className="text-xs text-muted-foreground">{label}</label>
         {hint && <HintIcon text={hint} />}
       </div>
-      <div className="w-24 ml-auto">{children}</div>
+      <div className="w-24 ms-auto">{children}</div>
     </div>
   );
 }

@@ -74,7 +74,7 @@ function SetupLinkSection({
       <button
         type="button"
         onClick={onClick}
-        className="flex w-full items-center justify-between gap-4 rounded-lg border border-border px-4 py-3 text-left transition-colors hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex w-full items-center justify-between gap-4 rounded-lg border border-border px-4 py-3 text-start transition-colors hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="min-w-0 text-sm text-muted-foreground">{summary}</span>
         <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />

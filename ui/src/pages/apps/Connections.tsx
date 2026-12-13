@@ -56,6 +56,7 @@ import {
 } from "./connection-owner";
 import { describeError } from "@/api/errors";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT, tx } from "@/i18n";
 
 const BROWSE_HREF = "/apps";
 
@@ -138,8 +139,8 @@ export function Connections() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Plugins", href: "/apps" },
-      { label: "Connections" },
+      { get label() { return i18nT("s.ab2e26dd8b"); }, href: "/apps" },
+      { get label() { return i18nT("s.8f3509b64e"); } },
     ]);
     return () => setBreadcrumbs([]);
   }, [setBreadcrumbs]);
@@ -318,7 +319,7 @@ export function Connections() {
   const visibleRows = filter === "attention" ? rowsNeedingAttention : rows;
 
   if (!selectedCompanyId) {
-    return <div className="p-6 text-sm text-muted-foreground">Select an organization to manage apps.</div>;
+    return <div className="p-6 text-sm text-muted-foreground">{i18nT("s.f6f2a610c9")}</div>;
   }
 
   const loading = applicationsQuery.isLoading || connectionsQuery.isLoading || galleryQuery.isLoading
@@ -351,25 +352,21 @@ export function Connections() {
         <div className="space-y-5">
           <header className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight">Connections</h1>
-              <p className="mt-1 text-sm text-muted-foreground">
-                The tools you’ve connected, and whether they’re working.
-              </p>
+              <h1 className="text-2xl font-bold tracking-tight">{i18nT("s.8f3509b64e")}</h1>
+              <p className="mt-1 text-sm text-muted-foreground">{i18nT("s.c1c27dc879")}</p>
             </div>
-            <Button onClick={() => navigate(BROWSE_HREF)}>Connect an app</Button>
+            <Button onClick={() => navigate(BROWSE_HREF)}>{i18nT("s.b095628d23")}</Button>
           </header>
 
           <div className="flex flex-wrap items-center gap-2">
-            <FilterChip active={filter === "all"} onClick={() => setFilter("all")}>
-              All ({rows.length})
+            <FilterChip active={filter === "all"} onClick={() => setFilter("all")}>{i18nT("s.04a9acfe2d")}{rows.length})
             </FilterChip>
             <FilterChip
               active={filter === "attention"}
               tone="danger"
               disabled={rowsNeedingAttention.length === 0}
               onClick={() => setFilter("attention")}
-            >
-              Needs attention ({rowsNeedingAttention.length})
+            >{i18nT("s.1cc4c11ae6")}{rowsNeedingAttention.length})
             </FilterChip>
           </div>
 
@@ -377,18 +374,15 @@ export function Connections() {
             <button
               type="button"
               onClick={() => navigate("/apps/review")}
-              className="flex w-full items-center gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-left transition-colors hover:bg-amber-500/15"
+              className="flex w-full items-center gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-start transition-colors hover:bg-amber-500/15"
             >
               <ShieldQuestion className="h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-semibold text-amber-900 dark:text-amber-100">
-                  {reviewCount} {reviewCount === 1 ? "action is" : "actions are"} waiting for your OK
-                </div>
-                <div className="truncate text-xs text-amber-700 dark:text-amber-300">
-                  Your agents paused to check with you before making a change.
-                </div>
+                  {reviewCount} {reviewCount === 1 ? i18nT("s.202964a265") : i18nT("s.07c0fd7aa1")}{" "}{i18nT("s.82f1c9a2e9")}</div>
+                <div className="truncate text-xs text-amber-700 dark:text-amber-300">{i18nT("s.b6eaeaf4bc")}</div>
               </div>
-              <span className="shrink-0 text-xs font-semibold text-amber-800 dark:text-amber-200">Review →</span>
+              <span className="shrink-0 text-xs font-semibold text-amber-800 dark:text-amber-200">{i18nT("s.2d28dc8a0b")}</span>
             </button>
           )}
 
@@ -396,31 +390,31 @@ export function Connections() {
             <button
               type="button"
               onClick={() => setFilter("attention")}
-              className="flex w-full items-center gap-3 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-left transition-colors hover:bg-red-500/15"
+              className="flex w-full items-center gap-3 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-start transition-colors hover:bg-red-500/15"
             >
               <ShieldAlert className="h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-semibold text-red-900 dark:text-red-100">
-                  {rowsNeedingAttention.length} {rowsNeedingAttention.length === 1 ? "connection needs" : "connections need"} attention
+                  {rowsNeedingAttention.length} {rowsNeedingAttention.length === 1 ? i18nT("s.913c023acb") : i18nT("s.9eaa3ed219")} attention
                 </div>
                 <div className="truncate text-xs text-red-700 dark:text-red-300">
                   {floatSummary(rowsNeedingAttention)}
                 </div>
               </div>
-              <span className="shrink-0 text-xs font-semibold text-red-800 dark:text-red-200">Fix →</span>
+              <span className="shrink-0 text-xs font-semibold text-red-800 dark:text-red-200">{i18nT("s.dda229c432")}</span>
             </button>
           )}
 
           <div className={cn("max-w-full overflow-x-auto rounded-lg border border-border", ANALYTICS_MASK_CLASS)}>
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-border bg-muted/40 text-left text-(length:--text-micro) font-semibold uppercase tracking-wide text-muted-foreground">
-                  <th className="px-4 py-2.5">Connection</th>
-                  <th className="px-4 py-2.5">Type</th>
-                  <th className="px-4 py-2.5">Connected by</th>
-                  <th className="px-4 py-2.5">Status</th>
-                  <th className="px-4 py-2.5">Actions</th>
-                  <th className="px-4 py-2.5">Last used</th>
+                <tr className="border-b border-border bg-muted/40 text-start text-(length:--text-micro) font-semibold uppercase tracking-wide text-muted-foreground">
+                  <th className="px-4 py-2.5">{i18nT("s.6512ee1541")}</th>
+                  <th className="px-4 py-2.5">{i18nT("s.3deb745651")}</th>
+                  <th className="px-4 py-2.5">{i18nT("s.1155b07de4")}</th>
+                  <th className="px-4 py-2.5">{i18nT("s.bae7d5be70")}</th>
+                  <th className="px-4 py-2.5">{i18nT("s.c3cd636a58")}</th>
+                  <th className="px-4 py-2.5">{i18nT("s.f1109d3dbc")}</th>
                   <th className="px-4 py-2.5" />
                 </tr>
               </thead>
@@ -494,7 +488,7 @@ export function Connections() {
                             STATUS_CLASS[status.tone],
                           )}
                         >
-                          {status.label}
+                          {tx(status.label)}
                         </span>
                       </td>
                       <td className="px-4 py-3">
@@ -505,7 +499,7 @@ export function Connections() {
                           {row.lastUsedAt ? timeAgo(row.lastUsedAt) : "—"}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-4 py-3 text-end">
                         <div className="flex items-center justify-end gap-1">
                           <Button
                             variant={attention ? "default" : "outline"}
@@ -547,9 +541,7 @@ export function Connections() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-xs text-muted-foreground">
-              Apps you connect become available to every agent unless you change “Who can use it”.
-            </p>
+            <p className="text-xs text-muted-foreground">{i18nT("s.79a6dca2f7")}</p>
           </div>
         </div>
       )}
@@ -562,18 +554,16 @@ export function Connections() {
       >
         <AlertDialogContent className={ANALYTICS_MASK_CLASS}>
           <AlertDialogHeader>
-            <AlertDialogTitle>
-              Delete {connectionToDelete?.appName ?? "this"} connection?
-            </AlertDialogTitle>
+            <AlertDialogTitle>{i18nT("s.f6fdbe48dc")}{" "}{connectionToDelete?.appName ?? "this"}{" "}{i18nT("s.1aad811ac9")}</AlertDialogTitle>
             <AlertDialogDescription>
               {connectionToDelete && connectionToDelete.remainingConnectionCount > 0
                 ? `This connection's saved credentials are deleted and agents lose access through it immediately. Agents can still use ${connectionToDelete.appName} through ${connectionToDelete.remainingConnectionCount} other active ${connectionToDelete.remainingConnectionCount === 1 ? "connection" : "connections"}.`
-                : "The saved credentials are deleted and agents lose access immediately. Connecting it again later needs a new sign-in or key."}
+                : i18nT("s.611071c3f6")}
               {connectionToDelete?.googleWorkspace ? ` ${GOOGLE_CONTENT_DELETION_NOTICE}` : null}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleteConnection.isPending}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={deleteConnection.isPending}>{i18nT("s.77dfd2135f")}</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               disabled={!connectionToDelete || deleteConnection.isPending}
@@ -583,7 +573,7 @@ export function Connections() {
               }}
             >
               {deleteConnection.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
-              {deleteConnection.isPending ? "Deleting..." : "Delete connection"}
+              {deleteConnection.isPending ? i18nT("s.e16cac651b") : i18nT("s.dfa71a6fbc")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -610,10 +600,8 @@ function CloudConnectorEnrollmentBanner({
       <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card px-4 py-3">
         <ShieldCheck className="h-5 w-5 text-primary" />
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold text-foreground">Paperclip-managed sign-in is ready</div>
-          <div className="truncate text-xs text-muted-foreground">
-            Provider authorization uses {status.brokerBaseUrl}; credentials stay in this instance.
-          </div>
+          <div className="text-sm font-semibold text-foreground">{i18nT("s.308a8313a5")}</div>
+          <div className="truncate text-xs text-muted-foreground">{i18nT("s.100ab9f5cc")}{" "}{status.brokerBaseUrl}{i18nT("s.e1cbfc938d")}</div>
         </div>
       </div>
     );
@@ -626,10 +614,10 @@ function CloudConnectorEnrollmentBanner({
         <Cloud className="h-5 w-5 text-muted-foreground" />
         <div className="text-sm text-muted-foreground">
           {status?.status === "unreachable"
-            ? "Paperclip couldn’t reach Paperclip Cloud. Managed sign-in will be checked again shortly."
+            ? i18nT("s.c5c24cf7b9")
             : status?.status === "misconfigured"
-            ? "Paperclip Cloud settings on this instance are incomplete. Ask your instance administrator to finish them."
-            : "Paperclip Cloud enrollment status is unavailable."}
+            ? i18nT("s.1184555af1")
+            : i18nT("s.baaaa83270")}
         </div>
       </div>
     );
@@ -639,15 +627,13 @@ function CloudConnectorEnrollmentBanner({
       <Cloud className="h-5 w-5 text-muted-foreground" />
       <div className="min-w-0 flex-1">
         <div className="text-sm font-semibold text-foreground">
-          {status?.status === "pending" ? "Finish Paperclip Cloud enrollment" : "Enable Paperclip-managed sign-in"}
+          {status?.status === "pending" ? i18nT("s.4b688ace89") : i18nT("s.3149eec046")}
         </div>
-        <div className="text-xs text-muted-foreground">
-          Confirm this server’s exact address before Cloud can return encrypted Google credentials to it.
-        </div>
+        <div className="text-xs text-muted-foreground">{i18nT("s.d55a72b345")}</div>
       </div>
       <Button variant="outline" size="sm" disabled={busy} onClick={onEnable}>
         {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-        {status?.status === "pending" ? "Continue enrollment" : "Enable"}
+        {status?.status === "pending" ? i18nT("s.a84f9ba3c2") : i18nT("s.20063ad905")}
       </Button>
     </div>
   );
@@ -704,24 +690,17 @@ function EmptyConnections({ onBrowse }: { onBrowse: () => void }) {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight">Connections</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          The tools you’ve connected, and whether they’re working.
-        </p>
+        <h1 className="text-2xl font-bold tracking-tight">{i18nT("s.8f3509b64e")}</h1>
+        <p className="mt-1 text-sm text-muted-foreground">{i18nT("s.c1c27dc879")}</p>
       </header>
 
       <div className="rounded-2xl border border-dashed border-border bg-card p-10 text-center">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-muted">
           <AppWindow className="h-6 w-6 text-muted-foreground" />
         </div>
-        <p className="mt-4 text-sm font-medium text-foreground">No connections yet.</p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Add one from <span className="font-medium text-foreground">Apps</span> to give your agents
-          the tools they need.
-        </p>
-        <Button className="mt-6" onClick={onBrowse}>
-          Browse apps
-        </Button>
+        <p className="mt-4 text-sm font-medium text-foreground">{i18nT("s.ae3484108d")}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{i18nT("s.e97d1ebf2c")}{" "}<span className="font-medium text-foreground">{i18nT("s.d9a36850b7")}</span>{" "}{i18nT("s.46e0557fe5")}</p>
+        <Button className="mt-6" onClick={onBrowse}>{i18nT("s.c0774ce80b")}</Button>
       </div>
     </div>
   );

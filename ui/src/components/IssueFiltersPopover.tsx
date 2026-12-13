@@ -91,13 +91,13 @@ function FilterOptionSearch({
 }) {
   return (
     <div className="relative">
-      <Search className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground" />
+      <Search className="pointer-events-none absolute start-2 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground" />
       <Input
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder={`Search ${label.toLowerCase()}...`}
         aria-label={`Search ${label.toLowerCase()}`}
-        className="h-8 pl-7 text-xs"
+        className="h-8 ps-7 text-xs"
       />
     </div>
   );
@@ -194,13 +194,13 @@ export function IssueFiltersPopover({
     <Popover>
       <PopoverTrigger asChild>
         <Button variant={buttonVariant} size={iconOnly ? "icon" : "sm"} className={`text-xs ${iconOnly ? "relative h-8 w-8 shrink-0" : ""} ${activeFilterCount > 0 ? "text-blue-600 dark:text-blue-400" : ""}`} title={iconOnly ? (activeFilterCount > 0 ? `Filters: ${activeFilterCount}` : "Filter") : undefined}>
-          <Filter className={iconOnly ? "h-3.5 w-3.5" : "h-3.5 w-3.5 sm:h-3 sm:w-3 sm:mr-1"} />
+          <Filter className={iconOnly ? "h-3.5 w-3.5" : "h-3.5 w-3.5 sm:h-3 sm:w-3 sm:me-1"} />
           {!iconOnly && <span className="hidden sm:inline">{activeFilterCount > 0 ? `Filters: ${activeFilterCount}` : "Filter"}</span>}
-          {!iconOnly && activeFilterCount > 0 ? <span className="ml-0.5 text-(length:--text-nano) font-medium sm:hidden">{activeFilterCount}</span> : null}
-          {iconOnly && activeFilterCount > 0 ? <span className="absolute -right-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-blue-600 text-(length:--text-nano) font-bold text-white">{activeFilterCount}</span> : null}
+          {!iconOnly && activeFilterCount > 0 ? <span className="ms-0.5 text-(length:--text-nano) font-medium sm:hidden">{activeFilterCount}</span> : null}
+          {iconOnly && activeFilterCount > 0 ? <span className="absolute -end-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-blue-600 text-(length:--text-nano) font-bold text-white">{activeFilterCount}</span> : null}
           {!iconOnly && activeFilterCount > 0 ? (
             <X
-              className="ml-1 hidden h-3 w-3 sm:block"
+              className="ms-1 hidden h-3 w-3 sm:block"
               onClick={(event) => {
                 event.stopPropagation();
                 clearFilters();
@@ -245,7 +245,7 @@ export function IssueFiltersPopover({
                           type="button"
                           aria-pressed={selected}
                           className={cn(
-                            "flex w-full items-center justify-between rounded-sm px-2 py-1 text-left text-sm",
+                            "flex w-full items-center justify-between rounded-sm px-2 py-1 text-start text-sm",
                             selected
                               ? "bg-accent/50 text-foreground"
                               : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
@@ -272,7 +272,7 @@ export function IssueFiltersPopover({
                             type="button"
                             aria-pressed={selected}
                             className={cn(
-                              "flex w-full items-center justify-between rounded-sm px-2 py-1 text-left text-sm",
+                              "flex w-full items-center justify-between rounded-sm px-2 py-1 text-start text-sm",
                               selected
                                 ? "bg-accent/50 text-foreground"
                                 : "text-muted-foreground hover:bg-accent/50 hover:text-foreground",
@@ -423,7 +423,7 @@ export function IssueFiltersPopover({
                   {selectedCreatorOptions.length > 0 ? (
                     <div className="flex flex-wrap gap-1">
                       {selectedCreatorOptions.map((creator) => (
-                        <Badge key={creator.id} variant="secondary" className="gap-1 pr-1">
+                        <Badge key={creator.id} variant="secondary" className="gap-1 pe-1">
                           {creator.kind === "agent" ? <Bot className="h-3 w-3" /> : <User className="h-3 w-3" />}
                           <span>{creator.label}</span>
                           <button
@@ -439,12 +439,12 @@ export function IssueFiltersPopover({
                     </div>
                   ) : null}
                   <div className="relative">
-                    <Search className="pointer-events-none absolute left-2 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground" />
+                    <Search className="pointer-events-none absolute start-2 top-1/2 h-3 w-3 -translate-y-1/2 text-muted-foreground" />
                     <Input
                       value={creatorSearch}
                       onChange={(event) => setCreatorSearch(event.target.value)}
                       placeholder="Search creators..."
-                      className="h-8 pl-7 text-xs"
+                      className="h-8 ps-7 text-xs"
                     />
                   </div>
                   <div data-filter-options="creators" className={streamlined ? "space-y-0.5" : "max-h-32 space-y-0.5 overflow-y-auto"}>
@@ -454,7 +454,7 @@ export function IssueFiltersPopover({
                         <button
                           key={creator.id}
                           type="button"
-                          className={`flex w-full items-center gap-2 rounded-sm px-2 py-1 text-left text-sm ${
+                          className={`flex w-full items-center gap-2 rounded-sm px-2 py-1 text-start text-sm ${
                             selected ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
                           }`}
                           onClick={() => onChange({ creators: toggleIssueFilterValue(state.creators, creator.id) })}

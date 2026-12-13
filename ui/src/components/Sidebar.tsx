@@ -172,7 +172,7 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
         "w-full h-full min-h-0 flex flex-col",
         streamlinedUiEnabled
           ? primarySidebarStyles.surface
-          : "border-r border-border bg-background",
+          : "border-e border-border bg-background",
       )}
     >
       {/* Top bar: company name, aligned with top sections and borderless.

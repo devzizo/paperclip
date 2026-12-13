@@ -39,7 +39,7 @@ export function ProseLink({ to, children }: { to: string; children: ReactNode })
 export function TaskRef({ identifier, status }: { identifier: string; status: string }) {
   return (
     <a href={`#${identifier}`} className="paperclip-markdown-issue-ref font-normal underline">
-      <StatusIcon status={status} size="md" className="relative -top-px mr-1 inline-block h-4 w-4 align-middle" />
+      <StatusIcon status={status} size="md" className="relative -top-px me-1 inline-block h-4 w-4 align-middle" />
       {identifier}
     </a>
   );
@@ -101,7 +101,7 @@ export function ComposerShell() {
           <span className="flex size-8 items-center justify-center rounded-md text-muted-foreground">
             <Plus className="size-4" />
           </span>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ms-auto flex items-center gap-2">
             <span className="inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs text-muted-foreground">
               Uses defaults
               <ChevronDown className="h-3 w-3" />

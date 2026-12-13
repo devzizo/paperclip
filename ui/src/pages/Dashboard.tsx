@@ -553,7 +553,7 @@ export function Dashboard() {
                             <span className="min-w-0 flex-1 truncate text-sm leading-6" title={issue.title}>
                               {issue.title}
                             </span>
-                            <span className="ml-auto shrink-0 truncate text-right font-mono text-(length:--text-micro) text-muted-foreground @xl:col-start-4 @xl:row-start-1 @xl:w-(--dashboard-list-id-width)">
+                            <span className="ms-auto shrink-0 truncate text-end font-mono text-(length:--text-micro) text-muted-foreground @xl:col-start-4 @xl:row-start-1 @xl:w-(--dashboard-list-id-width)">
                               {issue.identifier ?? issue.id.slice(0, 8)}
                             </span>
                           </span>
@@ -566,7 +566,7 @@ export function Dashboard() {
                                   : null;
                               })()}
                             </span>
-                            <span className="ml-auto w-(--dashboard-list-time-width) shrink-0 whitespace-nowrap text-right text-xs text-muted-foreground">
+                            <span className="ms-auto w-(--dashboard-list-time-width) shrink-0 whitespace-nowrap text-end text-xs text-muted-foreground">
                               {timeAgo(issue.updatedAt)}
                             </span>
                           </span>

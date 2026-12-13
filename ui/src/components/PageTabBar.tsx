@@ -62,7 +62,7 @@ export function PageTabBar({
         <select
           value={value}
           onChange={(e) => onValueChange(e.target.value)}
-          className="h-9 w-full max-w-full appearance-none rounded-md border border-border bg-background bg-none pl-3 pr-9 py-1 text-base focus:outline-none focus:ring-1 focus:ring-ring"
+          className="h-9 w-full max-w-full appearance-none rounded-md border border-border bg-background bg-none ps-3 pe-9 py-1 text-base focus:outline-none focus:ring-1 focus:ring-ring"
           aria-label={ariaLabel}
         >
           {items.map((item) => (
@@ -71,7 +71,7 @@ export function PageTabBar({
             </option>
           ))}
         </select>
-        <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+        <ChevronDown aria-hidden="true" className="pointer-events-none absolute end-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
       </div>
     );
   }

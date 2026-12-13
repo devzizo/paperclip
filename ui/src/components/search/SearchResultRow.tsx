@@ -142,10 +142,10 @@ function SearchResultRowImpl({
           ) : null}
           <div className="mt-1.5 flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground sm:hidden">
             <span className="truncate">{artifact.issueTitle}</span>
-            {updated ? <span className="ml-auto shrink-0 tabular-nums">{updated}</span> : null}
+            {updated ? <span className="ms-auto shrink-0 tabular-nums">{updated}</span> : null}
           </div>
         </div>
-        <div className="ml-2 hidden shrink-0 flex-col items-end gap-2 sm:flex">
+        <div className="ms-2 hidden shrink-0 flex-col items-end gap-2 sm:flex">
           {updated ? <span className="text-xs tabular-nums text-muted-foreground">{updated}</span> : null}
           {result.previewImageUrl ? (
             <img
@@ -208,12 +208,12 @@ function SearchResultRowImpl({
         {hasRightRail ? (
           <div className="mt-1.5 flex items-center gap-2 text-xs text-muted-foreground sm:hidden">
             {assigneeName ? <span className="truncate">{assigneeName}</span> : null}
-            {updated ? <span className="ml-auto tabular-nums">{updated}</span> : null}
+            {updated ? <span className="ms-auto tabular-nums">{updated}</span> : null}
           </div>
         ) : null}
       </div>
       {hasRightRail ? (
-        <div className="ml-2 hidden shrink-0 flex-col items-end gap-2 sm:flex">
+        <div className="ms-2 hidden shrink-0 flex-col items-end gap-2 sm:flex">
           {assigneeName || updated ? (
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               {assigneeName ? <AgentIdentity agent={agentsById?.get(result.issue?.assigneeAgentId ?? "") ?? { id: result.issue?.assigneeAgentId ?? undefined, name: assigneeName }} size="sm" /> : null}

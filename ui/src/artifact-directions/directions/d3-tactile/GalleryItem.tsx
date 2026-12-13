@@ -90,7 +90,7 @@ export function GalleryItem({ artifact }: { artifact: LabArtifact }) {
             </a>
           </h4>
           {actions.length > 0 ? (
-            <span className="-mr-1 -mt-0.5 flex shrink-0 items-center">
+            <span className="-me-1 -mt-0.5 flex shrink-0 items-center">
               {actions.map((action) => (
                 <a key={action.label} href={action.href} aria-label={`${action.label}: ${artifact.title}`} title={action.label} className={ICON_ACTION}>
                   {action.icon === "download" ? <Download className="size-3.5" aria-hidden /> : <ExternalLink className="size-3.5" aria-hidden />}

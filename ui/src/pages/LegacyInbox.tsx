@@ -326,7 +326,7 @@ export function FailedRunInboxRow({
 
   return (
     <div className={cn(
-      "group border-b border-border px-2 py-2.5 last:border-b-0 sm:px-1 sm:pr-3 sm:py-2",
+      "group border-b border-border px-2 py-2.5 last:border-b-0 sm:px-1 sm:pe-3 sm:py-2",
       className,
     )}>
       <div className="flex items-start gap-2 sm:items-center">
@@ -369,7 +369,7 @@ export function FailedRunInboxRow({
             <span className="line-clamp-2 text-sm font-medium sm:truncate sm:line-clamp-none">
               {issue ? (
                 <>
-                  <span className="font-mono text-muted-foreground mr-1.5">
+                  <span className="font-mono text-muted-foreground me-1.5">
                     {issue.identifier ?? issue.id.slice(0, 8)}
                   </span>
                   {issue.title}
@@ -398,7 +398,7 @@ export function FailedRunInboxRow({
             onClick={onRetry}
             disabled={isRetrying}
           >
-            <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
+            <RotateCcw className="me-1.5 h-3.5 w-3.5" />
             {isRetrying ? "Retrying…" : "Retry"}
           </Button>
           {!showUnreadSlot && (
@@ -422,7 +422,7 @@ export function FailedRunInboxRow({
           onClick={onRetry}
           disabled={isRetrying}
         >
-          <RotateCcw className="mr-1.5 h-3.5 w-3.5" />
+          <RotateCcw className="me-1.5 h-3.5 w-3.5" />
           {isRetrying ? "Retrying…" : "Retry"}
         </Button>
         {!showUnreadSlot && (
@@ -475,7 +475,7 @@ function ApprovalInboxRow({
 
   return (
     <div className={cn(
-      "group border-b border-border px-2 py-2.5 last:border-b-0 sm:px-1 sm:pr-3 sm:py-2",
+      "group border-b border-border px-2 py-2.5 last:border-b-0 sm:px-1 sm:pe-3 sm:py-2",
       className,
     )}>
       <div className="flex items-start gap-2 sm:items-center">
@@ -608,7 +608,7 @@ function JoinRequestInboxRow({
 
   return (
     <div className={cn(
-      "group border-b border-border px-2 py-2.5 last:border-b-0 sm:px-1 sm:pr-3 sm:py-2",
+      "group border-b border-border px-2 py-2.5 last:border-b-0 sm:px-1 sm:pe-3 sm:py-2",
       className,
     )}>
       <div className="flex items-start gap-2 sm:items-center">
@@ -2300,7 +2300,7 @@ export function Inbox() {
       <div className="space-y-2">
         {/* Search — full-width row on mobile, inline on desktop */}
         <div className="relative sm:hidden">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
             placeholder="Search inbox…"
@@ -2323,7 +2323,7 @@ export function Inbox() {
                 e.currentTarget.blur();
               }
             }}
-            className="h-8 w-full pl-8 text-xs"
+            className="h-8 w-full ps-8 text-xs"
             data-page-search-target="true"
           />
         </div>
@@ -2350,7 +2350,7 @@ export function Inbox() {
 
         <div className="flex items-center gap-2">
           <div className="relative hidden sm:block">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+            <Search className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
               placeholder="Search inbox…"
@@ -2373,7 +2373,7 @@ export function Inbox() {
                   e.currentTarget.blur();
                 }
               }}
-              className="h-8 w-(--sz-220px) pl-8 text-xs"
+              className="h-8 w-(--sz-220px) ps-8 text-xs"
               data-page-search-target="true"
             />
           </div>
@@ -2771,7 +2771,7 @@ export function Inbox() {
                         </>
                       }
                       titleSuffix={hasChildren && !isExpanded && depth === 0 ? (
-                        <span className="ml-1.5 text-xs text-muted-foreground">
+                        <span className="ms-1.5 text-xs text-muted-foreground">
                           ({childCount} sub-task{childCount !== 1 ? "s" : ""})
                         </span>
                       ) : undefined}
@@ -2874,7 +2874,7 @@ export function Inbox() {
                             task chevrons. Read rows no longer reserve a
                             mark-read column, so inbox rows sit at pl-1 before
                             their chevron — same as the tasks list. */}
-                        <div className={cn("rounded-lg px-3 sm:pl-0 sm:pr-4", isGroupSelected ? "bg-accent/50" : "hover:bg-accent/50")}>
+                        <div className={cn("rounded-lg px-3 sm:ps-0 sm:pe-4", isGroupSelected ? "bg-accent/50" : "hover:bg-accent/50")}>
                         <IssueGroupHeader
                           label={group.label}
                           collapsible
@@ -2884,7 +2884,7 @@ export function Inbox() {
                             <Button
                               variant="ghost"
                               size="icon-xs"
-                              className="-mr-2 text-muted-foreground"
+                              className="-me-2 text-muted-foreground"
                               title={`New task in ${group.label}`}
                               aria-label={`New task in ${group.label}`}
                               onClick={(event) => {

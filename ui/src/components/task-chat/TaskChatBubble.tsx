@@ -51,6 +51,7 @@ import { ActorProfileIdentity, CommentKvLabelsBar } from "../CommentStructuredMe
 import { StandaloneSchemaBlockList } from "../SchemaBlockCard";
 import type { TaskChatMessageItem } from "./task-chat-model";
 import { safeNavigableUrl } from "@/lib/safe-url";
+import { t as i18nT } from "@/i18n";
 
 interface TaskChatBubbleProps {
   item: TaskChatMessageItem;
@@ -177,7 +178,7 @@ export function TaskChatMessageBody({ item, text = item.text, testId, onImageCli
       className={cn(
         "min-w-0 max-w-full break-words py-2 text-sm",
         ownMessage
-          ? "max-w-(--pct-85) rounded-2xl rounded-br-sm bg-(--liveness-blue) px-3.5 text-white"
+          ? "max-w-(--pct-85) rounded-2xl rounded-ee-sm bg-(--liveness-blue) px-3.5 text-white"
           : "w-full bg-transparent px-1 text-foreground",
       )}
     >
@@ -318,8 +319,7 @@ function TaskChatBubbleContent({
         isOwnMessage ? "items-end" : "items-start",
       )}
     >
-      {item.chatMessage && <Link to={`/issues/${item.chatMessage.sourceTaskIdentifier}`} className="px-1 text-xs text-muted-foreground underline underline-offset-4">
-        From {item.chatMessage.sourceTaskIdentifier}
+      {item.chatMessage && <Link to={`/issues/${item.chatMessage.sourceTaskIdentifier}`} className="px-1 text-xs text-muted-foreground underline underline-offset-4">{i18nT("s.3f66052a10")}{" "}{item.chatMessage.sourceTaskIdentifier}
       </Link>}
       {isHuman && !item.isCurrentUser && item.actorProfileAttribution ? (
         <span className="px-1" data-testid="task-chat-human-identity" data-author-user-id={item.authorUserId}>
@@ -353,8 +353,7 @@ function TaskChatBubbleContent({
           className="flex max-w-(--pct-85) flex-col gap-2"
           data-testid="task-chat-bubble-media"
         >
-          <span className="text-xs text-muted-foreground">
-            Images · {imageRefs.length}
+          <span className="text-xs text-muted-foreground">{i18nT("s.a67b65ec5f")}{" "}{imageRefs.length}
           </span>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {imageRefs
@@ -393,8 +392,7 @@ function TaskChatBubbleContent({
       ) : null}
       {!artifactsV1 && attachmentRefs.length > 0 ? (
         <div className="flex max-w-(--pct-85) flex-col gap-2">
-          <span className="text-xs text-muted-foreground">
-            Files · {attachmentRefs.length}
+          <span className="text-xs text-muted-foreground">{i18nT("s.27c0714730")}{" "}{attachmentRefs.length}
           </span>
           <AttachmentGroup data-testid="task-chat-bubble-attachments">
             {attachmentRefs.map((ref) => {
@@ -442,9 +440,7 @@ function TaskChatBubbleContent({
           className="mx-1 w-(--sz-calc-7) rounded-md border border-amber-500/25 bg-amber-500/5 px-3 py-2 text-xs"
           data-testid="task-chat-verification-caveats"
         >
-          <p className="font-medium text-amber-800 dark:text-amber-200">
-            Verification caveat
-          </p>
+          <p className="font-medium text-amber-800 dark:text-amber-200">{i18nT("s.675592eb60")}</p>
           <ul className="mt-1 space-y-1 text-muted-foreground">
             {item.verificationCaveats.map((caveat, index) => (
               <li key={`${caveat.commandOrCheck}:${index}`}>
@@ -465,7 +461,7 @@ function TaskChatBubbleContent({
       {coordinator && recordedTimestamp && attachedTurn ? <span className="px-1 text-(length:--text-micro) text-muted-foreground"><CoordinatorRelativeTime value={recordedTimestamp!} /></span> : null}
       {item.optimistic ? (
         <span className="flex min-h-7 items-center gap-1 px-1 text-(length:--text-micro) text-muted-foreground">
-          <span>{item.optimistic === "queued" ? "Queued" : "Sending…"}</span>
+          <span>{item.optimistic === "queued" ? i18nT("s.6a599877d7") : i18nT("s.cf765512cc")}</span>
           {item.optimistic === "queued" ? queuedAction : null}
         </span>
       ) : attachedTurn ? (

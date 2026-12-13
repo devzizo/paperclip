@@ -166,11 +166,11 @@ function SidebarAgentItem({
         "min-w-0 flex-1",
         // Reserve room for the hover ⋯ menu; starred rows widen it for the
         // inline unstar star.
-        starred && !isMobile ? "pr-14" : "pr-8",
+        starred && !isMobile ? "pe-14" : "pe-8",
       )}
       trailing={
         showBuiltInLifecycle || hasInvalidOrgChain ? (
-          <span className="ml-1 flex shrink-0 items-center gap-1">
+          <span className="ms-1 flex shrink-0 items-center gap-1">
             {showBuiltInLifecycle ? <BuiltInLifecycleChip status={builtInStatus} compact /> : null}
             {hasInvalidOrgChain ? (
               <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-500" aria-label="Invalid reporting chain" />
@@ -190,7 +190,7 @@ function SidebarAgentItem({
 
       {starred && !isMobile && onToggleStar ? (
         // Desktop: quiet inline unstar, left of the ⋯ menu, revealed on hover/focus.
-        <span className="absolute right-10 top-1/2 -translate-y-1/2">
+        <span className="absolute end-10 top-1/2 -translate-y-1/2">
           <StarToggle
             size="row"
             quiet
@@ -209,7 +209,7 @@ function SidebarAgentItem({
             variant="ghost"
             size="icon-xs"
             className={cn(
-              "absolute right-3 top-1/2 h-6 w-6 -translate-y-1/2 transition-opacity data-[state=open]:pointer-events-auto data-[state=open]:opacity-100",
+              "absolute end-3 top-1/2 h-6 w-6 -translate-y-1/2 transition-opacity data-[state=open]:pointer-events-auto data-[state=open]:opacity-100",
               isMobile
                 ? "opacity-100"
                 : "pointer-events-none opacity-0 group-hover/agent:pointer-events-auto group-hover/agent:opacity-100 group-focus-within/agent:pointer-events-auto group-focus-within/agent:opacity-100",

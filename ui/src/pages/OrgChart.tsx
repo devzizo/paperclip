@@ -517,7 +517,7 @@ export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, mat
         {showImport ? (
           <Link to="/company/import">
             <Button variant="outline" size="sm">
-              <Upload className="mr-1.5 h-3.5 w-3.5" />
+              <Upload className="me-1.5 h-3.5 w-3.5" />
               Import organization
             </Button>
           </Link>
@@ -525,7 +525,7 @@ export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, mat
         {showExport ? (
           <Link to="/company/export">
             <Button variant="outline" size="sm">
-              <Download className="mr-1.5 h-3.5 w-3.5" />
+              <Download className="me-1.5 h-3.5 w-3.5" />
               Export organization
             </Button>
           </Link>
@@ -623,7 +623,7 @@ export function OrgChart({ orgTree: providedOrgTree, agents: providedAgents, mat
                 }}
               >
                 {node.leader && <div className="org-card-badge-slot" aria-hidden />}
-                <div className="org-card-heading min-w-0 text-left">
+                <div className="org-card-heading min-w-0 text-start">
                   {node.leader && (
                     <StarToggle
                       size="button"

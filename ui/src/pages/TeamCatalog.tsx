@@ -528,7 +528,7 @@ export function TeamHierarchyPreview({ team }: { team: CatalogTeam }) {
             key={slug}
             className={cn(
               "flex items-center gap-2 px-3 py-2 text-sm",
-              requiresManager && "border-l-2 border-amber-500/50",
+              requiresManager && "border-s-2 border-amber-500/50",
             )}
           >
             <Crown className="h-3.5 w-3.5 text-amber-500" />
@@ -537,7 +537,7 @@ export function TeamHierarchyPreview({ team }: { team: CatalogTeam }) {
           </li>
         ))}
         {members.map((slug) => (
-          <li key={slug} className="flex items-center gap-2 px-3 py-2 pl-7 text-sm">
+          <li key={slug} className="flex items-center gap-2 px-3 py-2 ps-7 text-sm">
             <Users2 className="h-3.5 w-3.5 text-muted-foreground" />
             <span>{titleCase(slug)}</span>
           </li>
@@ -593,7 +593,7 @@ export function RequiredSkillsList({ skills }: { skills: CatalogTeamSkillRequire
         >
           <Boxes className="h-3.5 w-3.5 text-muted-foreground" />
           <span className="font-mono text-xs">{skill.ref}</span>
-          <Badge variant="outline" className="ml-auto text-(length:--text-nano)">
+          <Badge variant="outline" className="ms-auto text-(length:--text-nano)">
             {skill.type}
           </Badge>
           {skill.resolved ? (
@@ -627,7 +627,7 @@ export function EnvInputsList({ inputs }: { inputs: CatalogTeamEnvInputSummary[]
             <Badge
               variant="outline"
               className={cn(
-                "ml-auto text-(length:--text-nano)",
+                "ms-auto text-(length:--text-nano)",
                 input.kind === "secret"
                   ? "text-rose-600 dark:text-rose-300 border-rose-500/30"
                   : "text-muted-foreground",
@@ -674,7 +674,7 @@ export function ExternalSourcesList({ sources }: { sources: CatalogTeamSourceRef
               <li key={`${source.type}:${source.ref}`} className="flex items-center gap-2 px-3 py-2 text-sm">
                 <Icon className="h-3.5 w-3.5 text-muted-foreground" />
                 <span className="font-mono text-xs truncate">{source.ref}</span>
-                <span className="ml-auto text-(length:--text-micro)">
+                <span className="ms-auto text-(length:--text-micro)">
                   {code === "ok" && (
                     <span className="text-emerald-600 dark:text-emerald-300">Pinned</span>
                   )}
@@ -826,7 +826,7 @@ export function TeamDetailPane({
                 <li key={slug} className="flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm">
                   <FolderKanban className="h-3.5 w-3.5 text-muted-foreground" />
                   <span>{titleCase(slug)}</span>
-                  <span className="ml-auto font-mono text-(length:--text-micro) text-muted-foreground">{slug}</span>
+                  <span className="ms-auto font-mono text-(length:--text-micro) text-muted-foreground">{slug}</span>
                 </li>
               ))}
             </ul>
@@ -1347,7 +1347,7 @@ export function TeamInstallerDialog({
   const body = (
     <>
         {phase === "form" && (
-          <div className="space-y-4 overflow-auto pr-1 md:max-h-(--sz-60vh)">
+          <div className="space-y-4 overflow-auto pe-1 md:max-h-(--sz-60vh)">
             {currentStep === "target_manager" && (
               <StepTargetManager
                 team={team}
@@ -1538,7 +1538,7 @@ export function StepTargetManager({
             <li key={slug} className="flex items-center gap-2 border-b border-border/60 px-3 py-2 text-sm last:border-b-0">
               <Crown className="h-3.5 w-3.5 text-amber-500" />
               <span className="font-medium">{titleCase(slug)}</span>
-              <Badge variant="ghost" className="ml-auto bg-accent text-(length:--text-micro) text-accent-foreground">
+              <Badge variant="ghost" className="ms-auto bg-accent text-(length:--text-micro) text-accent-foreground">
                 → ?
               </Badge>
             </li>
@@ -1564,7 +1564,7 @@ export function StepTargetManager({
                       <Users2 className="h-3.5 w-3.5 text-muted-foreground" />
                       <span className="font-medium">{agent.name}</span>
                       <span className="text-xs capitalize">{agent.role}</span>
-                      {targetManagerAgentId === agent.id && <Check className="ml-auto h-4 w-4 text-emerald-500" />}
+                      {targetManagerAgentId === agent.id && <Check className="ms-auto h-4 w-4 text-emerald-500" />}
                     </div>
                   </CommandItem>
                 ))}
@@ -1628,7 +1628,7 @@ export function StepSourcePolicy({
               <Badge
                 variant="outline"
                 className={cn(
-                  "ml-auto text-(length:--text-nano)",
+                  "ms-auto text-(length:--text-nano)",
                   code === "unsupported_in_ui"
                     ? "text-rose-600 dark:text-rose-300 border-rose-500/30"
                     : code === "unpinned"
@@ -1732,7 +1732,7 @@ export function StepSkillPlan({
                 <p className="font-mono text-xs truncate">{prep.ref}</p>
                 {prep.reason && <p className="text-(length:--text-micro) text-muted-foreground">{prep.reason}</p>}
               </div>
-              <Badge variant="outline" className={cn("ml-auto text-(length:--text-nano)", meta.tone)}>
+              <Badge variant="outline" className={cn("ms-auto text-(length:--text-nano)", meta.tone)}>
                 {meta.label}
               </Badge>
             </li>
@@ -1801,7 +1801,7 @@ function PlanRow({
       ) : (
         <span className="font-mono text-xs">{plannedName}</span>
       )}
-      {reason && <span className="ml-auto text-(length:--text-micro) text-muted-foreground">{reason}</span>}
+      {reason && <span className="ms-auto text-(length:--text-micro) text-muted-foreground">{reason}</span>}
     </li>
   );
 }
@@ -1905,14 +1905,14 @@ export function StepPreview({
       {result.errors.length > 0 && (
         <div role="alert" className="rounded-md border border-rose-500/30 bg-rose-500/10 px-3 py-2.5 text-sm text-rose-700 dark:text-rose-300">
           <p className="font-medium">Install blocked</p>
-          <ul className="mt-1 list-disc space-y-0.5 pl-4 text-xs">
+          <ul className="mt-1 list-disc space-y-0.5 ps-4 text-xs">
             {result.errors.map((e, i) => <li key={i}>{e}</li>)}
           </ul>
         </div>
       )}
       {result.warnings.length > 0 && (
         <div className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-xs text-amber-700 dark:text-amber-300">
-          <ul className="list-disc space-y-0.5 pl-4">
+          <ul className="list-disc space-y-0.5 ps-4">
             {result.warnings.map((w, i) => <li key={i}>{w}</li>)}
           </ul>
         </div>
@@ -1981,7 +1981,7 @@ export function StepPreview({
                 <span className="font-mono text-(length:--text-micro) text-muted-foreground">{agent.slug}</span>
                 {selected ? (
                   <Select value={selected} onValueChange={(v) => onAdapterChange(agent.slug, v)}>
-                    <SelectTrigger className="ml-auto h-8 w-48">
+                    <SelectTrigger className="ms-auto h-8 w-48">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -1994,7 +1994,7 @@ export function StepPreview({
                     </SelectContent>
                   </Select>
                 ) : (
-                  <span className="ml-auto text-xs text-rose-600 dark:text-rose-300">
+                  <span className="ms-auto text-xs text-rose-600 dark:text-rose-300">
                     No enabled legacy adapter
                   </span>
                 )}
@@ -2026,7 +2026,7 @@ export function StepPreview({
                   )}
                   <Badge
                     variant="outline"
-                    className={cn("ml-auto text-(length:--text-nano)", input.kind === "secret" ? "text-rose-600 dark:text-rose-300 border-rose-500/30" : "text-muted-foreground")}
+                    className={cn("ms-auto text-(length:--text-nano)", input.kind === "secret" ? "text-rose-600 dark:text-rose-300 border-rose-500/30" : "text-muted-foreground")}
                   >
                     {input.kind}
                   </Badge>
@@ -2115,7 +2115,7 @@ function ResultRow({ label, count }: { label: string; count: number }) {
     <li className="flex items-center gap-2.5 py-1.5 text-sm">
       <CheckCircle2 className="h-4 w-4 text-emerald-500" />
       <span>{label}</span>
-      <span className="ml-auto font-mono tabular-nums text-muted-foreground">{count}</span>
+      <span className="ms-auto font-mono tabular-nums text-muted-foreground">{count}</span>
     </li>
   );
 }
@@ -2152,7 +2152,7 @@ export function ApplySuccess({
       )}
       {warnings.length > 0 && (
         <div className="rounded-md border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
-          <ul className="list-disc space-y-0.5 pl-4">
+          <ul className="list-disc space-y-0.5 ps-4">
             {warnings.map((w, i) => <li key={i}>{w}</li>)}
           </ul>
         </div>
@@ -2192,7 +2192,7 @@ export function TeamRow({
       type="button"
       onClick={onSelect}
       className={cn(
-        "flex w-full flex-col gap-1 border-b border-border/60 px-3 py-2.5 text-left transition-colors hover:bg-accent/30",
+        "flex w-full flex-col gap-1 border-b border-border/60 px-3 py-2.5 text-start transition-colors hover:bg-accent/30",
         selected && "bg-accent/40",
       )}
     >
@@ -2217,7 +2217,7 @@ export function TeamRow({
         {risk !== "safe" && (
           <Tooltip>
             <TooltipTrigger asChild>
-              <AlertTriangle className={cn("ml-auto h-3.5 w-3.5", risk === "blocked" ? "text-rose-500" : "text-amber-500")} />
+              <AlertTriangle className={cn("ms-auto h-3.5 w-3.5", risk === "blocked" ? "text-rose-500" : "text-amber-500")} />
             </TooltipTrigger>
             <TooltipContent>Has external sources</TooltipContent>
           </Tooltip>
@@ -2256,7 +2256,7 @@ export function TeamCard({
       aria-pressed={selected}
       className={cn(
         // design-allow(card-pattern): interactive <button> tile; Card renders a div and would break button semantics (C5a Run 3)
-        "flex aspect-square w-full flex-col gap-2 rounded-lg border border-border bg-card p-4 text-left transition-colors hover:bg-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "flex aspect-square w-full flex-col gap-2 rounded-lg border border-border bg-card p-4 text-start transition-colors hover:bg-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         selected && "ring-2 ring-ring",
       )}
     >
@@ -2454,12 +2454,12 @@ export function TeamCatalog() {
       <div data-canonical-toolbar="teams" role="toolbar" aria-label="Teams controls" className="flex flex-wrap items-center gap-2 border-b border-border px-5 py-3">
         <h1 className="text-lg font-semibold">Teams</h1>
         <div className="relative">
-          <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+          <Search className="absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={q}
             onChange={(e) => setFilterParam("search", e.target.value)}
             placeholder="Search teams"
-            className="h-8 w-56 pl-8"
+            className="h-8 w-56 ps-8"
           />
         </div>
 
@@ -2542,7 +2542,7 @@ export function TeamCatalog() {
         {/* List column — full width on < lg, fixed rail on >= lg (design §11) */}
         <div
           className={cn(
-            "w-full overflow-auto border-r border-border lg:w-(--sz-28rem) lg:shrink-0",
+            "w-full overflow-auto border-e border-border lg:w-(--sz-28rem) lg:shrink-0",
             !isDesktop && selectedTeam && "hidden",
           )}
         >

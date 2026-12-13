@@ -100,7 +100,7 @@ const BoardCard = memo(function BoardCard({ responsibility }: { responsibility: 
                 </span>
               </span>
             ))}
-            {why.more > 0 ? <span className="pl-3 text-xs text-muted-foreground">and {why.more} more</span> : null}
+            {why.more > 0 ? <span className="ps-3 text-xs text-muted-foreground">and {why.more} more</span> : null}
           </span>
         ) : null}
       </Link>

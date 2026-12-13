@@ -100,7 +100,7 @@ function Sidebar({ nav }: { nav: ShellNav }) {
     <aside className="flex w-60 shrink-0 flex-col primary-sidebar-surface" aria-label="Primary">
       {/* Sidebar.tsx:142 + SidebarCompanyMenu.tsx:268-291 */}
       <div className="flex h-(--sz-60px) shrink-0 items-center gap-1 px-3">
-        <span className="flex h-9 min-w-0 flex-1 items-center justify-start gap-2 rounded-md px-4 text-left">
+        <span className="flex h-9 min-w-0 flex-1 items-center justify-start gap-2 rounded-md px-4 text-start">
           <span className="flex min-w-0 flex-1 items-center gap-2">
             <span
               className="flex size-5 shrink-0 items-center justify-center rounded-md text-(length:--text-micro) font-semibold text-white"
@@ -139,7 +139,7 @@ function Sidebar({ nav }: { nav: ShellNav }) {
       {/* SidebarAccountMenu.tsx:172-188 */}
       <div className="bg-border/50 px-3 py-2 dark:bg-muted">
         <div className="flex items-center gap-0.5 px-2">
-          <span className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-(length:--text-compact) font-medium text-foreground/80">
+          <span className="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 py-1.5 text-start text-(length:--text-compact) font-medium text-foreground/80">
             <Avatar size="sm">
               <AvatarFallback>TO</AvatarFallback>
             </Avatar>
@@ -158,7 +158,7 @@ function Sidebar({ nav }: { nav: ShellNav }) {
  */
 export function SupportButton() {
   return (
-    <span className="ml-auto flex shrink-0 items-center gap-1 pl-2">
+    <span className="ms-auto flex shrink-0 items-center gap-1 ps-2">
       <span className="inline-flex h-9 items-center gap-2 rounded-md px-3 text-sm font-medium text-muted-foreground">
         <LifeBuoy className="size-4" />
         Support

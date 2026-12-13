@@ -55,7 +55,7 @@ export function ZeroResultsRecovery({
             <button
               key={`${suggestion.filter}:${suggestion.values.join(",")}`}
               type="button"
-              className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2 text-left text-sm hover:border-foreground/30 hover:bg-accent/40"
+              className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2 text-start text-sm hover:border-foreground/30 hover:bg-accent/40"
               onClick={() => onChange(clearFilterDimension(filters, suggestion.filter))}
             >
               <span className="min-w-0 truncate">
@@ -73,7 +73,7 @@ export function ZeroResultsRecovery({
       ) : null}
 
       <Button onClick={onClearAll} variant="default" size="sm">
-        <RotateCcw className="mr-1.5 h-4 w-4" />
+        <RotateCcw className="me-1.5 h-4 w-4" />
         Clear all filters
       </Button>
     </div>

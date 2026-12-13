@@ -244,7 +244,7 @@ export function BlockedInboxView({
             const isCollapsed = collapsedVariants.has(group.variant);
             return (
               <div key={group.variant} data-testid={`blocked-inbox-group-${group.variant}`}>
-                <div className={presentation === "task" ? "rounded-lg px-3 sm:pl-0 sm:pr-4" : "px-3 sm:px-4"}>
+                <div className={presentation === "task" ? "rounded-lg px-3 sm:ps-0 sm:pe-4" : "px-3 sm:px-4"}>
                   <IssueGroupHeader
                     label={`${group.label} · ${group.rows.length}`}
                     collapsible
@@ -351,7 +351,7 @@ function BlockedInboxRow({
         <span className="hidden w-(--sz-150px) shrink-0 sm:inline-flex" aria-hidden="true" />
       )}
       {presentation === "legacy" && showUpdatedColumn ? (
-        <span className="hidden w-(--sz-5_75rem) text-right text-muted-foreground sm:inline" data-testid="blocked-row-age">
+        <span className="hidden w-(--sz-5_75rem) text-end text-muted-foreground sm:inline" data-testid="blocked-row-age">
           {stoppedAge}
         </span>
       ) : null}
@@ -404,7 +404,7 @@ function BlockedInboxRow({
         <BlockedReasonChip
           reason={row.attention.reason}
           severity={row.attention.severity}
-          className="ml-2 max-w-(--sz-12rem) align-middle sm:hidden"
+          className="ms-2 max-w-(--sz-12rem) align-middle sm:hidden"
         />
       }
       mobileMeta={mobileMeta}

@@ -3,6 +3,7 @@ import { Hourglass } from "lucide-react";
 import { Link } from "@/lib/router";
 import { agentQueueConfigureHref, agentQueueWaitParts } from "@/lib/agent-queue-wait";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 /**
  * A run that waits for one of its agent's concurrency slots:
@@ -41,9 +42,7 @@ export function AgentQueueWait({
             to={agentQueueConfigureHref(queue)}
             className="text-foreground/80 underline-offset-2 hover:text-foreground hover:underline"
             aria-label={`Configure ${queue.agentName}'s concurrent run limit`}
-          >
-            Configure
-          </Link>
+          >{i18nT("s.792c81a4cf")}</Link>
         </>
       ) : null}
     </span>
@@ -60,8 +59,6 @@ export function AgentQueueWaitChip({ queue }: { queue: ExecutionAgentQueue | nul
       aria-label={title}
       data-testid="agent-queue-wait-chip"
     >
-      <Hourglass className="size-3" aria-hidden="true" />
-      Waiting
-    </span>
+      <Hourglass className="size-3" aria-hidden="true" />{i18nT("s.33d3063284")}</span>
   );
 }

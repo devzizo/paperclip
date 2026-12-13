@@ -160,7 +160,7 @@ export function InstanceAccess() {
                 key={user.id}
                 type="button"
                 onClick={() => setSelectedUserId(user.id)}
-                className={`w-full rounded-lg border px-3 py-3 text-left transition-colors ${
+                className={`w-full rounded-lg border px-3 py-3 text-start transition-colors ${
                   user.id === selectedUserId
                     ? "border-foreground bg-accent"
                     : "border-border hover:bg-accent/40"

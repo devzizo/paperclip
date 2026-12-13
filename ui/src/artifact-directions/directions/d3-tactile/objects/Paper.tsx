@@ -47,7 +47,7 @@ export function Scaled({ size, box, className, children }: { size: ObjectSize; b
   return (
     // `data-tac-box` lets a size give each shape its own scale (the panel fits them all to one width).
     <span data-tac-size={size} data-tac-box={box} className={cn("relative block shrink-0 select-none", FOOTPRINT[box], OBJECT_SHADOW, className)}>
-      <span className={cn("absolute left-0 top-0 block origin-top-left scale-(--tac-ks)", DESIGN[box])}>{children}</span>
+      <span className={cn("absolute start-0 top-0 block origin-top-left scale-(--tac-ks)", DESIGN[box])}>{children}</span>
     </span>
   );
 }
@@ -93,7 +93,7 @@ export function Paper({
         {children}
       </span>
       {ear ? (
-        <span className="absolute right-0 top-0 block size-(--tac-ear)" style={{ filter: "var(--tac-fold-shadow)" }}>
+        <span className="absolute end-0 top-0 block size-(--tac-ear)" style={{ filter: "var(--tac-fold-shadow)" }}>
           <span className={cn("block size-full", FOLD[tone])} style={{ clipPath: "var(--tac-clip-fold)" }} />
         </span>
       ) : null}
@@ -111,9 +111,9 @@ const TAB: Record<TabTone, string> = {
 
 const TAB_PLACE = {
   /** Wrapping the lower-left edge. */
-  spine: "bottom-(--tac-tab-rise) -left-(--tac-tab-out)",
+  spine: "bottom-(--tac-tab-rise) -start-(--tac-tab-out)",
   /** An index tab standing above the top edge — for objects too short to give up a corner. */
-  top: "-top-(--tac-tab-up) left-(--tac-tab-rise)",
+  top: "-top-(--tac-tab-up) start-(--tac-tab-rise)",
 } as const;
 
 /**
@@ -152,7 +152,7 @@ export function ExtTab({
  */
 export function Stamp({ children }: { children: ReactNode }) {
   return (
-    <span className="absolute bottom-(--tac-stamp-rise) right-(--tac-page-pad) block rotate-(--tac-stamp-tilt) rounded-(--tac-tab-r) border-(length:--tac-stamp-edge) border-(--tac-stamp) px-(--tac-tab-px) py-(--tac-tab-py) font-mono text-(length:--tac-type-tab) font-bold uppercase leading-none tracking-wide text-(--tac-stamp)">
+    <span className="absolute bottom-(--tac-stamp-rise) end-(--tac-page-pad) block rotate-(--tac-stamp-tilt) rounded-(--tac-tab-r) border-(length:--tac-stamp-edge) border-(--tac-stamp) px-(--tac-tab-px) py-(--tac-tab-py) font-mono text-(length:--tac-type-tab) font-bold uppercase leading-none tracking-wide text-(--tac-stamp)">
       {children}
     </span>
   );
@@ -160,7 +160,7 @@ export function Stamp({ children }: { children: ReactNode }) {
 
 /** A coloured binding strip down the left edge of a sheet. */
 export function Spine({ tone }: { tone: TabTone }) {
-  return <span className={cn("absolute inset-y-0 left-0 block w-(--tac-spine-w) text-(length:--tac-type-tab)", TAB[tone])} />;
+  return <span className={cn("absolute inset-y-0 start-0 block w-(--tac-spine-w) text-(length:--tac-type-tab)", TAB[tone])} />;
 }
 
 /** Greeked text: lines standing in for content the artifact does not expose. */

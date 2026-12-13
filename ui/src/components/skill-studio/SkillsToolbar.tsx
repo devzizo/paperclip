@@ -57,7 +57,7 @@ export function SkillsToolbar({ viewTitle, viewDescription, searchLabel, search,
           <Button variant="outline" size="sm">
             <span className="text-muted-foreground">Sort</span>
             <span>{DISCOVERY_SORT_LABELS[sort]}</span>
-            <ChevronDown className="ml-1 h-3.5 w-3.5" />
+            <ChevronDown className="ms-1 h-3.5 w-3.5" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -80,7 +80,7 @@ export function SkillsToolbar({ viewTitle, viewDescription, searchLabel, search,
                   ? "All"
                   : availableSources.find((source) => source.value === sourceBadgeFilter)?.label ?? "All"}
               </span>
-              <ChevronDown className="ml-1 h-3.5 w-3.5" />
+              <ChevronDown className="ms-1 h-3.5 w-3.5" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -108,7 +108,7 @@ export function SkillsToolbar({ viewTitle, viewDescription, searchLabel, search,
       {folderControl}
       {onCreateFolder ? (
         <Button variant="outline" size="sm" onClick={onCreateFolder}>
-          <Plus className="mr-1 h-3.5 w-3.5" />
+          <Plus className="me-1 h-3.5 w-3.5" />
           New folder
         </Button>
       ) : null}
@@ -120,28 +120,28 @@ export function SkillsToolbar({ viewTitle, viewDescription, searchLabel, search,
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button size="sm" variant="default" data-toolbar-primary>
-            <Plus className="mr-1 h-3.5 w-3.5" />
+            <Plus className="me-1 h-3.5 w-3.5" />
             New
-            <ChevronDown className="ml-1 h-3.5 w-3.5" />
+            <ChevronDown className="ms-1 h-3.5 w-3.5" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={onCreate}>
-            <Pencil className="mr-2 h-4 w-4" />
+            <Pencil className="me-2 h-4 w-4" />
             Create new skill
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={onBrowseDiscover}>
-            <Compass className="mr-2 h-4 w-4" />
+            <Compass className="me-2 h-4 w-4" />
             Discover skills
           </DropdownMenuItem>
-          <DropdownMenuItem asChild><Link to="/skills/sources/new"><GithubIcon className="mr-2 h-4 w-4" />Import from GitHub</Link></DropdownMenuItem>
+          <DropdownMenuItem asChild><Link to="/skills/sources/new"><GithubIcon className="me-2 h-4 w-4" />Import from GitHub</Link></DropdownMenuItem>
           <DropdownMenuItem asChild><Link to="/skills/sources">Manage sources</Link></DropdownMenuItem>
           <DropdownMenuItem onSelect={onImport}>
-            <Globe className="mr-2 h-4 w-4" />
+            <Globe className="me-2 h-4 w-4" />
             Import from path or URL
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={onImportFromProject}>
-            <FolderSearch className="mr-2 h-4 w-4" />
+            <FolderSearch className="me-2 h-4 w-4" />
             Import skills from project
           </DropdownMenuItem>
         </DropdownMenuContent>

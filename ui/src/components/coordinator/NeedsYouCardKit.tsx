@@ -83,7 +83,7 @@ export function NeedsYouPanelRow({ icon, title, meta, onOpen, href, label }: {
     </span>
     {onOpen || href ? <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" /> : null}
   </>;
-  const className = "flex w-full min-w-0 items-center gap-2.5 text-left";
+  const className = "flex w-full min-w-0 items-center gap-2.5 text-start";
   if (href) return <a href={href} aria-label={label} className={cn(className, "hover:[&_span]:text-foreground")}>{body}</a>;
   if (onOpen) return <button type="button" aria-label={label} onClick={onOpen} className={cn(className, "rounded-sm hover:[&_span]:text-foreground")}>{body}</button>;
   return <div className={className}>{body}</div>;

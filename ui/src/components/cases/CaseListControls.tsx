@@ -35,7 +35,7 @@ export function CaseListControls({ filters, activeFilterCount, columns, onColumn
       <PopoverTrigger asChild><Button variant="outline" size="icon" className={cn("relative h-8 w-8 shrink-0", activeFilterCount > 0 && "text-(--collection-filter-active)")}
         aria-label={activeFilterCount ? `Filter cases (${activeFilterCount} active)` : "Filter cases"} title="Filter">
         <Filter aria-hidden className="h-3.5 w-3.5" />
-        {activeFilterCount > 0 && <span aria-hidden className="absolute -right-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-(--collection-filter-badge) text-(length:--text-nano) font-bold text-(--collection-filter-badge-foreground)">{activeFilterCount}</span>}
+        {activeFilterCount > 0 && <span aria-hidden className="absolute -end-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-(--collection-filter-badge) text-(length:--text-nano) font-bold text-(--collection-filter-badge-foreground)">{activeFilterCount}</span>}
       </Button></PopoverTrigger>
       <PopoverContent align="end" className="w-64 space-y-3" aria-label="Case filters">
         <h2 className="text-sm font-medium">Filters</h2>

@@ -1,5 +1,6 @@
 import { Blocks } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export function ConnectionProvenanceChip({
   connection,
@@ -23,9 +24,7 @@ export function ConnectionProvenanceChip({
         className={chipClass}
         title={connectorUid ? `Credentials managed by Vercel Connect (${connectorUid})` : "Credentials managed by Vercel Connect"}
       >
-        <Blocks className="h-3 w-3" />
-        via Vercel Connect
-      </span>
+        <Blocks className="h-3 w-3" />{i18nT("s.becacf1bff")}</span>
     );
   }
 

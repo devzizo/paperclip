@@ -69,7 +69,7 @@ export function CloudTrialBlockedBanner({
           className="shrink-0"
         >
           Connect a model
-          <ArrowRight className="ml-1.5 size-3.5" aria-hidden="true" />
+          <ArrowRight className="ms-1.5 size-3.5" aria-hidden="true" />
         </Button>
       )}
     </div>

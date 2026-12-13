@@ -837,7 +837,7 @@ export function Costs({
                                   {row.agentId ? <AgentIdentity agent={{ id: row.agentId, name: row.agentName ?? row.agentId, appearance: row.agentAppearance }} size="sm" /> : <span className="font-medium">Paperclip services</span>}
                                   {row.agentStatus === "terminated" ? <StatusBadge status="terminated" /> : null}
                                 </div>
-                                <div className="text-right text-sm tabular-nums">
+                                <div className="text-end text-sm tabular-nums">
                                   <CostAmount costCents={row.costCents} eventCount={row.eventCount} estimatedEventCount={row.estimatedEventCount} />
                                   <div className="text-xs text-muted-foreground">
                                     in {formatTokens(row.inputTokens + row.cachedInputTokens)} ({formatTokens(row.cachedInputTokens)} cached) · out {formatTokens(row.outputTokens)}
@@ -856,7 +856,7 @@ export function Costs({
                               </div>
 
                               {isExpanded && modelRows.length > 0 ? (
-                                <div className="mt-3 space-y-2 border-l border-border pl-4">
+                                <div className="mt-3 space-y-2 border-s border-border ps-4">
                                   {modelRows.map((modelRow) => {
                                     const sharePct = row.costCents > 0 ? Math.round((modelRow.costCents / row.costCents) * 100) : 0;
                                     return (
@@ -874,12 +874,12 @@ export function Costs({
                                             {providerDisplayName(modelRow.biller)} · {billingTypeDisplayName(modelRow.billingType)}
                                           </div>
                                         </div>
-                                        <div className="text-right tabular-nums">
+                                        <div className="text-end tabular-nums">
                                           <CostAmount
                                             costCents={modelRow.costCents}
                                             eventCount={modelRow.eventCount}
                                             estimatedEventCount={modelRow.estimatedEventCount}
-                                            suffix={<span className="ml-1 font-normal text-muted-foreground">({sharePct}%)</span>}
+                                            suffix={<span className="ms-1 font-normal text-muted-foreground">({sharePct}%)</span>}
                                           />
                                           <div className="text-muted-foreground">
                                             {formatTokens(modelRow.inputTokens + modelRow.cachedInputTokens + modelRow.outputTokens)} tok

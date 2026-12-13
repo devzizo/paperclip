@@ -5,6 +5,7 @@ import { useStreamlinedTaskChatPresentation } from "./presentation-mode";
 import { ArrowDown } from "lucide-react";
 import { parseCssTimeMs } from "./motion-tokens";
 import { taskChatHashAnchor, useTaskChatScrollNavigation } from "./scroll-navigation";
+import { t as i18nT } from "@/i18n";
 
 const PIN_THRESHOLD_PX = 48;
 
@@ -364,10 +365,10 @@ export function TaskMessageScroller({ children, contentKey, className, scrolling
         // right gutter; matching padding preserves the message column while
         // placing the scrollbar against the properties-panel boundary.
         className={cn(
-          "task-chat-scroll-viewport scrollbar-while-scrolling absolute inset-y-0 left-0 overflow-y-auto",
+          "task-chat-scroll-viewport scrollbar-while-scrolling absolute inset-y-0 start-0 overflow-y-auto",
           streamlined
-            ? "-right-4 overflow-x-hidden pr-4 md:-right-6 md:pr-6"
-            : "right-0",
+            ? "-end-4 overflow-x-hidden pe-4 md:-end-6 md:pe-6"
+            : "end-0",
           className,
         )}
         data-testid="task-chat-scroller"
@@ -379,9 +380,9 @@ export function TaskMessageScroller({ children, contentKey, className, scrolling
         {scrollingHistory && (scrollingHistory.hasMore || scrollingHistory.loading || scrollingHistory.error) ? (
           <div role="status" className="flex h-8 items-center justify-center gap-2 text-xs text-muted-foreground" data-testid="chat-history-status">
             {scrollingHistory.error ? <>
-              <span>Earlier messages couldn’t load.</span>
-              <button type="button" className="underline underline-offset-4" onClick={() => scrollingHistory.load()}>Retry</button>
-            </> : scrollingHistory.loading ? "Loading earlier messages…" : "Scroll up for earlier messages"}
+              <span>{i18nT("s.dd0665ec4a")}</span>
+              <button type="button" className="underline underline-offset-4" onClick={() => scrollingHistory.load()}>{i18nT("s.9f5cd8a2e8")}</button>
+            </> : scrollingHistory.loading ? i18nT("s.e7077a0e5f") : i18nT("s.acf4615f70")}
           </div>
         ) : null}
         {children}
@@ -390,7 +391,7 @@ export function TaskMessageScroller({ children, contentKey, className, scrolling
       {pillPhase !== "hidden" ? (
         <button
           type="button"
-          aria-label="Scroll to latest"
+          aria-label={i18nT("s.85bc5f20e6")}
           onClick={handleJumpToLatest}
           onAnimationEnd={() => {
             if (pillPhase === "out") setPillPhase("hidden");

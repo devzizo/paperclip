@@ -25,6 +25,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Check, Copy, MoreHorizontal, ThumbsDown, ThumbsUp, X } from "lucide-react";
+import { t as i18nT } from "@/i18n";
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -145,8 +146,8 @@ export function AgentBubbleActionRow({
             variant="ghost"
             size="icon-xs"
             className="text-muted-foreground hover:text-foreground"
-            title="More actions"
-            aria-label="More actions"
+            title={i18nT("s.a1e34f9157")}
+            aria-label={i18nT("s.a1e34f9157")}
           >
             <MoreHorizontal className="h-3.5 w-3.5" />
           </Button>
@@ -157,9 +158,7 @@ export function AgentBubbleActionRow({
               void copyWithToast(copyText, "Message copied");
             }}
           >
-            <Copy className="mr-2 h-3.5 w-3.5" />
-            Copy message
-          </DropdownMenuItem>
+            <Copy className="me-2 h-3.5 w-3.5" />{i18nT("s.26902efda3")}</DropdownMenuItem>
           {menuItems}
         </DropdownMenuContent>
       </DropdownMenu>
@@ -262,8 +261,8 @@ export function IssueChatFeedbackButtons({
             ? "text-green-600 dark:text-green-400"
             : "text-muted-foreground hover:bg-accent hover:text-foreground",
         )}
-        title="Helpful"
-        aria-label="Helpful"
+        title={i18nT("s.45e36dd93e")}
+        aria-label={i18nT("s.45e36dd93e")}
         onClick={handleThumbsUp}
       >
         <ThumbsUp className="h-3.5 w-3.5" />
@@ -279,19 +278,19 @@ export function IssueChatFeedbackButtons({
                 ? "text-amber-600 dark:text-amber-400"
                 : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
-            title="Needs work"
-            aria-label="Needs work"
+            title={i18nT("s.eafabce9ae")}
+            aria-label={i18nT("s.eafabce9ae")}
             onClick={handleThumbsDown}
           >
             <ThumbsDown className="h-3.5 w-3.5" />
           </button>
         </PopoverTrigger>
         <PopoverContent side="top" align="start" className="w-80 p-3">
-          <div className="mb-2 text-sm font-medium">What could have been better?</div>
+          <div className="mb-2 text-sm font-medium">{i18nT("s.2de6ce5f05")}</div>
           <Textarea
             value={downvoteReason}
             onChange={(event) => setDownvoteReason(event.target.value)}
-            placeholder="Add a short note"
+            placeholder={i18nT("s.9cd96be21f")}
             className="min-h-20 resize-y bg-background text-sm"
             disabled={isSaving}
           />
@@ -305,16 +304,14 @@ export function IssueChatFeedbackButtons({
                 setReasonOpen(false);
                 setDownvoteReason("");
               }}
-            >
-              Dismiss
-            </Button>
+            >{i18nT("s.70afe9eff3")}</Button>
             <Button
               type="button"
               size="sm"
               disabled={isSaving || !downvoteReason.trim()}
               onClick={handleSubmitReason}
             >
-              {isSaving ? "Saving..." : "Save note"}
+              {isSaving ? i18nT("s.ae7e887517") : i18nT("s.d69ca0d332")}
             </Button>
           </div>
         </PopoverContent>
@@ -331,30 +328,21 @@ export function IssueChatFeedbackButtons({
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Save your feedback sharing preference</DialogTitle>
-            <DialogDescription>
-              Choose whether voted AI outputs can be shared with Paperclip Labs. This
-              answer becomes the default for future thumbs up and thumbs down votes.
-            </DialogDescription>
+            <DialogTitle>{i18nT("s.c8511f9ff4")}</DialogTitle>
+            <DialogDescription>{i18nT("s.ca14bb1034")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-3 text-sm text-muted-foreground">
-            <p>This vote is always saved locally.</p>
-            <p>
-              Choose <span className="font-medium text-foreground">Always allow</span> to share
-              this vote and future voted AI outputs. Choose{" "}
-              <span className="font-medium text-foreground">Don't allow</span> to keep this vote
-              and future votes local.
-            </p>
-            <p>You can change this later in Settings &gt; General.</p>
+            <p>{i18nT("s.680abb4fd8")}</p>
+            <p>{i18nT("s.78b7c9f6d6")}{" "}<span className="font-medium text-foreground">{i18nT("s.41325daae4")}</span>{" "}{i18nT("s.10139ecee1")}{" "}
+              <span className="font-medium text-foreground">{i18nT("s.63da9603b0")}</span>{" "}{i18nT("s.8f9fdcf3db")}</p>
+            <p>{i18nT("s.1558d35d48")}</p>
             {termsUrl ? (
               <a
                 href={termsUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex text-sm text-foreground underline underline-offset-4"
-              >
-                Read our terms of service
-              </a>
+              >{i18nT("s.8a15a6c7b9")}</a>
             ) : null}
           </div>
           <DialogFooter>
@@ -370,7 +358,7 @@ export function IssueChatFeedbackButtons({
                 ).then(() => setPendingSharingDialog(null));
               }}
             >
-              {isSaving ? "Saving..." : "Don't allow"}
+              {isSaving ? i18nT("s.ae7e887517") : i18nT("s.63da9603b0")}
             </Button>
             <Button
               type="button"
@@ -383,7 +371,7 @@ export function IssueChatFeedbackButtons({
                 }).then(() => setPendingSharingDialog(null));
               }}
             >
-              {isSaving ? "Saving..." : "Always allow"}
+              {isSaving ? i18nT("s.ae7e887517") : i18nT("s.41325daae4")}
             </Button>
           </DialogFooter>
         </DialogContent>

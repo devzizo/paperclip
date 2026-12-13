@@ -90,7 +90,7 @@ export function GatewayAdvancedPanel({
             {endpoint}
           </code>
           <Button variant="outline" size="sm" onClick={() => void copy(endpoint, "Endpoint URL")}>
-            <Copy className="mr-1 h-3.5 w-3.5" />
+            <Copy className="me-1 h-3.5 w-3.5" />
             Copy
           </Button>
         </div>
@@ -100,7 +100,7 @@ export function GatewayAdvancedPanel({
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-semibold text-foreground">Raw configuration</h3>
           <Button variant="outline" size="sm" onClick={() => void copy(rawConfig, "Gateway config JSON")}>
-            <Copy className="mr-1 h-3.5 w-3.5" />
+            <Copy className="me-1 h-3.5 w-3.5" />
             Copy JSON
           </Button>
         </div>

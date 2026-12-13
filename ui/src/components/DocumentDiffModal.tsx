@@ -161,10 +161,10 @@ export function DocumentDiffModal({
                   key={`${row.kind}-${index}-${row.oldLineNumber ?? "x"}-${row.newLineNumber ?? "x"}`}
                   className={`grid grid-cols-(--gtc-1) gap-0 border-b border-border/30 px-3 ${lineClassesByKind[row.kind]}`}
                 >
-                  <span className="select-none border-r border-border/30 pr-3 text-right text-muted-foreground">
+                  <span className="select-none border-e border-border/30 pe-3 text-end text-muted-foreground">
                     {row.oldLineNumber ?? ""}
                   </span>
-                  <span className="select-none border-r border-border/30 px-3 text-right text-muted-foreground">
+                  <span className="select-none border-e border-border/30 px-3 text-end text-muted-foreground">
                     {row.newLineNumber ?? ""}
                   </span>
                   <span className="select-none px-3 text-center text-muted-foreground">

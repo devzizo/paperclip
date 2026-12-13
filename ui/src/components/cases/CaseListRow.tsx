@@ -44,7 +44,7 @@ export function CaseListRow({
         {show.has("updated") && <time dateTime={caseData.updatedAt} title={formatDateTime(caseData.updatedAt)} className="hidden font-mono text-xs text-muted-foreground sm:block">{relativeTime(caseData.updatedAt)}</time>}
       </> : undefined}
       secondaryRow={showWork ? <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">{work}</div> : undefined}
-      secondaryRowClassName="pl-0 lg:hidden"
+      secondaryRowClassName="ps-0 lg:hidden"
     />
   );
 }

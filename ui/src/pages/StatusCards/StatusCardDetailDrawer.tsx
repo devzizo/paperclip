@@ -214,7 +214,7 @@ export function StatusCardDetailDrawer({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="flex w-full flex-col gap-0 p-0 sm:max-w-2xl">
         <SheetHeader className="border-b border-border p-4">
-          <div className="flex items-center gap-2 pr-8">
+          <div className="flex items-center gap-2 pe-8">
             <span className={cn("inline-block h-2.5 w-2.5 shrink-0 rounded-full", presentation.dotClassName)} aria-hidden="true" />
             <SheetTitle className="min-w-0 flex-1 truncate text-lg">{card.title ?? "Untitled card"}</SheetTitle>
             <Badge variant="outline">{presentation.label}</Badge>
