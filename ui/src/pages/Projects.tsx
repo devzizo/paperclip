@@ -28,6 +28,7 @@ import { Hexagon } from "lucide-react";
 import { Lock } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { companyProjectsQuery } from "@/lib/company-projects-query";
+import { useTranslation } from "@/i18n";
 
 function compareProjectNames(left: Project, right: Project) {
   const nameDiff = left.name.localeCompare(right.name, undefined, { sensitivity: "base" });
@@ -76,13 +77,14 @@ export function Projects() {
   const pins = usePinnedNavigation(workspace.enabled && workspace.loaded ? workspace.userId : null);
   const { openNewProject } = useDialogActions();
   const { setBreadcrumbs } = useBreadcrumbs();
+  const { t } = useTranslation();
   const [query, setQuery] = useState("");
   const [sortField, setSortField] = useState<ProjectSortField>("name");
   const [sortDir, setSortDir] = useState<ProjectSortDir>("asc");
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Projects" }]);
-  }, [setBreadcrumbs]);
+    setBreadcrumbs([{ label: t("nav.projects") }]);
+  }, [setBreadcrumbs, t]);
 
   const projectsQuery = useQuery({
     ...companyProjectsQuery(selectedCompanyId!),

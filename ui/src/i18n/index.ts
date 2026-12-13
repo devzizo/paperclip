@@ -3,9 +3,29 @@ import { initReactI18next, useTranslation as useReactI18nextTranslation } from "
 
 import { DEFAULT_LOCALE, i18nextResources, supportedLocales } from "./locales";
 
+/** Languages the user can pick in the UI. Other locale files stay loadable. */
+export const SELECTABLE_LOCALES = ["en", "ar"] as const;
+export type SelectableLocale = (typeof SELECTABLE_LOCALES)[number];
+
+export const LOCALE_STORAGE_KEY = "paperclip.locale";
+
+function isSelectableLocale(value: unknown): value is SelectableLocale {
+  return typeof value === "string" && (SELECTABLE_LOCALES as readonly string[]).includes(value);
+}
+
+function readStoredLocale(): SelectableLocale {
+  if (typeof window === "undefined") return DEFAULT_LOCALE;
+  try {
+    const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+    return isSelectableLocale(stored) ? stored : DEFAULT_LOCALE;
+  } catch {
+    return DEFAULT_LOCALE;
+  }
+}
+
 const i18nextOptions: InitOptions = {
   resources: i18nextResources,
-  lng: DEFAULT_LOCALE,
+  lng: readStoredLocale(),
   fallbackLng: DEFAULT_LOCALE,
   supportedLngs: supportedLocales,
   defaultNS: "translation",
@@ -18,9 +38,8 @@ void i18n.use(initReactI18next).init(i18nextOptions).catch((error: unknown) => {
   console.error("Failed to initialize i18next", error);
 });
 
-// Presentation only: keep the document's `lang` and `dir` in step with the
-// active language so RTL locales (Arabic, Hebrew, Persian, Urdu) lay out and
-// pick their typography correctly. It does not change which language is used.
+// Keep the document's `lang` and `dir` in step with the active language so
+// RTL locales (Arabic) mirror the layout and pick their typography.
 function applyDocumentLanguage(language: string | undefined) {
   if (typeof document === "undefined" || !language) return;
   const root = document.documentElement;
@@ -30,6 +49,16 @@ function applyDocumentLanguage(language: string | undefined) {
 
 applyDocumentLanguage(i18n.language);
 i18n.on("languageChanged", applyDocumentLanguage);
+
+/** Switch the UI language and remember the choice on this device. */
+export function setLocale(locale: SelectableLocale) {
+  try {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+  } catch {
+    // Storage can be unavailable in private contexts; switching still works.
+  }
+  void i18n.changeLanguage(locale);
+}
 
 export function t(key: string, options: TOptions = {}) {
   return i18n.t(key, options);

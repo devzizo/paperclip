@@ -9,6 +9,7 @@ import { allTaskListColumns, defaultTaskListColumns, reorderTaskListColumns, tas
 import { CellMarquee } from "./CellMarquee";
 import { FlyoutAppearanceProvider, FlyoutHeader, FlyoutOptions } from "./ui/flyout";
 import { useHorizontalScrollEdges } from "@/hooks/useHorizontalScrollEdges";
+import { useTranslation } from "@/i18n";
 
 export { taskListColumns } from "../lib/task-list";
 export type { TaskListColumnId, TaskListSort } from "../lib/task-list";
@@ -72,6 +73,8 @@ function SortableColumnHeader({ id, label, start, sort, onSortChange, onColumnOr
   onColumnOrderChange?: (columns: readonly TaskListColumnId[]) => void;
   helpId: string;
 }) {
+  const { t } = useTranslation();
+  label = t(`tasks.columns.${id}`, { defaultValue: label });
   const { columns, order } = useContext(ColumnContext);
   const sortable = useSortable({ id, disabled: !onColumnOrderChange, transition: null });
   const active = sort?.column === id;

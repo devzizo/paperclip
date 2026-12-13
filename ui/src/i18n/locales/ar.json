@@ -5,5 +5,128 @@
       "description": "ابدأ بإنشاء شركة.",
       "newCompany": "شركة جديدة"
     }
+  },
+  "nav": {
+    "newTask": "مهمة جديدة",
+    "globalSearch": "بحث شامل",
+    "searchHint": "ابحث في المهام والوكلاء والمشاريع",
+    "workspaceNavigation": "تنقّل مساحة العمل",
+    "dashboard": "لوحة المتابعة",
+    "chat": "المحادثات",
+    "tasks": "المهام",
+    "inbox": "الوارد",
+    "more": "المزيد",
+    "moreWorkspacePages": "صفحات أخرى",
+    "recents": "الأحدث",
+    "search": "بحث",
+    "projects": "المشاريع",
+    "routines": "المهام الدورية",
+    "artifacts": "المخرجات",
+    "agents": "الوكلاء",
+    "skills": "المهارات",
+    "plugins": "الإضافات",
+    "audit": "سجل النشاط",
+    "settings": "الإعدادات",
+    "cases": "الحالات"
+  },
+  "dashboard": {
+    "agents": "الوكلاء",
+    "noRecentAgentRuns": "لا توجد تشغيلات حديثة للوكلاء.",
+    "agentsEnabled": "الوكلاء المفعّلون",
+    "agentsBreakdown": "{{running}} قيد التشغيل، {{paused}} موقوف، {{errors}} أخطاء",
+    "tasksInProgress": "مهام قيد التنفيذ",
+    "tasksBreakdown": "{{open}} مفتوحة، {{blocked}} متعثّرة",
+    "monthSpend": "إنفاق الشهر",
+    "budgetUsage": "{{percent}}٪ من ميزانية {{budget}}",
+    "unlimitedBudget": "ميزانية غير محدودة",
+    "pendingApprovals": "موافقات معلّقة",
+    "budgetOverridesAwaiting": "{{count}} طلبات تجاوز ميزانية بانتظار المراجعة",
+    "awaitingReview": "بانتظار المراجعة",
+    "runActivity": "نشاط التشغيل",
+    "tasksByPriority": "المهام حسب الأولوية",
+    "tasksByStatus": "المهام حسب الحالة",
+    "successRate": "نسبة النجاح",
+    "last14Days": "آخر ١٤ يومًا",
+    "recentActivity": "آخر النشاطات",
+    "recentTasks": "أحدث المهام",
+    "noTasksYet": "لا توجد مهام بعد."
+  },
+  "tasks": {
+    "newTask": "مهمة جديدة",
+    "searchPlaceholder": "ابحث في المهام…",
+    "views": {
+      "heading": "طرق العرض",
+      "inbox": "مهامي",
+      "unread": "غير المقروءة",
+      "blocked": "تحتاج انتباهًا",
+      "all": "كل المهام"
+    },
+    "columns": {
+      "task": "المهمة",
+      "taskId": "رقم المهمة",
+      "createdBy": "أنشأها",
+      "assignee": "المسؤول",
+      "project": "المشروع",
+      "parentTask": "المهمة الأم",
+      "tags": "الوسوم",
+      "worktree": "شجرة العمل",
+      "lastUpdated": "آخر تحديث"
+    },
+    "taskViews": {
+      "mine": {
+        "label": "مهامي",
+        "hint": "المُسندة إليك أو بانتظارك"
+      },
+      "unread": {
+        "label": "غير المقروءة",
+        "hint": "مهام شاركت فيها وفيها نشاط جديد"
+      },
+      "blocked": {
+        "label": "متعثّرة",
+        "hint": "المهام المتعثّرة مجمّعة حسب سبب التعثّر"
+      },
+      "recent": {
+        "label": "الأحدث",
+        "hint": "كل ما تعاملت معه مؤخرًا"
+      },
+      "everything": {
+        "label": "الكل",
+        "hint": "المهام والموافقات والتشغيلات الفاشلة وطلبات الانضمام"
+      },
+      "archived": {
+        "label": "المؤرشفة",
+        "hint": "مهام أرشفتها"
+      },
+      "needs_attention": {
+        "label": "تحتاج انتباهًا",
+        "hint": "مهام بانتظار قرار"
+      },
+      "all": {
+        "label": "كل المهام",
+        "hint": "كل مهام المنظمة"
+      },
+      "active": {
+        "label": "النشطة",
+        "hint": "المهام المفتوحة، قيد التشغيل أو لا"
+      },
+      "backlog": {
+        "label": "قائمة الانتظار",
+        "hint": "لم تبدأ بعد"
+      },
+      "done": {
+        "label": "المنجزة",
+        "hint": "المكتملة والملغاة"
+      }
+    },
+    "taskViewGroups": {
+      "0": "عملي",
+      "1": "المنظمة"
+    }
+  },
+  "language": {
+    "label": "اللغة",
+    "switchTo": "English",
+    "english": "English",
+    "arabic": "العربية"
   }
 }

@@ -5,5 +5,128 @@
       "description": "Begin door een bedrijf aan te maken.",
       "newCompany": "Nieuw bedrijf"
     }
+  },
+  "nav": {
+    "newTask": "New task",
+    "globalSearch": "Global search",
+    "searchHint": "Search tasks, agents, projects",
+    "workspaceNavigation": "Workspace navigation",
+    "dashboard": "Dashboard",
+    "chat": "Chat",
+    "tasks": "Tasks",
+    "inbox": "Inbox",
+    "more": "More",
+    "moreWorkspacePages": "More workspace pages",
+    "recents": "Recents",
+    "search": "Search",
+    "projects": "Projects",
+    "routines": "Routines",
+    "artifacts": "Artifacts",
+    "agents": "Agents",
+    "skills": "Skills",
+    "plugins": "Plugins",
+    "audit": "Audit",
+    "settings": "Settings",
+    "cases": "Cases"
+  },
+  "dashboard": {
+    "agents": "Agents",
+    "noRecentAgentRuns": "No recent agent runs.",
+    "agentsEnabled": "Agents Enabled",
+    "agentsBreakdown": "{{running}} running, {{paused}} paused, {{errors}} errors",
+    "tasksInProgress": "Tasks In Progress",
+    "tasksBreakdown": "{{open}} open, {{blocked}} blocked",
+    "monthSpend": "Month Spend",
+    "budgetUsage": "{{percent}}% of {{budget}} budget",
+    "unlimitedBudget": "Unlimited budget",
+    "pendingApprovals": "Pending Approvals",
+    "budgetOverridesAwaiting": "{{count}} budget overrides awaiting review",
+    "awaitingReview": "Awaiting review",
+    "runActivity": "Run Activity",
+    "tasksByPriority": "Tasks by Priority",
+    "tasksByStatus": "Tasks by Status",
+    "successRate": "Success Rate",
+    "last14Days": "Last 14 days",
+    "recentActivity": "Recent Activity",
+    "recentTasks": "Recent Tasks",
+    "noTasksYet": "No tasks yet."
+  },
+  "tasks": {
+    "newTask": "New Task",
+    "searchPlaceholder": "Search tasks…",
+    "views": {
+      "heading": "Views",
+      "inbox": "Mine",
+      "unread": "Unread",
+      "blocked": "Needs attention",
+      "all": "All tasks"
+    },
+    "columns": {
+      "task": "Task",
+      "taskId": "Task ID",
+      "createdBy": "Created by",
+      "assignee": "Assignee",
+      "project": "Project",
+      "parentTask": "Parent Task",
+      "tags": "Tags",
+      "worktree": "Worktree",
+      "lastUpdated": "Last updated"
+    },
+    "taskViews": {
+      "mine": {
+        "label": "Mine",
+        "hint": "Assigned to you or waiting on you"
+      },
+      "unread": {
+        "label": "Unread",
+        "hint": "Tasks you touched with new activity"
+      },
+      "blocked": {
+        "label": "Blocked",
+        "hint": "Blocked tasks, grouped by blocker"
+      },
+      "recent": {
+        "label": "Recent",
+        "hint": "Everything you touched lately"
+      },
+      "everything": {
+        "label": "Everything",
+        "hint": "Tasks, approvals, failed runs and join requests"
+      },
+      "archived": {
+        "label": "Archived",
+        "hint": "Tasks archived for you"
+      },
+      "needs_attention": {
+        "label": "Needs attention",
+        "hint": "Tasks with pending decisions"
+      },
+      "all": {
+        "label": "All tasks",
+        "hint": "Every task in the organization"
+      },
+      "active": {
+        "label": "Active",
+        "hint": "Open tasks, running or not"
+      },
+      "backlog": {
+        "label": "Backlog",
+        "hint": "Not started yet"
+      },
+      "done": {
+        "label": "Done",
+        "hint": "Completed and cancelled"
+      }
+    },
+    "taskViewGroups": {
+      "0": "My work",
+      "1": "Organization"
+    }
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "العربية",
+    "english": "English",
+    "arabic": "العربية"
   }
 }
