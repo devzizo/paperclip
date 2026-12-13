@@ -7,6 +7,7 @@ import { useHiddenSettings } from "@/hooks/useHiddenSettings";
 import { INSTANCE_SETTINGS_PATH_PREFIX } from "@/lib/instance-settings";
 import { useLocation, useNavigate } from "@/lib/router";
 import { usePluginSlots } from "@/plugins/slots";
+import { t as i18nT } from "@/i18n";
 
 interface CompanySettingsPluginSlotLike {
   id: string;
@@ -24,21 +25,21 @@ interface CompanySettingsNavItem {
 }
 
 const builtInPrefixItems: readonly CompanySettingsNavItem[] = [
-  { value: "general", label: "General", href: "/company/settings" },
-  { value: "instance-profile", label: "Profile", href: `${INSTANCE_SETTINGS_PATH_PREFIX}/profile`, hiddenKey: "instance.profile" },
-  { value: "members", label: "Members", href: "/company/settings/members", hiddenKey: "company.members" },
+  { value: "general", get label() { return i18nT("s.9239ee2cda"); }, href: "/company/settings" },
+  { value: "instance-profile", get label() { return i18nT("s.ff4fc0276e"); }, href: `${INSTANCE_SETTINGS_PATH_PREFIX}/profile`, hiddenKey: "instance.profile" },
+  { value: "members", get label() { return i18nT("s.1cb449c112"); }, href: "/company/settings/members", hiddenKey: "company.members" },
 ];
 
 const builtInSuffixItems: readonly CompanySettingsNavItem[] = [
-  { value: "secrets", label: "Secrets", href: "/company/settings/secrets", hiddenKey: "company.secrets" },
-  { value: "instance-environments", label: "Environments", href: `${INSTANCE_SETTINGS_PATH_PREFIX}/environments`, hiddenKey: "instance.environments" },
-  { value: "connections", label: "Connections", href: "/company/settings/connections" },
-  { value: "instance-access", label: "Access", href: `${INSTANCE_SETTINGS_PATH_PREFIX}/access`, hiddenKey: "instance.access" },
-  { value: "export", label: "Export", href: "/company/export", hiddenKey: "company.export" },
-  { value: "import", label: "Import", href: "/company/import", hiddenKey: "company.import", hideOnCloud: true },
-  { value: "instance-experimental", label: "Experimental", href: `${INSTANCE_SETTINGS_PATH_PREFIX}/experimental`, hiddenKey: "instance.experimental" },
-  { value: "instance-plugins", label: "System plugins", href: `${INSTANCE_SETTINGS_PATH_PREFIX}/plugins`, hiddenKey: "instance.plugins" },
-  { value: "instance-adapters", label: "Adapters", href: `${INSTANCE_SETTINGS_PATH_PREFIX}/adapters`, hiddenKey: "instance.adapters" },
+  { value: "secrets", get label() { return i18nT("s.1e3732aec4"); }, href: "/company/settings/secrets", hiddenKey: "company.secrets" },
+  { value: "instance-environments", get label() { return i18nT("s.017b53c42e"); }, href: `${INSTANCE_SETTINGS_PATH_PREFIX}/environments`, hiddenKey: "instance.environments" },
+  { value: "connections", get label() { return i18nT("s.8f3509b64e"); }, href: "/company/settings/connections" },
+  { value: "instance-access", get label() { return i18nT("s.2f81a22de0"); }, href: `${INSTANCE_SETTINGS_PATH_PREFIX}/access`, hiddenKey: "instance.access" },
+  { value: "export", get label() { return i18nT("s.f3e4fadb9e"); }, href: "/company/export", hiddenKey: "company.export" },
+  { value: "import", get label() { return i18nT("s.d6fbc9d2bd"); }, href: "/company/import", hiddenKey: "company.import", hideOnCloud: true },
+  { value: "instance-experimental", get label() { return i18nT("s.b718f8c3a8"); }, href: `${INSTANCE_SETTINGS_PATH_PREFIX}/experimental`, hiddenKey: "instance.experimental" },
+  { value: "instance-plugins", get label() { return i18nT("s.81104eaef9"); }, href: `${INSTANCE_SETTINGS_PATH_PREFIX}/plugins`, hiddenKey: "instance.plugins" },
+  { value: "instance-adapters", get label() { return i18nT("s.e07a4acdd5"); }, href: `${INSTANCE_SETTINGS_PATH_PREFIX}/adapters`, hiddenKey: "instance.adapters" },
 ];
 
 export type CompanySettingsTab =

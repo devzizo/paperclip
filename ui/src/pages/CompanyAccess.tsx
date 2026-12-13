@@ -36,6 +36,7 @@ import { useCloudInstance } from "@/hooks/useCloudInstance";
 import { InvitesSection } from "@/components/access/InvitesSection";
 import { describeError } from "@/api/errors";
 import { t as i18nT } from "@/i18n";
+import { tx } from "@/i18n";
 
 const reassignmentIssueStatuses = "backlog,todo,in_progress,in_review,blocked,failed,timed_out";
 type EditableMemberStatus = "pending" | "active" | "suspended";
@@ -132,13 +133,13 @@ export function CompanyAccess() {
       setEditingMemberId(null);
       await refreshAccessData();
       pushToast({
-        title: "Member updated",
+        title: i18nT("s.3e4a0843ed"),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to update member",
+        title: i18nT("s.4dfecf5e1d"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -150,13 +151,13 @@ export function CompanyAccess() {
     onSuccess: async () => {
       await refreshAccessData();
       pushToast({
-        title: "Join request approved",
+        title: i18nT("s.a13ca540bd"),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to approve join request",
+        title: i18nT("s.d015587cb9"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -168,13 +169,13 @@ export function CompanyAccess() {
     onSuccess: async () => {
       await refreshAccessData();
       pushToast({
-        title: "Join request rejected",
+        title: i18nT("s.09241bdacc"),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to reject join request",
+        title: i18nT("s.31b70c17ac"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -220,7 +221,7 @@ export function CompanyAccess() {
         await queryClient.invalidateQueries({ queryKey: queryKeys.issues.listTouchedByMe(selectedCompanyId) });
       }
       pushToast({
-        title: "Member removed",
+        title: i18nT("s.1666974ad2"),
         body:
           result.reassignedIssueCount > 0
             ? `${result.reassignedIssueCount} assigned task${result.reassignedIssueCount === 1 ? "" : "s"} cleaned up.`
@@ -230,7 +231,7 @@ export function CompanyAccess() {
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to remove member",
+        title: i18nT("s.d02ff7dc1f"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -336,13 +337,13 @@ export function CompanyAccess() {
                     request.requesterUser?.name ||
                     request.requestEmailSnapshot ||
                     request.requestingUserId ||
-                    "Unknown human requester"
+                    i18nT("s.a1c0745d31")
                   }
                   subtitle={
                     request.requesterUser?.email ||
                     request.requestEmailSnapshot ||
                     request.requestingUserId ||
-                    "No email available"
+                    i18nT("s.9c023164f8")
                   }
                   context={
                     request.invite
@@ -397,12 +398,12 @@ export function CompanyAccess() {
                     </td>
                     <td className="px-3 py-3">
                       {member.membershipRole
-                        ? HUMAN_COMPANY_MEMBERSHIP_ROLE_LABELS[member.membershipRole]
+                        ? tx(HUMAN_COMPANY_MEMBERSHIP_ROLE_LABELS[member.membershipRole])
                         : i18nT("s.1431f68f35")}
                     </td>
                     <td className="px-3 py-3">
                       <Badge variant={member.status === "active" ? "secondary" : member.status === "suspended" ? "destructive" : "outline"}>
-                        {member.status.replace("_", " ")}
+                        {tx(member.status.replace("_", " "))}
                       </Badge>
                     </td>
                     <td className="px-3 py-3 text-end">

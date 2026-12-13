@@ -5,13 +5,14 @@ import { AgentAvatar } from "../../components/AgentAvatar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "../../lib/utils";
 import type { SecretOriginGroup } from "./secret-origin";
+import { t as i18nT } from "@/i18n";
 
 /** Which agents hold the secret; falls back to other places it is set, then to "Not used yet". */
 export function SecretUsedBy({ agents, otherUseCount = 0 }: { agents: readonly Agent[]; otherUseCount?: number }) {
   if (agents.length === 0) {
     return (
       <span className="truncate text-sm text-muted-foreground">
-        {otherUseCount > 0 ? `Set in ${otherUseCount} ${otherUseCount === 1 ? "place" : "places"}` : "Not used yet"}
+        {otherUseCount > 0 ? `Set in ${otherUseCount} ${otherUseCount === 1 ? "place" : "places"}` : i18nT("s.962b7bbdde")}
       </span>
     );
   }
@@ -36,7 +37,7 @@ export function SecretProvidedBy({ perUser, coverage }: { perUser: boolean; cove
     <span className="flex min-w-0 items-center gap-1.5 text-sm text-muted-foreground">
       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
       <span className="truncate">
-        {perUser ? "Each user" : "Organization"}
+        {perUser ? i18nT("s.12db97b5f7") : i18nT("s.519255ae1f")}
         {perUser && coverage ? <> · {coverage}</> : null}
       </span>
     </span>
@@ -48,18 +49,14 @@ export function HowSecretsWork() {
     <Popover>
       <PopoverTrigger asChild>
         <button type="button" className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-foreground">
-          <CircleHelp className="h-3.5 w-3.5" aria-hidden />
-          How secrets work
-        </button>
+          <CircleHelp className="h-3.5 w-3.5" aria-hidden />{i18nT("s.ff88151422")}</button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-80 text-sm">
         <ol className="flex list-decimal flex-col gap-2 ps-4 text-muted-foreground">
-          <li>Add a secret once. The organization provides one shared value, or each user adds their own.</li>
-          <li>Choose which agents can use it, here or in an agent&apos;s settings. A project can set it for every task in that project.</li>
-          <li>
-            When a run starts, the agent finds it as an environment variable, such as{" "}
-            <code className="font-mono text-foreground">GITHUB_TOKEN</code>. The value is never shown again.
-          </li>
+          <li>{i18nT("s.44af24b7b5")}</li>
+          <li>{i18nT("s.ca3247f134")}</li>
+          <li>{i18nT("s.79f3fda1fe")}{" "}
+            <code className="font-mono text-foreground">GITHUB_TOKEN</code>{i18nT("s.acdeed72d9")}</li>
         </ol>
       </PopoverContent>
     </Popover>

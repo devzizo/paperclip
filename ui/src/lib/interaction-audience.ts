@@ -26,6 +26,7 @@ import {
   type IssueThreadInteractionResolverPolicyProvenance,
 } from "@paperclipai/shared";
 import type { IssueThreadInteraction } from "./issue-thread-interactions";
+import { t as i18nT } from "@/i18n";
 
 /**
  * The open default. Creation surfaces present this first and requesters omit
@@ -35,9 +36,9 @@ export const DEFAULT_RESOLVER_POLICY: IssueThreadInteractionCanonicalResolverPol
 
 /** Short label for a resolver audience — badges, select options, table cells. */
 const RESOLVER_POLICY_LABELS: Record<IssueThreadInteractionCanonicalResolverPolicy, string> = {
-  anyone: "Anyone",
-  not_creator: "Anyone except creator",
-  human_only: "Human only",
+  get anyone() { return i18nT("s.9b5641a96c"); },
+  get not_creator() { return i18nT("s.81fb08534a"); },
+  get human_only() { return i18nT("s.c522706c0b"); },
 };
 
 /**
@@ -47,11 +48,9 @@ const RESOLVER_POLICY_LABELS: Record<IssueThreadInteractionCanonicalResolverPoli
  * {@link describeInteractionAudience}.
  */
 const RESOLVER_POLICY_EFFECTS: Record<IssueThreadInteractionCanonicalResolverPolicy, string> = {
-  anyone:
-    "Any user or agent in the organization can respond, including the agent that asked.",
-  not_creator:
-    "Anyone in the organization except the agent that created the card, and its run. Use this when the answer has to come from someone else.",
-  human_only: "Only users in the organization can respond.",
+  get anyone() { return i18nT("s.7e797f2a05"); },
+  get not_creator() { return i18nT("s.1e65f672ed"); },
+  get human_only() { return i18nT("s.f39032976a"); },
 };
 
 /** Accepts canonical values and the deprecated `board_*` compatibility aliases. */

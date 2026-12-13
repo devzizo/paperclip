@@ -156,6 +156,8 @@ import {
 import type { MyUserSecretEntry } from "../api/secrets";
 import { describeError } from "@/api/errors";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
+import { tx } from "@/i18n";
 
 type CreateMode = "managed" | "external";
 // "value" writes a new secret value (for external references: through to the
@@ -811,7 +813,7 @@ export function Secrets() {
   const [newFolderError, setNewFolderError] = useState<string | null>(null);
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Secrets" }]);
+    setBreadcrumbs([{ get label() { return i18nT("s.1e3732aec4"); } }]);
   }, [setBreadcrumbs]);
 
   const secretsQuery = useQuery({
@@ -1316,11 +1318,11 @@ export function Secrets() {
     onSuccess: (result) => {
       // A new secret opens in its details panel, which is the confirmation.
       if (result.action === "updated") {
-        pushToast({ title: "Secret updated", body: result.item.name, tone: "success" });
+        pushToast({ title: i18nT("s.7b943c9ca2"), body: result.item.name, tone: "success" });
       }
       if (result.accessFailures.length > 0) {
         pushToast({
-          title: "Some agents were not given access",
+          title: i18nT("s.e4f0489575"),
           body: `${result.accessFailures.join(" ")} Add them from the secret's details.`,
           tone: "error",
         });
@@ -1373,7 +1375,7 @@ export function Secrets() {
       });
     },
     onSuccess: (updated) => {
-      pushToast({ title: "Value replaced", body: `${updated.name} is now on version ${updated.latestVersion}`, tone: "success" });
+      pushToast({ title: i18nT("s.e95ec17f8d"), body: `${updated.name} is now on version ${updated.latestVersion}`, tone: "success" });
       setRotateOpen(false);
       setRotateValue("");
       setRotateExternalRef("");
@@ -1405,7 +1407,7 @@ export function Secrets() {
     },
     onError: (error) => {
       pushToast({
-        title: "Status update failed",
+        title: i18nT("s.a24450dce2"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1421,7 +1423,7 @@ export function Secrets() {
     },
     onError: (error) => {
       pushToast({
-        title: "Status update failed",
+        title: i18nT("s.a24450dce2"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1431,7 +1433,7 @@ export function Secrets() {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => secretsApi.remove(id),
     onSuccess: (_response, id) => {
-      pushToast({ title: "Secret deleted", tone: "info" });
+      pushToast({ title: i18nT("s.0d13457774"), tone: "info" });
       setDeleteConfirm(null);
       if (selectedSecretId === id) setDetailSelection(null);
       invalidateAll([id]);
@@ -1449,7 +1451,7 @@ export function Secrets() {
     },
     onError: (error) => {
       pushToast({
-        title: "Delete failed",
+        title: i18nT("s.64513b47d4"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1460,14 +1462,14 @@ export function Secrets() {
     mutationFn: (definition: UserSecretDefinition) =>
       secretsApi.removeUserSecretDefinition(selectedCompanyId!, definition.id),
     onSuccess: (_response, definition) => {
-      pushToast({ title: "Secret deleted", body: definition.name, tone: "info" });
+      pushToast({ title: i18nT("s.0d13457774"), body: definition.name, tone: "info" });
       setDefinitionDeleteConfirm(null);
       if (selectedDefinitionId === definition.id) setDetailSelection(null);
       invalidateAll([definition.id]);
     },
     onError: (error) => {
       pushToast({
-        title: "Delete failed",
+        title: i18nT("s.64513b47d4"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1543,12 +1545,12 @@ export function Secrets() {
   const disableVaultMutation = useMutation({
     mutationFn: (id: string) => secretsApi.disableProviderConfig(id),
     onSuccess: (updated) => {
-      pushToast({ title: "Vault disabled", body: updated.displayName, tone: "info" });
+      pushToast({ title: i18nT("s.72b081b583"), body: updated.displayName, tone: "info" });
       invalidateAll();
     },
     onError: (error) => {
       pushToast({
-        title: "Disable failed",
+        title: i18nT("s.e1803ffa03"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1564,18 +1566,18 @@ export function Secrets() {
       });
     },
     onSuccess: (updated) => {
-      pushToast({ title: "Vault enabled", body: updated.displayName, tone: "success" });
+      pushToast({ title: i18nT("s.89a9268829"), body: updated.displayName, tone: "success" });
       invalidateAll();
     },
     onError: (error) => {
-      pushToast({ title: "Enable failed", body: describeError(error).body, tone: "error" });
+      pushToast({ title: i18nT("s.5f5fbb9c90"), body: describeError(error).body, tone: "error" });
     },
   });
   const removeVaultMutation = useMutation({
     mutationFn: (id: string) => secretsApi.removeProviderConfig(id),
     onSuccess: (removed) => {
       pushToast({
-        title: "Vault removed",
+        title: i18nT("s.01f21707db"),
         body: `${removed.displayName} was removed from Paperclip only.`,
         tone: "info",
       });
@@ -1584,7 +1586,7 @@ export function Secrets() {
     },
     onError: (error) => {
       pushToast({
-        title: "Remove failed",
+        title: i18nT("s.debe01de25"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1594,12 +1596,12 @@ export function Secrets() {
   const defaultVaultMutation = useMutation({
     mutationFn: (id: string) => secretsApi.setDefaultProviderConfig(id),
     onSuccess: (updated) => {
-      pushToast({ title: "Default vault set", body: updated.displayName, tone: "success" });
+      pushToast({ title: i18nT("s.78a8abe249"), body: updated.displayName, tone: "success" });
       invalidateAll();
     },
     onError: (error) => {
       pushToast({
-        title: "Default update failed",
+        title: i18nT("s.fce62a486e"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1618,7 +1620,7 @@ export function Secrets() {
     },
     onError: (error) => {
       pushToast({
-        title: "Health check failed",
+        title: i18nT("s.7eaebefad3"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1751,10 +1753,10 @@ export function Secrets() {
 
   function copyDetailLink() {
     void copyTextToClipboard(window.location.href)
-      .then(() => pushToast({ title: "Link copied", body: "Deep link to this secret", tone: "success" }))
+      .then(() => pushToast({ title: i18nT("s.c2e98476ef"), body: i18nT("s.512b695a16"), tone: "success" }))
       .catch((error) =>
         pushToast({
-          title: "Copy failed",
+          title: i18nT("s.bd5acbff63"),
           body: describeError(error).body,
           tone: "error",
         }),
@@ -1763,10 +1765,10 @@ export function Secrets() {
 
   function copySecretKey(key: string) {
     void copyTextToClipboard(key)
-      .then(() => pushToast({ title: "Secret key copied", body: key, tone: "success" }))
+      .then(() => pushToast({ title: i18nT("s.5747e0ea16"), body: key, tone: "success" }))
       .catch((error) =>
         pushToast({
-          title: "Copy failed",
+          title: i18nT("s.bd5acbff63"),
           body: describeError(error).body,
           tone: "error",
         }),
@@ -1794,8 +1796,7 @@ export function Secrets() {
               else openUserDefinition(row.definition);
             }}
           >
-            <KeyRound className="h-4 w-4" /> Details and agent access
-          </DropdownMenuItem>
+            <KeyRound className="h-4 w-4" />{" "}{i18nT("s.d0933587a8")}</DropdownMenuItem>
           {row.kind === "company" ? (
             <>
               <DropdownMenuItem onSelect={() => openRotateSecret(row.secret)}>
@@ -1813,7 +1814,7 @@ export function Secrets() {
                 }
               >
                 {row.secret.status === "active" ? <Ban className="h-4 w-4" /> : <CheckCircle2 className="h-4 w-4" />}
-                {row.secret.status === "active" ? "Disable" : "Enable"}
+                {row.secret.status === "active" ? i18nT("s.9a7d4e0687") : i18nT("s.20063ad905")}
               </DropdownMenuItem>
               <DropdownMenuItem
                 disabled={statusMutation.isPending}
@@ -1829,12 +1830,11 @@ export function Secrets() {
                 ) : (
                   <Archive className="h-4 w-4" />
                 )}
-                {row.secret.status === "archived" ? "Restore" : "Archive"}
+                {row.secret.status === "archived" ? i18nT("s.3cbe6d6b9a") : i18nT("s.2621c6fd51")}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive" onSelect={() => setDeleteConfirm(row.secret)}>
-                <Trash2 className="h-4 w-4" /> Delete secret
-              </DropdownMenuItem>
+                <Trash2 className="h-4 w-4" />{" "}{i18nT("s.d5f3c0e63a")}</DropdownMenuItem>
             </>
           ) : (
             <>
@@ -1851,12 +1851,11 @@ export function Secrets() {
               >
                 <KeyRound className="h-4 w-4" />
                 {myUserSecrets.find((entry) => entry.definition.id === row.definition.id)?.secret
-                  ? "Update my value"
-                  : "Set my value"}
+                  ? i18nT("s.8a597551a0")
+                  : i18nT("s.bd0bf76948")}
               </DropdownMenuItem>
               <DropdownMenuItem onSelect={() => openEditDefinition(row.definition)}>
-                <Pencil className="h-4 w-4" /> Edit
-              </DropdownMenuItem>
+                <Pencil className="h-4 w-4" />{" "}{i18nT("s.5301648dcf")}</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 disabled={definitionStatusMutation.isPending}
@@ -1872,7 +1871,7 @@ export function Secrets() {
                 ) : (
                   <CheckCircle2 className="h-4 w-4" />
                 )}
-                {row.definition.status === "active" ? "Disable" : "Enable"}
+                {row.definition.status === "active" ? i18nT("s.9a7d4e0687") : i18nT("s.20063ad905")}
               </DropdownMenuItem>
               <DropdownMenuItem
                 disabled={definitionStatusMutation.isPending}
@@ -1888,12 +1887,11 @@ export function Secrets() {
                 ) : (
                   <Archive className="h-4 w-4" />
                 )}
-                {row.definition.status === "archived" ? "Restore" : "Archive"}
+                {row.definition.status === "archived" ? i18nT("s.3cbe6d6b9a") : i18nT("s.2621c6fd51")}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive" onSelect={() => setDefinitionDeleteConfirm(row.definition)}>
-                <Trash2 className="h-4 w-4" /> Delete secret
-              </DropdownMenuItem>
+                <Trash2 className="h-4 w-4" />{" "}{i18nT("s.d5f3c0e63a")}</DropdownMenuItem>
             </>
           )}
         </DropdownMenuContent>
@@ -1979,7 +1977,7 @@ export function Secrets() {
         )}
       >
         <CornerLeftUp className="h-4 w-4 shrink-0" />
-        <span className="truncate">Up to {parentLabel}</span>
+        <span className="truncate">{i18nT("s.69a84cfb37")}{" "}{parentLabel}</span>
       </Link>
     );
   }
@@ -1998,7 +1996,7 @@ export function Secrets() {
         : fullTrail;
 
     return (
-      <nav aria-label="Breadcrumb" className="min-w-0">
+      <nav aria-label={i18nT("s.c766e66518")} className="min-w-0">
         {/* Wide: full trail */}
         <ol className="hidden min-w-0 items-center gap-1 text-sm @min-[40rem]:flex">
           {collapsed.map((crumb, index) => {
@@ -2031,7 +2029,7 @@ export function Secrets() {
             <>
               <Link
                 to={folderLinkTo(parentFolderPath)}
-                aria-label="Up one folder"
+                aria-label={i18nT("s.88011487af")}
                 className="shrink-0 text-muted-foreground hover:text-foreground"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -2044,9 +2042,7 @@ export function Secrets() {
               </span>
             </>
           ) : (
-            <span aria-current="page" className="truncate font-medium text-foreground">
-              All secrets
-            </span>
+            <span aria-current="page" className="truncate font-medium text-foreground">{i18nT("s.924b5de784")}</span>
           )}
         </div>
       </nav>
@@ -2108,9 +2104,7 @@ export function Secrets() {
             <span className="truncate">{vaultLine.text}</span>
             {vaultLine.unavailable ? (
               <span className="inline-flex shrink-0 items-center gap-1 text-destructive">
-                <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
-                Vault unavailable
-              </span>
+                <AlertTriangle className="h-3.5 w-3.5" aria-hidden />{i18nT("s.9ef0b42341")}</span>
             ) : null}
           </div>
         ) : null}
@@ -2207,7 +2201,7 @@ export function Secrets() {
 
   if (!selectedCompanyId) {
     return (
-      <div className="p-6 text-sm text-muted-foreground">Select an organization to manage secrets.</div>
+      <div className="p-6 text-sm text-muted-foreground">{i18nT("s.b28c3b6a39")}</div>
     );
   }
 
@@ -2218,12 +2212,12 @@ export function Secrets() {
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <KeyRound className="h-5 w-5 text-muted-foreground" />
-            <h1 className="text-lg font-semibold">Secrets</h1>
+            <h1 className="text-lg font-semibold">{i18nT("s.1e3732aec4")}</h1>
           </div>
           <div className="flex items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon-sm" aria-label="More secret actions">
+                <Button variant="ghost" size="icon-sm" aria-label={i18nT("s.3a0aecaa5c")}>
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
@@ -2236,21 +2230,16 @@ export function Secrets() {
                     setNewFolderError(null);
                   }}
                 >
-                  <FolderPlus className="h-4 w-4" /> New folder
-                </DropdownMenuItem>
+                  <FolderPlus className="h-4 w-4" />{" "}{i18nT("s.a711999b72")}</DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => openImportFromVault()} data-testid="import-from-vault-button">
-                  <Cloud className="h-4 w-4" /> Import from a vault
-                </DropdownMenuItem>
+                  <Cloud className="h-4 w-4" />{" "}{i18nT("s.a37be1d8e6")}</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <Button data-toolbar-primary onClick={openCreateSecret} size="sm">
-              <Plus className="me-1 h-3.5 w-3.5" /> New secret
-            </Button>
+              <Plus className="me-1 h-3.5 w-3.5" />{" "}{i18nT("s.8d6234e43b")}</Button>
           </div>
         </div>
-        <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground">
-          API keys and tokens your agents use while they work.
-          <HowSecretsWork />
+        <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground">{i18nT("s.d46a5d65ff")}<HowSecretsWork />
         </p>
       </div>
 
@@ -2261,18 +2250,16 @@ export function Secrets() {
       >
         <PageTabBar
           items={[
-            { value: "secrets", label: "Secrets" },
-            { value: "my-secrets", label: "My secrets" },
-            ...(hideVaultsTab ? [] : [{ value: "vaults", label: "Vaults" }]),
+            { value: "secrets", get label() { return i18nT("s.1e3732aec4"); } },
+            { value: "my-secrets", get label() { return i18nT("s.fbba28b527"); } },
+            ...(hideVaultsTab ? [] : [{ value: "vaults", get label() { return i18nT("s.dcbd796de2"); } }]),
             ...(hideProposalsTab
               ? []
               : [
                   {
                     value: "proposals",
                     label: (
-                      <span className="inline-flex items-center gap-1.5">
-                        Proposals
-                        {pendingProposalCount > 0 ? (
+                      <span className="inline-flex items-center gap-1.5">{i18nT("s.ef44f4b732")}{pendingProposalCount > 0 ? (
                           <Badge
                             variant="outline"
                             className="h-4 min-w-4 justify-center rounded-full border-amber-500/40 bg-amber-500/10 px-1 text-(length:--text-nano) font-medium text-amber-700 dark:text-amber-300"
@@ -2291,15 +2278,15 @@ export function Secrets() {
         />
 
         <TabsContent value="secrets" className="flex flex-col gap-3">
-          <div data-canonical-toolbar="secrets" role="toolbar" aria-label="Secrets controls" className="flex flex-wrap items-center gap-2">
+          <div data-canonical-toolbar="secrets" role="toolbar" aria-label={i18nT("s.78aaf6e49b")} className="flex flex-wrap items-center gap-2">
             <div className="relative w-full sm:w-64 md:w-80">
               <Search className="pointer-events-none absolute start-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search all secrets"
+                placeholder={i18nT("s.d831e99873")}
                 className="ps-7 text-xs sm:text-sm"
-                aria-label="Search secrets"
+                aria-label={i18nT("s.10dca0888f")}
                 data-page-search-target="true"
               />
             </div>
@@ -2327,7 +2314,7 @@ export function Secrets() {
             ))}
           </div>
           {newFolderOpen && showFolderView ? (
-            <div className="flex flex-wrap items-start gap-2" role="group" aria-label="Create folder">
+            <div className="flex flex-wrap items-start gap-2" role="group" aria-label={i18nT("s.e59f63fa51")}>
               <div className="min-w-48 flex-1 sm:max-w-80">
                 <Input
                   value={newFolderName}
@@ -2339,8 +2326,8 @@ export function Secrets() {
                     if (event.key === "Enter") stageNewFolder();
                     if (event.key === "Escape") closeNewFolder();
                   }}
-                  placeholder="Folder name"
-                  aria-label="Folder name"
+                  placeholder={i18nT("s.b2ce023b42")}
+                  aria-label={i18nT("s.b2ce023b42")}
                   aria-invalid={Boolean(newFolderError)}
                   autoFocus
                 />
@@ -2350,12 +2337,8 @@ export function Secrets() {
                   </p>
                 ) : null}
               </div>
-              <Button type="button" size="sm" onClick={stageNewFolder}>
-                Create folder
-              </Button>
-              <Button type="button" variant="ghost" size="sm" onClick={closeNewFolder}>
-                Cancel
-              </Button>
+              <Button type="button" size="sm" onClick={stageNewFolder}>{i18nT("s.e59f63fa51")}</Button>
+              <Button type="button" variant="ghost" size="sm" onClick={closeNewFolder}>{i18nT("s.77dfd2135f")}</Button>
             </div>
           ) : null}
           <div className="flex flex-1 flex-col">
@@ -2376,9 +2359,9 @@ export function Secrets() {
               !(showFolderView && folderPath) ? (
               <EmptyState placement="upper"
                 icon={KeyRound}
-                title="No secrets yet"
-                message={"Add an API key or token once,\nthen choose which agents can use it."}
-                action="New secret"
+                title={i18nT("s.1773142b2a")}
+                message={tx("Add an API key or token once,\nthen choose which agents can use it.")}
+                action={tx("New secret")}
                 onAction={openCreateSecret}
               />
             ) : (
@@ -2392,8 +2375,7 @@ export function Secrets() {
                   </div>
                 ) : searching ? (
                   <div className="mb-3 text-xs text-muted-foreground">
-                    {filteredRows.length} {filteredRows.length === 1 ? "match" : "matches"} across all folders
-                  </div>
+                    {filteredRows.length} {filteredRows.length === 1 ? "match" : "matches"}{" "}{i18nT("s.3b95b637b5")}</div>
                 ) : null}
                 {noTeamRows ? (
                   secretsListLoading ? (
@@ -2406,14 +2388,14 @@ export function Secrets() {
                     <EmptyState placement="upper"
                       icon={FolderOpen}
                       message="No secrets in this folder yet."
-                      action="New secret here"
+                      action={tx("New secret here")}
                       onAction={openCreateSecret}
                     />
                   ) : showManagedSection ? (
                     <p className="px-3 py-4 text-sm text-muted-foreground">
                       {searching || activeSecretFilterCount > 0
-                        ? "None of the secrets your team added match."
-                        : "Your team hasn't added a secret yet."}
+                        ? i18nT("s.2d0fe6957f")
+                        : i18nT("s.0d5074fa5e")}
                     </p>
                   ) : (
                     <EmptyState placement="upper"
@@ -2425,7 +2407,7 @@ export function Secrets() {
                   <>
                     <div
                       role="table"
-                      aria-label="Secrets"
+                      aria-label={i18nT("s.1e3732aec4")}
                       className="hidden min-w-0 @min-[40rem]:block"
                       data-testid="secrets-table-view"
                     >
@@ -2433,11 +2415,11 @@ export function Secrets() {
                         role="row"
                         className="grid grid-cols-(--gtc-54) items-center gap-3 border-b border-border px-3 py-2 text-xs font-medium text-muted-foreground"
                       >
-                        <div role="columnheader">Name</div>
-                        <div role="columnheader">Provided by</div>
-                        <div role="columnheader">Used by</div>
-                        <div role="columnheader">Updated</div>
-                        <div role="columnheader" className="sr-only">Actions</div>
+                        <div role="columnheader">{i18nT("s.709a23220f")}</div>
+                        <div role="columnheader">{i18nT("s.ce84515a69")}</div>
+                        <div role="columnheader">{i18nT("s.f5060abc58")}</div>
+                        <div role="columnheader">{i18nT("s.f2f8570ddd")}</div>
+                        <div role="columnheader" className="sr-only">{i18nT("s.c3cd636a58")}</div>
                       </div>
                       <div role="rowgroup">
                         {showUpRow ? renderUpRow("table") : null}
@@ -2453,7 +2435,7 @@ export function Secrets() {
                   </>
                 )}
                 {showManagedSection && !secretsListLoading ? (
-                  <section aria-label="Managed by Paperclip" className="mt-6" data-testid="managed-secrets">
+                  <section aria-label={i18nT("s.755c5ed764")} className="mt-6" data-testid="managed-secrets">
                     <button
                       type="button"
                       className="flex w-full items-center gap-2 border-b border-border px-3 py-2.5 text-start hover:bg-accent/40"
@@ -2467,11 +2449,9 @@ export function Secrets() {
                         )}
                         aria-hidden
                       />
-                      <span className="shrink-0 text-sm font-medium">Managed by Paperclip</span>
+                      <span className="shrink-0 text-sm font-medium">{i18nT("s.755c5ed764")}</span>
                       <span className="shrink-0 text-sm tabular-nums text-muted-foreground">{managedCount}</span>
-                      <span className="hidden min-w-0 truncate text-sm text-muted-foreground @min-[40rem]:inline">
-                        · Saved by your connections and sign-ins, and kept up to date for you
-                      </span>
+                      <span className="hidden min-w-0 truncate text-sm text-muted-foreground @min-[40rem]:inline">{i18nT("s.1a7cb72614")}</span>
                     </button>
                     {managedExpanded
                       ? managedGroups.map(({ group, rows }) => (
@@ -2574,14 +2554,14 @@ export function Secrets() {
                   {providerLabel(providers, selectedSecret.provider)} secret {selectedSecret.key}
                 </SheetDescription>
                 <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-                  <span className="shrink-0">Key</span>
+                  <span className="shrink-0">{i18nT("s.c67dd20ee8")}</span>
                   <code className="min-w-0 truncate font-mono text-foreground">{selectedSecret.key}</code>
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon-xs"
                     className="shrink-0"
-                    aria-label="Copy key"
+                    aria-label={i18nT("s.dab7162a9f")}
                     onClick={() => copySecretKey(selectedSecret.key)}
                   >
                     <Copy />
@@ -2600,8 +2580,7 @@ export function Secrets() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="w-52">
                       <DropdownMenuItem onSelect={copyDetailLink}>
-                        <Link2 className="h-4 w-4" /> Copy link
-                      </DropdownMenuItem>
+                        <Link2 className="h-4 w-4" />{" "}{i18nT("s.2f84eea5d4")}</DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
                         disabled={statusMutation.isPending}
@@ -2617,7 +2596,7 @@ export function Secrets() {
                         ) : (
                           <CheckCircle2 className="h-4 w-4" />
                         )}
-                        {selectedSecret.status === "active" ? "Disable" : "Enable"}
+                        {selectedSecret.status === "active" ? i18nT("s.9a7d4e0687") : i18nT("s.20063ad905")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         disabled={statusMutation.isPending}
@@ -2633,12 +2612,11 @@ export function Secrets() {
                         ) : (
                           <Archive className="h-4 w-4" />
                         )}
-                        {selectedSecret.status === "archived" ? "Restore" : "Archive"}
+                        {selectedSecret.status === "archived" ? i18nT("s.3cbe6d6b9a") : i18nT("s.2621c6fd51")}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem variant="destructive" onSelect={() => setDeleteConfirm(selectedSecret)}>
-                        <Trash2 className="h-4 w-4" /> Delete secret
-                      </DropdownMenuItem>
+                        <Trash2 className="h-4 w-4" />{" "}{i18nT("s.d5f3c0e63a")}</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
@@ -2647,8 +2625,8 @@ export function Secrets() {
                 {selectedSecret.status !== "active" ? (
                   <p className="text-sm text-muted-foreground">
                     {selectedSecret.status === "disabled"
-                      ? "Disabled secrets are not given to agents. A run that needs it will say so."
-                      : "Archived secrets are not given to agents and stay out of the list."}
+                      ? i18nT("s.bb3017a669")
+                      : i18nT("s.71ee05f17b")}
                   </p>
                 ) : null}
                 <AgentAccessSection
@@ -2656,11 +2634,11 @@ export function Secrets() {
                   reference={selectedSecretAccessReference!}
                 />
                 {otherSecretUses.length > 0 ? (
-                  <DetailSection title="Also set in">
+                  <DetailSection title={i18nT("s.31c5494a7c")}>
                     <SecretUsageTab loading={false} bindings={otherSecretUses} />
                   </DetailSection>
                 ) : null}
-                <DetailSection title="Details">
+                <DetailSection title={i18nT("s.dc3decbb93")}>
                   <SecretDetailsTab
                     secret={selectedSecret}
                     providers={providers}
@@ -2675,7 +2653,7 @@ export function Secrets() {
                     }
                   />
                 </DetailSection>
-                <DetailSection title="Activity">
+                <DetailSection title={i18nT("s.81c0d915fa")}>
                   <SecretEventsTab
                     loading={eventsQuery.isPending}
                     events={eventsQuery.data ?? []}
@@ -2696,18 +2674,17 @@ export function Secrets() {
                     </span>
                   ) : null}
                 </SheetTitle>
-                <SheetDescription className="sr-only">
-                  Secret each user provides, {selectedDefinition.key}
+                <SheetDescription className="sr-only">{i18nT("s.c0127d0be7")}{" "}{selectedDefinition.key}
                 </SheetDescription>
                 <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
-                  <span className="shrink-0">Key</span>
+                  <span className="shrink-0">{i18nT("s.c67dd20ee8")}</span>
                   <code className="min-w-0 truncate font-mono text-foreground">{selectedDefinition.key}</code>
                   <Button
                     type="button"
                     variant="ghost"
                     size="icon-xs"
                     className="shrink-0"
-                    aria-label="Copy key"
+                    aria-label={i18nT("s.dab7162a9f")}
                     onClick={() => copySecretKey(selectedDefinition.key)}
                   >
                     <Copy />
@@ -2725,7 +2702,7 @@ export function Secrets() {
                     disabled={selectedDefinition.status !== "active"}
                   >
                     <KeyRound className="me-1 h-3.5 w-3.5" />
-                    {selectedDefinitionMyEntry?.secret ? "Update my value" : "Set my value"}
+                    {selectedDefinitionMyEntry?.secret ? i18nT("s.8a597551a0") : i18nT("s.bd0bf76948")}
                   </Button>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
@@ -2735,11 +2712,9 @@ export function Secrets() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="w-52">
                       <DropdownMenuItem onSelect={() => openEditDefinition(selectedDefinition)}>
-                        <Pencil className="h-4 w-4" /> Edit
-                      </DropdownMenuItem>
+                        <Pencil className="h-4 w-4" />{" "}{i18nT("s.5301648dcf")}</DropdownMenuItem>
                       <DropdownMenuItem onSelect={copyDetailLink}>
-                        <Link2 className="h-4 w-4" /> Copy link
-                      </DropdownMenuItem>
+                        <Link2 className="h-4 w-4" />{" "}{i18nT("s.2f84eea5d4")}</DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem
                         disabled={definitionStatusMutation.isPending}
@@ -2755,7 +2730,7 @@ export function Secrets() {
                         ) : (
                           <CheckCircle2 className="h-4 w-4" />
                         )}
-                        {selectedDefinition.status === "active" ? "Disable" : "Enable"}
+                        {selectedDefinition.status === "active" ? i18nT("s.9a7d4e0687") : i18nT("s.20063ad905")}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         disabled={definitionStatusMutation.isPending}
@@ -2771,12 +2746,11 @@ export function Secrets() {
                         ) : (
                           <Archive className="h-4 w-4" />
                         )}
-                        {selectedDefinition.status === "archived" ? "Restore" : "Archive"}
+                        {selectedDefinition.status === "archived" ? i18nT("s.3cbe6d6b9a") : i18nT("s.2621c6fd51")}
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuItem variant="destructive" onSelect={() => setDefinitionDeleteConfirm(selectedDefinition)}>
-                        <Trash2 className="h-4 w-4" /> Delete secret
-                      </DropdownMenuItem>
+                        <Trash2 className="h-4 w-4" />{" "}{i18nT("s.d5f3c0e63a")}</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
@@ -2785,21 +2759,21 @@ export function Secrets() {
                 {selectedDefinition.status !== "active" ? (
                   <p className="text-sm text-muted-foreground">
                     {selectedDefinition.status === "disabled"
-                      ? "Disabled secrets are not given to agents, and members are not asked for a value."
-                      : "Archived secrets are not given to agents and stay out of the list."}
+                      ? i18nT("s.a48cae2dae")
+                      : i18nT("s.71ee05f17b")}
                   </p>
                 ) : null}
                 <AgentAccessSection
                   companyId={selectedCompanyId}
                   reference={selectedDefinitionAccessReference!}
                 />
-                <DetailSection title="Members">
+                <DetailSection title={i18nT("s.1cb449c112")}>
                   <UserSecretCoverageTab
                     companyId={selectedCompanyId}
                     definitionId={selectedDefinition.id}
                   />
                 </DetailSection>
-                <DetailSection title="Details">
+                <DetailSection title={i18nT("s.dc3decbb93")}>
                   <UserSecretDetailsTab definition={selectedDefinition} />
                 </DetailSection>
               </div>
@@ -2844,9 +2818,9 @@ export function Secrets() {
       >
         <DialogContent className="max-h-(--sz-calc-18) overflow-y-auto p-4 sm:max-w-lg sm:p-6">
           <DialogHeader>
-            <DialogTitle>{editingDefinition ? `Edit ${editingDefinition.name}` : "New secret"}</DialogTitle>
+            <DialogTitle>{editingDefinition ? `Edit ${editingDefinition.name}` : i18nT("s.8d6234e43b")}</DialogTitle>
             <DialogDescription className="sr-only">
-              {editingDefinition ? "Change this secret's name, description and instructions." : "Add a secret your agents can use."}
+              {editingDefinition ? i18nT("s.ba68dd6ece") : i18nT("s.cdc0c914d7")}
             </DialogDescription>
           </DialogHeader>
           <form
@@ -2858,7 +2832,7 @@ export function Secrets() {
             }}
           >
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium" htmlFor="new-secret-name">Name</label>
+              <label className="text-sm font-medium" htmlFor="new-secret-name">{i18nT("s.709a23220f")}</label>
               <div className="flex items-center gap-2">
                 {createNamePrefix && !editingDefinition ? (
                   <span
@@ -2870,7 +2844,7 @@ export function Secrets() {
                     <button
                       type="button"
                       className="shrink-0 rounded-sm hover:text-foreground"
-                      aria-label="Remove folder prefix"
+                      aria-label={i18nT("s.66824d6a7b")}
                       onClick={() => setCreateNamePrefix(null)}
                     >
                       <X className="h-3.5 w-3.5" />
@@ -2882,7 +2856,7 @@ export function Secrets() {
                   value={createLeafName}
                   onChange={(event) => setCreateName(`${createNamePrefix && !editingDefinition ? createNamePrefix : ""}${event.target.value}`)}
                   onPaste={splitPastedAssignment}
-                  placeholder={secretValueProvider === "user" ? "Personal GitHub token" : "GITHUB_TOKEN"}
+                  placeholder={secretValueProvider === "user" ? i18nT("s.7369897917") : i18nT("s.c267b64644")}
                   autoComplete="off"
                   spellCheck={false}
                   aria-invalid={createAttempted && Boolean(createNameError)}
@@ -2898,20 +2872,19 @@ export function Secrets() {
                 {createAttempted && createNameError ? (
                   createNameError
                 ) : createEnvKey && createEnvKey !== createLeafName.trim() ? (
-                  <>
-                    Agents read it as <code className="font-mono text-foreground">{createEnvKey}</code>.
+                  <>{i18nT("s.a60f715e28")}{" "}<code className="font-mono text-foreground">{createEnvKey}</code>.
                   </>
                 ) : editingDefinition || secretValueProvider !== "company" || createMode !== "managed" ? (
-                  "Use a slash to put it in a folder, like staging/API_KEY."
+                  i18nT("s.554784d8db")
                 ) : (
-                  "Tip: paste NAME=value and both fields fill in."
+                  i18nT("s.cc0de7346e")
                 )}
               </p>
             </div>
 
             {!editingDefinition ? (
               <div className="flex flex-col gap-1.5">
-                <p className="text-sm font-medium">Who provides the value</p>
+                <p className="text-sm font-medium">{i18nT("s.f982f807db")}</p>
                 <RadioCardGroup
                   ariaLabel="Who provides the value"
                   className="grid-cols-1 sm:grid-cols-2"
@@ -2949,7 +2922,7 @@ export function Secrets() {
 
             {secretValueProvider === "company" && createMode === "managed" ? (
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium" htmlFor="new-secret-value">Value</label>
+                <label className="text-sm font-medium" htmlFor="new-secret-value">{i18nT("s.8dce170de2")}</label>
                 <div className="relative">
                   <Textarea
                     id="new-secret-value"
@@ -2972,7 +2945,7 @@ export function Secrets() {
                     variant="ghost"
                     size="icon-xs"
                     className="absolute end-2 top-2"
-                    aria-label={createValueVisible ? "Hide value" : "Show value"}
+                    aria-label={createValueVisible ? i18nT("s.945e0cbf92") : i18nT("s.8b9ac89dc0")}
                     aria-pressed={createValueVisible}
                     onClick={() => setCreateValueVisible((current) => !current)}
                   >
@@ -2987,12 +2960,11 @@ export function Secrets() {
                   {createAttempted && createValueError
                     ? createValueError
                     : createVaultOptions.length > 1
-                      ? "After saving it can be replaced, never viewed."
-                      : "Encrypted and stored in Paperclip. After saving it can be replaced, never viewed."}
+                      ? i18nT("s.41955cb984")
+                      : i18nT("s.75d172a6a9")}
                 </p>
                 {awsManagedPathPreview ? (
-                  <p className="text-xs text-muted-foreground">
-                    It will be created in AWS at <code className="break-all font-mono">{awsManagedPathPreview}</code>.
+                  <p className="text-xs text-muted-foreground">{i18nT("s.20746bf000")}{" "}<code className="break-all font-mono">{awsManagedPathPreview}</code>.
                   </p>
                 ) : null}
                 {createCanLink ? (
@@ -3000,8 +2972,7 @@ export function Secrets() {
                     type="button"
                     className="self-start text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
                     onClick={() => setCreateMode("external")}
-                  >
-                    Use a secret that already exists in {createVaultLabel} instead
+                  >{i18nT("s.e29d5c3171")}{" "}{createVaultLabel} instead
                   </button>
                 ) : null}
               </div>
@@ -3009,8 +2980,7 @@ export function Secrets() {
 
             {secretValueProvider === "company" && createMode === "external" ? (
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium" htmlFor="new-secret-ref">
-                  Existing secret in {createVaultLabel}
+                <label className="text-sm font-medium" htmlFor="new-secret-ref">{i18nT("s.839037173b")}{" "}{createVaultLabel}
                 </label>
                 <Input
                   id="new-secret-ref"
@@ -3018,7 +2988,7 @@ export function Secrets() {
                   onChange={(event) =>
                     setCreateForm((current) => ({ ...current, externalRef: event.target.value }))
                   }
-                  placeholder="arn:aws:secretsmanager:us-east-1:…"
+                  placeholder={i18nT("s.e3240c248c")}
                   autoComplete="off"
                   spellCheck={false}
                   className="font-mono"
@@ -3032,22 +3002,19 @@ export function Secrets() {
                 >
                   {createAttempted && createValueError
                     ? createValueError
-                    : "Paperclip reads the value from your vault when a run starts. Change the value there."}
+                    : i18nT("s.377850e81e")}
                 </p>
                 <button
                   type="button"
                   className="self-start text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground"
                   onClick={() => setCreateMode("managed")}
-                >
-                  Store a new value instead
-                </button>
+                >{i18nT("s.013e24487b")}</button>
               </div>
             ) : null}
 
             {secretValueProvider === "user" ? (
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium" htmlFor="new-secret-usage-guidance">
-                  Instructions for members <span className="font-normal text-muted-foreground">(optional)</span>
+                <label className="text-sm font-medium" htmlFor="new-secret-usage-guidance">{i18nT("s.9ea2ca7a79")}{" "}<span className="font-normal text-muted-foreground">{i18nT("s.b16c7ac6fa")}</span>
                 </label>
                 <Textarea
                   id="new-secret-usage-guidance"
@@ -3055,18 +3022,16 @@ export function Secrets() {
                   onChange={(event) =>
                     setCreateForm((current) => ({ ...current, usageGuidance: event.target.value }))
                   }
-                  placeholder="Where to create the key and which permissions it needs"
+                  placeholder={i18nT("s.4e13b6843a")}
                   className="min-h-(--sz-70px) text-sm"
                 />
-                <p className="text-xs text-muted-foreground">
-                  Members without a value are asked for one. An agent uses the value of the person it is working for.
-                </p>
+                <p className="text-xs text-muted-foreground">{i18nT("s.9e8d0b7b2c")}</p>
               </div>
             ) : null}
 
             {secretValueProvider === "company" && createVaultOptions.length > 1 ? (
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium" htmlFor="new-secret-vault">Stored in</label>
+                <label className="text-sm font-medium" htmlFor="new-secret-vault">{i18nT("s.5e225b61ec")}</label>
                 <select
                   id="new-secret-vault"
                   className="h-9 w-full rounded-md border border-border bg-background px-2 text-sm outline-none aria-invalid:border-destructive"
@@ -3089,16 +3054,14 @@ export function Secrets() {
                   {createVaultOptions.map((option) => (
                     <option key={option.value} value={option.value}>
                       {option.label}
-                      {option.blockReason ? " — unavailable" : ""}
+                      {option.blockReason ? i18nT("s.fd6ff6adc4") : ""}
                     </option>
                   ))}
                 </select>
                 {createProviderBlockReason ? (
                   <p id="new-secret-vault-hint" className="text-xs text-destructive" role="alert">
-                    {createProviderBlockReason} Choose another vault
-                    {hideVaultsTab ? null : (
-                      <>
-                        , or{" "}
+                    {createProviderBlockReason}{" "}{i18nT("s.996d8f7089")}{hideVaultsTab ? null : (
+                      <>{i18nT("s.b366d1a229")}{" "}
                         <button
                           type="button"
                           className="underline underline-offset-4"
@@ -3107,9 +3070,7 @@ export function Secrets() {
                             setCreateNamePrefix(null);
                             setActiveTab("vaults");
                           }}
-                        >
-                          fix it in Vaults
-                        </button>
+                        >{i18nT("s.9fd2842fc3")}</button>
                       </>
                     )}
                     .
@@ -3128,8 +3089,7 @@ export function Secrets() {
 
             {!editingDefinition ? (
               <div className="flex flex-col gap-1.5">
-                <p className="text-sm font-medium">
-                  Agents that can use it <span className="font-normal text-muted-foreground">(optional)</span>
+                <p className="text-sm font-medium">{i18nT("s.31bb497527")}{" "}<span className="font-normal text-muted-foreground">{i18nT("s.b16c7ac6fa")}</span>
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   {(agentsQuery.data ?? EMPTY_AGENTS)
@@ -3165,16 +3125,14 @@ export function Secrets() {
                     triggerVariant="outline"
                     triggerSize="sm"
                     contentAlign="start"
-                    emptyMessage="No agents yet."
+                    emptyMessage={i18nT("s.62561f471b")}
                     showSelectionPreview={false}
                   />
                 </div>
                 {createAttempted && createAccessError ? (
                   <p className="text-xs text-destructive" role="alert">{createAccessError}</p>
                 ) : createAgentIds.size === 0 ? (
-                  <p className="text-xs text-muted-foreground">
-                    You can also give access later from the secret or from an agent&apos;s settings.
-                  </p>
+                  <p className="text-xs text-muted-foreground">{i18nT("s.bf8280dfb4")}</p>
                 ) : null}
               </div>
             ) : null}
@@ -3190,25 +3148,23 @@ export function Secrets() {
                 <ChevronRight
                   className={cn("h-4 w-4 transition-transform motion-reduce:transition-none", createMoreOpen && "rotate-90")}
                   aria-hidden
-                />
-                More options
-              </button>
+                />{i18nT("s.86c0a35ec8")}</button>
               {createMoreOpen ? (
                 <div id="new-secret-more" className="flex flex-col gap-4">
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-sm font-medium" htmlFor="new-secret-description">Description</label>
+                    <label className="text-sm font-medium" htmlFor="new-secret-description">{i18nT("s.55f8ebc805")}</label>
                     <Input
                       id="new-secret-description"
                       value={createForm.description}
                       onChange={(event) =>
                         setCreateForm((current) => ({ ...current, description: event.target.value }))
                       }
-                      placeholder="What it is for"
+                      placeholder={i18nT("s.9d49f2ceba")}
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <label className="text-sm font-medium" htmlFor="new-secret-key">
-                      {secretValueProvider === "user" ? "Environment variable" : "Key"}
+                      {secretValueProvider === "user" ? i18nT("s.1fd9ebabc7") : i18nT("s.c67dd20ee8")}
                     </label>
                     <Input
                       id="new-secret-key"
@@ -3218,7 +3174,7 @@ export function Secrets() {
                         setCreateKeyDirty(true);
                         setCreateForm((current) => ({ ...current, key: event.target.value }));
                       }}
-                      placeholder={secretValueProvider === "user" ? "PERSONAL_GH_TOKEN" : "github-token"}
+                      placeholder={secretValueProvider === "user" ? i18nT("s.589a0d4c65") : "github-token"}
                       disabled={Boolean(editingDefinition)}
                       autoComplete="off"
                       spellCheck={false}
@@ -3232,10 +3188,10 @@ export function Secrets() {
                       {createAttempted && createKeyError
                         ? createKeyError
                         : editingDefinition
-                          ? "The name agents read. It can't change after creation."
+                          ? i18nT("s.db449c1f52")
                           : secretValueProvider === "user"
-                            ? "The name agents read. It follows the secret's name unless you change it, and stays fixed after creation."
-                            : "A stable ID for the CLI and API. It follows the name unless you change it, and stays fixed after creation."}
+                            ? i18nT("s.ec075f594e")
+                            : i18nT("s.13347350be")}
                     </p>
                   </div>
                 </div>
@@ -3251,18 +3207,16 @@ export function Secrets() {
             ) : null}
 
             <div className="flex items-center justify-between gap-3">
-              <Button type="button" variant="ghost" onClick={() => setCreateOpen(false)} disabled={createMutation.isPending}>
-                Cancel
-              </Button>
+              <Button type="button" variant="ghost" onClick={() => setCreateOpen(false)} disabled={createMutation.isPending}>{i18nT("s.77dfd2135f")}</Button>
               <Button type="submit" disabled={createMutation.isPending}>
                 {createMutation.isPending ? <Loader2 className="me-1 h-3.5 w-3.5 animate-spin" /> : null}
                 {createMutation.isPending
-                  ? "Saving…"
+                  ? i18nT("s.56a2285c5b")
                   : editingDefinition
-                    ? "Save changes"
+                    ? i18nT("s.179359b39e")
                     : secretValueProvider === "company" && createMode === "external"
-                      ? "Link secret"
-                      : "Create secret"}
+                      ? i18nT("s.5ddbba7a7e")
+                      : i18nT("s.f13847385d")}
               </Button>
             </div>
           </form>
@@ -3275,15 +3229,15 @@ export function Secrets() {
               {editingVault
                 ? `Edit ${editingVault.displayName}`
                 : vaultForm.provider === "aws_secrets_manager"
-                  ? "Connect AWS Secrets Manager"
+                  ? i18nT("s.56333559c0")
                   : vaultForm.provider === "local_encrypted"
-                    ? "Add a Paperclip-encrypted vault"
+                    ? i18nT("s.07202880ba")
                     : `Add a ${providerLabel(providers, vaultForm.provider)} vault`}
             </DialogTitle>
             <DialogDescription>
               {vaultForm.provider === "aws_secrets_manager"
-                ? "Paperclip connects with the AWS role its server runs as. No access keys are stored."
-                : "Only settings are saved here. Credentials stay with Paperclip's server."}
+                ? i18nT("s.2296899877")
+                : i18nT("s.186b17db02")}
             </DialogDescription>
           </DialogHeader>
           <form
@@ -3299,14 +3253,14 @@ export function Secrets() {
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5">
-                <label className="text-sm font-medium" htmlFor="vault-name">Name</label>
+                <label className="text-sm font-medium" htmlFor="vault-name">{i18nT("s.709a23220f")}</label>
                 <Input
                   id="vault-name"
                   value={vaultForm.displayName}
                   onChange={(event) =>
                     setVaultForm((current) => ({ ...current, displayName: event.target.value }))
                   }
-                  placeholder={vaultForm.provider === "aws_secrets_manager" ? "prod-us-east" : "Production vault"}
+                  placeholder={vaultForm.provider === "aws_secrets_manager" ? "prod-us-east" : i18nT("s.345fa4ae7f")}
                   autoComplete="off"
                   aria-invalid={vaultAttempted && Boolean(vaultNameError)}
                   autoFocus
@@ -3317,7 +3271,7 @@ export function Secrets() {
               </div>
               {vaultForm.provider === "aws_secrets_manager" ? (
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-sm font-medium" htmlFor="provider-vault-aws-region">AWS region</label>
+                  <label className="text-sm font-medium" htmlFor="provider-vault-aws-region">{i18nT("s.81664b8730")}</label>
                   <Input
                     id="provider-vault-aws-region"
                     value={vaultForm.region}
@@ -3337,7 +3291,7 @@ export function Secrets() {
             {vaultForm.status === "coming_soon" || vaultForm.status === "disabled" ? (
               <p className="text-sm text-muted-foreground">
                 {vaultForm.status === "disabled"
-                  ? "This vault is disabled. Enable it from the vault's menu to use it for secrets."
+                  ? i18nT("s.61c584c322")
                   : `${providerLabel(providers, vaultForm.provider)} vaults can be saved, but Paperclip can't store or read secrets in them yet.`}
               </p>
             ) : (
@@ -3352,10 +3306,10 @@ export function Secrets() {
                 <span className="flex flex-col gap-0.5">
                   <span>
                     {vaultForm.provider === "local_encrypted"
-                      ? "Use for new secrets by default"
+                      ? i18nT("s.785359a27d")
                       : `Use for new ${providerLabel(providers, vaultForm.provider)} secrets by default`}
                   </span>
-                  <span className="text-xs text-muted-foreground">Existing secrets stay where they are.</span>
+                  <span className="text-xs text-muted-foreground">{i18nT("s.5926ecad03")}</span>
                 </span>
               </label>
             )}
@@ -3370,9 +3324,7 @@ export function Secrets() {
                   <ChevronRight
                     className={cn("h-4 w-4 transition-transform motion-reduce:transition-none", vaultAdvancedOpen && "rotate-90")}
                     aria-hidden
-                  />
-                  Naming and tags
-                </button>
+                  />{i18nT("s.caf6fb4e3a")}</button>
                 {vaultAdvancedOpen ? <ProviderVaultFields form={vaultForm} onChange={setVaultForm} /> : null}
               </div>
             ) : (
@@ -3397,18 +3349,16 @@ export function Secrets() {
             ) : null}
             {vaultError ? <p className="text-sm text-destructive" role="alert">{vaultError}</p> : null}
             <div className="flex items-center justify-between gap-3">
-              <Button type="button" variant="ghost" onClick={() => setVaultDialogOpen(false)} disabled={saveVaultMutation.isPending}>
-                Cancel
-              </Button>
+              <Button type="button" variant="ghost" onClick={() => setVaultDialogOpen(false)} disabled={saveVaultMutation.isPending}>{i18nT("s.77dfd2135f")}</Button>
               <Button type="submit" disabled={saveVaultMutation.isPending}>
                 {saveVaultMutation.isPending ? <Loader2 className="me-1 h-3.5 w-3.5 animate-spin" /> : null}
                 {saveVaultMutation.isPending
-                  ? "Saving…"
+                  ? i18nT("s.56a2285c5b")
                   : editingVault
-                    ? "Save changes"
+                    ? i18nT("s.179359b39e")
                     : vaultForm.provider === "aws_secrets_manager"
-                      ? "Connect vault"
-                      : "Add vault"}
+                      ? i18nT("s.548960b897")
+                      : i18nT("s.dabf2ac0ae")}
               </Button>
             </div>
           </form>
@@ -3419,40 +3369,40 @@ export function Secrets() {
           <DialogHeader>
             <DialogTitle>
               {selectedSecret?.managedMode === "external_reference" && rotateMode === "reference"
-                ? "Change reference"
-                : "Replace value"}
+                ? i18nT("s.6b85057252")
+                : i18nT("s.3afd4a00fe")}
             </DialogTitle>
             <DialogDescription>
               {selectedSecret?.managedMode !== "external_reference"
-                ? "Agents get the new value from their next run. The old one is kept as an earlier version."
+                ? i18nT("s.e57e6ddddc")
                 : rotateMode === "reference"
-                  ? "Points Paperclip at a different secret in your vault. The value in the vault is not changed."
-                  : "Writes the new value to the secret in your vault. Everything that reads that secret gets it, inside and outside Paperclip."}
+                  ? i18nT("s.11dd884356")
+                  : i18nT("s.577ea23c8b")}
             </DialogDescription>
           </DialogHeader>
           {selectedSecret && secretSupportsExternalValueWrite(selectedSecret) ? (
             <Tabs value={rotateMode} onValueChange={(value) => setRotateMode(value as RotateMode)}>
               <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="value">Replace value</TabsTrigger>
-                <TabsTrigger value="reference">Change reference</TabsTrigger>
+                <TabsTrigger value="value">{i18nT("s.3afd4a00fe")}</TabsTrigger>
+                <TabsTrigger value="reference">{i18nT("s.6b85057252")}</TabsTrigger>
               </TabsList>
             </Tabs>
           ) : null}
           <div>
-            <label className="text-sm font-medium" htmlFor="rotate-secret-vault">Stored in</label>
+            <label className="text-sm font-medium" htmlFor="rotate-secret-vault">{i18nT("s.5e225b61ec")}</label>
             <select
               id="rotate-secret-vault"
               className="h-9 w-full rounded-md border border-border bg-background px-2 text-sm outline-none"
               value={rotateProviderConfigId}
               onChange={(event) => setRotateProviderConfigId(event.target.value)}
             >
-              <option value="">Paperclip&apos;s default</option>
+              <option value="">{i18nT("s.b84f589e04")}</option>
               {selectedRotateProviderConfigs.map((config) => {
                 const blockReason = getProviderConfigBlockReason(config);
                 return (
                   <option key={config.id} value={config.id} disabled={Boolean(blockReason)}>
                     {config.displayName}
-                    {config.isDefault ? " (default)" : ""}
+                    {config.isDefault ? i18nT("s.f1aeec6a94") : ""}
                     {blockReason ? ` (${blockReason})` : ""}
                   </option>
                 );
@@ -3461,48 +3411,40 @@ export function Secrets() {
             {selectedRotateProviderConfig ? (
               <ProviderVaultInlineWarning config={selectedRotateProviderConfig} />
             ) : (
-              <p className="mt-1 text-(length:--text-micro) text-muted-foreground">
-                Keeps using the storage this secret already has.
-              </p>
+              <p className="mt-1 text-(length:--text-micro) text-muted-foreground">{i18nT("s.9c375f8e93")}</p>
             )}
           </div>
           {selectedSecret?.managedMode === "external_reference" && rotateMode === "reference" ? (
             <div>
-              <label className="text-sm font-medium" htmlFor="rotate-ref">New ARN or path</label>
+              <label className="text-sm font-medium" htmlFor="rotate-ref">{i18nT("s.20cc8025dd")}</label>
               <Input
                 id="rotate-ref"
                 value={rotateExternalRef}
                 onChange={(event) => setRotateExternalRef(event.target.value)}
-                placeholder={selectedSecret.externalRef ?? "Updated reference"}
+                placeholder={selectedSecret.externalRef ?? i18nT("s.e127551106")}
                 className="font-mono text-xs"
               />
-              <p className="mt-1 text-(length:--text-micro) text-muted-foreground">
-                Change the value in your vault first, then point Paperclip at it here.
-              </p>
+              <p className="mt-1 text-(length:--text-micro) text-muted-foreground">{i18nT("s.d05e836b62")}</p>
             </div>
           ) : (
             <div>
-              <label className="text-sm font-medium" htmlFor="rotate-value">New value</label>
+              <label className="text-sm font-medium" htmlFor="rotate-value">{i18nT("s.520d572d79")}</label>
               <Textarea
                 id="rotate-value"
                 value={rotateValue}
                 onChange={(event) => setRotateValue(event.target.value)}
                 rows={3}
                 className="font-mono text-xs"
-                placeholder="Paste the new value"
+                placeholder={i18nT("s.eb05b40e11")}
               />
               {selectedSecret?.managedMode === "external_reference" ? (
-                <p className="mt-1 text-(length:--text-micro) text-muted-foreground">
-                  Written to <code className="font-mono">{selectedSecret.externalRef}</code> in the provider.
-                </p>
+                <p className="mt-1 text-(length:--text-micro) text-muted-foreground">{i18nT("s.884ea1d1b6")}{" "}<code className="font-mono">{selectedSecret.externalRef}</code>{" "}{i18nT("s.0aa982531a")}</p>
               ) : null}
             </div>
           )}
           {rotateError ? <p className="text-xs text-destructive">{rotateError}</p> : null}
           <DialogFooter>
-            <Button variant="ghost" className="sm:me-auto" onClick={() => setRotateOpen(false)}>
-              Cancel
-            </Button>
+            <Button variant="ghost" className="sm:me-auto" onClick={() => setRotateOpen(false)}>{i18nT("s.77dfd2135f")}</Button>
             <Button
               onClick={() => {
                 setRotateError(null);
@@ -3518,8 +3460,8 @@ export function Secrets() {
             >
               {rotateMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin me-1" /> : null}
               {selectedSecret?.managedMode === "external_reference" && rotateMode === "reference"
-                ? "Save reference"
-                : "Save new value"}
+                ? i18nT("s.9aa43ca4dc")
+                : i18nT("s.a2b0f50857")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -3528,28 +3470,24 @@ export function Secrets() {
       <Dialog open={Boolean(deleteConfirm)} onOpenChange={(open) => !open && setDeleteConfirm(null)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Delete secret</DialogTitle>
-            <DialogDescription>
-              Permanently delete <strong>{deleteConfirm?.name}</strong>? New runs start without the deleted credential.
-            </DialogDescription>
+            <DialogTitle>{i18nT("s.d5f3c0e63a")}</DialogTitle>
+            <DialogDescription>{i18nT("s.2eea1fa87f")}{" "}<strong>{deleteConfirm?.name}</strong>{i18nT("s.048b2e8e63")}</DialogDescription>
           </DialogHeader>
           {deleteUsageQuery.data && <SecretDeleteUsage bindings={deleteUsageQuery.data.bindings} />}
           {deleteUsageQuery.error ? (
             <QueryErrorState error={deleteUsageQuery.error} action="check where this secret is used"
               onRetry={() => void deleteUsageQuery.refetch()} retrying={deleteUsageQuery.isFetching} />
           ) : deleteUsageQuery.isFetching || deleteUsageQuery.isPending ? (
-            <p role="status" className="text-sm text-muted-foreground">Checking where this secret is used…</p>
+            <p role="status" className="text-sm text-muted-foreground">{i18nT("s.cc4f2210d0")}</p>
           ) : null}
           <DialogFooter>
-            <Button variant="ghost" className="sm:me-auto" onClick={() => setDeleteConfirm(null)}>Cancel</Button>
+            <Button variant="ghost" className="sm:me-auto" onClick={() => setDeleteConfirm(null)}>{i18nT("s.77dfd2135f")}</Button>
             <Button
               variant="destructive"
               onClick={() => deleteConfirm && deleteMutation.mutate(deleteConfirm.id)}
               disabled={deleteMutation.isPending || deleteUsageQuery.fetchStatus !== "idle" || !deleteUsageQuery.isSuccess}
             >
-              {deleteMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin me-1" /> : null}
-              Delete secret
-            </Button>
+              {deleteMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin me-1" /> : null}{i18nT("s.d5f3c0e63a")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -3560,14 +3498,11 @@ export function Secrets() {
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Delete secret</DialogTitle>
-            <DialogDescription>
-              Permanently removes <strong>{definitionDeleteConfirm?.name}</strong> for the whole organization.
-              Members' saved values stop being used, and agents that rely on it will fail until you give them another secret.
-            </DialogDescription>
+            <DialogTitle>{i18nT("s.d5f3c0e63a")}</DialogTitle>
+            <DialogDescription>{i18nT("s.5c087d3177")}{" "}<strong>{definitionDeleteConfirm?.name}</strong>{" "}{i18nT("s.87c93cc61e")}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="ghost" className="sm:me-auto" onClick={() => setDefinitionDeleteConfirm(null)}>Cancel</Button>
+            <Button variant="ghost" className="sm:me-auto" onClick={() => setDefinitionDeleteConfirm(null)}>{i18nT("s.77dfd2135f")}</Button>
             <Button
               variant="destructive"
               onClick={() =>
@@ -3575,9 +3510,7 @@ export function Secrets() {
               }
               disabled={deleteDefinitionMutation.isPending}
             >
-              {deleteDefinitionMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin me-1" /> : null}
-              Delete secret
-            </Button>
+              {deleteDefinitionMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin me-1" /> : null}{i18nT("s.d5f3c0e63a")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -3595,25 +3528,20 @@ export function Secrets() {
       <Dialog open={Boolean(removeVaultConfirm)} onOpenChange={(open) => !open && setRemoveVaultConfirm(null)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Remove {removeVaultConfirm?.displayName}</DialogTitle>
-            <DialogDescription>
-              This removes the vault from Paperclip only.{" "}
+            <DialogTitle>{i18nT("s.e963907dac")}{" "}{removeVaultConfirm?.displayName}</DialogTitle>
+            <DialogDescription>{i18nT("s.1de0db0d02")}{" "}
               {removeVaultConfirm?.provider === "aws_secrets_manager"
-                ? "Nothing is deleted in AWS."
-                : "Nothing is deleted in the vault itself."}{" "}
-              Secrets stored in it stop working until you move them to another vault.
-            </DialogDescription>
+                ? i18nT("s.294589ffe8")
+                : i18nT("s.8b981d29ba")}{" "}{i18nT("s.2d178baea4")}</DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="ghost" className="sm:me-auto" onClick={() => setRemoveVaultConfirm(null)}>Cancel</Button>
+            <Button variant="ghost" className="sm:me-auto" onClick={() => setRemoveVaultConfirm(null)}>{i18nT("s.77dfd2135f")}</Button>
             <Button
               variant="destructive"
               onClick={() => removeVaultConfirm && removeVaultMutation.mutate(removeVaultConfirm.id)}
               disabled={removeVaultMutation.isPending}
             >
-              {removeVaultMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin me-1" /> : null}
-              Remove vault
-            </Button>
+              {removeVaultMutation.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin me-1" /> : null}{i18nT("s.c92d5f4af0")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -3673,27 +3601,26 @@ function SecretsFiltersPopover({
     <Popover>
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm">
-          <Filter className="me-1 h-3.5 w-3.5" /> Filter
-        </Button>
+          <Filter className="me-1 h-3.5 w-3.5" />{" "}{i18nT("s.d7decf1aa2")}</Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="flex w-64 flex-col gap-4 p-3">
         <FilterChoices
-          label="Provided by"
+          label={i18nT("s.ce84515a69")}
           value={providedByFilter}
           onChange={onProvidedByChange}
           options={[
-            { value: "all", label: "Anyone" },
-            { value: "company", label: "Organization" },
-            { value: "user", label: "Each user" },
+            { value: "all", get label() { return i18nT("s.9b5641a96c"); } },
+            { value: "company", get label() { return i18nT("s.519255ae1f"); } },
+            { value: "user", get label() { return i18nT("s.12db97b5f7"); } },
           ]}
         />
         {providers.length > 1 ? (
           <FilterChoices
-            label="Stored in"
+            label={i18nT("s.5e225b61ec")}
             value={providerFilter}
             onChange={onProviderChange}
             options={[
-              { value: "all", label: "Any vault" },
+              { value: "all", get label() { return i18nT("s.02d0a7384f"); } },
               ...providers.map((provider) => ({
                 value: provider.id,
                 label: provider.id === "local_encrypted" ? "Paperclip" : provider.label,
@@ -3702,13 +3629,13 @@ function SecretsFiltersPopover({
           />
         ) : null}
         <FilterChoices
-          label="Status"
+          label={i18nT("s.bae7d5be70")}
           value={statusFilter}
           onChange={onStatusChange}
           options={[
-            { value: "current", label: "Active and disabled" },
-            { value: "disabled", label: "Disabled only" },
-            { value: "archived", label: "Archived" },
+            { value: "current", get label() { return i18nT("s.ea8c81df34"); } },
+            { value: "disabled", get label() { return i18nT("s.51e55edfcb"); } },
+            { value: "archived", get label() { return i18nT("s.eddc813f35"); } },
           ]}
         />
       </PopoverContent>
@@ -3752,7 +3679,7 @@ function ProviderVaultInlineWarning({ config }: { config: CompanySecretProviderC
   if (!message) {
     return (
       <p className="mt-1 text-(length:--text-micro) text-muted-foreground">
-        {config.isDefault ? "Default vault" : "Vault"} · {config.status.replace("_", " ")}
+        {config.isDefault ? i18nT("s.ef5b497aa8") : i18nT("s.fb46e3745f")} · {config.status.replace("_", " ")}
       </p>
     );
   }
@@ -3815,9 +3742,7 @@ export function ProviderVaultsTab({
   if (loading) {
     return (
       <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground">
-        <Loader2 className="h-4 w-4 animate-spin" />
-        Loading vaults
-      </div>
+        <Loader2 className="h-4 w-4 animate-spin" />{i18nT("s.8ad2b7ec7e")}</div>
     );
   }
 
@@ -3839,16 +3764,13 @@ export function ProviderVaultsTab({
   const builtInCount = secretCounts?.get("built-in:local_encrypted") ?? 0;
 
   return (
-    <section aria-label="Vaults" className="flex flex-col gap-4">
+    <section aria-label={i18nT("s.dcbd796de2")} className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-xl text-sm text-muted-foreground">
-          Where secret values are kept. Paperclip encrypts them itself unless you connect a vault of your own.
-        </p>
+        <p className="max-w-xl text-sm text-muted-foreground">{i18nT("s.fd9991d1b9")}</p>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm">
-              <Plus className="me-1 h-3.5 w-3.5" /> Add vault
-            </Button>
+              <Plus className="me-1 h-3.5 w-3.5" />{" "}{i18nT("s.dabf2ac0ae")}</Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-64">
             {PROVIDER_ORDER.map((providerId) => {
@@ -3856,9 +3778,9 @@ export function ProviderVaultsTab({
               return (
                 <DropdownMenuItem key={providerId} disabled={comingSoon} onSelect={() => onCreate(providerId)}>
                   {providerId === "local_encrypted"
-                    ? "Paperclip-encrypted vault"
+                    ? i18nT("s.84a8524613")
                     : providerMap.get(providerId)?.label ?? providerId.replaceAll("_", " ")}
-                  {comingSoon ? <span className="ms-auto ps-4 text-xs text-muted-foreground">Coming soon</span> : null}
+                  {comingSoon ? <span className="ms-auto ps-4 text-xs text-muted-foreground">{i18nT("s.e4115be258")}</span> : null}
                 </DropdownMenuItem>
               );
             })}
@@ -3870,10 +3792,10 @@ export function ProviderVaultsTab({
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-medium">Paperclip</span>
-              {effectiveLocalDefaultId ? null : <Badge variant="secondary">Default</Badge>}
+              <span className="text-sm font-medium">{i18nT("s.f504c7a2df")}</span>
+              {effectiveLocalDefaultId ? null : <Badge variant="secondary">{i18nT("s.808d7dca8a")}</Badge>}
             </div>
-            <p className="text-xs text-muted-foreground">Encrypted and stored by Paperclip. Always available.</p>
+            <p className="text-xs text-muted-foreground">{i18nT("s.9dac0e9b9a")}</p>
           </div>
           {secretCounts ? (
             <span className="shrink-0 pt-0.5 text-sm tabular-nums text-muted-foreground">
@@ -3944,21 +3866,21 @@ function ProviderVaultCard({
           <h3 className="text-sm font-medium">{config.displayName}</h3>
           <span className="text-sm text-muted-foreground">{providerName}</span>
           {isOverallDefault ? (
-            <Badge variant="secondary">Default</Badge>
+            <Badge variant="secondary">{i18nT("s.808d7dca8a")}</Badge>
           ) : config.isDefault && config.provider !== "local_encrypted" ? (
-            <Badge variant="outline" className="text-muted-foreground">Default for {providerName}</Badge>
+            <Badge variant="outline" className="text-muted-foreground">{i18nT("s.6bc91bbf02")}{" "}{providerName}</Badge>
           ) : null}
           {config.status === "disabled" ? (
-            <Badge variant="outline" className="text-muted-foreground">Disabled</Badge>
+            <Badge variant="outline" className="text-muted-foreground">{i18nT("s.f4f4473df8")}</Badge>
           ) : config.status === "coming_soon" ? (
-            <Badge variant="outline" className="text-muted-foreground">Not available yet</Badge>
+            <Badge variant="outline" className="text-muted-foreground">{i18nT("s.a1db9d598b")}</Badge>
           ) : null}
         </div>
         {unavailable ? (
           <p className="text-xs text-muted-foreground">
             {config.status === "disabled"
-              ? "Secrets can't be stored in or read from this vault while it is disabled."
-              : "Paperclip can't store or read secrets here yet."}
+              ? i18nT("s.04af58c126")
+              : i18nT("s.eac6e89ad0")}
           </p>
         ) : blockReason ? (
           <div className="flex flex-col gap-1 text-sm text-destructive" role="alert">
@@ -3966,9 +3888,7 @@ function ProviderVaultCard({
               <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden />
               {blockReason}
               <Button variant="outline" size="xs" className="text-foreground" onClick={onHealthCheck} disabled={pending}>
-                {pending ? <Loader2 className="animate-spin" /> : null}
-                Check again
-              </Button>
+                {pending ? <Loader2 className="animate-spin" /> : null}{i18nT("s.e185048ce3")}</Button>
             </p>
             {details?.guidance?.length ? (
               <ul className="list-disc ps-9 text-xs">
@@ -3985,11 +3905,11 @@ function ProviderVaultCard({
             ) : (
               <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
             )}
-            {config.healthStatus === "warning" ? config.healthMessage ?? "Working, with a warning" : "Working"} · checked{" "}
+            {config.healthStatus === "warning" ? config.healthMessage ?? i18nT("s.b28dcea74b") : i18nT("s.3b4dfc9713")}{" "}{i18nT("s.6e9b1c1311")}{" "}
             {formatRelative(config.healthCheckedAt)}
           </p>
         ) : (
-          <p className="text-xs text-muted-foreground">Not checked yet</p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.82bd72a326")}</p>
         )}
       </div>
       {secretCount !== null ? (
@@ -4011,40 +3931,33 @@ function ProviderVaultCard({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-56">
           <DropdownMenuItem onSelect={onEdit}>
-            <Edit3 className="h-4 w-4" /> Edit connection
-          </DropdownMenuItem>
+            <Edit3 className="h-4 w-4" />{" "}{i18nT("s.b3171b22b7")}</DropdownMenuItem>
           <DropdownMenuItem onSelect={onHealthCheck}>
-            <RefreshCw className="h-4 w-4" /> Check connection
-          </DropdownMenuItem>
+            <RefreshCw className="h-4 w-4" />{" "}{i18nT("s.14caeff073")}</DropdownMenuItem>
           {config.provider === "aws_secrets_manager" ? (
             <DropdownMenuItem
               onSelect={onImportSecrets}
               disabled={Boolean(blockReason)}
               data-testid={`provider-vault-refresh-secrets-${config.id}`}
             >
-              <Cloud className="h-4 w-4" /> Import secrets from it
-            </DropdownMenuItem>
+              <Cloud className="h-4 w-4" />{" "}{i18nT("s.d8c5f70ab2")}</DropdownMenuItem>
           ) : null}
           {config.isDefault || blockReason ? null : (
             <DropdownMenuItem onSelect={onSetDefault}>
-              <Star className="h-4 w-4" /> Make default
-            </DropdownMenuItem>
+              <Star className="h-4 w-4" />{" "}{i18nT("s.7b2628d14a")}</DropdownMenuItem>
           )}
           <DropdownMenuSeparator />
           {config.status === "disabled" ? (
             onEnable ? (
               <DropdownMenuItem onSelect={onEnable}>
-                <CheckCircle2 className="h-4 w-4" /> Enable
-              </DropdownMenuItem>
+                <CheckCircle2 className="h-4 w-4" />{" "}{i18nT("s.20063ad905")}</DropdownMenuItem>
             ) : null
           ) : (
             <DropdownMenuItem onSelect={onDisable}>
-              <Ban className="h-4 w-4" /> Disable
-            </DropdownMenuItem>
+              <Ban className="h-4 w-4" />{" "}{i18nT("s.9a7d4e0687")}</DropdownMenuItem>
           )}
           <DropdownMenuItem variant="destructive" onSelect={onRemove}>
-            <Trash2 className="h-4 w-4" /> Remove vault
-          </DropdownMenuItem>
+            <Trash2 className="h-4 w-4" />{" "}{i18nT("s.c92d5f4af0")}</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </li>
@@ -4070,9 +3983,7 @@ function ProviderVaultFields({
           checked={form.backupReminderAcknowledged}
           onCheckedChange={(checked) => setField("backupReminderAcknowledged", checked === true)}
         />
-        <span>
-          I understand that restoring a backup needs both the database and Paperclip&apos;s encryption key file.
-        </span>
+        <span>{i18nT("s.12c1c944d3")}</span>
       </label>
     );
   }
@@ -4080,11 +3991,11 @@ function ProviderVaultFields({
   if (form.provider === "aws_secrets_manager") {
     return (
       <div className="grid gap-3 sm:grid-cols-2">
-        <TextField label="Namespace" value={form.namespace} onChange={(value) => setField("namespace", value)} placeholder="production" />
-        <TextField label="Secret name prefix" value={form.secretNamePrefix} onChange={(value) => setField("secretNamePrefix", value)} placeholder="paperclip" />
-        <TextField label="KMS key id" value={form.kmsKeyId} onChange={(value) => setField("kmsKeyId", value)} placeholder="alias/paperclip-secrets" />
-        <TextField label="Owner tag" value={form.ownerTag} onChange={(value) => setField("ownerTag", value)} placeholder="platform" />
-        <TextField label="Environment tag" value={form.environmentTag} onChange={(value) => setField("environmentTag", value)} placeholder="prod" />
+        <TextField label={i18nT("s.0449e1003d")} value={form.namespace} onChange={(value) => setField("namespace", value)} placeholder="production" />
+        <TextField label={i18nT("s.71870b1cce")} value={form.secretNamePrefix} onChange={(value) => setField("secretNamePrefix", value)} placeholder="paperclip" />
+        <TextField label={i18nT("s.7e11138f6f")} value={form.kmsKeyId} onChange={(value) => setField("kmsKeyId", value)} placeholder={i18nT("s.35cf6d501d")} />
+        <TextField label={i18nT("s.54df9a5365")} value={form.ownerTag} onChange={(value) => setField("ownerTag", value)} placeholder="platform" />
+        <TextField label={i18nT("s.2f6288bbf8")} value={form.environmentTag} onChange={(value) => setField("environmentTag", value)} placeholder="prod" />
       </div>
     );
   }
@@ -4092,20 +4003,20 @@ function ProviderVaultFields({
   if (form.provider === "gcp_secret_manager") {
     return (
       <div className="grid gap-3 sm:grid-cols-2">
-        <TextField label="Project id" value={form.projectId} onChange={(value) => setField("projectId", value)} placeholder="paperclip-prod" />
-        <TextField label="Location" value={form.location} onChange={(value) => setField("location", value)} placeholder="global" />
-        <TextField label="Namespace" value={form.namespace} onChange={(value) => setField("namespace", value)} placeholder="production" />
-        <TextField label="Secret name prefix" value={form.secretNamePrefix} onChange={(value) => setField("secretNamePrefix", value)} placeholder="paperclip" />
+        <TextField label={i18nT("s.1b855ea9f7")} value={form.projectId} onChange={(value) => setField("projectId", value)} placeholder="paperclip-prod" />
+        <TextField label={i18nT("s.d219c68101")} value={form.location} onChange={(value) => setField("location", value)} placeholder="global" />
+        <TextField label={i18nT("s.0449e1003d")} value={form.namespace} onChange={(value) => setField("namespace", value)} placeholder="production" />
+        <TextField label={i18nT("s.71870b1cce")} value={form.secretNamePrefix} onChange={(value) => setField("secretNamePrefix", value)} placeholder="paperclip" />
       </div>
     );
   }
 
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      <TextField label="Address" value={form.address} onChange={(value) => setField("address", value)} placeholder="https://vault.example.com" />
-      <TextField label="Namespace" value={form.namespace} onChange={(value) => setField("namespace", value)} placeholder="admin" />
-      <TextField label="Mount path" value={form.mountPath} onChange={(value) => setField("mountPath", value)} placeholder="secret" />
-      <TextField label="Secret path prefix" value={form.secretPathPrefix} onChange={(value) => setField("secretPathPrefix", value)} placeholder="paperclip/prod" />
+      <TextField label={i18nT("s.d70f93df5e")} value={form.address} onChange={(value) => setField("address", value)} placeholder="https://vault.example.com" />
+      <TextField label={i18nT("s.0449e1003d")} value={form.namespace} onChange={(value) => setField("namespace", value)} placeholder="admin" />
+      <TextField label={i18nT("s.e7ce27c964")} value={form.mountPath} onChange={(value) => setField("mountPath", value)} placeholder="secret" />
+      <TextField label={i18nT("s.1f4d9dcac3")} value={form.secretPathPrefix} onChange={(value) => setField("secretPathPrefix", value)} placeholder={i18nT("s.9383f10bf0")} />
     </div>
   );
 }
@@ -4132,11 +4043,8 @@ function AwsProviderVaultDiscoveryPanel({
     <div className="space-y-3 border-t border-border pt-3">
       <div className="flex flex-wrap items-center gap-2">
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium">Check access</p>
-          <p className="text-xs text-muted-foreground">
-            Looks at secret names and tags in this region to confirm Paperclip can reach it and to suggest naming
-            settings. Values are not read.
-          </p>
+          <p className="text-sm font-medium">{i18nT("s.0ee0ff2056")}</p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.af7f3e7cb8")}</p>
         </div>
         <Button
           type="button"
@@ -4150,20 +4058,16 @@ function AwsProviderVaultDiscoveryPanel({
             <Loader2 className="h-3.5 w-3.5 animate-spin me-1" />
           ) : (
             <Search className="h-3.5 w-3.5 me-1" />
-          )}
-          Check AWS
-        </Button>
+          )}{i18nT("s.c776f33915")}</Button>
       </div>
 
       {!canDiscover ? (
-        <p className="text-xs text-muted-foreground">Enter an AWS region first.</p>
+        <p className="text-xs text-muted-foreground">{i18nT("s.f0ca92aaeb")}</p>
       ) : null}
 
       {loading ? (
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-          Checking AWS
-        </div>
+          <Loader2 className="h-3.5 w-3.5 animate-spin" />{i18nT("s.2e89ac4731")}</div>
       ) : null}
 
       {error ? (
@@ -4182,9 +4086,7 @@ function AwsProviderVaultDiscoveryPanel({
       ) : null}
 
       {preview && preview.candidates.length === 0 && !loading ? (
-        <p className="text-xs text-muted-foreground">
-          Paperclip reached AWS. There was nothing to suggest, so fill in naming settings yourself if you need them.
-        </p>
+        <p className="text-xs text-muted-foreground">{i18nT("s.517b0ab0f2")}</p>
       ) : null}
 
       {preview && preview.candidates.length > 0 ? (
@@ -4193,7 +4095,7 @@ function AwsProviderVaultDiscoveryPanel({
             <Database className="h-3.5 w-3.5" />
             <span>
               {preview.candidates.length} candidate{preview.candidates.length === 1 ? "" : "s"} from{" "}
-              {preview.sampledSecretCount} sampled secret{preview.sampledSecretCount === 1 ? "" : "s"}
+              {preview.sampledSecretCount}{" "}{i18nT("s.3303d72b5e")}{preview.sampledSecretCount === 1 ? "" : "s"}
             </span>
           </div>
           <div className="space-y-2" data-testid="aws-vault-discovery-candidates">
@@ -4219,7 +4121,7 @@ function CopyDetailsButton({ text }: { text: string }) {
   const { copied, failed, copy } = useCopyAction();
   return (
     <Button type="button" variant="ghost" size="sm" onClick={() => void copy(text)}>
-      {copied ? "Copied" : failed ? "Copy failed" : "Copy"}
+      {copied ? i18nT("s.8e3df45a49") : failed ? i18nT("s.bd5acbff63") : i18nT("s.af74f7c536")}
     </Button>
   );
 }
@@ -4260,42 +4162,42 @@ function AwsProviderVaultDiscoveryError({
         <div className="min-w-0 flex-1 space-y-2">
           <div>
             <p className="font-medium">
-              {isAccessDenied ? "AWS discovery needs ListSecrets permission" : "AWS discovery failed"}
+              {isAccessDenied ? i18nT("s.aa45bf81f8") : i18nT("s.fcfb33e152")}
             </p>
             <p className="mt-1 leading-relaxed text-destructive/85">
               {isAccessDenied
                 ? details?.actionableMessage ??
-                  "Discovery needs secretsmanager:ListSecrets in the selected region for the Paperclip server runtime/provider credential path."
+                  i18nT("s.db89f9179a")
                 : message}
             </p>
           </div>
           {isAccessDenied ? (
             <p className="leading-relaxed text-destructive/85">
               {details?.safeAlternative ??
-                "If you already know the exact AWS Secrets Manager ARN, paste/link that ARN instead of using discovery. Exact-resource DescribeSecret and runtime read permissions are still required."}
+                i18nT("s.03a9821c4a")}
             </p>
           ) : null}
           <dl className="grid gap-1 text-destructive/80 sm:grid-cols-2">
             <div>
-              <dt className="font-medium">Region</dt>
+              <dt className="font-medium">{i18nT("s.0f21717994")}</dt>
               <dd>{region}</dd>
             </div>
             <div>
-              <dt className="font-medium">Operation</dt>
-              <dd>{details?.operation ?? "secret_provider_config.discovery.preview"}</dd>
+              <dt className="font-medium">{i18nT("s.430d32076e")}</dt>
+              <dd>{details?.operation ?? i18nT("s.2cf37ef6e8")}</dd>
             </div>
             <div>
-              <dt className="font-medium">Provider</dt>
+              <dt className="font-medium">{i18nT("s.7ceee3f361")}</dt>
               <dd>{details?.provider ?? "aws_secrets_manager"}</dd>
             </div>
             <div>
-              <dt className="font-medium">Vault context</dt>
+              <dt className="font-medium">{i18nT("s.fc814e1dbc")}</dt>
               <dd>{details?.providerVaultContext ?? "draft_config"}</dd>
             </div>
           </dl>
           <div className="rounded-md border border-destructive/20 bg-background/70 p-2 text-foreground">
             <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="font-medium text-muted-foreground">Safe request/error details</span>
+              <span className="font-medium text-muted-foreground">{i18nT("s.dad0918321")}</span>
               <CopyDetailsButton text={detailsText} />
             </div>
             <pre className={cn("max-h-36 overflow-auto whitespace-pre-wrap break-words font-mono text-(length:--text-micro) leading-relaxed", ANALYTICS_MASK_CLASS)}>
@@ -4355,7 +4257,7 @@ function SecretCreateError({
         <div className="min-w-0 flex-1 space-y-2">
           <div>
             <p className="font-medium">
-              {isAccessDenied ? "AWS secret creation needs CreateSecret permission" : "AWS secret creation failed"}
+              {isAccessDenied ? i18nT("s.9695f14055") : i18nT("s.326140fbb3")}
             </p>
             <p className="mt-1 leading-relaxed text-destructive/85">
               {details?.actionableMessage ?? message}
@@ -4367,28 +4269,28 @@ function SecretCreateError({
           <dl className="grid gap-1 text-destructive/80 sm:grid-cols-2">
             {details?.requiredCapability ? (
               <div>
-                <dt className="font-medium">Required IAM capability</dt>
+                <dt className="font-medium">{i18nT("s.0ce5d4695b")}</dt>
                 <dd className="font-mono">{details.requiredCapability}</dd>
               </div>
             ) : null}
             {details?.region ? (
               <div>
-                <dt className="font-medium">Region</dt>
+                <dt className="font-medium">{i18nT("s.0f21717994")}</dt>
                 <dd>{details.region}</dd>
               </div>
             ) : null}
             <div>
-              <dt className="font-medium">Provider vault</dt>
-              <dd className="break-all">{details?.providerConfigId ?? providerConfigId ?? "Deployment default"}</dd>
+              <dt className="font-medium">{i18nT("s.fc39f62437")}</dt>
+              <dd className="break-all">{details?.providerConfigId ?? providerConfigId ?? i18nT("s.aa39f7b40c")}</dd>
             </div>
             <div>
-              <dt className="font-medium">Operation</dt>
-              <dd>{details?.operation ?? "secret.create"}</dd>
+              <dt className="font-medium">{i18nT("s.430d32076e")}</dt>
+              <dd>{details?.operation ?? i18nT("s.5e77d883b9")}</dd>
             </div>
           </dl>
           <div className="rounded-md border border-destructive/20 bg-background/70 p-2 text-foreground">
             <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="font-medium text-muted-foreground">Safe request/error details</span>
+              <span className="font-medium text-muted-foreground">{i18nT("s.dad0918321")}</span>
               <CopyDetailsButton text={detailsText} />
             </div>
             <pre className={cn("max-h-36 overflow-auto whitespace-pre-wrap break-words font-mono text-(length:--text-micro) leading-relaxed", ANALYTICS_MASK_CLASS)}>
@@ -4425,7 +4327,7 @@ function AwsProviderVaultDiscoveryCandidateRow({
             </span>
           </div>
           <p className="mt-1 truncate text-xs text-muted-foreground">
-            {fieldSummary.length > 0 ? fieldSummary.join(" / ") : "No stable namespace or prefix detected"}
+            {fieldSummary.length > 0 ? fieldSummary.join(" / ") : i18nT("s.a44bc771cd")}
           </p>
           {candidate.samples[0] ? (
             <p className="mt-1 truncate font-mono text-(length:--text-micro) text-muted-foreground">
@@ -4433,9 +4335,7 @@ function AwsProviderVaultDiscoveryCandidateRow({
             </p>
           ) : null}
         </div>
-        <Button type="button" variant="ghost" size="sm" onClick={onApply}>
-          Use values
-        </Button>
+        <Button type="button" variant="ghost" size="sm" onClick={onApply}>{i18nT("s.5d9117bf49")}</Button>
       </div>
       {candidate.warnings.length > 0 ? (
         <div className="mt-2 space-y-1 text-xs text-amber-700 dark:text-amber-300">
@@ -4469,7 +4369,7 @@ function TextField({
     <div>
       <label className="text-sm font-medium" htmlFor={id}>
         {label}
-        {required ? null : <span className="font-normal text-muted-foreground"> (optional)</span>}
+        {required ? null : <span className="font-normal text-muted-foreground">{" "}{i18nT("s.b16c7ac6fa")}</span>}
       </label>
       <Input id={id} className="mt-1.5" value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} />
     </div>
@@ -4493,9 +4393,9 @@ function CoverageInline({
   const coverageView = useQueryView(coverageQuery);
   const summary = coverageQuery.data;
   if (coverageQuery.isPending || coverageView.kind === "reconnecting") {
-    return compact ? null : <span className="text-muted-foreground">Loading…</span>;
+    return compact ? null : <span className="text-muted-foreground">{i18nT("s.33ce417454")}</span>;
   }
-  if (coverageView.kind === "error") return compact ? null : <span className="text-destructive">Coverage unavailable</span>;
+  if (coverageView.kind === "error") return compact ? null : <span className="text-destructive">{i18nT("s.b2163ce2b3")}</span>;
   if (compact) {
     if (!summary) return null;
     const total = summary.configuredCount + summary.missingCount + summary.inactiveCount;
@@ -4530,15 +4430,15 @@ function DetailSection({ title, children }: { title: string; children: React.Rea
 function UserSecretDetailsTab({ definition }: { definition: UserSecretDefinition }) {
   return (
     <dl className="flex flex-col text-sm">
-      <DetailRow label="Provided by">Each user</DetailRow>
-      <DetailRow label="Description">
+      <DetailRow label={i18nT("s.ce84515a69")}>{i18nT("s.12db97b5f7")}</DetailRow>
+      <DetailRow label={i18nT("s.55f8ebc805")}>
         {definition.description ?? <span className="text-muted-foreground">—</span>}
       </DetailRow>
-      <DetailRow label="Instructions">
+      <DetailRow label={i18nT("s.ed58f29743")}>
         {definition.usageGuidance ?? <span className="text-muted-foreground">—</span>}
       </DetailRow>
-      <DetailRow label="Created">{formatRelative(definition.createdAt)}</DetailRow>
-      <DetailRow label="Updated">{formatRelative(definition.updatedAt)}</DetailRow>
+      <DetailRow label={i18nT("s.accf40c89b")}>{formatRelative(definition.createdAt)}</DetailRow>
+      <DetailRow label={i18nT("s.f2f8570ddd")}>{formatRelative(definition.updatedAt)}</DetailRow>
     </dl>
   );
 }
@@ -4557,27 +4457,22 @@ function UserSecretCoverageTab({
   });
   const coverageView = useQueryView(coverageQuery);
   if (coverageQuery.isPending || coverageView.kind === "reconnecting") {
-    return <p className="text-sm text-muted-foreground">Loading…</p>;
+    return <p className="text-sm text-muted-foreground">{i18nT("s.33ce417454")}</p>;
   }
   if (coverageView.kind === "error" || !coverageQuery.data) {
-    return <p className="text-sm text-muted-foreground">Member counts are unavailable right now.</p>;
+    return <p className="text-sm text-muted-foreground">{i18nT("s.f7ad958144")}</p>;
   }
   const summary: UserSecretCoverageSummary = coverageQuery.data;
   const total = summary.configuredCount + summary.missingCount + summary.inactiveCount;
   return (
     <div className="flex flex-col gap-1 text-sm">
       <p>
-        {summary.configuredCount} of {total} {total === 1 ? "member has" : "members have"} added their value.
-      </p>
+        {summary.configuredCount} of {total} {total === 1 ? i18nT("s.f064fc18fc") : i18nT("s.19c3ae2115")}{" "}{i18nT("s.a7825d165d")}</p>
       {summary.inactiveCount > 0 ? (
         <p className="text-muted-foreground">
-          {summary.inactiveCount} {summary.inactiveCount === 1 ? "value is" : "values are"} turned off.
-        </p>
+          {summary.inactiveCount} {summary.inactiveCount === 1 ? i18nT("s.28872496e3") : i18nT("s.b6f193372d")}{" "}{i18nT("s.20bcf22309")}</p>
       ) : null}
-      <p className="text-xs text-muted-foreground">
-        Members without a value are asked for one when an agent working for them needs it. Each person adds theirs
-        under My secrets.
-      </p>
+      <p className="text-xs text-muted-foreground">{i18nT("s.fd31b5c4c4")}</p>
     </div>
   );
 }
@@ -4661,7 +4556,7 @@ function AgentAccessSection({
       setEnvKeyDirty(false);
       setAccessError(null);
       invalidateAfterChange(variables.agentId);
-      pushToast({ title: "Access granted", body: `${agent.name} now receives ${variables.key}`, tone: "success" });
+      pushToast({ title: i18nT("s.2c5e9cb9eb"), body: `${agent.name} now receives ${variables.key}`, tone: "success" });
     },
     onError: (error) => setAccessError(readableErrorMessage(error)),
   });
@@ -4671,7 +4566,7 @@ function AgentAccessSection({
     onSuccess: (agent, variables) => {
       setAccessError(null);
       invalidateAfterChange(variables.agentId);
-      pushToast({ title: "Access removed", body: agent.name, tone: "info" });
+      pushToast({ title: i18nT("s.a21363aec4"), body: agent.name, tone: "info" });
     },
     onError: (error) => setAccessError(readableErrorMessage(error)),
   });
@@ -4682,33 +4577,28 @@ function AgentAccessSection({
   const unavailable = agentsView.kind === "error";
 
   return (
-    <section className="flex flex-col gap-2" aria-label="Agents that can use it">
+    <section className="flex flex-col gap-2" aria-label={i18nT("s.31bb497527")}>
       <div className="flex min-h-7 items-center justify-between gap-2">
-        <h3 className={detailSectionTitle}>Agents that can use it</h3>
+        <h3 className={detailSectionTitle}>{i18nT("s.31bb497527")}</h3>
         {!loading && !unavailable ? (
           <Popover open={addOpen} onOpenChange={setAddOpen}>
             <PopoverTrigger asChild>
               <Button type="button" variant="ghost" size="xs">
-                <Plus /> Add agent
-              </Button>
+                <Plus />{" "}{i18nT("s.2fd97f5841")}</Button>
             </PopoverTrigger>
             <PopoverContent align="end" className="flex w-72 flex-col gap-3 p-3">
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium" htmlFor="agent-access-agent">
-                  Agent
-                </label>
+                <label className="text-xs font-medium" htmlFor="agent-access-agent">{i18nT("s.5ce2e6f402")}</label>
                 <AgentSelect
                   id="agent-access-agent"
                   agents={grantableAgents}
                   value={selectedAgentId}
                   onChange={setSelectedAgentId}
-                  emptyMessage="Every agent already has access."
+                  emptyMessage={i18nT("s.c84588e24b")}
                 />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs font-medium" htmlFor="agent-access-env-key">
-                  Environment variable
-                </label>
+                <label className="text-xs font-medium" htmlFor="agent-access-env-key">{i18nT("s.1fd9ebabc7")}</label>
                 <Input
                   id="agent-access-env-key"
                   value={effectiveEnvKey}
@@ -4717,14 +4607,12 @@ function AgentAccessSection({
                     setEnvKey(event.target.value.toUpperCase());
                   }}
                   className="font-mono"
-                  placeholder="MY_SECRET"
+                  placeholder={i18nT("s.8be8adcd67")}
                 />
                 {effectiveEnvKey && !envKeyValid ? (
-                  <p className="text-xs text-destructive">
-                    Use letters, digits and underscores, and don&apos;t start with a digit.
-                  </p>
+                  <p className="text-xs text-destructive">{i18nT("s.885fede41d")}</p>
                 ) : (
-                  <p className="text-xs text-muted-foreground">The name the agent reads it under.</p>
+                  <p className="text-xs text-muted-foreground">{i18nT("s.617cdd12ea")}</p>
                 )}
               </div>
               <div className="flex justify-end">
@@ -4734,20 +4622,16 @@ function AgentAccessSection({
                   disabled={!canGrant}
                   onClick={() => grantMutation.mutate({ agentId: selectedAgentId, key: effectiveEnvKey })}
                 >
-                  {grantMutation.isPending ? <Loader2 className="me-1 h-3.5 w-3.5 animate-spin" /> : null}
-                  Give access
-                </Button>
+                  {grantMutation.isPending ? <Loader2 className="me-1 h-3.5 w-3.5 animate-spin" /> : null}{i18nT("s.c846258109")}</Button>
               </div>
             </PopoverContent>
           </Popover>
         ) : null}
       </div>
       {loading ? (
-        <p className="text-sm text-muted-foreground">Loading agents…</p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.aa8e27d122")}</p>
       ) : unavailable ? (
-        <p className="text-sm text-muted-foreground">
-          The agent list is unavailable. Manage access from each agent&apos;s settings instead.
-        </p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.059cfd2cd3")}</p>
       ) : agentAccess.length > 0 ? (
         <ul className="flex flex-col">
           {agentAccess.map(({ agent, envKeys, apiAliases }) => (
@@ -4772,7 +4656,7 @@ function AgentAccessSection({
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted-foreground">No agent can use this secret yet.</p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.e10511d0d8")}</p>
       )}
       {accessError ? (
         <p className="text-xs text-destructive" role="alert">
@@ -4782,8 +4666,8 @@ function AgentAccessSection({
       {!loading && !unavailable ? (
         <p className="text-xs text-muted-foreground">
           {reference.kind === "company"
-            ? "An agent gets it as an environment variable when its run starts."
-            : "An agent gets the value of the person it is working for when its run starts."}
+            ? i18nT("s.f73713a44d")
+            : i18nT("s.777848a1df")}
         </p>
       ) : null}
     </section>
@@ -4815,8 +4699,8 @@ function SecretDetailsTab({
   );
   return (
     <dl className="flex flex-col text-sm">
-      <DetailRow label="Provided by">Organization</DetailRow>
-      <DetailRow label={linked ? "Linked from" : "Stored in"}>
+      <DetailRow label={i18nT("s.ce84515a69")}>{i18nT("s.519255ae1f")}</DetailRow>
+      <DetailRow label={linked ? i18nT("s.e4f1c25c18") : i18nT("s.5e225b61ec")}>
         {onManageVaults ? (
           <button type="button" className="text-start hover:underline" onClick={onManageVaults}>
             {vault}
@@ -4827,12 +4711,11 @@ function SecretDetailsTab({
         {blockReason ? (
           <span className="mt-1 flex items-start gap-1.5 text-xs text-destructive">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-            {blockReason} Agents can&apos;t read this secret until the vault is fixed.
-          </span>
+            {blockReason}{" "}{i18nT("s.43faa3d1cf")}</span>
         ) : null}
       </DetailRow>
       {secret.externalRef ? (
-        <DetailRow label="Reference">
+        <DetailRow label={i18nT("s.db1c784524")}>
           <span className="break-all font-mono text-xs">{secret.externalRef}</span>
           {linked ? (
             <span className="mt-1 block text-xs text-muted-foreground">
@@ -4841,15 +4724,15 @@ function SecretDetailsTab({
           ) : null}
         </DetailRow>
       ) : null}
-      <DetailRow label="Description">
+      <DetailRow label={i18nT("s.55f8ebc805")}>
         {secret.description ?? <span className="text-muted-foreground">—</span>}
       </DetailRow>
-      <DetailRow label={linked && !canWriteExternalValue ? "Reference changed" : "Value replaced"}>
+      <DetailRow label={linked && !canWriteExternalValue ? i18nT("s.98d35e7bfb") : i18nT("s.e95ec17f8d")}>
         {formatRelative(secret.lastRotatedAt)}
-        <span className="text-muted-foreground"> · version {secret.latestVersion}</span>
+        <span className="text-muted-foreground">{" "}{i18nT("s.00cf6270c3")}{" "}{secret.latestVersion}</span>
       </DetailRow>
-      <DetailRow label="Last used">{formatRelative(secret.lastResolvedAt)}</DetailRow>
-      <DetailRow label="Created">{formatRelative(secret.createdAt)}</DetailRow>
+      <DetailRow label={i18nT("s.f1109d3dbc")}>{formatRelative(secret.lastResolvedAt)}</DetailRow>
+      <DetailRow label={i18nT("s.accf40c89b")}>{formatRelative(secret.createdAt)}</DetailRow>
     </dl>
   );
 }
@@ -4864,7 +4747,7 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
 }
 
 function SecretDeleteUsage({ bindings }: { bindings: CompanySecretUsageBinding[] }) {
-  if (bindings.length === 0) return <p className="text-sm text-muted-foreground">This secret is not used by any settings.</p>;
+  if (bindings.length === 0) return <p className="text-sm text-muted-foreground">{i18nT("s.72b8581bd0")}</p>;
   const runtimeBindings = bindings.filter(({ target, configPath }) =>
     secretRuntimeBindingPath(target.type, configPath));
   const runtimeBindingIds = new Set(runtimeBindings.map((binding) => binding.id));
@@ -4875,15 +4758,15 @@ function SecretDeleteUsage({ bindings }: { bindings: CompanySecretUsageBinding[]
         <section>
           <h3 className="text-sm font-medium">
             {runtimeBindings.some(({ configPath }) => !configPath.startsWith("env."))
-              ? "Runtime settings that will be cleared"
-              : "Environment variables that will be removed"}
+              ? i18nT("s.2e1aad5b9c")
+              : i18nT("s.e927ae31fa")}
           </h3>
           <SecretUsageTab loading={false} bindings={runtimeBindings} />
         </section>
       )}
       {otherBindings.length > 0 && (
         <section>
-          <h3 className="text-sm font-medium">Other uses of this secret</h3>
+          <h3 className="text-sm font-medium">{i18nT("s.56f79bffdf")}</h3>
           <SecretUsageTab loading={false} bindings={otherBindings} />
         </section>
       )}
@@ -4894,10 +4777,10 @@ function SecretDeleteUsage({ bindings }: { bindings: CompanySecretUsageBinding[]
 /** Every place the secret is set, including projects, environments and plugins. */
 export function SecretUsageTab({ loading, bindings }: { loading: boolean; bindings: CompanySecretUsageBinding[] }) {
   if (loading) {
-    return <p className="text-sm text-muted-foreground">Loading…</p>;
+    return <p className="text-sm text-muted-foreground">{i18nT("s.33ce417454")}</p>;
   }
   if (bindings.length === 0) {
-    return <p className="text-sm text-muted-foreground">Not set anywhere yet.</p>;
+    return <p className="text-sm text-muted-foreground">{i18nT("s.d660cbfd2e")}</p>;
   }
   return (
     <ul className="flex flex-col">
@@ -4923,7 +4806,7 @@ export function SecretUsageTab({ loading, bindings }: { loading: boolean; bindin
               <span className="font-mono">
                 {deliveryMode === "api" ? aliasFromConfigPath(binding.configPath) : binding.configPath}
               </span>
-              {binding.required ? "" : " · optional"}
+              {binding.required ? "" : i18nT("s.cc946d43bd")}
             </span>
           </li>
         );
@@ -4982,10 +4865,10 @@ export function SecretEventsTab({
     consumerTypeLabel(event.consumerType);
 
   if (loading) {
-    return <p className="text-sm text-muted-foreground">Loading…</p>;
+    return <p className="text-sm text-muted-foreground">{i18nT("s.33ce417454")}</p>;
   }
   if (events.length === 0) {
-    return <p className="text-sm text-muted-foreground">No activity yet. Each time an agent reads it, that shows here.</p>;
+    return <p className="text-sm text-muted-foreground">{i18nT("s.0acc9b8f5b")}</p>;
   }
   const visible = showAll ? events : events.slice(0, ACTIVITY_PREVIEW_COUNT);
   return (
@@ -4996,10 +4879,10 @@ export function SecretEventsTab({
             <span className={cn("min-w-0", event.outcome !== "success" && event.outcome !== "optional_omitted" && "text-destructive")}>
               {actorLabel(event)} {ACCESS_OUTCOME_TEXT[event.outcome] ?? event.outcome}
               {event.responsibleUserId ? (
-                <span className="text-muted-foreground"> · for {userLabel(event.responsibleUserId)}</span>
+                <span className="text-muted-foreground">{" "}{i18nT("s.ef7dd5271a")}{" "}{userLabel(event.responsibleUserId)}</span>
               ) : null}
               {event.credentialOwnerUserId && event.credentialOwnerUserId !== event.responsibleUserId ? (
-                <span className="text-muted-foreground"> · value from {userLabel(event.credentialOwnerUserId)}</span>
+                <span className="text-muted-foreground">{" "}{i18nT("s.7c436cd4c2")}{" "}{userLabel(event.credentialOwnerUserId)}</span>
               ) : null}
               {event.errorCode ? <span className="block font-mono text-xs">{event.errorCode}</span> : null}
             </span>
@@ -5012,9 +4895,7 @@ export function SecretEventsTab({
           type="button"
           className="self-start text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
           onClick={() => setShowAll(true)}
-        >
-          Show all activity
-        </button>
+        >{i18nT("s.78600f2c9b")}</button>
       ) : null}
     </div>
   );

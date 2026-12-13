@@ -25,6 +25,7 @@ import {
   bindingSecretLabel,
   useProposalDecision,
 } from "./proposal-review";
+import { t as i18nT } from "@/i18n";
 
 const DECIDED_STATUSES = ["approved", "rejected", "expired"] as const satisfies readonly SecretProposalStatus[];
 const DECIDED_LIMIT = 10;
@@ -51,7 +52,7 @@ function RequestSentence({ proposal }: { proposal: SecretProposalView }) {
   if (proposal.kind === "secret") {
     return (
       <>
-        {proposer} wants to save a new secret,{" "}
+        {proposer}{" "}{i18nT("s.ec3ec5eb03")}{" "}
         <span className="break-all font-medium">{proposal.proposedName ?? "unnamed"}</span>
       </>
     );
@@ -60,13 +61,13 @@ function RequestSentence({ proposal }: { proposal: SecretProposalView }) {
   if (proposal.target && proposal.target.id !== proposal.proposedBy.id) {
     return (
       <>
-        {proposer} wants <span className="font-medium">{proposal.target.name}</span> to use {secret}
+        {proposer} wants <span className="font-medium">{proposal.target.name}</span>{" "}{i18nT("s.ba49a7f2ef")}{" "}{secret}
       </>
     );
   }
   return (
     <>
-      {proposer} wants to use {secret}
+      {proposer}{" "}{i18nT("s.7ac37be6b6")}{" "}{secret}
     </>
   );
 }
@@ -80,14 +81,12 @@ function DeliveryLine({ proposal }: { proposal: SecretProposalView }) {
   return (
     <p className="text-xs text-muted-foreground">
       {mode === "env" ? (
-        <>It would be available in {agent}’s runs as the environment variable {code}.</>
+        <>{i18nT("s.ef0b443580")}{" "}{agent}{i18nT("s.afa5395f21")}{" "}{code}.</>
       ) : mode === "api" ? (
-        <>{agent} could ask for it during a run as {code}. It is never written to the environment.</>
+        <>{agent}{" "}{i18nT("s.2808d848dd")}{" "}{code}{i18nT("s.8ed63ccb59")}</>
       ) : (
-        <>It would be provided through {agent}’s settings.</>
-      )}{" "}
-      Access is granted with your permissions.
-    </p>
+        <>{i18nT("s.99c203b5b1")}{" "}{agent}{i18nT("s.0e6cc7888f")}</>
+      )}{" "}{i18nT("s.d8057946fb")}</p>
   );
 }
 
@@ -150,8 +149,7 @@ function PendingProposal({
           </p>
           <p className="text-xs text-muted-foreground">
             {proposal.originIssue ? (
-              <>
-                While working on{" "}
+              <>{i18nT("s.dd468dc538")}{" "}
                 <Link
                   to={`/issues/${proposal.originIssue.key}`}
                   className="hover:text-foreground hover:underline"
@@ -180,9 +178,7 @@ function PendingProposal({
             <label
               htmlFor={`${fieldId}-name`}
               className="flex min-w-48 flex-1 flex-col gap-1.5 text-sm font-medium"
-            >
-              Name
-              <Input
+            >{i18nT("s.709a23220f")}<Input
                 id={`${fieldId}-name`}
                 value={name}
                 onChange={(event) => setName(event.target.value)}
@@ -195,16 +191,14 @@ function PendingProposal({
               <label
                 htmlFor={`${fieldId}-vault`}
                 className="flex flex-col gap-1.5 text-sm font-medium"
-              >
-                Stored in
-                <NativeSelect
+              >{i18nT("s.5e225b61ec")}<NativeSelect
                   id={`${fieldId}-vault`}
                   value={vaultId}
                   onChange={(event) => setVaultId(event.target.value)}
                   disabled={!canDecide || decision.isBusy}
                   className="font-normal"
                 >
-                  {defaultVaultId ? null : <option value="">Paperclip</option>}
+                  {defaultVaultId ? null : <option value="">{i18nT("s.f504c7a2df")}</option>}
                   {vaults.map((vault) => (
                     <option key={vault.id} value={vault.id}>
                       {vault.displayName}
@@ -219,14 +213,12 @@ function PendingProposal({
             <label
               htmlFor={`${fieldId}-description`}
               className="flex flex-col gap-1.5 text-sm font-medium"
-            >
-              Description
-              <Input
+            >{i18nT("s.55f8ebc805")}<Input
                 id={`${fieldId}-description`}
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 disabled={!canDecide || decision.isBusy}
-                placeholder="Optional"
+                placeholder={i18nT("s.0c6c4102d4")}
                 className="font-normal"
               />
             </label>
@@ -237,15 +229,12 @@ function PendingProposal({
               size="sm"
               className="h-auto self-start p-0 text-xs text-muted-foreground"
               onClick={() => setEditingDescription(true)}
-            >
-              Add a description
-            </Button>
+            >{i18nT("s.901fa4d6a7")}</Button>
           ) : null}
 
           <p className="text-xs text-muted-foreground">
             {readAs.length > 0 ? (
-              <>
-                Agents given access will read it as{" "}
+              <>{i18nT("s.4ffea23906")}{" "}
                 {readAs.map((key, index) => (
                   <span key={key}>
                     {index > 0 ? ", " : null}
@@ -254,9 +243,7 @@ function PendingProposal({
                 ))}
                 .{" "}
               </>
-            ) : null}
-            The value stays hidden and is saved exactly as the agent recorded it. Its fingerprint
-            lets you confirm it with the agent:{" "}
+            ) : null}{i18nT("s.3d12e99c60")}{" "}
             <FingerprintChip
               fingerprint={proposal.valueFingerprintSha256}
               length={proposal.valueLength}
@@ -273,13 +260,10 @@ function PendingProposal({
                 checked={alsoSaveSecret}
                 onCheckedChange={(checked) => setAlsoSaveSecret(checked === true)}
                 disabled={!canDecide || decision.isBusy}
-                aria-label="Also save the new secret"
+                aria-label={i18nT("s.40396009e3")}
               />
               <span>
-                <span className="font-medium text-foreground">{secretLabel}</span> is a new secret
-                that hasn’t been saved yet. Save it as part of this approval. Access can’t be
-                approved without it.
-              </span>
+                <span className="font-medium text-foreground">{secretLabel}</span>{" "}{i18nT("s.341ef3325c")}</span>
             </label>
           ) : null}
         </div>
@@ -294,7 +278,7 @@ function PendingProposal({
       {!canDecide ? (
         <p className="text-sm text-muted-foreground">
           {isSecret
-            ? "Only organization admins can approve or reject this."
+            ? i18nT("s.2f9536778a")
             : `Only people who can change ${proposal.target?.name ?? "this agent"}’s settings can approve or reject this.`}
         </p>
       ) : rejecting ? (
@@ -309,11 +293,11 @@ function PendingProposal({
         >
           <div className="flex flex-wrap items-center gap-2">
             <Input
-              aria-label="Reason for rejecting"
+              aria-label={i18nT("s.96a874ee4b")}
               autoFocus
               required
               className="min-w-48 flex-1"
-              placeholder="Tell the agent why"
+              placeholder={i18nT("s.b77cf06688")}
               value={reason}
               onChange={(event) => setReason(event.target.value)}
               disabled={decision.isBusy}
@@ -328,21 +312,18 @@ function PendingProposal({
                 setReason("");
                 decision.clearError();
               }}
-            >
-              Cancel
-            </Button>
+            >{i18nT("s.77dfd2135f")}</Button>
             <Button
               type="submit"
               variant="destructive"
               size="sm"
               disabled={decision.isBusy || !reason.trim()}
             >
-              {decision.rejecting ? "Rejecting…" : "Reject"}
+              {decision.rejecting ? i18nT("s.812b8d2a3b") : i18nT("s.2b03b59293")}
             </Button>
           </div>
-          <p className="text-xs text-muted-foreground">
-            A reason is required. It is sent to {proposal.proposedBy.name}.
-            {isSecret ? " Requests to use this secret are rejected too." : null}
+          <p className="text-xs text-muted-foreground">{i18nT("s.165625f28b")}{" "}{proposal.proposedBy.name}.
+            {isSecret ? i18nT("s.5e3ed5485b") : null}
           </p>
         </form>
       ) : (
@@ -355,17 +336,15 @@ function PendingProposal({
               decision.clearError();
               setRejecting(true);
             }}
-          >
-            Reject
-          </Button>
+          >{i18nT("s.2b03b59293")}</Button>
           <Button size="sm" disabled={decision.isBusy || (isSecret && !secretName)} onClick={approve}>
             {decision.approving
-              ? "Approving…"
+              ? i18nT("s.26fb03f8e1")
               : isSecret
-                ? "Approve and save secret"
+                ? i18nT("s.397458a625")
                 : alsoSaveSecret
-                  ? "Approve access and save secret"
-                  : "Approve access"}
+                  ? i18nT("s.0be84597c3")
+                  : i18nT("s.5bac3beb1f")}
           </Button>
         </div>
       )}
@@ -454,8 +433,7 @@ export function ProposalsTab({
   ) {
     return (
       <div className="flex items-center gap-2 py-8 text-sm text-muted-foreground">
-        <Loader2 className="size-4 animate-spin" /> Loading requests…
-      </div>
+        <Loader2 className="size-4 animate-spin" />{" "}{i18nT("s.1f8b5b4dbd")}</div>
     );
   }
 
@@ -463,7 +441,7 @@ export function ProposalsTab({
     return (
       <EmptyState placement="upper"
         icon={Inbox}
-        title="Nothing to review"
+        title={i18nT("s.9ad6472fed")}
         message="When an agent asks to save a secret or to use one, the request appears here."
       />
     );
@@ -471,11 +449,8 @@ export function ProposalsTab({
 
   return (
     <div className="flex flex-col gap-6">
-      <section aria-label="Waiting for a decision" className="flex flex-col gap-2">
-        <p className="max-w-xl text-sm text-muted-foreground">
-          Agents ask here before they save a secret or use one they don’t have. Nothing changes
-          until you approve.
-        </p>
+      <section aria-label={i18nT("s.aa2ee9de43")} className="flex flex-col gap-2">
+        <p className="max-w-xl text-sm text-muted-foreground">{i18nT("s.b897109219")}</p>
         {pending.length > 0 ? (
           <ul className="divide-y divide-border border-y border-border">
             {pending.map((proposal) => (
@@ -504,15 +479,13 @@ export function ProposalsTab({
             ))}
           </ul>
         ) : (
-          <p className="border-y border-border px-3 py-4 text-sm text-muted-foreground">
-            You’re caught up. No requests are waiting.
-          </p>
+          <p className="border-y border-border px-3 py-4 text-sm text-muted-foreground">{i18nT("s.043bcaaef1")}</p>
         )}
       </section>
 
       {decided.length > 0 || decidedFailed ? (
-        <section aria-label="Recently decided" className="flex flex-col gap-2">
-          <h2 className="text-xs font-medium text-muted-foreground">Recently decided</h2>
+        <section aria-label={i18nT("s.f86093b703")} className="flex flex-col gap-2">
+          <h2 className="text-xs font-medium text-muted-foreground">{i18nT("s.f86093b703")}</h2>
           {decided.length > 0 ? (
             <ul className="divide-y divide-border border-y border-border">
               {decided.map((proposal) => (
@@ -531,9 +504,7 @@ export function ProposalsTab({
             </ul>
           ) : null}
           {decidedFailed ? (
-            <p className="text-xs text-muted-foreground">
-              Some earlier decisions couldn’t be loaded. Reload the page to try again.
-            </p>
+            <p className="text-xs text-muted-foreground">{i18nT("s.ac350a6986")}</p>
           ) : null}
         </section>
       ) : null}

@@ -60,7 +60,7 @@ import {
 import { describeError } from "@/api/errors";
 import { companyProjectsQuery } from "@/lib/company-projects-query";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
-import { t as i18nT } from "@/i18n";
+import { t as i18nT, tx } from "@/i18n";
 
 /**
  * Extract the set of agent/project/task slugs that are "checked" based on
@@ -776,7 +776,7 @@ export function CompanyExport() {
       if (request.requestId !== previewRequestIdRef.current || isAbortError(err)) return;
       pushToast({
         tone: "error",
-        title: "Export failed",
+        title: i18nT("s.d6c17e9bd7"),
         body: previewErrorMessage(err),
       });
     },
@@ -810,14 +810,14 @@ export function CompanyExport() {
       downloadZip(result, resultCheckedFiles, result.files);
       pushToast({
         tone: "success",
-        title: "Export downloaded",
+        title: i18nT("s.2e2c7e279e"),
         body: `${resultCheckedFiles.size} file${resultCheckedFiles.size === 1 ? "" : "s"} exported as ${result.rootPath}.zip`,
       });
     },
     onError: (err) => {
       pushToast({
         tone: "error",
-        title: "Export failed",
+        title: i18nT("s.d6c17e9bd7"),
         body: describeError(err).body,
       });
     },
@@ -1037,7 +1037,7 @@ export function CompanyExport() {
         icon={Package}
         title={i18nT("s.124eae9e3d")}
         message="The preview request was cancelled. Your export settings are unchanged."
-        action="Retry preview"
+        action={tx("Retry preview")}
         onAction={startPreviewRequest}
         hideActionIcon
       />
@@ -1051,7 +1051,7 @@ export function CompanyExport() {
         title={i18nT("s.26454ba2cd")}
         message={previewErrorMessage(exportPreviewMutation.error)}
         description={i18nT("s.6f83da5f4a")}
-        action="Retry preview"
+        action={tx("Retry preview")}
         onAction={startPreviewRequest}
         hideActionIcon
       />
@@ -1064,7 +1064,7 @@ export function CompanyExport() {
         icon={Package}
         title={i18nT("s.02f37c918d")}
         message="No export preview is loaded."
-        action="Load preview"
+        action={tx("Load preview")}
         onAction={startPreviewRequest}
         hideActionIcon
       />
@@ -1166,7 +1166,7 @@ export function CompanyExport() {
                     )}
                     title={
                       disabled
-                        ? "Attachments travel with tasks and routines; re-enable one of them to include attachments."
+                        ? i18nT("s.a6fc699732")
                         : undefined
                     }
                   >

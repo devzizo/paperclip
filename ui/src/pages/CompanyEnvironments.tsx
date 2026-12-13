@@ -946,14 +946,14 @@ function EnvironmentImageTemplatePanel({
       }));
       setSessionResult(result);
       pushToast({
-        title: "Setup session started",
-        body: "Connect details are available while the session is active.",
+        title: i18nT("s.ee8b74fec3"),
+        body: i18nT("s.321741a3ae"),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to start setup",
+        title: i18nT("s.5fbfb05c0a"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -971,14 +971,14 @@ function EnvironmentImageTemplatePanel({
       setSessionResult({ session: result.session, connectionPayload: null });
       invalidateOverview();
       pushToast({
-        title: "Template captured",
-        body: "Future runs can use the promoted template.",
+        title: i18nT("s.cc48698b54"),
+        body: i18nT("s.28550206e5"),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to capture template",
+        title: i18nT("s.e25dfdf05e"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -997,14 +997,14 @@ function EnvironmentImageTemplatePanel({
       setSessionResult({ session, connectionPayload: null });
       invalidateOverview();
       pushToast({
-        title: "Setup cancelled",
-        body: "The active template was not changed.",
+        title: i18nT("s.d926db1bd2"),
+        body: i18nT("s.796383fa76"),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to cancel setup",
+        title: i18nT("s.272a6e6fac"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1021,14 +1021,14 @@ function EnvironmentImageTemplatePanel({
       }));
       invalidateOverview();
       pushToast({
-        title: "Template rolled back",
-        body: "Future runs will use the previous template.",
+        title: i18nT("s.9dcf1d6d29"),
+        body: i18nT("s.6353f4ac62"),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to roll back template",
+        title: i18nT("s.a22c8bf09e"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1064,15 +1064,15 @@ function EnvironmentImageTemplatePanel({
       }));
       invalidateOverview();
       pushToast({
-        title: "Template relinked",
-        body: "Runs use the captured image again.",
+        title: i18nT("s.490e0365b7"),
+        body: i18nT("s.323b489b84"),
         tone: "success",
       });
     },
     onError: (error) => {
       if (error instanceof RelinkConfirmationDeclined) return;
       pushToast({
-        title: "Failed to relink template",
+        title: i18nT("s.c2006b8322"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1089,14 +1089,14 @@ function EnvironmentImageTemplatePanel({
       }));
       invalidateOverview();
       pushToast({
-        title: "Template disabled",
-        body: "Future runs will use the base provider configuration.",
+        title: i18nT("s.96f9b5bbe1"),
+        body: i18nT("s.6225bff327"),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to disable template",
+        title: i18nT("s.b5811d763e"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1470,14 +1470,14 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
       setEnvironmentVariablesDirty(false);
       navigate(ENVIRONMENTS_PATH, { replace: true });
       pushToast({
-        title: "Environment variables updated",
+        title: i18nT("s.599e76e58d"),
         body: `${environment.name} will inject the updated variables into future runs.`,
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to save environment variables",
+        title: i18nT("s.5546364328"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1520,21 +1520,21 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
       const reconciliation = (environment as EnvironmentUpdateResult).customImageReconciliation;
       if (reconciliation?.action === "relinked") {
         pushToast({
-          title: "Custom image kept active",
-          body: "The captured image was re-linked to the updated configuration automatically.",
+          title: i18nT("s.eb802d548b"),
+          body: i18nT("s.3d9eb11312"),
           tone: "info",
         });
       } else if (reconciliation?.action === "detached") {
         pushToast({
-          title: "Custom image no longer applies",
-          body: "This change alters what the captured image was built from. Runs use the base configuration until you capture a new image.",
+          title: i18nT("s.e4fb48c48e"),
+          body: i18nT("s.28782d9595"),
           tone: "warn",
         });
       }
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to save environment",
+        title: i18nT("s.6127df796c"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1547,14 +1547,14 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: queryKeys.instance.settings });
       pushToast({
-        title: "Default environment updated",
-        body: "Agent inheritance now follows the updated instance default.",
+        title: i18nT("s.bfac438fe6"),
+        body: i18nT("s.8500b47754"),
         tone: "success",
       });
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to update default environment",
+        title: i18nT("s.03008c50de"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1598,7 +1598,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
       navigate(ENVIRONMENTS_PATH, { replace: true });
       const destroyedCount = environment.destroyedReusableSandboxLeaseCount ?? 0;
       pushToast({
-        title: "Environment deleted",
+        title: i18nT("s.10abcb74db"),
         body:
           destroyedCount > 0
             ? `${environment.name} was deleted. Destroyed ${destroyedCount === 1 ? "1 reusable sandbox" : `${destroyedCount} reusable sandboxes`}.`
@@ -1616,7 +1616,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
         queryKey: ["environment-delete-blast-radius", input.environment.id],
       });
       pushToast({
-        title: "Failed to delete environment",
+        title: i18nT("s.5e3ad253e3"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1654,7 +1654,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
         },
       }));
       pushToast({
-        title: "Environment probe failed",
+        title: i18nT("s.7e6200302b"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -1676,7 +1676,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
     },
     onError: (error) => {
       pushToast({
-        title: "Draft probe failed",
+        title: i18nT("s.d07296f0fc"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -2332,7 +2332,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                         onChange={selection => setEnvironmentForm(current => ({ ...current, tailscaleConnectionId: selection.connectionId, tailscaleDeviceId: selection.deviceId, sshHost: selection.host, sshPrivateKey: "", sshPrivateKeySecretId: "", sshKnownHosts: "" }))} />
                     </div>
                   ) : null}
-                  <Field label={i18nT("s.3960ec4ca5")} hint={environmentForm.sshNetwork === "tailscale" ? "Tailscale IP address or MagicDNS name of your machine." : "DNS name or IP address for the remote machine."}>
+                  <Field label={i18nT("s.3960ec4ca5")} hint={environmentForm.sshNetwork === "tailscale" ? i18nT("s.998adbc39a") : i18nT("s.1c992eb4ba")}>
                     <input
                       className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none"
                       type="text"
@@ -2548,7 +2548,7 @@ export function CompanyEnvironments({ mode = "list" }: CompanyEnvironmentsProps)
                   if (flushed) draftEnvironmentProbeMutation.mutate(flushed);
                 }}
                 disabled={draftEnvironmentProbeMutation.isPending || !environmentFormValid || (environmentForm.driver === "ssh" && environmentForm.sshNetwork === "tailscale")}
-                title={environmentForm.driver === "ssh" && environmentForm.sshNetwork === "tailscale" ? "Save this environment, then test its connection from the list." : undefined}
+                title={environmentForm.driver === "ssh" && environmentForm.sshNetwork === "tailscale" ? i18nT("s.0c5c401fb7") : undefined}
               >
                 {draftEnvironmentProbeMutation.isPending ? i18nT("s.15ccc83272") : i18nT("s.640ab2bae0")}
               </Button>

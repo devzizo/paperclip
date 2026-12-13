@@ -1248,7 +1248,7 @@ export function CompanyImport() {
       if (generation !== previewGenerationRef.current) return;
       pushToast({
         tone: "error",
-        title: "Preview failed",
+        title: i18nT("s.d7f2768ca5"),
         body: describeError(err).body,
       });
     },
@@ -1367,8 +1367,8 @@ export function CompanyImport() {
         });
         pushToast({
           tone: "success",
-          title: "Import completed",
-          body: "Open the organization to view it.",
+          title: i18nT("s.0b6e52829d"),
+          body: i18nT("s.04a32eeecc"),
         });
         return;
       }
@@ -1402,7 +1402,7 @@ export function CompanyImport() {
       setResumedWatchJobId(null);
       pushToast({
         tone: "error",
-        title: "Import failed",
+        title: i18nT("s.fbae892997"),
         body: describeError(err).body,
       });
     },
@@ -1456,7 +1456,7 @@ export function CompanyImport() {
     } catch (err) {
       pushToast({
         tone: "error",
-        title: "Package read failed",
+        title: i18nT("s.c62bdd5544"),
         body: describeError(err).body,
       });
     }
@@ -1683,7 +1683,7 @@ export function CompanyImport() {
     if (failureCount > 0) {
       pushToast({
         tone: "error",
-        title: "Some items were not activated",
+        title: i18nT("s.887bab2fa3"),
         body: `${failureCount} item${failureCount === 1 ? "" : "s"} failed to activate; the rest were activated.`,
       });
     }

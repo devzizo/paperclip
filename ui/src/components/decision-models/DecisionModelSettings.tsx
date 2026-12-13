@@ -11,6 +11,7 @@ import { ToggleField } from "@/components/agent-config-primitives";
 import { ConnectionChoiceList } from "@/features/connections/ConnectionChoiceList";
 import { ConnectionSetupFlow } from "@/features/connections/ConnectionSetupFlow";
 import { AppLogo } from "@/pages/apps/AppLogo";
+import { t as i18nT } from "@/i18n";
 
 const failureMessages: Record<string, string> = {
   not_configured: "Choose and save a connection first.", disabled: "Enable and save decisions before running a test.",
@@ -45,45 +46,45 @@ export function DecisionModelSettingsView({ settings, choices, saving, testing, 
   const unavailable = result && result.status !== "succeeded" ? failureMessages[result.status === "unavailable" ? result.reason : result.errorCode] ?? "The decision could not be completed. Review its entry in Costs." : null;
   return <section aria-labelledby="decision-model-heading" className="max-w-2xl space-y-4">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h2 id="decision-model-heading" className="text-lg font-semibold">Decision model</h2>
-      <Link to="/activity/costs?tab=decisions" className="text-sm underline underline-offset-4">View usage</Link>
+      <h2 id="decision-model-heading" className="text-lg font-semibold">{i18nT("s.3999c3f71c")}</h2>
+      <Link to="/activity/costs?tab=decisions" className="text-sm underline underline-offset-4">{i18nT("s.972c8f47b5")}</Link>
     </div>
-    <p className="text-sm text-muted-foreground">Choose the shared connection Paperclip uses for optional decision features. API usage is charged to this connection.</p>
+    <p className="text-sm text-muted-foreground">{i18nT("s.8131843a9f")}</p>
     <ConnectionChoiceList selectedId={draft.grantId ?? undefined} disabled={saving || testing}
       choices={choices.map(row => ({ id: row.grantId, name: row.name,
         description: `${row.decisionModel} · ${row.status === "connected" ? "Connected" : "Needs attention"}`,
         icon: <AppLogo name={row.provider === "openai" ? "OpenAI" : "OpenRouter"} brandKey={row.provider} size={24} />,
       }))}
       onSelect={grantId => { const row = choices.find(choice => choice.grantId === grantId)!; setDraft(value => ({ ...value, connectionId: row.id, grantId, enabled: value.connectionId ? value.enabled : true })); }} />
-    {choices.length === 0 && <p className="text-sm text-muted-foreground">Add a shared OpenAI or OpenRouter API connection to get started.</p>}
-    {draft.connectionId && !selected && <p role="status" className="text-sm text-muted-foreground">The saved connection is unavailable to you. Disable decisions or choose another connection.</p>}
+    {choices.length === 0 && <p className="text-sm text-muted-foreground">{i18nT("s.433ce09732")}</p>}
+    {draft.connectionId && !selected && <p role="status" className="text-sm text-muted-foreground">{i18nT("s.a9eca5264c")}</p>}
     <div className="flex flex-wrap items-center gap-3">
-      <Button variant="outline" size="sm" onClick={onAdd} disabled={saving || testing}>Add connection</Button>
-      {selected && <Link to={`/apps/${selected.id}/permissions`} className="text-sm underline underline-offset-4">{selected.status === "connected" ? "Manage connection" : "Reconnect connection"}</Link>}
+      <Button variant="outline" size="sm" onClick={onAdd} disabled={saving || testing}>{i18nT("s.a9c25389d2")}</Button>
+      {selected && <Link to={`/apps/${selected.id}/permissions`} className="text-sm underline underline-offset-4">{selected.status === "connected" ? i18nT("s.3ca4794faf") : i18nT("s.4c1ebbba0b")}</Link>}
     </div>
     {draft.connectionId && <fieldset disabled={saving || testing} className="space-y-4">
-      <ToggleField label="Enable decisions" checked={draft.enabled} onChange={enabled => setDraft(value => ({ ...value, enabled }))} />
+      <ToggleField label={i18nT("s.65be0c1365")} checked={draft.enabled} onChange={enabled => setDraft(value => ({ ...value, enabled }))} />
       <div className="space-y-2">
-        <ToggleField label="Allow company-sponsored background decisions" checked={draft.allowBackground} onChange={allowBackground => setDraft(value => ({ ...value, allowBackground }))} />
-        <p className="text-xs text-muted-foreground">Background features can charge this connection without a responsible person. These requests appear as Paperclip services.</p>
+        <ToggleField label={i18nT("s.7f7c1589c7")} checked={draft.allowBackground} onChange={allowBackground => setDraft(value => ({ ...value, allowBackground }))} />
+        <p className="text-xs text-muted-foreground">{i18nT("s.65d9140e67")}</p>
       </div>
     </fieldset>}
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
     {!dirty && unavailable && <p role="alert" className="text-sm text-destructive">{unavailable}</p>}
     {!dirty && result?.status === "succeeded" && <div role="status" className="space-y-2 text-sm">
-      <p className="font-medium">Decision model is working</p>
+      <p className="font-medium">{i18nT("s.c08229ae1b")}</p>
       <dl className="grid grid-cols-2 gap-2">{Object.entries(result.answers).map(([name, answer]) => <div key={name}>
-        <dt className="text-muted-foreground">{name === "billing" ? "Billing problem" : name === "team" ? "Assigned team" : "Disruption score"}</dt>
+        <dt className="text-muted-foreground">{name === "billing" ? i18nT("s.c6c2e7efcf") : name === "team" ? i18nT("s.9336cda1e6") : i18nT("s.d7eef2ef22")}</dt>
         <dd className="font-mono">{answer.type === "boolean" ? `${Math.round(answer.probability * 100)}%` : answer.type === "choice" ? answer.choice : `${answer.score.toFixed(2)} / 2`}</dd>
       </div>)}</dl>
-      <p className="text-xs text-muted-foreground">Usage was recorded. Test answers are not saved.</p>
+      <p className="text-xs text-muted-foreground">{i18nT("s.5bfc5af0c5")}</p>
     </div>}
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="space-y-1">
-        <Button variant="outline" size="sm" disabled={!settings.enabled || dirty || saving || testing || selected?.status !== "connected"} onClick={onTest}>{testing ? "Running test…" : "Run test"}</Button>
-        <p className="text-xs text-muted-foreground">{dirty ? "Save changes before testing." : "Runs a small sample with an API charge."}</p>
+        <Button variant="outline" size="sm" disabled={!settings.enabled || dirty || saving || testing || selected?.status !== "connected"} onClick={onTest}>{testing ? i18nT("s.e1424c1e53") : i18nT("s.6ecaed9686")}</Button>
+        <p className="text-xs text-muted-foreground">{dirty ? i18nT("s.041f387b4b") : i18nT("s.10de05003c")}</p>
       </div>
-      {dirty && <Button onClick={() => onSave(draft)} disabled={saving || testing || (draft.enabled && selected?.status !== "connected")}>{saving ? "Saving…" : "Save decision model"}</Button>}
+      {dirty && <Button onClick={() => onSave(draft)} disabled={saving || testing || (draft.enabled && selected?.status !== "connected")}>{saving ? i18nT("s.56a2285c5b") : i18nT("s.47641f8494")}</Button>}
     </div>
   </section>;
 }
@@ -105,7 +106,7 @@ export function DecisionModelSettingsSection({ companyId }: { companyId: string 
   } });
   // Loaded settings stay on screen through an outage (`stale`); only a real
   // failure with nothing cached shows the error.
-  if (view.kind === "loading" || view.kind === "reconnecting") return <QueryPlaceholder size="inline" label="Loading decision model" />;
+  if (view.kind === "loading" || view.kind === "reconnecting") return <QueryPlaceholder size="inline" label={i18nT("s.16a1f1def4")} />;
   if (view.kind === "error") return <QueryErrorState size="panel" error={query.error} action="load decision settings" onRetry={view.retry} retrying={view.isFetching} />;
   if (!query.data?.canManage || !query.data.settings) return null;
   const testError = test.variables === settingsRevision ? test.error : null;
@@ -116,7 +117,7 @@ export function DecisionModelSettingsSection({ companyId }: { companyId: string 
       onSave={value => save.mutate(value)} onTest={() => test.mutate(settingsRevision)} onAdd={() => { setProvider(null); setAdding(true); }} />
     <Dialog open={adding} onOpenChange={setAdding}>
       <DialogContent className="sm:max-w-2xl max-h-(--sz-85vh) overflow-y-auto">
-        <DialogHeader><DialogTitle>Add a decision connection</DialogTitle><DialogDescription>Use a shared API connection for company decisions.</DialogDescription></DialogHeader>
+        <DialogHeader><DialogTitle>{i18nT("s.7c666ace1c")}</DialogTitle><DialogDescription>{i18nT("s.b2c7bf9bef")}</DialogDescription></DialogHeader>
         {provider ? <ConnectionSetupFlow host="dialog" serviceSlug={provider} forceNewConnection
           aiConnection={{ provider, method: "api_key", mode: "shared" }} requiredAiOwnership="shared"
           onCancel={() => setAdding(false)} onComplete={async result => {

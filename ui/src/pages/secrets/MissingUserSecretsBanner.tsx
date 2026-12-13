@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { secretsApi, type MyUserSecretEntry } from "../../api/secrets";
 import { queryKeys } from "../../lib/queryKeys";
 import { SetMyUserSecretDialog } from "./SetMyUserSecretDialog";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Warning surface for user secrets the current user has not yet set. Renders
@@ -60,10 +61,7 @@ export function MissingUserSecretsBanner({
         <div className="min-w-0 flex-1">
           <p className="font-medium">{title}</p>
           <p className="mt-0.5 text-amber-700/90 dark:text-amber-300/90">
-            {missing.length} user secret{missing.length === 1 ? "" : "s"} you are responsible for
-            {missing.length === 1 ? " has" : " have"} no value yet. Runs that require
-            {missing.length === 1 ? " it" : " them"} will fail until you set your value.
-          </p>
+            {missing.length}{" "}{i18nT("s.b9a68c1e97")}{missing.length === 1 ? "" : "s"}{" "}{i18nT("s.84530c0788")}{missing.length === 1 ? i18nT("s.2489b57489") : i18nT("s.8a7624ae56")}{" "}{i18nT("s.5bb084578e")}{missing.length === 1 ? i18nT("s.495f6e410e") : i18nT("s.bdc62bbfa1")}{" "}{i18nT("s.2f4056f7e6")}</p>
           <ul className="mt-2 space-y-1.5">
             {missing.map((entry) => (
               <li
@@ -74,9 +72,7 @@ export function MissingUserSecretsBanner({
                   <span className="font-medium text-foreground">{entry.definition.name}</span>{" "}
                   <code className="text-(length:--text-micro) text-muted-foreground">{entry.definition.key}</code>
                 </span>
-                <Button size="sm" onClick={() => setDialogFor(entry)}>
-                  Set value
-                </Button>
+                <Button size="sm" onClick={() => setDialogFor(entry)}>{i18nT("s.4bc7997234")}</Button>
               </li>
             ))}
           </ul>
@@ -84,9 +80,7 @@ export function MissingUserSecretsBanner({
             <Link
               to={secretsPath}
               className="mt-2 inline-block text-(length:--text-micro) font-medium underline underline-offset-2"
-            >
-              Manage all my secrets
-            </Link>
+            >{i18nT("s.3a794c8dc5")}</Link>
           ) : null}
         </div>
       </div>

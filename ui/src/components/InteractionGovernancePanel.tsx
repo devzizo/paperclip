@@ -15,18 +15,19 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { resolverPolicyLabel } from "../lib/interaction-audience";
+import { t as i18nT } from "@/i18n";
 
 const INTERACTION_KIND_LABELS: Record<IssueThreadInteractionKind, string> = {
-  suggest_tasks: "Suggested tasks",
-  ask_user_questions: "Ask user questions",
-  request_confirmation: "Confirmations",
-  request_checkbox_confirmation: "Checkbox confirmations",
-  request_item_verdicts: "Item verdicts",
-  connection_intent: "Connection requests",
-  suggest_routine: "Routine offers",
-  propose_responsibility_bar: "Proposed bars",
-  propose_automation: "Proposed automations",
-  propose_dashboard_changes: "Proposed dashboard changes",
+  get suggest_tasks() { return i18nT("s.de89b41c17"); },
+  get ask_user_questions() { return i18nT("s.09f86a5565"); },
+  get request_confirmation() { return i18nT("s.d78bc6ae43"); },
+  get request_checkbox_confirmation() { return i18nT("s.6b7fc69bf9"); },
+  get request_item_verdicts() { return i18nT("s.f31b043d88"); },
+  get connection_intent() { return i18nT("s.55719e8037"); },
+  get suggest_routine() { return i18nT("s.a979b631d2"); },
+  get propose_responsibility_bar() { return i18nT("s.6e96408cee"); },
+  get propose_automation() { return i18nT("s.e4ec2f95f3"); },
+  get propose_dashboard_changes() { return i18nT("s.923aa527d2"); },
 };
 
 /**
@@ -52,25 +53,25 @@ const NARROWING_POLICIES: readonly IssueThreadInteractionCanonicalResolverPolicy
 ];
 
 const UNSET_LABELS: Record<GovernanceField, string> = {
-  defaultPolicy: "Anyone (default)",
-  cap: "No cap",
+  get defaultPolicy() { return i18nT("s.97c89bfa7f"); },
+  get cap() { return i18nT("s.2e991b1ceb"); },
 };
 
 const UNSET_EFFECTS: Record<GovernanceField, string> = {
-  defaultPolicy: "New cards are open — users and agents can respond, including the agent that asked.",
-  cap: "A request keeps whatever audience it asks for.",
+  get defaultPolicy() { return i18nT("s.2ed3bd4f45"); },
+  get cap() { return i18nT("s.00508d91bd"); },
 };
 
 const DEFAULT_POLICY_EFFECTS: Record<IssueThreadInteractionCanonicalResolverPolicy, string> = {
   anyone: UNSET_EFFECTS.defaultPolicy,
-  not_creator: "New cards exclude the agent that created them, so the answer comes from someone else.",
-  human_only: "New cards wait for a user in the organization. Agents are turned away.",
+  get not_creator() { return i18nT("s.62980d6265"); },
+  get human_only() { return i18nT("s.d61b23793a"); },
 };
 
 const CAP_EFFECTS: Record<IssueThreadInteractionCanonicalResolverPolicy, string> = {
   anyone: UNSET_EFFECTS.cap,
-  not_creator: "Even a card that asks for Anyone is narrowed to exclude its creator.",
-  human_only: "Every card of this kind waits for a person, whatever it asked for.",
+  get not_creator() { return i18nT("s.9c8683fa65"); },
+  get human_only() { return i18nT("s.c94c12aa50"); },
 };
 
 function governanceOptions(field: GovernanceField): {
@@ -241,19 +242,13 @@ export function InteractionGovernancePanel({
 }) {
   return (
     <div className="space-y-4" data-testid="company-settings-interaction-governance-section">
-      <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-        Interaction governance
-      </div>
+      <div className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{i18nT("s.a7c7f6c1fb")}</div>
       <div className="space-y-4">
-        <p className="text-sm text-muted-foreground">
-          Thread interactions are open by default:{" "}
-          <span className="font-medium text-foreground">Anyone</span> in the organization can respond, including the agent that asked. Narrow a kind
-          only when you need to.{" "}
-          <span className="font-medium text-foreground">Default policy</span> is the
-          audience new cards get when the requester does not ask for one;{" "}
-          <span className="font-medium text-foreground">Cap</span> narrows every request of
-          that kind and can never widen one. Tool-approval confirmations always stay{" "}
-          <span className="font-medium text-foreground">Human only</span>.
+        <p className="text-sm text-muted-foreground">{i18nT("s.63daeab40d")}{" "}
+          <span className="font-medium text-foreground">{i18nT("s.9b5641a96c")}</span>{" "}{i18nT("s.27d3b88342")}{" "}
+          <span className="font-medium text-foreground">{i18nT("s.19870486f9")}</span>{" "}{i18nT("s.4b27624434")}{" "}
+          <span className="font-medium text-foreground">{i18nT("s.b38fd978df")}</span>{" "}{i18nT("s.908fb751e8")}{" "}
+          <span className="font-medium text-foreground">{i18nT("s.c522706c0b")}</span>.
         </p>
         {/*
          * Responsive: below `sm` the row collapses to a single column so the
@@ -263,15 +258,9 @@ export function InteractionGovernancePanel({
          * its own inline label. At `sm`+ it restores the aligned 3-col grid.
          */}
         <div className="grid grid-cols-1 gap-y-4 sm:grid-cols-[1fr_auto_auto] sm:items-center sm:gap-x-4 sm:gap-y-2.5">
-          <div className="hidden text-xs font-medium text-muted-foreground uppercase tracking-wide sm:block">
-            Kind
-          </div>
-          <div className="hidden text-xs font-medium text-muted-foreground uppercase tracking-wide sm:block">
-            Default policy
-          </div>
-          <div className="hidden text-xs font-medium text-muted-foreground uppercase tracking-wide sm:block">
-            Cap
-          </div>
+          <div className="hidden text-xs font-medium text-muted-foreground uppercase tracking-wide sm:block">{i18nT("s.e00ac23f2a")}</div>
+          <div className="hidden text-xs font-medium text-muted-foreground uppercase tracking-wide sm:block">{i18nT("s.19870486f9")}</div>
+          <div className="hidden text-xs font-medium text-muted-foreground uppercase tracking-wide sm:block">{i18nT("s.b38fd978df")}</div>
           {ISSUE_THREAD_INTERACTION_KINDS.filter((kind) => kind !== "suggest_routine" && kind !== "propose_responsibility_bar" && kind !== "propose_automation" && kind !== "propose_dashboard_changes").map((kind) => {
             // Routine offers and proposed bars are always answered by a person; there is no audience to govern.
             const entry = governance[kind] ?? {};

@@ -20,6 +20,7 @@ import { ToggleSwitch } from "@/components/ui/toggle-switch";
 import { cn } from "../lib/utils";
 import { useSignOut } from "@/hooks/useSignOut";
 import { t as i18nT } from "@/i18n";
+import { tx } from "@/i18n";
 
 const FEEDBACK_TERMS_URL = import.meta.env.VITE_FEEDBACK_TERMS_URL?.trim() || "https://paperclip.ing/tos";
 
@@ -140,15 +141,15 @@ export function InstanceGeneralSettings({ embedded = false }: { embedded?: boole
           <div className="grid gap-3 md:grid-cols-3">
             <StatusBox
               label={i18nT("s.460133a18e")}
-              value={healthQuery.data?.authReady ? "Ready" : "Not ready"}
+              value={healthQuery.data?.authReady ? tx("Ready") : tx("Not ready")}
             />
             <StatusBox
               label={i18nT("s.4a8a22df2a")}
-              value={healthQuery.data?.bootstrapStatus === "bootstrap_pending" ? "Setup required" : "Ready"}
+              value={healthQuery.data?.bootstrapStatus === "bootstrap_pending" ? tx("Setup required") : tx("Ready")}
             />
             <StatusBox
               label={i18nT("s.6411c57b6f")}
-              value={healthQuery.data?.bootstrapInviteActive ? "Active" : "None"}
+              value={healthQuery.data?.bootstrapInviteActive ? tx("Active") : tx("None")}
             />
           </div>
         </div>
@@ -202,7 +203,7 @@ export function InstanceGeneralSettings({ embedded = false }: { embedded?: boole
                       })
                     }
                   >
-                    <div className="text-sm font-medium">{days} days</div>
+                    <div className="text-sm font-medium">{days} {tx("days")}</div>
                   </button>
                 );
               })}
@@ -214,7 +215,7 @@ export function InstanceGeneralSettings({ embedded = false }: { embedded?: boole
             <div className="flex flex-wrap gap-2">
               {WEEKLY_RETENTION_PRESETS.map((weeks) => {
                 const active = backupRetention.weeklyWeeks === weeks;
-                const label = weeks === 1 ? "1 week" : `${weeks} weeks`;
+                const label = weeks === 1 ? `1 ${tx("week")}` : `${weeks} ${tx("weeks")}`;
                 return (
                   <button
                     key={weeks}
@@ -244,7 +245,7 @@ export function InstanceGeneralSettings({ embedded = false }: { embedded?: boole
             <div className="flex flex-wrap gap-2">
               {MONTHLY_RETENTION_PRESETS.map((months) => {
                 const active = backupRetention.monthlyMonths === months;
-                const label = months === 1 ? "1 month" : `${months} months`;
+                const label = months === 1 ? `1 ${tx("month")}` : `${months} ${tx("months")}`;
                 return (
                   <button
                     key={months}
@@ -295,12 +296,12 @@ export function InstanceGeneralSettings({ embedded = false }: { embedded?: boole
               {
                 value: "allowed",
                 get label() { return i18nT("s.41325daae4"); },
-                description: "Share voted AI outputs automatically.",
+                get description() { return tx("Share voted AI outputs automatically."); },
               },
               {
                 value: "not_allowed",
                 get label() { return i18nT("s.63da9603b0"); },
-                description: "Keep voted AI outputs local only.",
+                get description() { return tx("Keep voted AI outputs local only."); },
               },
             ].map((option) => {
               const active = feedbackDataSharingPreference === option.value;

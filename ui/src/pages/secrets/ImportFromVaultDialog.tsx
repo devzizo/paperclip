@@ -37,6 +37,7 @@ import {
 } from "@/components/ui/select";
 import { cn } from "../../lib/utils";
 import { describeError } from "@/api/errors";
+import { t as i18nT } from "@/i18n";
 
 type Step = "select" | "review" | "result";
 
@@ -425,7 +426,7 @@ export function ImportFromVaultDialog({
       onImportComplete?.(result);
       if (result.errorCount === draftList.length && result.errorCount > 0) {
         toast.pushToast({
-          title: "Import failed",
+          title: i18nT("s.fbae892997"),
           body: `No secrets were imported from ${vaultName}.`,
           tone: "error",
         });
@@ -439,7 +440,7 @@ export function ImportFromVaultDialog({
     },
     onError: (error) => {
       toast.pushToast({
-        title: "Import failed",
+        title: i18nT("s.fbae892997"),
         body: readableErrorMessage(error),
         tone: "error",
       });
@@ -499,7 +500,7 @@ export function ImportFromVaultDialog({
       })
       .catch((error) => {
         toast.pushToast({
-          title: "Could not load more secrets",
+          title: i18nT("s.fddbb3fb94"),
           body: readableErrorMessage(error),
           tone: "error",
         });
@@ -709,9 +710,7 @@ export function ImportFromVaultDialog({
           )}
         >
           {step === "select" && (
-            <Button type="button" variant="ghost" onClick={() => handleClose()}>
-              Cancel
-            </Button>
+            <Button type="button" variant="ghost" onClick={() => handleClose()}>{i18nT("s.77dfd2135f")}</Button>
           )}
           {step === "review" &&
             (retrying ? (
@@ -720,9 +719,7 @@ export function ImportFromVaultDialog({
                 variant="ghost"
                 onClick={() => handleClose(true)}
                 disabled={importing}
-              >
-                Close
-              </Button>
+              >{i18nT("s.bbfa773e5a")}</Button>
             ) : (
               <Button
                 type="button"
@@ -732,29 +729,25 @@ export function ImportFromVaultDialog({
                   setStep("select");
                 }}
                 disabled={importing}
-              >
-                Back
-              </Button>
+              >{i18nT("s.b52b36b726")}</Button>
             ))}
           {showContinue && (
             <Button type="button" onClick={handleContinue}>
-              {totalSelected > 0 ? `Continue with ${totalSelected}` : "Continue"}
+              {totalSelected > 0 ? `Continue with ${totalSelected}` : i18nT("s.2e02623966")}
             </Button>
           )}
           {step === "review" && draftList.length > 0 && (
             <Button type="button" onClick={handleSubmitImport} disabled={importing}>
               {importing && <Loader2 className="animate-spin" aria-hidden />}
               {importing
-                ? "Importing…"
+                ? i18nT("s.820599da89")
                 : retrying
-                  ? "Try again"
+                  ? i18nT("s.042c862e44")
                   : `Import ${draftList.length} ${secretNoun(draftList.length)}`}
             </Button>
           )}
           {step === "result" && (
-            <Button type="button" onClick={() => handleClose(true)}>
-              Done
-            </Button>
+            <Button type="button" onClick={() => handleClose(true)}>{i18nT("s.e9b450d14b")}</Button>
           )}
         </footer>
       </DialogContent>
@@ -827,11 +820,11 @@ function SelectStep(props: SelectStepProps) {
     return (
       <p className="text-sm text-muted-foreground" data-testid="select-empty-vaults">
         {hasOtherVaults
-          ? "None of your vaults is ready to import from yet."
-          : "No vault is connected yet."}{" "}
+          ? i18nT("s.4dc7455aba")
+          : i18nT("s.6afe48901a")}{" "}
         {onManageVaults && (
           <button type="button" className={linkClass} onClick={onManageVaults}>
-            {hasOtherVaults ? "Check them in Vaults" : "Connect one in Vaults"}
+            {hasOtherVaults ? i18nT("s.2a716d2966") : i18nT("s.7aa18818d8")}
           </button>
         )}
       </p>
@@ -850,14 +843,14 @@ function SelectStep(props: SelectStepProps) {
         )}
         {eligible.length > 1 && (
           <Select value={vaultId ?? undefined} onValueChange={onVaultChange}>
-            <SelectTrigger aria-label="Vault">
-              <SelectValue placeholder="Choose a vault" />
+            <SelectTrigger aria-label={i18nT("s.fb46e3745f")}>
+              <SelectValue placeholder={i18nT("s.ecad6c2115")} />
             </SelectTrigger>
             <SelectContent>
               {eligible.map((vault) => (
                 <SelectItem key={vault.id} value={vault.id}>
                   {vault.displayName}
-                  {vault.isDefault ? " · default" : ""}
+                  {vault.isDefault ? i18nT("s.3b6963ed9f") : ""}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -871,9 +864,9 @@ function SelectStep(props: SelectStepProps) {
           <Input
             value={searchInput}
             onChange={(event) => onSearchInput(event.target.value)}
-            placeholder="Search by name"
+            placeholder={i18nT("s.28abc0313d")}
             className="ps-9 pe-9"
-            aria-label="Search the vault"
+            aria-label={i18nT("s.e29a5c46a5")}
             data-testid="vault-search"
           />
           {showSearchSpinner && (
@@ -890,7 +883,7 @@ function SelectStep(props: SelectStepProps) {
           className="text-muted-foreground"
           onClick={onRefresh}
           disabled={previewLoading || !vaultId}
-          aria-label="Refresh the list"
+          aria-label={i18nT("s.3277ae5941")}
         >
           <RefreshCw className={cn(previewLoading && "animate-spin")} aria-hidden />
         </Button>
@@ -898,14 +891,13 @@ function SelectStep(props: SelectStepProps) {
 
       {selectedNotVisible > 0 && (
         <p className="text-xs text-muted-foreground">
-          {selection.size} selected. {selectedNotVisible} {selectedNotVisible === 1 ? "is" : "are"}{" "}
-          hidden by this search.{" "}
+          {selection.size}{" "}{i18nT("s.07b3d77c41")}{" "}{selectedNotVisible} {selectedNotVisible === 1 ? "is" : "are"}{" "}{i18nT("s.eaf06eaa51")}{" "}
           <button
             type="button"
             className={linkClass}
             onClick={() => onShowOnlySelectedChange(!showOnlySelected)}
           >
-            {showOnlySelected ? "Show all" : "Show selected"}
+            {showOnlySelected ? i18nT("s.50a279de82") : i18nT("s.ed3a192d05")}
           </button>
         </p>
       )}
@@ -929,12 +921,12 @@ function SelectStep(props: SelectStepProps) {
             <Checkbox
               checked={headerCheckboxState}
               onCheckedChange={() => toggleAllLoaded()}
-              aria-label={hasNextPage ? "Select all loaded so far" : "Select all"}
+              aria-label={hasNextPage ? i18nT("s.85f777090c") : i18nT("s.913afff1fa")}
               disabled={selectableInLoaded.length === 0}
               data-testid="vault-select-all"
             />
-            <span className="min-w-0 flex-1 truncate">Secret in {vaultName}</span>
-            <span className="w-24">Last changed</span>
+            <span className="min-w-0 flex-1 truncate">{i18nT("s.e573ff293e")}{" "}{vaultName}</span>
+            <span className="w-24">{i18nT("s.b41824120d")}</span>
           </div>
           <ul className="divide-y divide-border" data-testid="vault-list">
             {visibleCandidates.map((candidate) => {
@@ -976,7 +968,7 @@ function SelectStep(props: SelectStepProps) {
                     )}
                   </span>
                   {!candidate.importable && (
-                    <span className="shrink-0 text-xs">Already in Paperclip</span>
+                    <span className="shrink-0 text-xs">{i18nT("s.60ae3bcefd")}</span>
                   )}
                   <span className="w-24 shrink-0 text-sm tabular-nums text-muted-foreground">
                     {formatRelativeShort(lastChanged)}
@@ -988,7 +980,7 @@ function SelectStep(props: SelectStepProps) {
           {pageLoading && <SkeletonRows rows={4} />}
           {hasNextPage && (
             <div className="flex items-center justify-between gap-3 border-t border-border px-2 py-2 text-xs text-muted-foreground">
-              <span>{candidates.length} shown so far</span>
+              <span>{candidates.length}{" "}{i18nT("s.6a548e7c7c")}</span>
               <Button
                 type="button"
                 variant="ghost"
@@ -998,7 +990,7 @@ function SelectStep(props: SelectStepProps) {
                 data-testid="vault-load-more"
               >
                 {pageLoading && <Loader2 className="animate-spin" aria-hidden />}
-                {pageLoading ? "Loading…" : `Load ${PAGE_SIZE} more`}
+                {pageLoading ? i18nT("s.33ce417454") : `Load ${PAGE_SIZE} more`}
               </Button>
             </div>
           )}
@@ -1025,38 +1017,30 @@ function PreviewError({
         <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
         <span>
           {isPermission
-            ? "AWS denied access. Paperclip's role can't list the secrets in this vault."
+            ? i18nT("s.991bb8aaf0")
             : isThrottling
-              ? "AWS is limiting requests right now. Wait a moment, then try again."
-              : "Paperclip couldn't load the secrets in this vault."}{" "}
+              ? i18nT("s.c1f29750d0")
+              : i18nT("s.51651cbbb4")}{" "}
           {isPermission && onManageVaults && (
-            <button type="button" className="underline underline-offset-4" onClick={onManageVaults}>
-              Fix it in Vaults
-            </button>
+            <button type="button" className="underline underline-offset-4" onClick={onManageVaults}>{i18nT("s.c6efea8131")}</button>
           )}
         </span>
       </p>
       <p className="text-xs text-muted-foreground">
         {isPermission ? (
-          <>
-            The role needs the <code className="font-mono">secretsmanager:ListSecrets</code>{" "}
-            permission.{" "}
+          <>{i18nT("s.373749953b")}{" "}<code className="font-mono">secretsmanager:ListSecrets</code>{" "}{i18nT("s.28dee0998d")}{" "}
             <a
               href="https://docs.aws.amazon.com/service-authorization/latest/reference/list_awssecretsmanager.html"
               target="_blank"
               rel="noreferrer"
               className={linkClass}
-            >
-              AWS permission reference
-            </a>
+            >{i18nT("s.45b6c1a53b")}</a>
           </>
         ) : (
           readableErrorMessage(error)
         )}
       </p>
-      <Button type="button" variant="outline" size="sm" className="self-start" onClick={onRetry}>
-        Try again
-      </Button>
+      <Button type="button" variant="outline" size="sm" className="self-start" onClick={onRetry}>{i18nT("s.042c862e44")}</Button>
     </div>
   );
 }
@@ -1109,7 +1093,7 @@ function ReviewStep({
         >
           <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>
-            {importedCount} imported.{" "}
+            {importedCount}{" "}{i18nT("s.0e9e8b5a13")}{" "}
             {skippedCount > 0 && `${skippedCount} already in Paperclip. `}
             {failedCount > 0 &&
               `${failedCount} could not be linked and ${failedCount === 1 ? "is" : "are"} listed below.`}
@@ -1120,8 +1104,8 @@ function ReviewStep({
       {drafts.length === 0 ? (
         <p className="text-sm text-muted-foreground">
           {retrying
-            ? "Nothing left to import."
-            : "Nothing left to import. Go back to choose secrets."}
+            ? i18nT("s.70936790d4")
+            : i18nT("s.e4adeb43a6")}
         </p>
       ) : (
         <>
@@ -1138,9 +1122,7 @@ function ReviewStep({
                 detailsOpen && "rotate-90",
               )}
               aria-hidden
-            />
-            Keys and descriptions
-          </button>
+            />{i18nT("s.66036103fd")}</button>
           <ul
             className="flex min-h-0 flex-col divide-y divide-border overflow-y-auto border-y border-border"
             data-testid="review-list"
@@ -1190,9 +1172,7 @@ function ReviewStep({
                   </div>
                   {showDetails && (
                     <div className="grid gap-2 sm:grid-cols-2">
-                      <label className="flex flex-col gap-1 text-xs text-muted-foreground">
-                        Key
-                        <Input
+                      <label className="flex flex-col gap-1 text-xs text-muted-foreground">{i18nT("s.c67dd20ee8")}<Input
                           value={draft.key}
                           onChange={(e) => updateDraft(ref, { key: e.target.value })}
                           onBlur={(e) =>
@@ -1206,9 +1186,7 @@ function ReviewStep({
                           data-testid={`review-key-${ref}`}
                         />
                       </label>
-                      <label className="flex flex-col gap-1 text-xs text-muted-foreground">
-                        Description (optional)
-                        <Input
+                      <label className="flex flex-col gap-1 text-xs text-muted-foreground">{i18nT("s.388de6fa3a")}<Input
                           value={draft.description}
                           onChange={(e) => updateDraft(ref, { description: e.target.value })}
                           className="text-foreground"
@@ -1257,7 +1235,7 @@ function ReviewStep({
               )}
               aria-hidden
             />
-            {completedRows.length === 1 ? "The 1 that is done" : `The ${completedRows.length} that are done`}
+            {completedRows.length === 1 ? i18nT("s.4428fce1ff") : `The ${completedRows.length} that are done`}
           </button>
           {doneOpen && <ResultList rows={completedRows} />}
         </>
@@ -1285,7 +1263,7 @@ function ResultList({ rows }: { rows: RemoteSecretImportRowResult[] }) {
             {row.key}
           </span>
           <span className="text-xs text-muted-foreground">
-            {row.status === "imported" ? "Imported" : (row.reason ?? "Already in Paperclip")}
+            {row.status === "imported" ? i18nT("s.434eb26f48") : (row.reason ?? i18nT("s.60ae3bcefd"))}
           </span>
         </li>
       ))}
