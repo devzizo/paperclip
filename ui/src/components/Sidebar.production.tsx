@@ -42,6 +42,7 @@ import { usePublishSharedQueryData, useSharedPollingQuery } from "../hooks/useSh
 import { PluginSlotOutlet } from "@/plugins/slots";
 import { PluginLauncherOutlet } from "@/plugins/launchers";
 import { SidebarCompanyMenu } from "./SidebarCompanyMenu.production";
+import { PaperclipMark } from "./PaperclipLockup";
 
 export function Sidebar() {
   const { openNewIssue } = useDialogActions();
@@ -122,6 +123,8 @@ export function Sidebar() {
           which is the user's orientation anchor and truncates otherwise.
           Search is the first nav item below instead. */}
       <div className="flex items-center gap-1 px-3 h-12 shrink-0">
+        {/* The product mark (logo only; the wordmark is intentionally not shown). */}
+        <PaperclipMark decorative className="size-6 shrink-0 text-primary" />
         <SidebarCompanyMenu />
       </div>
 

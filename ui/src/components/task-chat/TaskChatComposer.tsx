@@ -1789,7 +1789,7 @@ export function TaskChatComposer({
               className={cn(
                 "flex size-8 min-h-8 min-w-8 shrink-0 aspect-square items-center justify-center rounded-full transition-transform hover:scale-105 disabled:scale-100",
                 streamlined
-                  ? "bg-foreground text-background disabled:bg-foreground disabled:text-background disabled:opacity-100"
+                  ? "bg-primary text-primary-foreground disabled:bg-primary disabled:text-primary-foreground disabled:opacity-100"
                   : "bg-primary text-primary-foreground disabled:bg-muted disabled:text-muted-foreground",
               )}
               data-testid={

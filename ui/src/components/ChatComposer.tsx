@@ -399,7 +399,7 @@ export const ChatComposer = forwardRef<ChatComposerHandle, ChatComposerProps>(fu
           className={cn(
             "grid h-7 w-7 shrink-0 place-items-center rounded-md transition-colors duration-150 disabled:cursor-not-allowed",
             canSend
-              ? "bg-foreground text-background hover:opacity-90"
+              ? "bg-primary text-primary-foreground hover:opacity-90"
               : "bg-accent text-muted-foreground",
           )}
         >

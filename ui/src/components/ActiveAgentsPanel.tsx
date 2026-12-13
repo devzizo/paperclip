@@ -134,7 +134,7 @@ export function ActiveAgentsPanel({
         {title}
       </h3>
       {runs.length === 0 ? (
-        <div className="rounded-xl border border-border p-4">
+        <div className="rounded-xl border border-border bg-card p-4">
           <p className="text-sm text-muted-foreground">{emptyMessage}</p>
         </div>
       ) : (

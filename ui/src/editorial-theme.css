@@ -1,0 +1,217 @@
+/* ===========================================================================
+   Editorial light theme — Arabic-first editorial identity
+   ---------------------------------------------------------------------------
+   Imported by index.css (the single token root, per DESIGN.md "The token
+   layer"). This file only re-points existing semantic tokens for the LIGHT
+   theme and adds the typography tokens they need; it adds no component CSS
+   beyond base typography, so every screen inherits the identity through the
+   tokens it already consumes.
+
+   Selector: `:root:not(.dark)` (specificity 0,2,0) deliberately outranks the
+   base `:root` light block in index.css (0,1,0), so these values win without
+   reordering index.css, and the `.dark` theme is untouched.
+
+   Palette (brand-fixed):
+     ivory   #F6F3ED  page background
+     forest  #123D2B  primary / brand ink
+     sand    #E8E0D4  secondary + hover surfaces
+     warm    #D5D0C5  borders and inputs
+     charcoal#252722  body text
+     white   #FFFFFF  cards, popovers, dialogs
+   ======================================================================== */
+
+/* Licensed editorial typefaces. `local()` only: when the licensed Thmanyah
+   families are installed (or self-hosted later by adding a `url()` source
+   pointing at files in /public/fonts), they are used; otherwise the browser
+   moves on to the Arabic fallbacks in the stacks below with no network
+   request and no 404. */
+@font-face {
+  font-family: "Editorial Sans";
+  src: local("Thmanyah Sans"), local("ThmanyahSans-Regular"), local("ThmanyahSans");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Editorial Serif Display";
+  src: local("Thmanyah Serif Display"), local("ThmanyahSerifDisplay-Regular"), local("ThmanyahSerifDisplay");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+@font-face {
+  font-family: "Editorial Serif Text";
+  src: local("Thmanyah Serif Text"), local("ThmanyahSerifText-Regular"), local("ThmanyahSerifText");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+/* Typography tokens (both themes; runtime-tunable, so NOT in @theme inline).
+   Latin glyphs keep the bundled Inter; Arabic glyphs fall through to the
+   editorial families, then to the Arabic system faces every platform ships
+   (SF Arabic / Geeza Pro on Apple, Segoe UI on Windows, Noto on Android and
+   Linux). */
+:root {
+  --font-ui:
+    "Editorial Sans", "InterVariable", "Inter", "IBM Plex Sans Arabic", "Noto Sans Arabic", "SF Arabic",
+    "Segoe UI", "Geeza Pro", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display:
+    "Editorial Serif Display", "Noto Naskh Arabic", "Amiri", "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, "Times New Roman", serif;
+  --font-reading:
+    "Editorial Serif Text", "Noto Naskh Arabic", "Amiri", "Iowan Old Style", Georgia, serif;
+  --heading-letter-spacing: -0.01em;
+  --heading-line-height: 1.2;
+}
+
+/* Arabic text needs taller lines and no negative tracking (tracking breaks
+   cursive joins). */
+:root:lang(ar),
+[dir="rtl"] {
+  --font-ui:
+    "Editorial Sans", "IBM Plex Sans Arabic", "Noto Sans Arabic", "SF Arabic", "Segoe UI", "Geeza Pro",
+    "InterVariable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --heading-letter-spacing: 0;
+  --heading-line-height: 1.45;
+}
+
+:root:not(.dark) {
+  --editorial-ivory: #f6f3ed;
+  --editorial-forest: #123d2b;
+  --editorial-forest-hover: #0c2c1f;
+  --editorial-sand: #e8e0d4;
+  --editorial-warm-gray: #d5d0c5;
+  --editorial-charcoal: #252722;
+  --editorial-white: #ffffff;
+  --editorial-ink-muted: #66625a;
+  --editorial-surface-soft: #efeae2;
+
+  /* Corners: restrained, editorial (6px anchor instead of 8px). */
+  --radius: 0.375rem;
+
+  /* Semantic tier (shadcn core set). */
+  --background: var(--editorial-ivory);
+  --foreground: var(--editorial-charcoal);
+  --card: var(--editorial-white);
+  --card-foreground: var(--editorial-charcoal);
+  --popover: var(--editorial-white);
+  --popover-foreground: var(--editorial-charcoal);
+  --primary: var(--editorial-forest);
+  --primary-foreground: var(--editorial-ivory);
+  --secondary: var(--editorial-sand);
+  --secondary-foreground: var(--editorial-charcoal);
+  --muted: var(--editorial-surface-soft);
+  --muted-foreground: var(--editorial-ink-muted);
+  --accent: var(--editorial-sand);
+  --accent-foreground: var(--editorial-forest);
+  --border: color-mix(in oklab, var(--editorial-warm-gray) 80%, var(--editorial-ivory));
+  --input: var(--editorial-warm-gray);
+  --ring: color-mix(in oklab, var(--editorial-forest) 55%, var(--editorial-ivory));
+  --scrollbar-thumb: var(--editorial-warm-gray);
+  --scrollbar-thumb-hover: color-mix(in oklab, var(--editorial-warm-gray) 70%, var(--editorial-charcoal));
+
+  /* Charts: one forest-to-sand ramp, no bright hues. */
+  --chart-1: var(--editorial-forest);
+  --chart-2: #2f6b4f;
+  --chart-3: #6e9a80;
+  --chart-4: #b5a284;
+  --chart-5: var(--editorial-warm-gray);
+
+  /* Sidebar: a quiet sand-tinted rail with forest emphasis. */
+  --sidebar: var(--editorial-surface-soft);
+  --primary-sidebar-background: var(--editorial-surface-soft);
+  --sidebar-foreground: var(--editorial-charcoal);
+  --sidebar-primary: var(--editorial-forest);
+  --sidebar-primary-foreground: var(--editorial-ivory);
+  --sidebar-accent: var(--editorial-sand);
+  --sidebar-accent-foreground: var(--editorial-forest);
+  --sidebar-border: color-mix(in oklab, var(--editorial-warm-gray) 70%, var(--editorial-ivory));
+  --sidebar-ring: var(--ring);
+
+  /* Collection filters used the generic blue; brand them forest. */
+  --collection-filter-active: var(--editorial-forest);
+  --collection-filter-badge: var(--editorial-forest);
+  --collection-filter-badge-foreground: var(--editorial-ivory);
+
+  /* Hard-coded neutral greys elsewhere in the light block, re-pointed warm. */
+  --side-panel-streamlined-tab-hover-bg: color-mix(in oklab, var(--editorial-sand) 60%, var(--editorial-ivory));
+  --side-panel-streamlined-tab-active-bg: var(--editorial-sand);
+  --chip-match-identifier-bg: var(--muted);
+
+  --editorial-selection: color-mix(in oklab, var(--editorial-forest) 18%, transparent);
+}
+
+/* ---------------------------------------------------------------------------
+   Base typography (both themes use the font tokens; colour stays per theme)
+   ------------------------------------------------------------------------ */
+@layer base {
+  html,
+  body {
+    font-family: var(--font-ui);
+  }
+
+  /* Page-level headings carry the editorial serif voice. Components that set
+     their own family (mono IDs, code) keep it, because this is a base-layer
+     element rule that any utility class overrides. */
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    letter-spacing: var(--heading-letter-spacing);
+    line-height: var(--heading-line-height);
+  }
+
+  /* Long-form reading surface: the document editor body. */
+  /* Composers reuse the same editor; they keep the UI sans. */
+  .paperclip-mdxeditor-content:not(:where([data-testid*="composer"], [data-slot="composer"], form) .paperclip-mdxeditor-content) :where(p, li, blockquote) {
+    font-family: var(--font-reading);
+  }
+
+  :root:not(.dark) ::selection {
+    background-color: var(--editorial-selection);
+  }
+}
+
+/* Arabic renders cramped at the Latin compact sizes; give RTL text a little
+   more leading everywhere. */
+[dir="rtl"] body {
+  line-height: 1.6;
+}
+
+/* ---------------------------------------------------------------------------
+   Coordinator workspace (the default app shell) defines its own neutral
+   palette on `.coordinator-workspace`. Re-point it to the editorial palette in
+   the light theme; `html:not(.dark) .coordinator-workspace` (0,2,1) outranks
+   `.coordinator-workspace` (0,1,0), and `.dark .coordinator-workspace` is
+   untouched.
+   ------------------------------------------------------------------------ */
+html:not(.dark) .coordinator-workspace {
+  --coordinator-card-radius: calc(var(--radius) * 1.6);
+  --coordinator-card-shadow: none;
+  --coordinator-composer-shadow: 0 1px 2px color-mix(in oklab, var(--editorial-charcoal) 6%, transparent);
+  --background: var(--editorial-ivory);
+  --foreground: var(--editorial-charcoal);
+  --card: var(--editorial-white);
+  --sidebar: var(--editorial-surface-soft);
+  --sidebar-accent: var(--editorial-sand);
+  --sidebar-accent-foreground: var(--editorial-forest);
+  --border: color-mix(in oklab, var(--editorial-warm-gray) 80%, var(--editorial-ivory));
+  --muted: var(--editorial-surface-soft);
+  --muted-foreground: var(--editorial-ink-muted);
+  --accent: var(--editorial-sand);
+  --accent-foreground: var(--editorial-forest);
+  --bubble-human-bg: var(--editorial-forest);
+  --bubble-human-fg: var(--editorial-ivory);
+}
+
+/* Toolbar primary actions ("New Task") used the inverted foreground as their
+   fill; in the editorial light theme the primary action is forest. */
+html:not(.dark) .design-page-toolbar .design-new-task,
+html:not(.dark) [data-canonical-toolbar] button:is([data-toolbar-primary], .design-new-task) {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+html:not(.dark) .design-page-toolbar .design-new-task:hover,
+html:not(.dark) [data-canonical-toolbar] button:is([data-toolbar-primary], .design-new-task):hover {
+  background: var(--editorial-forest-hover);
+  color: var(--primary-foreground);
+}

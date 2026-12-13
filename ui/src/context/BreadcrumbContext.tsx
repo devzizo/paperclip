@@ -80,8 +80,9 @@ export function buildDocumentTitle(breadcrumbs: Breadcrumb[], companyName?: stri
         : breadcrumb.label;
     });
   const companyPart = companyName?.trim() ? [companyName.trim()] : [];
-  const parts = [...pageParts, ...companyPart, "Paperclip"];
-  return parts.join(" • ");
+  // The product wordmark is intentionally not part of the visible title: the
+  // logo carries the brand, the title carries the page and company.
+  return [...pageParts, ...companyPart].join(" • ");
 }
 
 export function BreadcrumbProvider({ children, companyName }: BreadcrumbProviderProps) {

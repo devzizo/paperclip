@@ -16,6 +16,8 @@ Paperclip is an operational control plane: org charts, tasks, heartbeat runs, bu
 
 The single token source is **`ui/src/index.css`** (Tailwind v4; there is no tailwind config file — tokens are CSS custom properties consumed via `@theme`). Do NOT create a parallel token source such as `ui/src/tokens/` — that would produce two sources of truth. If index.css grows unwieldy, extracted values may live in a `tokens.css` **imported by index.css** so the pipeline still has one root.
 
+**Editorial light theme.** `ui/src/editorial-theme.css` (imported by index.css) holds the light theme's brand palette (ivory `#F6F3ED`, forest `#123D2B`, sand `#E8E0D4`, warm gray `#D5D0C5`, charcoal `#252722`, white surfaces) and the typography tokens `--font-ui`, `--font-display` and `--font-reading`. It only re-points existing semantic tokens under `:root:not(.dark)` and `html:not(.dark) .coordinator-workspace`; the dark theme is unchanged. Licensed Thmanyah families are picked up through `local()` when installed, otherwise Arabic system fallbacks apply. The document's `dir`/`lang` follow the active i18n language (`ui/src/i18n/index.ts`), so RTL locales mirror automatically. Retune the identity by editing that file, not components.
+
 Tailwind v4 gotcha: `@theme inline` bakes literal values at build time. Any token that must be runtime-tunable (theme editor, dark mode overrides) must be defined in a NON-inline block.
 
 Existing tiers already in index.css (~80+ tokens) — extraction maps to these on **exact value match** before minting anything new:

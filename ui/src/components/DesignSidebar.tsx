@@ -12,6 +12,7 @@ import { Button } from "./ui/button";
 import { FlyoutAppearanceProvider } from "./ui/flyout";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./ui/tooltip";
 import { useScrollbarWhileScrolling } from "./side-panel/use-scrollbar-while-scrolling";
+import { PaperclipMark } from "./PaperclipLockup";
 
 export type DesignSidebarRecentTask = Pick<Issue, "id" | "companyId" | "identifier" | "title">;
 
@@ -25,6 +26,7 @@ export function DesignSidebar({ onNewTask, recentTasks = [], open = true }: { on
     <FlyoutAppearanceProvider><TruncatedTextMarqueeProvider>
       <div className="design-sidebar">
         <div className="design-sidebar-brand">
+          <PaperclipMark decorative className="design-sidebar-logo size-7 shrink-0 text-primary" />
           <SidebarCompanyMenu showChevron={false} />
           <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon-sm" className="design-sidebar-search" aria-label="Global search" onClick={() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true, cancelable: true }))}><Search aria-hidden /></Button></TooltipTrigger><TooltipContent side="right">Search tasks, agents, projects</TooltipContent></Tooltip>
         </div>

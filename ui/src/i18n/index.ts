@@ -18,6 +18,19 @@ void i18n.use(initReactI18next).init(i18nextOptions).catch((error: unknown) => {
   console.error("Failed to initialize i18next", error);
 });
 
+// Presentation only: keep the document's `lang` and `dir` in step with the
+// active language so RTL locales (Arabic, Hebrew, Persian, Urdu) lay out and
+// pick their typography correctly. It does not change which language is used.
+function applyDocumentLanguage(language: string | undefined) {
+  if (typeof document === "undefined" || !language) return;
+  const root = document.documentElement;
+  root.lang = language;
+  root.dir = i18n.dir(language);
+}
+
+applyDocumentLanguage(i18n.language);
+i18n.on("languageChanged", applyDocumentLanguage);
+
 export function t(key: string, options: TOptions = {}) {
   return i18n.t(key, options);
 }

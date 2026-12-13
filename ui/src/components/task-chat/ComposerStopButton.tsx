@@ -29,7 +29,7 @@ export function ComposerStopButton({
         "flex size-8 min-h-8 min-w-8 shrink-0 aspect-square items-center justify-center rounded-full transition-transform hover:scale-105 disabled:scale-100 disabled:opacity-50",
         variant === "secondary"
           ? "border border-border bg-secondary text-secondary-foreground hover:bg-accent"
-          : "bg-foreground text-background",
+          : "bg-primary text-primary-foreground",
         className,
       )}
       data-testid={testId}
