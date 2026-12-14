@@ -46,8 +46,12 @@ describe("installed provider authority", () => {
   it("adopts the pnpm workspace root for a source/Docker server that shares the workspace store", async () => {
     const f = await workspaceFixture("paperclip");
     expect(resolveInstalledProviderAuthority(pathToFileURL(f.module).href)).toEqual({ root: f.workspace, manifest: f.manifest });
-    // A self-rooted pnpm deployment of the server keeps its own authority.
+    // The Docker image's layout: no workspace manifest file and a server node_modules of its own.
+    await rm(join(f.workspace, "pnpm-workspace.yaml"));
     await mkdir(join(f.server, "node_modules/.pnpm"), { recursive: true });
+    expect(resolveInstalledProviderAuthority(pathToFileURL(f.module).href)).toEqual({ root: f.workspace, manifest: f.manifest });
+    // Without a workspace pnpm store the server keeps its own authority.
+    await rm(join(f.workspace, "node_modules"), { recursive: true });
     expect(resolveInstalledProviderAuthority(pathToFileURL(f.module).href)).toEqual({ root: f.server, manifest: f.manifest });
   });
 
