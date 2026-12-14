@@ -35,6 +35,7 @@ import { cn } from "@/lib/utils";
 import { SidePanelTab } from "./SidePanelTab";
 import type { SidePanelTabItem } from "./types";
 import { dndAccessibility } from "@/lib/dnd-accessibility";
+import { tx } from "@/i18n";
 
 interface SortableSidePanelTabProps {
   tab: SidePanelTabItem;
@@ -84,7 +85,7 @@ function SortableSidePanelTab({
       ) : null}
       <SidePanelTab
         id={tab.id}
-        label={tab.label}
+        label={tx(tab.label)}
         ariaLabel={tab.ariaLabel}
         icon={tab.icon}
         status={tab.status}
@@ -133,7 +134,7 @@ function StreamlinedTabDragPreview({
         tab.closable === false ? "pe-1.5" : "pe-6",
         labelIsTruncated && "side-panel-tab-label-fade",
       )}>
-        {tab.label}
+        {tx(tab.label)}
       </span>
       {tab.closable === false ? null : (
         <span className="absolute end-0.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center text-muted-foreground">

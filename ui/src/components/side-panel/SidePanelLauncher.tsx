@@ -13,7 +13,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import type { SidePanelLauncherItem, SidePanelLauncherSection } from "./types";
-import { t as i18nT } from "@/i18n";
+import { t as i18nT, tx } from "@/i18n";
 
 export interface SidePanelLauncherProps {
   sections: SidePanelLauncherSection[];
@@ -38,13 +38,13 @@ function LauncherContent({
 }: Pick<SidePanelLauncherProps, "sections" | "onSelect" | "placeholder" | "emptyMessage"> & { panel: boolean }) {
   return (
     <Command className={cn(panel && "border border-border shadow-sm")}>
-      <CommandInput placeholder={placeholder} aria-label={placeholder} />
+      <CommandInput placeholder={placeholder && tx(placeholder)} aria-label={placeholder && tx(placeholder)} />
       <CommandList className={cn(panel && "max-h-none flex-1")}>
-        <CommandEmpty>{emptyMessage}</CommandEmpty>
+        <CommandEmpty>{emptyMessage && tx(emptyMessage)}</CommandEmpty>
         {sections.map((section, sectionIndex) => (
           <div key={section.id}>
             {sectionIndex > 0 ? <CommandSeparator /> : null}
-            <CommandGroup heading={section.label}>
+            <CommandGroup heading={section.label && tx(section.label)}>
               {section.loading ? (
                 <div className="flex items-center gap-2 px-2 py-3 text-sm text-muted-foreground" role="status">
                   <Loader2 className="size-4 animate-spin" aria-hidden />{i18nT("s.33ce417454")}</div>
@@ -66,10 +66,10 @@ function LauncherContent({
                 >
                   {item.icon ? <span className="flex size-4 shrink-0 items-center justify-center">{item.icon}</span> : null}
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate">{item.label}</span>
+                    <span className="block truncate">{tx(item.label)}</span>
                     {(item.description || item.disabledReason) ? (
                       <span className="block truncate text-xs text-muted-foreground">
-                        {item.disabledReason ?? item.description}
+                        {item.disabledReason ?? (item.description && tx(item.description))}
                       </span>
                     ) : null}
                   </span>
@@ -121,8 +121,8 @@ export function SidePanelLauncher({
         <PopoverTrigger asChild>{trigger}</PopoverTrigger>
         <PopoverContent align="start" className={cn("w-(--side-panel-launcher-width) overflow-hidden p-0", className)}>
           <div className="sr-only">
-            <h2>{title}</h2>
-            <p>{description}</p>
+            <h2>{title && tx(title)}</h2>
+            <p>{description && tx(description)}</p>
           </div>
           {content}
         </PopoverContent>
@@ -133,8 +133,8 @@ export function SidePanelLauncher({
   return (
     <div className={cn("mx-auto flex h-full w-full max-w-xl flex-col justify-center gap-4 p-4", className)}>
       <div className="space-y-1 text-center">
-        <h2 className="text-sm font-semibold">{title}</h2>
-        <p className="text-sm text-muted-foreground">{description}</p>
+        <h2 className="text-sm font-semibold">{title && tx(title)}</h2>
+        <p className="text-sm text-muted-foreground">{description && tx(description)}</p>
       </div>
       {content}
     </div>

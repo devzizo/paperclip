@@ -2,7 +2,7 @@ import { useResolvedViewerId } from "@/hooks/useResolvedViewerId";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { ResponsibilityArea, ResponsibilityWithRollup } from "@paperclipai/shared";
-import { Plus } from "lucide-react";
+import { LayoutDashboard, Plus } from "lucide-react";
 import { describeError } from "@/api/errors";
 import { responsibilitiesApi } from "@/api/responsibilities";
 import { FilterGroup, FilterRow, ToolbarFilterPopover } from "@/components/CollectionFilterOptions";
@@ -55,6 +55,7 @@ import {
 import { DASHBOARD_DEFAULT_VIEW, DASHBOARD_VIEW_OPTIONS } from "@/lib/responsibility-views";
 import { cn, formatShortDate } from "@/lib/utils";
 import { t as i18nT } from "@/i18n";
+import { Link } from "@/lib/router";
 
 type AreaRef = Pick<ResponsibilityArea, "id" | "title" | "status">;
 
@@ -243,8 +244,15 @@ function OwnerDashboard({ selectedCompanyId, ownerUserId }: { selectedCompanyId:
           ) : null}
           {view === "outline_v2" ? (
             // The page's one primary action, last in the row after search.
-            <Button onClick={() => setAddingArea(true)}>
-              <Plus aria-hidden="true" />{i18nT("s.f0929db80c")}</Button>
+            <>
+              <Button onClick={() => setAddingArea(true)}>
+                <Plus aria-hidden="true" />{i18nT("s.f0929db80c")}</Button>
+              <Button asChild variant="outline" size="icon" title={i18nT("s.9088df9d25")}>
+                <Link to="/dashboard" aria-label={i18nT("s.9088df9d25")} data-dashboard-classic-link="">
+                  <LayoutDashboard aria-hidden="true" />
+                </Link>
+              </Button>
+            </>
           ) : null}
           {view === "full" || view === "board" ? (
             <>

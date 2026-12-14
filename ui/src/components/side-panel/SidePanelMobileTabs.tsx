@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import type { SidePanelTabItem } from "./types";
-import { t as i18nT } from "@/i18n";
+import { t as i18nT, tx } from "@/i18n";
 
 interface SidePanelMobileTabsProps {
   tabs: SidePanelTabItem[];
@@ -82,7 +82,7 @@ export function SidePanelMobileTabs({ tabs, activeTabId, onActiveTabChange, onCl
                   className="flex min-h-(--sz-44px) min-w-0 flex-1 items-center gap-3 rounded-md px-2 py-3 text-start text-sm hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                 >
                   <span aria-hidden className="shrink-0 text-muted-foreground [&_svg]:size-4">{tab.icon}</span>
-                  <span className="min-w-0 flex-1 break-words">{tab.label}</span>
+                  <span className="min-w-0 flex-1 break-words">{tx(tab.label)}</span>
                   {tab.id === activeTabId ? <Check aria-hidden className="size-4 shrink-0" /> : null}
                 </button>
                 {tab.closable !== false ? (

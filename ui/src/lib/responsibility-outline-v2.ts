@@ -1,6 +1,7 @@
 import type { ResponsibilityArea, ResponsibilityWithRollup } from "@paperclipai/shared";
 import { groupByArea, responsibilityPath } from "./responsibilities";
 import { activeResponsibilities } from "./responsibility-views";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Derivations for the Dashboard's "Outline v2" view (experimental,
@@ -70,9 +71,9 @@ export function outlineV2Counts(groups: readonly OutlineV2Group[]): OutlineV2Cou
 
 /** The counts as the one line above the outline: "3 areas and 4 responsibilities". */
 export function outlineV2CountsLabel({ areas, responsibilities }: OutlineV2Counts): string {
-  const areaPart = areas === 1 ? "1 area" : `${areas} areas`;
-  const responsibilityPart = responsibilities === 1 ? "1 responsibility" : `${responsibilities} responsibilities`;
-  return `${areaPart} and ${responsibilityPart}`;
+  const areaPart = areas === 1 ? i18nT("s.47e1bc64ed") : i18nT("s.fcc5f112ed", { n: areas });
+  const responsibilityPart = responsibilities === 1 ? i18nT("s.15bdff44a2") : i18nT("s.41c35c66cb", { n: responsibilities });
+  return i18nT("s.2a0b5f2a58", { first: areaPart, second: responsibilityPart });
 }
 
 /**
