@@ -159,7 +159,7 @@ export function AgentConversationSidebar({ agents, compact = false, mobileSwitch
       </div>
     </div>
     <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 pb-3 scrollbar-auto-hide">
-      <span role="status" className="sr-only">{loading ? i18nT("s.e9d88803b5") : `${visible.length} ${visible.length === 1 ? "agent" : "agents"}`}</span>
+      <span role="status" className="sr-only">{loading ? i18nT("s.e9d88803b5") : `${visible.length} ${visible.length === 1 ? i18nT("s.0608c40546") : i18nT("s.e7052aeb5d")}`}</span>
       {historyLoading && <p role="status" className="px-2 text-xs text-muted-foreground">{i18nT("s.6d7762e451")}</p>}
       {historyError && <div role="alert" className="flex flex-col items-start gap-2 px-2 py-3">
         <p className="text-xs text-muted-foreground">{i18nT("s.ec9886d6a8")}</p>
@@ -191,7 +191,7 @@ export function AgentConversationSidebar({ agents, compact = false, mobileSwitch
                   : "group-hover/agent-pin:bg-accent/60 group-focus-within/agent-pin:bg-accent/60 group-data-[menu-open=true]/agent-pin:bg-accent/60",
               )}>
                 <Link to={`/chats/${routeRef}`}
-                  aria-label={`Open chat with ${agent.name}`}
+                  aria-label={i18nT("s.73d31931fd", { name: agent.name })}
                   aria-current={activeId === agent.id ? "page" : undefined}
                   title={`${agent.name}${agent.title ? ` · ${agent.title}` : ""}`}
                   onClick={event => { if (onSelect) { event.preventDefault(); onSelect(agent); } }}
@@ -202,8 +202,8 @@ export function AgentConversationSidebar({ agents, compact = false, mobileSwitch
                   <span className="truncate text-sm font-medium">{agent.name}</span>
                   <span className="truncate text-xs text-muted-foreground">{agent.status === "terminated" ? i18nT("s.a1848f42ec") : agent.title ?? agent.role}</span>
                 </span>
-                {unreadCount > 0 ? <Badge variant="ghost" aria-label={`${unreadCount} unread ${unreadCount === 1 ? "message" : "messages"} from ${agent.name}`} className="shrink-0 bg-primary font-mono tabular-nums text-primary-foreground transition-opacity group-hover/agent-pin:opacity-0 group-focus-within/agent-pin:opacity-0 group-data-[menu-open=true]/agent-pin:opacity-0 pointer-coarse:pointer-events-none pointer-coarse:absolute pointer-coarse:start-9 pointer-coarse:top-1.5 pointer-coarse:z-10 pointer-coarse:h-4 pointer-coarse:min-w-4 pointer-coarse:px-1 pointer-coarse:py-0 pointer-coarse:text-(length:--text-nano) pointer-coarse:leading-none pointer-coarse:ring-2 pointer-coarse:ring-background pointer-coarse:opacity-100">{unreadCount}</Badge>
-                  : unreadIds.has(agent.id) && <span role="img" aria-label={`Unread messages from ${agent.name}`} className="size-2 shrink-0 rounded-full bg-primary transition-opacity group-hover/agent-pin:opacity-0 group-focus-within/agent-pin:opacity-0 group-data-[menu-open=true]/agent-pin:opacity-0 pointer-coarse:pointer-events-none pointer-coarse:absolute pointer-coarse:start-11 pointer-coarse:top-2.5 pointer-coarse:z-10 pointer-coarse:ring-2 pointer-coarse:ring-background pointer-coarse:opacity-100" />}
+                {unreadCount > 0 ? <Badge variant="ghost" aria-label={i18nT("s.f1b5d56db4", { unreadCount: unreadCount, v1: unreadCount === 1 ? i18nT("s.6f9b9af3cd") : i18nT("s.17f3467db1"), name: agent.name })} className="shrink-0 bg-primary font-mono tabular-nums text-primary-foreground transition-opacity group-hover/agent-pin:opacity-0 group-focus-within/agent-pin:opacity-0 group-data-[menu-open=true]/agent-pin:opacity-0 pointer-coarse:pointer-events-none pointer-coarse:absolute pointer-coarse:start-9 pointer-coarse:top-1.5 pointer-coarse:z-10 pointer-coarse:h-4 pointer-coarse:min-w-4 pointer-coarse:px-1 pointer-coarse:py-0 pointer-coarse:text-(length:--text-nano) pointer-coarse:leading-none pointer-coarse:ring-2 pointer-coarse:ring-background pointer-coarse:opacity-100">{unreadCount}</Badge>
+                  : unreadIds.has(agent.id) && <span role="img" aria-label={i18nT("s.e926d329fb", { name: agent.name })} className="size-2 shrink-0 rounded-full bg-primary transition-opacity group-hover/agent-pin:opacity-0 group-focus-within/agent-pin:opacity-0 group-data-[menu-open=true]/agent-pin:opacity-0 pointer-coarse:pointer-events-none pointer-coarse:absolute pointer-coarse:start-11 pointer-coarse:top-2.5 pointer-coarse:z-10 pointer-coarse:ring-2 pointer-coarse:ring-background pointer-coarse:opacity-100" />}
               </div>
               <div className="agent-contact-actions pointer-events-none absolute inset-y-1 end-2 pointer-coarse:end-1 flex items-center rounded-md opacity-0 transition-opacity group-hover/agent-pin:pointer-events-auto group-hover/agent-pin:opacity-100 group-focus-within/agent-pin:pointer-events-auto group-focus-within/agent-pin:opacity-100 group-data-[menu-open=true]/agent-pin:pointer-events-auto group-data-[menu-open=true]/agent-pin:opacity-100 pointer-coarse:pointer-events-auto pointer-coarse:opacity-100">
                 <DropdownMenu
@@ -215,8 +215,8 @@ export function AgentConversationSidebar({ agents, compact = false, mobileSwitch
                   <DropdownMenuTrigger asChild>
                     <button
                       type="button"
-                      aria-label={`More actions for ${agent.name}`}
-                      title={`More actions for ${agent.name}`}
+                      aria-label={i18nT("s.429e586d01", { name: agent.name })}
+                      title={i18nT("s.429e586d01", { name: agent.name })}
                       onClick={event => event.stopPropagation()}
                       className="flex size-8 pointer-coarse:size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:text-foreground"
                     >

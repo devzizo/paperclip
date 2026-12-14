@@ -902,6 +902,11 @@ select:where(:not([multiple]):not(.appearance-none)):where(:not([size]), [size="
 select:where(:not([multiple]):not(.appearance-none)):where(:not([size]), [size="0"], [size="1"]):dir(rtl) {
   background-position: left var(--native-select-caret-inset) center, left calc(var(--native-select-caret-inset) + var(--native-select-caret-half)) center;
 }
+/* Monospace faces have no Arabic glyphs: translated option labels and placeholders use the UI face in RTL. */
+select.font-mono:dir(rtl),
+:is(input, textarea).font-mono:dir(rtl)::placeholder {
+  font-family: var(--font-sans);
+}
 @media (forced-colors: active) {
   select:where(:not([multiple]):not(.appearance-none)):where(:not([size]), [size="0"], [size="1"]) {
     appearance: auto;

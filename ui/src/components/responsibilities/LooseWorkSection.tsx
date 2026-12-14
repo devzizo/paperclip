@@ -27,6 +27,7 @@ import { describeNextDue, groupByArea, routinePath } from "@/lib/responsibilitie
 import { taskStatusIconProps } from "@/lib/task-status-presentation";
 import { issueUrl, projectUrl } from "@/lib/utils";
 import { GiveToAgentMenu } from "./GiveToAgent";
+import { t as i18nT } from "@/i18n";
 
 /** How many of each kind show before "Show all". */
 const PREVIEW_COUNT = 5;
@@ -71,15 +72,13 @@ function FileUnderMenu({
           variant="ghost"
           className="text-muted-foreground"
           disabled={file.isPending}
-          aria-label={`File ${target.label} under a responsibility`}
-        >
-          File under…
-        </Button>
+          aria-label={i18nT("s.c44bc98cc6", { label: target.label })}
+        >{i18nT("s.114fd44599")}</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="max-h-(--sz-50vh) overflow-y-auto">
         {groups.map((group) => (
           <DropdownMenuGroup key={group.area?.id ?? "__none__"}>
-            <DropdownMenuLabel>{group.area ? group.area.title : "No area"}</DropdownMenuLabel>
+            <DropdownMenuLabel>{group.area ? group.area.title : i18nT("s.59c9753199")}</DropdownMenuLabel>
             {group.items.map((responsibility) => (
               <DropdownMenuItem key={responsibility.id} onSelect={() => file.mutate(responsibility)}>
                 {responsibility.title}
@@ -117,7 +116,7 @@ function LooseList<T>({
       <ul className="flex flex-col">{shown.map(render)}</ul>
       {items.length > PREVIEW_COUNT ? (
         <Button size="xs" variant="ghost" className="w-fit text-muted-foreground" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>
-          {expanded ? "Show fewer" : `Show all ${items.length}`}
+          {expanded ? i18nT("s.d94dfbe577") : i18nT("s.829f7ece1d", { length: items.length })}
         </Button>
       ) : null}
       {note && (expanded || items.length <= PREVIEW_COUNT) ? <p className="text-xs text-muted-foreground">{note}</p> : null}
@@ -161,18 +160,13 @@ export function LooseWorkSection({
   return (
     <section aria-labelledby="loose-work-heading" className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <h2 id="loose-work-heading" className="text-base font-semibold text-foreground">
-          Outside your responsibilities
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Work in the company that is not filed under a responsibility. Not everything needs to be: a daily standup
-          or a one-off errand can live here.
-        </p>
+        <h2 id="loose-work-heading" className="text-base font-semibold text-foreground">{i18nT("s.f6814b1b66")}</h2>
+        <p className="text-sm text-muted-foreground">{i18nT("s.d8838f38e1")}</p>
       </div>
       {notice ? <p role="status" className="text-sm text-muted-foreground">{notice}</p> : null}
       {loose.projectCount > 0 ? (
         <LooseList
-          title="Projects"
+          title={i18nT("s.53e890d5f0")}
           count={loose.projectCount}
           items={loose.projects}
           render={(project) => {
@@ -185,7 +179,7 @@ export function LooseWorkSection({
                     leading={<FolderOpen className="size-4 text-muted-foreground" aria-hidden="true" />}
                     title={project.name}
                     to={projectUrl(project)}
-                    meta={due ? <span className="text-xs tabular-nums text-muted-foreground">Due {due.label}</span> : null}
+                    meta={due ? <span className="text-xs tabular-nums text-muted-foreground">{i18nT("s.145caf2928")}{" "}{due.label}</span> : null}
                     trailing={<StatusBadge status={project.status} />}
                   />
                 </div>
@@ -198,7 +192,7 @@ export function LooseWorkSection({
       ) : null}
       {loose.openTaskCount > 0 ? (
         <LooseList
-          title="Open tasks"
+          title={i18nT("s.ef2960c6f7")}
           count={loose.openTaskCount}
           items={loose.tasks}
           note={taskNote}
@@ -221,7 +215,7 @@ export function LooseWorkSection({
       ) : null}
       {loose.routineCount > 0 ? (
         <LooseList
-          title="Routines"
+          title={i18nT("s.a445e5ad1f")}
           count={loose.routineCount}
           items={loose.routines}
           render={(routine) => (

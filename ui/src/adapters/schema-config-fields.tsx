@@ -13,6 +13,7 @@ import {
 } from "../components/agent-config-primitives";
 import { Popover, PopoverContent, PopoverTrigger } from "../components/ui/popover";
 import { ChevronDown } from "lucide-react";
+import { t as i18nT } from "@/i18n";
 
 // ── Select field (extracted to keep hooks at component top level) ──────
 function SelectField({
@@ -31,7 +32,7 @@ function SelectField({
       <PopoverTrigger asChild>
         <button className="inline-flex items-center gap-1.5 rounded-md border border-border px-2.5 py-1.5 text-sm hover:bg-accent/50 transition-colors w-full justify-between">
           <span className={!value ? "text-muted-foreground" : ""}>
-            {selectedOpt?.label ?? value ?? "Select..."}
+            {selectedOpt?.label ?? value ?? i18nT("s.b92e64f8b3")}
           </span>
           <ChevronDown className="h-3 w-3 text-muted-foreground" />
         </button>
@@ -139,7 +140,7 @@ function ComboboxField({
           type="text"
           className="flex-1 rounded-s-md border border-e-0 border-border px-2.5 py-1.5 bg-transparent outline-none text-sm font-mono placeholder:text-muted-foreground/40 focus:z-10"
           value={displayValue}
-          placeholder={placeholder ?? "Type or select..."}
+          placeholder={placeholder ?? i18nT("s.4855f0394a")}
           onChange={(e) => {
             setFilter(e.target.value);
             if (!open) setOpen(true);
@@ -189,9 +190,7 @@ function ComboboxField({
               </div>
             ))}
             {filter && filtered.length === 0 && (
-              <div className="px-2 py-1.5 text-sm text-muted-foreground">
-                Use &quot;{filter}&quot; as custom value (press Enter)
-              </div>
+              <div className="px-2 py-1.5 text-sm text-muted-foreground">{i18nT("s.8106f4e61d")}{filter}{i18nT("s.438a7d0f42")}</div>
             )}
           </PopoverContent>
         </Popover>

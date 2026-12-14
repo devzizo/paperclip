@@ -253,7 +253,7 @@ export function Artifacts() {
   }, [setBreadcrumbs, viewingSelectedStack, selectedGroup]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Package} message="Select an organization to view artifacts." />;
+    return <EmptyState icon={Package} message={i18nT("s.0bbfd3502c")} />;
   }
 
   const showGroupCards = viewingStackList;
@@ -262,15 +262,15 @@ export function Artifacts() {
 
   const emptyMessage = showGroupCards
     ? searching
-      ? "No artifact stacks match this search."
-      : "No artifact stacks yet."
+      ? i18nT("s.f777f05733")
+      : i18nT("s.6af74f8d89")
     : searching
-      ? "No artifacts match this search."
+      ? i18nT("s.34032a6222")
       : viewingSelectedStack
-        ? "No artifacts in this stack match the current filters."
+        ? i18nT("s.5422bd60e2")
         : kind === "all"
-          ? "No artifacts yet. Outputs attached to tasks will appear here."
-          : "No artifacts of this type yet.";
+          ? i18nT("s.94b16f745a")
+          : i18nT("s.fe72cc1c1a");
 
   return (
     <div className="w-full max-w-6xl space-y-5">

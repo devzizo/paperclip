@@ -52,6 +52,7 @@ import { StalledReviewActions } from "./StalledReviewActions";
 import { readIssueReviewPolicyMetadata } from "../lib/review-policy";
 import { attentionOtherAudienceUserId } from "../lib/attention-close";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 // Decision-action buttons: a comfortable tap target when the row is narrow
 // (h-9 / text-sm), shrinking back to the dense pill (h-6 / text-xs) once the
@@ -186,12 +187,12 @@ export const AttentionQueueRow = memo(function AttentionQueueRow({
     <button
       type="button"
       className="inline-flex shrink-0 items-center gap-1 rounded-md text-xs font-medium text-muted-foreground hover:text-foreground focus-visible:ring-ring focus-visible:ring-(length:--rad-3) focus-visible:outline-none"
-      aria-label={expanded ? "Collapse decision" : "Expand decision"}
+      aria-label={expanded ? i18nT("s.5a0d443abe") : i18nT("s.ad3b91e8a2")}
       aria-expanded={expanded}
       onClick={activate}
     >
       {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-      {expanded ? "See less" : "See more"}
+      {expanded ? i18nT("s.47c77bf0a8") : i18nT("s.c510d6c04c")}
     </button>
   ) : null;
 
@@ -221,9 +222,7 @@ export const AttentionQueueRow = memo(function AttentionQueueRow({
 
           {showOpen && (
             <Button asChild variant="default" size="xs" className={ACTION_BTN}>
-              <Link to={href!}>
-                Open
-                <ExternalLink className="h-3 w-3" />
+              <Link to={href!}>{i18nT("s.cf9b77061f")}<ExternalLink className="h-3 w-3" />
               </Link>
             </Button>
           )}
@@ -277,12 +276,12 @@ export const AttentionQueueRow = memo(function AttentionQueueRow({
               <span
                 className="inline-flex items-center gap-1 text-(length:--text-nano) text-muted-foreground"
                 data-attention-decide-by={item.decideBy}
-                title={decideByProvenance(item) ? `Set by ${decideByProvenance(item)}` : undefined}
+                title={decideByProvenance(item) ? i18nT("s.6ed953c29c", { v0: decideByProvenance(item) }) : undefined}
               >
                 <CalendarClock className="h-3 w-3" />
                 {decideByLabel(item.decideBy)}
                 {decideByProvenance(item) && (
-                  <span className="text-muted-foreground/80">· set by {decideByProvenance(item)}</span>
+                  <span className="text-muted-foreground/80">{i18nT("s.90a144af4d")}{" "}{decideByProvenance(item)}</span>
                 )}
               </span>
             </>
@@ -535,7 +534,7 @@ function CompactDecisionActions({
   if (actions.length === 0) return null;
 
   return (
-    <div className="flex w-full flex-wrap items-center gap-2 @xl:w-auto @xl:justify-end @xl:gap-1" aria-label="Decision actions">
+    <div className="flex w-full flex-wrap items-center gap-2 @xl:w-auto @xl:justify-end @xl:gap-1" aria-label={i18nT("s.d292fb97c7")}>
       {actions.map(({ action, id, label, description }) => (
         <Button
           key={id}
@@ -569,8 +568,8 @@ function decisionLabel(action: CompactDecisionAction): string {
 
 function compactDecisionSuccessLabel(sourceKind: AttentionItem["sourceKind"], action: CompactDecisionAction): string {
   if (sourceKind === "approval") return `Approval ${decisionLabel(action)}`;
-  if (sourceKind === "join_request") return `Join request ${decisionLabel(action)}`;
-  return action === "accept" ? "Confirmation accepted" : "Confirmation declined";
+  if (sourceKind === "join_request") return i18nT("s.1ea1e01b1a", { v0: decisionLabel(action) });
+  return action === "accept" ? i18nT("s.2e0059590b") : i18nT("s.ebd786fc75");
 }
 
 function decisionVerbVariant(verb: AttentionItem["decisionVerbs"][number]): "default" | "outline" | "destructive" {
@@ -657,16 +656,13 @@ function ExpandedImages({ images, issueHref }: { images: AttentionDetailImage[];
           onClick={(e) => e.stopPropagation()}
           className="flex h-32 w-24 flex-col items-center justify-center rounded-md border border-dashed border-border bg-muted/40 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-ring focus-visible:ring-(length:--rad-3) focus-visible:outline-none"
         >
-          <span className="text-base font-semibold">{extra} more</span>
-          <span className="mt-0.5 inline-flex items-center gap-1 text-(length:--text-nano)">
-            View issue
-            <ExternalLink className="h-3 w-3" />
+          <span className="text-base font-semibold">{extra}{" "}{i18nT("s.e7c95b4c28")}</span>
+          <span className="mt-0.5 inline-flex items-center gap-1 text-(length:--text-nano)">{i18nT("s.c9104e46a0")}<ExternalLink className="h-3 w-3" />
           </span>
         </Link>
       ) : (
         <span className="flex h-32 w-24 items-center justify-center rounded-md border border-dashed border-border bg-muted/40 text-sm font-semibold text-muted-foreground">
-          {extra} more
-        </span>
+          {extra}{" "}{i18nT("s.e7c95b4c28")}</span>
       ))}
     </div>
   );
@@ -719,7 +715,7 @@ function InlineResolver({
   if (item.sourceKind === "issue_thread_interaction") {
     const issueId = (item.subject.metadata?.issueId as string | undefined) ?? item.relatedIssue?.id;
     if (!issueId) {
-      return <p className="text-xs text-muted-foreground">Missing issue reference for this decision.</p>;
+      return <p className="text-xs text-muted-foreground">{i18nT("s.9f434de360")}</p>;
     }
     return (
       <>
@@ -848,14 +844,12 @@ export function ApprovalResolver({ item, companyId, toggle, onResolved, shareDra
       {footerContext}
       {actionError ? <p role="alert" className="text-sm text-destructive">{actionError}</p> : null}
       <DecisionCardFooter leading={toggle}>
-        {onViewDetails ? <Button size="sm" variant="ghost" onClick={onViewDetails}>{hire ? "View configuration" : "View details"}</Button> : null}
+        {onViewDetails ? <Button size="sm" variant="ghost" onClick={onViewDetails}>{hire ? i18nT("s.086b3939fa") : i18nT("s.badd385121")}</Button> : null}
         <Button size="sm" variant="outline" onClick={() => reject.mutate()} disabled={pending}>
-          {working === "reject" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-          Reject
-        </Button>
+          {working === "reject" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{i18nT("s.2b03b59293")}</Button>
         <Button size="sm" onClick={() => approve.mutate()} disabled={pending}>
           {working === "accept" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-          {hire ? "Approve hire" : "Approve"}
+          {hire ? i18nT("s.e42e622225") : i18nT("s.7b2c7f146a")}
         </Button>
       </DecisionCardFooter>
     </>;
@@ -869,23 +863,17 @@ export function ApprovalResolver({ item, companyId, toggle, onResolved, shareDra
       <Textarea
         value={note}
         onChange={(e) => setNote(e.target.value)}
-        placeholder="Optional decision note…"
+        placeholder={i18nT("s.4a188dfa79")}
         className="min-h-16 text-sm"
         disabled={pending}
       />
       <ResolverFooter toggle={toggle}>
         <Button size="sm" variant="outline" onClick={() => revise.mutate()} disabled={pending}>
-          {working === "revise" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-          Request revision
-        </Button>
+          {working === "revise" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{i18nT("s.19b61d9a02")}</Button>
         <Button size="sm" variant="destructive" onClick={() => reject.mutate()} disabled={pending}>
-          {working === "reject" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-          Reject
-        </Button>
+          {working === "reject" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{i18nT("s.2b03b59293")}</Button>
         <Button size="sm" onClick={() => approve.mutate()} disabled={pending}>
-          {working === "accept" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-          Approve
-        </Button>
+          {working === "accept" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{i18nT("s.7b2c7f146a")}</Button>
       </ResolverFooter>
     </>
   );
@@ -923,20 +911,16 @@ export function JoinRequestResolver({ item, companyId, toggle, onResolved, prese
     const adapter = typeof item.subject.metadata?.adapterType === "string" ? item.subject.metadata.adapterType : null;
     return <>
       <NeedsYouPanel>
-        <NeedsYouPanelRow icon={agent ? <Bot /> : <UserRound />} title={item.subject.title ?? "Join request"}
+        <NeedsYouPanelRow icon={agent ? <Bot /> : <UserRound />} title={item.subject.title ?? i18nT("s.83934b91f0")}
           meta={agent ? ["Agent access", adapter ? getAdapterLabel(adapter) : null].filter(Boolean).join(" · ") : "Member access"} />
-        <NeedsYouPanelNote>{agent ? "Approval adds this agent to the company." : "Approval adds them to the company as a member."}</NeedsYouPanelNote>
+        <NeedsYouPanelNote>{agent ? i18nT("s.91e0a81ce9") : i18nT("s.e8abcc4e89")}</NeedsYouPanelNote>
       </NeedsYouPanel>
       {actionError ? <p role="alert" className="text-sm text-destructive">{actionError}</p> : null}
       <DecisionCardFooter leading={toggle}>
         <Button size="sm" variant="ghost" onClick={() => reject.mutate()} disabled={pending}>
-          {reject.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-          Decline
-        </Button>
+          {reject.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{i18nT("s.b59cf9ed55")}</Button>
         <Button size="sm" onClick={() => approve.mutate()} disabled={pending}>
-          {approve.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-          Approve access
-        </Button>
+          {approve.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{i18nT("s.5bac3beb1f")}</Button>
       </DecisionCardFooter>
     </>;
   }
@@ -946,13 +930,9 @@ export function JoinRequestResolver({ item, companyId, toggle, onResolved, prese
     {actionError ? <p role="alert" className="text-sm text-destructive">{actionError}</p> : null}
     <ResolverFooter toggle={toggle}>
       <Button size="sm" variant="destructive" onClick={() => reject.mutate()} disabled={pending}>
-        {reject.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-        Reject
-      </Button>
+        {reject.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{i18nT("s.2b03b59293")}</Button>
       <Button size="sm" onClick={() => approve.mutate()} disabled={pending}>
-        {approve.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-        Approve
-      </Button>
+        {approve.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{i18nT("s.7b2c7f146a")}</Button>
     </ResolverFooter>
     </>
   );

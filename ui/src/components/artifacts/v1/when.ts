@@ -1,3 +1,5 @@
+import { dateLocale } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 const DAY = 86_400_000;
 
 const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
@@ -6,20 +8,20 @@ const startOfDay = (date: Date) => new Date(date.getFullYear(), date.getMonth(),
 export function updatedLabel(iso: string, now: Date = new Date()): string {
   const date = new Date(iso);
   const days = Math.round((startOfDay(now) - startOfDay(date)) / DAY);
-  if (days <= 0) return date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-  if (days === 1) return "Yesterday";
-  if (days < 7) return date.toLocaleDateString("en-US", { weekday: "long" });
-  return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  if (days <= 0) return date.toLocaleTimeString(dateLocale(), { hour: "numeric", minute: "2-digit" });
+  if (days === 1) return i18nT("s.da24830f1f");
+  if (days < 7) return date.toLocaleDateString(dateLocale(), { weekday: "long" });
+  return date.toLocaleDateString(dateLocale(), { month: "short", day: "numeric" });
 }
 
 /** The panel row's form: "Today" · "Yesterday" · "2D ago" · "July 23". */
 export function panelDateLabel(iso: string, now: Date = new Date()): string {
   const date = new Date(iso);
   const days = Math.round((startOfDay(now) - startOfDay(date)) / DAY);
-  if (days <= 0) return "Today";
-  if (days === 1) return "Yesterday";
-  if (days < 7) return `${days}D ago`;
-  return date.toLocaleDateString("en-US", { month: "long", day: "numeric" });
+  if (days <= 0) return i18nT("s.24345a1437");
+  if (days === 1) return i18nT("s.da24830f1f");
+  if (days < 7) return i18nT("s.f88399fb9b", { days: days });
+  return date.toLocaleDateString(dateLocale(), { month: "long", day: "numeric" });
 }
 
 export const countLabel = (count: number) => `${count} ${count === 1 ? "Artifact" : "Artifacts"}`;

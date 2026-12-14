@@ -62,6 +62,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { t as i18nT } from "@/i18n";
+import { dndAccessibility } from "@/lib/dnd-accessibility";
 
 type QueueAction = "steer" | "interrupt" | "discard" | null;
 
@@ -679,7 +680,7 @@ export function TaskChatQueuedMessages({
       data-testid="task-chat-queued-messages"
       aria-label={i18nT("s.32af21b44a")}
     >
-      <DndContext
+      <DndContext accessibility={dndAccessibility()}
         sensors={sensors}
         collisionDetection={closestCenter}
         onDragEnd={(event) => void handleDragEnd(event)}

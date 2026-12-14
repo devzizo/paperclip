@@ -8,6 +8,7 @@ import {
   type ContextualSidebarSurface,
 } from "@/lib/shell-navigation";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export function ContextualSidebarFrame({
   surface,
@@ -50,10 +51,10 @@ export function ContextualSidebarFrame({
             type="button"
             onClick={goBack}
             className="flex items-center gap-1.5 rounded-md px-2 py-1 text-start text-xs text-muted-foreground transition-colors hover:bg-background hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label={`Back from ${title}`}
+            aria-label={i18nT("s.9c02396f25", { title: title })}
           >
             <ChevronLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span className="truncate">{selectedCompany?.name ?? "Organization"}</span>
+            <span className="truncate">{selectedCompany?.name ?? i18nT("s.519255ae1f")}</span>
           </button>
           <div className="flex min-w-0 items-center gap-2 px-2 py-1">
             {Icon ? <Icon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" /> : null}

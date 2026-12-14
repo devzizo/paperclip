@@ -29,6 +29,8 @@ import { Lock } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { companyProjectsQuery } from "@/lib/company-projects-query";
 import { useTranslation } from "@/i18n";
+import { t as i18nT, enOnly } from "@/i18n";
+import { tx } from "@/i18n";
 
 function compareProjectNames(left: Project, right: Project) {
   const nameDiff = left.name.localeCompare(right.name, undefined, { sensitivity: "base" });
@@ -125,7 +127,7 @@ export function Projects() {
   }, [membershipsQuery.data, sortedProjects]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Hexagon} message="Select an organization to view projects." />;
+    return <EmptyState icon={Hexagon} message={i18nT("s.3dd21363a2")} />;
   }
 
   // Keep a loaded list on screen through a failed refetch; only a real
@@ -156,20 +158,20 @@ export function Projects() {
         <EmptyState
           icon={Hexagon}
           graphic={<ArtifactEmptyGraphic stack />}
-          message="No projects yet."
+          message={i18nT("s.313557a7de")}
           action="Create project"
           hideActionIcon
           onAction={openNewProject}
         />
       )}
 
-      {projects.length > 0 && sortedProjects.length === 0 && <p className="text-sm text-muted-foreground">No projects match your search.</p>}
+      {projects.length > 0 && sortedProjects.length === 0 && <p className="text-sm text-muted-foreground">{i18nT("s.01cedd0f0e")}</p>}
 
       {sortedProjects.length > 0 && (
         <div className="space-y-6">
           {([
-            ["My Projects", groupedProjects.mine],
-            ["Other Projects", groupedProjects.other],
+            [tx("My Projects"), groupedProjects.mine],
+            [tx("Other Projects"), groupedProjects.other],
           ] as const).map(([label, sectionProjects]) => {
             if (sectionProjects.length === 0) return null;
 
@@ -178,7 +180,7 @@ export function Projects() {
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-medium">{label}</h2>
                   <span className="text-xs text-muted-foreground">
-                    {sectionProjects.length} project{sectionProjects.length === 1 ? "" : "s"}
+                    {sectionProjects.length}{" "}{i18nT("s.98f54143ab")}{enOnly(sectionProjects.length === 1 ? "" : "s")}
                   </span>
                 </div>
                 <Card className="block py-0 overflow-hidden divide-y divide-border">
@@ -200,12 +202,12 @@ export function Projects() {
                         className={state === "left" ? "group min-h-14 text-foreground/55" : "group min-h-14"}
                         trailing={
                           <div className="flex items-center gap-3">
-                            {project.visibility === "private" ? <Lock className="size-4 shrink-0 text-muted-foreground" aria-label="Private project" /> : null}
+                            {project.visibility === "private" ? <Lock className="size-4 shrink-0 text-muted-foreground" aria-label={i18nT("s.505bbd84a2")} /> : null}
                             <span
                               className="hidden text-xs text-muted-foreground tabular-nums sm:inline"
-                              title={`${formatNumber(project.taskCount ?? 0)} task${(project.taskCount ?? 0) === 1 ? "" : "s"}`}
+                              title={`${formatNumber(project.taskCount ?? 0)} task${enOnly((project.taskCount ?? 0) === 1 ? "" : "s")}`}
                             >
-                              {formatNumber(project.taskCount ?? 0)} task{(project.taskCount ?? 0) === 1 ? "" : "s"}
+                              {formatNumber(project.taskCount ?? 0)}{" "}{i18nT("s.7fbb727db4")}{enOnly((project.taskCount ?? 0) === 1 ? "" : "s")}
                             </span>
                             {project.budget && (
                               <span className="hidden text-xs text-muted-foreground tabular-nums sm:inline">

@@ -11,6 +11,7 @@ import {
   savedCodexSubscriptions,
   type SavedProviderKey,
 } from "@/lib/saved-provider-credentials";
+import { t as i18nT } from "@/i18n";
 
 export function useSavedProviderKeys(
   companyId: string | null,
@@ -87,9 +88,9 @@ export function SavedProviderKeySelect({
     <div className="space-y-2 empty:hidden">
       {options.length > 0 && (
         <label className="block space-y-2 text-sm">
-          <span>{kind === "api" ? "API key" : "Subscription"}</span>
+          <span>{kind === "api" ? i18nT("s.cf678cab87") : i18nT("s.8fde48f31a")}</span>
           <select
-            aria-label={kind === "api" ? "Saved API key" : "Saved subscription"}
+            aria-label={kind === "api" ? i18nT("s.a6c306a10d") : i18nT("s.8e9b1c27d3")}
             className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
             value={value}
             onChange={(event) => onChange(event.target.value)}
@@ -102,27 +103,20 @@ export function SavedProviderKeySelect({
             ))}
             <option value="">
               {kind === "api"
-                ? "Enter a new API key"
-                : "Sign in to another account"}
+                ? i18nT("s.a3e4ec7cb1")
+                : i18nT("s.5eaf09ab8d")}
             </option>
           </select>
         </label>
       )}
       {loading && (
-        <p role="status" className="text-sm text-muted-foreground">
-          Checking saved API keys…
-        </p>
+        <p role="status" className="text-sm text-muted-foreground">{i18nT("s.8e681db042")}</p>
       )}
       {error && (
-        <p role="alert" className="text-sm text-destructive">
-          Some saved keys could not be loaded. You can still enter a new key.
-        </p>
+        <p role="alert" className="text-sm text-destructive">{i18nT("s.2635c71aaa")}</p>
       )}
       {value && (
-        <p className="text-sm text-muted-foreground">
-          Reuse this saved {kind === "api" ? "key" : "subscription"} for this
-          agent.
-        </p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.eada53374f")}{" "}{kind === "api" ? "key" : "subscription"}{" "}{i18nT("s.975c4e2fc7")}</p>
       )}
     </div>
   );

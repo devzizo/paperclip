@@ -111,7 +111,7 @@ export function PluginTile({
         ) : null}
         {installed ? <StatusMark state={state} label={statusLabel} /> : null}
       </div>
-      <p className="line-clamp-2 min-h-10 text-sm leading-5 text-muted-foreground">{description}</p>
+      <p dir="auto" className="line-clamp-2 min-h-10 rtl:text-right text-sm leading-5 text-muted-foreground">{description}</p>
     </div>
   );
 }
@@ -128,7 +128,7 @@ export function PluginShelf({ id, title, count, onSeeAll, children }: { id: stri
           {count === undefined ? null : <span className="font-normal text-muted-foreground tabular-nums"> ({count.toLocaleString()})</span>}
         </h2>
         {onSeeAll ? (
-          <Button type="button" variant="ghost" size="sm" className="-me-3 h-8 text-muted-foreground" aria-label={`See all ${title}`} onClick={onSeeAll}>{i18nT("s.2941c5ce61")}</Button>
+          <Button type="button" variant="ghost" size="sm" className="-me-3 h-8 text-muted-foreground" aria-label={i18nT("s.94b9a36c07", { title: title })} onClick={onSeeAll}>{i18nT("s.2941c5ce61")}</Button>
         ) : null}
       </div>
       <div className={PLUGIN_GRID}>{children}</div>

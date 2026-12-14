@@ -12,6 +12,7 @@ import { ToolbarSearch } from "@/components/ToolbarSearch";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/EmptyState";
 import { InboxFilter } from "@/components/InboxFilter";
+import { t as i18nT } from "@/i18n";
 
 type Group = "none" | "task" | "agent" | "project";
 
@@ -59,32 +60,32 @@ export function DecisionHistoryPanel({
   const items = history.data?.pages.flatMap((page) => page.items) ?? [];
   const groups = new Map<string, typeof items>();
   for (const item of items) {
-    const label = groupBy === "task" ? item.issueIdentifier ?? item.issueTitle ?? "No task" : groupBy === "agent" ? item.agentName ?? "Other agents" : groupBy === "project" ? item.projectName ?? "No project" : "";
+    const label = groupBy === "task" ? item.issueIdentifier ?? item.issueTitle ?? i18nT("s.65596504f6") : groupBy === "agent" ? item.agentName ?? i18nT("s.6f441b7142") : groupBy === "project" ? item.projectName ?? i18nT("s.c326b75775") : "";
     groups.set(label, [...(groups.get(label) ?? []), item]);
   }
   return <div className="space-y-5" data-decision-history>
-    <div role="toolbar" aria-label="Decision history controls" className="space-y-5">
-      <ToolbarSearch query={search} onQueryChange={setSearch} label="Search decision history" placeholder="Search decisions or task IDs…" />
+    <div role="toolbar" aria-label={i18nT("s.34476eccbf")} className="space-y-5">
+      <ToolbarSearch query={search} onQueryChange={setSearch} label={i18nT("s.77f314f865")} placeholder={i18nT("s.9f168b29a3")} />
       <div data-canonical-toolbar="history">
-        <InboxFilter<DecisionHistoryScope> label="Whose decision history" heading="Whose decisions" value={scope}
+        <InboxFilter<DecisionHistoryScope> label={i18nT("s.40e1bdcde6")} heading={i18nT("s.dca191a91b")} value={scope}
           options={DECISION_HISTORY_SCOPE_OPTIONS} onChange={setScope} />
-        <InboxFilter label="Filter decision outcomes" heading="Outcome" value={outcome} onChange={setOutcome}
-          options={[{ value: "", label: "All outcomes" }, ...DECISION_HISTORY_OUTCOME_OPTIONS, { value: HANDLED_FOR_ME, label: "Handled for me" }]} />
-        <InboxFilter<typeof sort> label="Sort decision history" heading="Sort by" value={sort} onChange={setSort}
-          options={[{ value: "newest", label: "Newest first" }, { value: "oldest", label: "Oldest first" }]} />
-        <InboxFilter label="Filter decision history by agent" heading="Agents" value={agentId} onChange={setAgentId}
-          options={[{ value: "", label: "All agents" }, ...agents.map(agent => ({ value: agent.id, label: agent.name }))]} />
-        <InboxFilter label="Filter decision history by project" heading="Projects" value={projectId} onChange={setProjectId}
-          options={[{ value: "", label: "All projects" }, ...(projects.data ?? []).map(project => ({ value: project.id, label: project.name }))]} />
-        <InboxFilter<Group> label="Group decision history" heading="Group by" value={groupBy} onChange={setGroupBy}
-          options={[{ value: "none", label: "No grouping" }, { value: "task", label: "By task" }, { value: "agent", label: "By agent" }, { value: "project", label: "By project" }]} />
+        <InboxFilter label={i18nT("s.19340dbbdf")} heading={i18nT("s.d3f0610632")} value={outcome} onChange={setOutcome}
+          options={[{ value: "", get label() { return i18nT("s.8769f8f20d"); } }, ...DECISION_HISTORY_OUTCOME_OPTIONS, { value: HANDLED_FOR_ME, get label() { return i18nT("s.d248002d51"); } }]} />
+        <InboxFilter<typeof sort> label={i18nT("s.3c55f74556")} heading={i18nT("s.a2a5bdeca9")} value={sort} onChange={setSort}
+          options={[{ value: "newest", get label() { return i18nT("s.f5ec7772ca"); } }, { value: "oldest", get label() { return i18nT("s.6a99c65c33"); } }]} />
+        <InboxFilter label={i18nT("s.7acd52ab06")} heading={i18nT("s.64acf7e2a7")} value={agentId} onChange={setAgentId}
+          options={[{ value: "", get label() { return i18nT("s.b94d6ccc42"); } }, ...agents.map(agent => ({ value: agent.id, label: agent.name }))]} />
+        <InboxFilter label={i18nT("s.d3366ba37d")} heading={i18nT("s.53e890d5f0")} value={projectId} onChange={setProjectId}
+          options={[{ value: "", get label() { return i18nT("s.403b21693e"); } }, ...(projects.data ?? []).map(project => ({ value: project.id, label: project.name }))]} />
+        <InboxFilter<Group> label={i18nT("s.280e8951f0")} heading={i18nT("s.8f0d8d8348")} value={groupBy} onChange={setGroupBy}
+          options={[{ value: "none", get label() { return i18nT("s.a0d021ffbc"); } }, { value: "task", get label() { return i18nT("s.f00aeca27b"); } }, { value: "agent", get label() { return i18nT("s.465814ada4"); } }, { value: "project", get label() { return i18nT("s.41c4236248"); } }]} />
       </div>
     </div>
     {afterControls}
-    {waiting ? <p role="status" className="text-sm text-muted-foreground">Loading decisions…</p> : null}
+    {waiting ? <p role="status" className="text-sm text-muted-foreground">{i18nT("s.2eb515b0d2")}</p> : null}
     {historyView.kind === "error" ? <QueryErrorState error={historyView.error} onRetry={historyView.retry} /> : null}
     {!waiting && historyView.kind !== "error" && !items.length && <EmptyState placement="upper"
-      message={scope === "mine" && !search && !outcome && !agentId && !projectId ? "No decisions handled by you or for you yet." : "No decisions match these filters."}
+      message={scope === "mine" && !search && !outcome && !agentId && !projectId ? i18nT("s.ad36f193c7") : i18nT("s.9f9bb27815")}
       action={scope === "mine" ? "Show everyone's decisions" : undefined}
       onAction={() => setScope("all")}
       hideActionIcon
@@ -93,6 +94,6 @@ export function DecisionHistoryPanel({
       {label && <h3 className="text-sm font-medium text-muted-foreground">{label}</h3>}
       {entries.map(item => <Receipt key={item.id} item={item} onOpen={navigate} userLabelMap={userLabelMap} showTimestamp />)}
     </section>)}</div>
-    {history.hasNextPage ? <Button variant="outline" disabled={history.isFetchingNextPage} onClick={() => void history.fetchNextPage()}>{history.isFetchingNextPage ? "Loading…" : "Load more decisions"}</Button> : null}
+    {history.hasNextPage ? <Button variant="outline" disabled={history.isFetchingNextPage} onClick={() => void history.fetchNextPage()}>{history.isFetchingNextPage ? i18nT("s.33ce417454") : i18nT("s.795fe8009a")}</Button> : null}
   </div>;
 }

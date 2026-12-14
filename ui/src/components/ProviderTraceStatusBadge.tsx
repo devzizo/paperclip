@@ -1,6 +1,7 @@
 import type { ProviderTraceMetadata } from "@paperclipai/shared";
 import { Bug, CircleOff } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export function runRequestedProviderTrace(
   contextSnapshot: Record<string, unknown> | null | undefined,
@@ -31,23 +32,23 @@ export function ProviderTraceStatusBadge({
     ? new Date(trace.expiresAt).getTime() <= Date.now()
     : false;
   const label = expired
-    ? "Trace expired"
+    ? i18nT("s.0fcc9ebc8a")
     : status === "capturing"
-      ? "Raw tracing enabled"
+      ? i18nT("s.35299185b1")
       : status === "complete"
-        ? "Trace captured"
+        ? i18nT("s.e97e8bd301")
         : status === "incomplete"
-          ? "Trace incomplete"
+          ? i18nT("s.d2bdaa120d")
           : status === "truncated"
-            ? "Trace truncated"
+            ? i18nT("s.f33652e898")
             : status === "expired"
-              ? "Trace expired"
+              ? i18nT("s.0fcc9ebc8a")
               : status === "deleted"
-                ? "Trace deleted"
+                ? i18nT("s.4a621d4021")
                 : requested
-                  ? "Trace requested"
+                  ? i18nT("s.5c3cc417c2")
                   : showOff
-                    ? "Trace off"
+                    ? i18nT("s.14f949fb68")
                     : null;
   if (!label) return null;
   const warning =
@@ -70,10 +71,10 @@ export function ProviderTraceStatusBadge({
       )}
       title={
         trace
-          ? `${trace.frameCount} frames · ${trace.byteCount} bytes · expires ${new Date(trace.expiresAt).toLocaleString()}`
+          ? i18nT("s.8429ba927b", { frameCount: trace.frameCount, byteCount: trace.byteCount, v2: new Date(trace.expiresAt).toLocaleString() })
           : requested
-            ? "This run requested sensitive provider-frame capture."
-            : "Raw provider-frame capture was disabled for this run."
+            ? i18nT("s.c3fa0d12c2")
+            : i18nT("s.158df710bf")
       }
     >
       <Icon className="h-3 w-3" />

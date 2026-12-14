@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 interface OutputVideoPlayerProps {
   src: string;
@@ -25,7 +26,7 @@ export function OutputVideoPlayer({ src, poster, className, title }: OutputVideo
         controls
         preload="metadata"
         playsInline
-        aria-label={title ? `Video output: ${title}` : "Video output"}
+        aria-label={title ? i18nT("s.393d7b2d6f", { title: title }) : i18nT("s.b6b1657498")}
         className="absolute inset-0 h-full w-full"
       />
     </div>

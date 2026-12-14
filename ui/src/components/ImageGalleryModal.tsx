@@ -3,6 +3,7 @@ import { Dialog as DialogPrimitive } from "radix-ui";
 import { ChevronLeft, ChevronRight, Download, ExternalLink, X } from "lucide-react";
 import { attachmentDownloadPath, attachmentFilename, attachmentOpenPath } from "@/lib/issue-attachments";
 import { isVideoLikeOutput } from "@/lib/issue-output";
+import { t as i18nT } from "@/i18n";
 
 export interface GalleryMediaItem {
   id: string;
@@ -129,8 +130,8 @@ export function ImageGalleryModal({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white/50 hover:text-white transition-colors"
-                title="Open original"
-                aria-label={`Open original ${filename}`}
+                title={i18nT("s.57a08f10df")}
+                aria-label={i18nT("s.afa0da3bee", { filename: filename })}
                 onClick={(e) => e.stopPropagation()}
               >
                 <ExternalLink className="h-4.5 w-4.5" />
@@ -139,7 +140,7 @@ export function ImageGalleryModal({
                 href={attachmentDownloadPath(current)}
                 download={filename}
                 className="text-white/50 hover:text-white transition-colors"
-                title="Download"
+                title={i18nT("s.a479c9c34e")}
                 aria-label={`Download ${filename}`}
                 onClick={(e) => e.stopPropagation()}
               >
@@ -149,7 +150,7 @@ export function ImageGalleryModal({
                 type="button"
                 onClick={() => onOpenChange(false)}
                 className="text-white/50 hover:text-white transition-colors"
-                title="Close"
+                title={i18nT("s.bbfa773e5a")}
               >
                 <X className="h-5 w-5" />
               </button>
@@ -165,7 +166,7 @@ export function ImageGalleryModal({
                   type="button"
                   onClick={goPrev}
                   className="rounded-full bg-white/10 p-3 text-white/60 hover:text-white hover:bg-white/20 transition-colors"
-                  title="Previous"
+                  title={i18nT("s.50f94286ba")}
                 >
                   <ChevronLeft className="h-7 w-7" />
                 </button>
@@ -200,7 +201,7 @@ export function ImageGalleryModal({
                   type="button"
                   onClick={goNext}
                   className="rounded-full bg-white/10 p-3 text-white/60 hover:text-white hover:bg-white/20 transition-colors"
-                  title="Next"
+                  title={i18nT("s.bc981983e7")}
                 >
                   <ChevronRight className="h-7 w-7" />
                 </button>

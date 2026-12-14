@@ -2,15 +2,16 @@ import { ArrowUpDown, Check, Plus } from "lucide-react";
 import { ToolbarSearch } from "./ToolbarSearch";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { t as i18nT } from "@/i18n";
 
 export type ProjectSortField = "name" | "updated" | "created" | "targetDate";
 export type ProjectSortDir = "asc" | "desc";
 
 const PROJECT_SORT_OPTIONS: Array<{ field: ProjectSortField; label: string }> = [
-  { field: "name", label: "Name" },
-  { field: "updated", label: "Updated" },
-  { field: "created", label: "Created" },
-  { field: "targetDate", label: "Target date" },
+  { field: "name", get label() { return i18nT("s.709a23220f"); } },
+  { field: "updated", get label() { return i18nT("s.f2f8570ddd"); } },
+  { field: "created", get label() { return i18nT("s.accf40c89b"); } },
+  { field: "targetDate", get label() { return i18nT("s.e337ddc813"); } },
 ];
 
 /** Canonical project search, sorting and creation controls. State stays with the page. */
@@ -22,14 +23,14 @@ export function ProjectsToolbar({ query, onQueryChange, sortField, sortDir, onSo
   onSortChange: (field: ProjectSortField, direction: ProjectSortDir) => void;
   onNewProject: () => void;
 }) {
-  const sortLabel = PROJECT_SORT_OPTIONS.find(option => option.field === sortField)?.label ?? "Name";
-  return <div data-canonical-toolbar="projects" role="toolbar" aria-label="Projects controls" className="flex flex-wrap items-center gap-4">
-    <ToolbarSearch query={query} onQueryChange={onQueryChange} label="Search projects" placeholder="Search projects…" />
+  const sortLabel = PROJECT_SORT_OPTIONS.find(option => option.field === sortField)?.label ?? i18nT("s.709a23220f");
+  return <div data-canonical-toolbar="projects" role="toolbar" aria-label={i18nT("s.099dcb9a58")} className="flex flex-wrap items-center gap-4">
+    <ToolbarSearch query={query} onQueryChange={onQueryChange} label={i18nT("s.30c3c3680e")} placeholder={i18nT("s.16f8bb8836")} />
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" size="sm" title="Sort">
+        <Button variant="outline" size="sm" title={i18nT("s.adc4e96a47")}>
           <ArrowUpDown className="h-3.5 w-3.5 sm:h-3 sm:w-3 sm:me-1" />
-          <span>Sort: {sortLabel}</span>
+          <span>{i18nT("s.8b335a234e")}{" "}{sortLabel}</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-44 p-0">
@@ -53,7 +54,7 @@ export function ProjectsToolbar({ query, onQueryChange, sortField, sortDir, onSo
               {sortField === option.field ? (
                 <span className="flex items-center gap-1 text-xs text-muted-foreground">
                   <Check className="h-3 w-3" />
-                  {sortDir === "asc" ? "Asc" : "Desc"}
+                  {sortDir === "asc" ? i18nT("s.4fee0a06b6") : i18nT("s.01e635f27e")}
                 </span>
               ) : null}
             </button>
@@ -63,9 +64,7 @@ export function ProjectsToolbar({ query, onQueryChange, sortField, sortDir, onSo
     </Popover>
     <div className="design-toolbar-actions">
       <Button size="sm" variant="outline" data-toolbar-primary onClick={openNewProject}>
-          <Plus className="h-4 w-4 me-1" />
-          Create project
-      </Button>
+          <Plus className="h-4 w-4 me-1" />{i18nT("s.a8d8ff51e4")}</Button>
     </div>
   </div>;
 }

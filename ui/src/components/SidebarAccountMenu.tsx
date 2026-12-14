@@ -157,7 +157,7 @@ export function SidebarAccountMenu({
 
   const displayName = session?.user.name?.trim() || "User";
   const secondaryLabel =
-    session?.user.email?.trim() || (deploymentMode === "authenticated" ? "Signed in" : "Local workspace");
+    session?.user.email?.trim() || (deploymentMode === "authenticated" ? i18nT("s.1b6c524ffb") : i18nT("s.6caab273e6"));
   const initials = deriveInitials(displayName);
   const profileHref = userProfilePath(session?.user);
 
@@ -223,7 +223,7 @@ export function SidebarAccountMenu({
                     href={`https://github.com/paperclipai/paperclip/commit/${stagingCommit}`}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`View commit ${stagingCommit} on GitHub`}
+                    aria-label={i18nT("s.740de81d42", { stagingCommit: stagingCommit })}
                     title={stagingCommit}
                   >{i18nT("s.9faed964fe")}{" "}{stagingCommit.slice(0, 7)}
                   </a>

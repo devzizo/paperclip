@@ -44,7 +44,7 @@ import { t as i18nT } from "@/i18n";
 /** Short, non-reversible fingerprint label. Never renders the value. */
 export function fingerprintLabel(fingerprint: string | null, length: number | null): string {
   const digest = fingerprint ? `sha256:${fingerprint.slice(0, 10)}…` : "no fingerprint";
-  const size = typeof length === "number" ? `${length} ${length === 1 ? "byte" : "bytes"}` : null;
+  const size = typeof length === "number" ? `${length} ${length === 1 ? i18nT("s.8cf1783fa9") : i18nT("s.daf529a731")}` : null;
   return size ? `${digest} · ${size}` : digest;
 }
 
@@ -81,7 +81,7 @@ export function FingerprintChip({
           .then(() => pushToast({ title: i18nT("s.acb67f395d"), tone: "success" }))
           .catch(() => pushToast({ title: i18nT("s.bcd04459c5"), tone: "error" }));
       }}
-      title={`Copy full digest — ${full}`}
+      title={i18nT("s.9e17f1e671", { full: full })}
       className={cn(
         "inline-flex items-center gap-1 font-mono hover:text-foreground",
         className,

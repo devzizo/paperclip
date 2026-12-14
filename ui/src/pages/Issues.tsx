@@ -50,6 +50,7 @@ import { useTaskArchiveAction } from "../hooks/useTaskArchiveAction";
 import { useUpdateIssueMutation } from "../hooks/useUpdateIssueMutation";
 import { usePageContentReady } from "../hooks/usePageContentReady";
 import { useTranslation } from "@/i18n";
+import { t as i18nT } from "@/i18n";
 
 const WORKSPACE_FILTER_ISSUE_LIMIT = 1000;
 const ISSUES_PAGE_SIZE = 100;
@@ -178,9 +179,9 @@ function StreamlinedTasks() {
         toolbarContext={(
           <div className="flex min-w-0 items-center gap-2">
             {viewsMenu}
-            <Button size="sm" variant="outline" aria-label="New Task" onClick={() => openNewIssue()}>
+            <Button size="sm" variant="outline" aria-label={i18nT("s.cc3dbd47e1")} onClick={() => openNewIssue()}>
               <Plus className="h-4 w-4 sm:me-1" />
-              <span className="hidden sm:inline">New Task</span>
+              <span className="hidden sm:inline">{i18nT("s.cc3dbd47e1")}</span>
             </Button>
           </div>
         )}
@@ -390,15 +391,15 @@ function OrganizationIssues({
       <EmptyState
         icon={CircleDot}
         message={streamlinedUiEnabled
-          ? "Select an organization to view tasks."
-          : "Select a company to view tasks."}
+          ? i18nT("s.773c1b2f44")
+          : i18nT("s.0a8f88ddfb")}
       />
     );
   }
 
   if (archiveView === "archived" && !userId) return identitySettled
-    ? <EmptyState icon={CircleDot} message="Sign in to view archived tasks." />
-    : <p role="status">Loading archived tasks…</p>;
+    ? <EmptyState icon={CircleDot} message={i18nT("s.84d73bb954")} />
+    : <p role="status">{i18nT("s.341f8d086b")}</p>;
 
   if (issuesView.kind === "error") return <QueryErrorState size="page" error={issuesView.error} action="load tasks" onRetry={issuesView.retry} retrying={issuesView.isFetching} />;
 

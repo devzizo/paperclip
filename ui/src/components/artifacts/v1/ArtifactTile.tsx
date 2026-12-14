@@ -8,6 +8,7 @@ import { ArtifactStack } from "./ArtifactStack";
 import { displayNameOf, type ArtifactSubject } from "./kinds";
 import { MiddleTruncate } from "./MiddleTruncate";
 import { countLabel, updatedLabel } from "./when";
+import { t as i18nT } from "@/i18n";
 
 export type ArtifactTileLayout = "grid" | "compact";
 
@@ -119,7 +120,7 @@ export function ArtifactStackTile({ identifier, title, count, updatedAt, front, 
   const compact = useContext(LayoutContext) === "compact";
   const when = updatedLabel(updatedAt, now);
   return (
-    <ArtifactTile label={`Open ${identifier} ${title}, ${countLabel(count)}`} to={to} onClick={onClick} testId="artifact-v1-stack-tile" caption={<ArtifactCaption title={title} identifier={identifier} facts={[countLabel(count), compact ? when : `Updated ${when}`]} />}>
+    <ArtifactTile label={i18nT("s.e1f6c0ca6e", { identifier: identifier, title: title, v2: countLabel(count) })} to={to} onClick={onClick} testId="artifact-v1-stack-tile" caption={<ArtifactCaption title={title} identifier={identifier} facts={[countLabel(count), compact ? when : i18nT("s.47479135c3", { when })]} />}>
       <ArtifactStack front={front} />
     </ArtifactTile>
   );
@@ -129,7 +130,7 @@ export function ArtifactStackTile({ identifier, title, count, updatedAt, front, 
 export function ArtifactSingleTile({ subject, to, onClick, now }: { subject: ArtifactSubject; to?: To; onClick?: () => void; now?: Date }) {
   const compact = useContext(LayoutContext) === "compact";
   const name = displayNameOf(subject);
-  const facts = subject.updatedAt ? [compact ? updatedLabel(subject.updatedAt, now) : `Updated ${updatedLabel(subject.updatedAt, now)}`] : [];
+  const facts = subject.updatedAt ? [compact ? updatedLabel(subject.updatedAt, now) : i18nT("s.47479135c3", { when: updatedLabel(subject.updatedAt, now) })] : [];
   return (
     <ArtifactTile label={`Open ${name}`} to={to} onClick={onClick} testId="artifact-v1-single-tile" caption={<ArtifactCaption title={name} fileName identifier={subject.taskIdentifier} facts={facts} />}>
       <ArtifactFront subject={subject} />

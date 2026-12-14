@@ -19,9 +19,9 @@ export function connectionOwnerProfile(
 
 function ownerGivenName(label: string): string {
   const trimmed = label.trim();
-  if (!trimmed) return "User";
+  if (!trimmed) return i18nT("s.9f8a2389a2");
   const first = trimmed.split(/\s+/)[0] ?? trimmed;
-  return first.includes("@") ? first.split("@")[0] || "User" : first;
+  return first.includes("@") ? first.split("@")[0] || i18nT("s.9f8a2389a2") : first;
 }
 
 function possessive(label: string): string {

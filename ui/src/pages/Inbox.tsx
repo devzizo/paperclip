@@ -222,6 +222,7 @@ import {
   type TaskDateGroup,
 } from "../lib/task-date-groups";
 import { taskStatusIconProps } from "@/lib/task-status-presentation";
+import { t as i18nT, enOnly } from "@/i18n";
 
 const INBOX_HEARTBEAT_RUN_LIMIT = 200;
 const INBOX_HOT_PATH_STALE_MS = 30_000;
@@ -328,7 +329,7 @@ function firstNonEmptyLine(value: string | null | undefined): string | null {
 }
 
 function runFailureMessage(run: HeartbeatRun): string {
-  return firstNonEmptyLine(run.error) ?? firstNonEmptyLine(run.stderrExcerpt) ?? "Run exited with an error.";
+  return firstNonEmptyLine(run.error) ?? firstNonEmptyLine(run.stderrExcerpt) ?? i18nT("s.c5f35b94a9");
 }
 
 function approvalStatusLabel(status: Approval["status"]): string {
@@ -356,7 +357,7 @@ export function formatJoinRequestInboxLabel(
   },
 ) {
   if (joinRequest.requestType !== "human") {
-    return `Agent join request${joinRequest.agentName ? `: ${joinRequest.agentName}` : ""}`;
+    return i18nT("s.f9a2a6fc04", { v0: joinRequest.agentName ? `: ${joinRequest.agentName}` : "" });
   }
 
   const requesterName = nonEmptyLabel(joinRequest.requesterUser?.name);
@@ -369,7 +370,7 @@ export function formatJoinRequestInboxLabel(
   if (requesterEmail) return requesterEmail;
   if (requesterName) return requesterName;
   if (requesterId) return requesterId;
-  return "Human join request";
+  return i18nT("s.04643f10d3");
 }
 
 
@@ -448,7 +449,7 @@ export function FailedRunInboxRow({
                   "inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors",
                   "hover:bg-blue-500/20",
                 )}
-                aria-label="Mark as read"
+                aria-label={i18nT("s.c1ee860bc3")}
               >
                 <span className={cn(
                   "block h-2 w-2 rounded-full transition-opacity duration-300",
@@ -483,7 +484,7 @@ export function FailedRunInboxRow({
                   {issue.title}
                 </>
               ) : (
-                <>Failed run{linkedAgentName ? ` — ${linkedAgentName}` : ""}</>
+                <>{i18nT("s.22e8b7d734")}{linkedAgentName ? ` — ${linkedAgentName}` : ""}</>
               )}
             </span>
             <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
@@ -507,14 +508,14 @@ export function FailedRunInboxRow({
             disabled={isRetrying}
           >
             <RotateCcw className="me-1.5 h-3.5 w-3.5" />
-            {isRetrying ? "Thinking" : "Retry"}
+            {isRetrying ? i18nT("s.d08d8da0b3") : i18nT("s.9f5cd8a2e8")}
           </Button>}
           {!showUnreadSlot && (
             <button
               type="button"
               onClick={onDismiss}
               className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground group-hover:opacity-100"
-              aria-label="Dismiss"
+              aria-label={i18nT("s.70afe9eff3")}
             >
               <X className="h-4 w-4" />
             </button>
@@ -531,14 +532,14 @@ export function FailedRunInboxRow({
           disabled={isRetrying}
         >
           <RotateCcw className="me-1.5 h-3.5 w-3.5" />
-          {isRetrying ? "Thinking" : "Retry"}
+          {isRetrying ? i18nT("s.d08d8da0b3") : i18nT("s.9f5cd8a2e8")}
         </Button>}
         {!showUnreadSlot && (
           <button
             type="button"
             onClick={onDismiss}
             className="rounded-md p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
-            aria-label="Dismiss"
+            aria-label={i18nT("s.70afe9eff3")}
           >
             <X className="h-4 w-4" />
           </button>
@@ -597,7 +598,7 @@ function ApprovalInboxRow({
                   "inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors",
                   "hover:bg-blue-500/20",
                 )}
-                aria-label="Mark as read"
+                aria-label={i18nT("s.c1ee860bc3")}
               >
                 <span className={cn(
                   "block h-2 w-2 rounded-full transition-opacity duration-300",
@@ -628,8 +629,8 @@ function ApprovalInboxRow({
             </span>
             <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
               <span className="capitalize">{approvalStatusLabel(approval.status)}</span>
-              {requesterName ? <span>requested by {requesterName}</span> : null}
-              <span>updated {timeAgo(approval.updatedAt)}</span>
+              {requesterName ? <span>{i18nT("s.d563e4cd1f")}{" "}{requesterName}</span> : null}
+              <span>{i18nT("s.13a1891af7")}{" "}{timeAgo(approval.updatedAt)}</span>
             </span>
           </span>
         </Link>
@@ -645,18 +646,14 @@ function ApprovalInboxRow({
                   className="h-8 min-w-(--sz-64px) justify-center bg-green-700 px-3 text-white hover:bg-green-600"
                   onClick={onApprove}
                   disabled={isPending}
-                >
-                  Approve
-                </Button>
+                >{i18nT("s.7b2c7f146a")}</Button>
                 <Button
                   variant="destructive"
                   size="sm"
                   className="h-8 min-w-(--sz-64px) justify-center px-3"
                   onClick={onReject}
                   disabled={isPending}
-                >
-                  Reject
-                </Button>
+                >{i18nT("s.2b03b59293")}</Button>
               </>
             ) : null}
           </div>
@@ -669,18 +666,14 @@ function ApprovalInboxRow({
             className="h-8 min-w-(--sz-64px) justify-center bg-green-700 px-3 text-white hover:bg-green-600"
             onClick={onApprove}
             disabled={isPending}
-          >
-            Approve
-          </Button>
+          >{i18nT("s.7b2c7f146a")}</Button>
           <Button
             variant="destructive"
             size="sm"
             className="h-8 min-w-(--sz-64px) justify-center px-3"
             onClick={onReject}
             disabled={isPending}
-          >
-            Reject
-          </Button>
+          >{i18nT("s.2b03b59293")}</Button>
         </div>
       ) : null}
     </div>
@@ -730,7 +723,7 @@ function JoinRequestInboxRow({
                   "inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors",
                   "hover:bg-blue-500/20",
                 )}
-                aria-label="Mark as read"
+                aria-label={i18nT("s.c1ee860bc3")}
               >
                 <span className={cn(
                   "block h-2 w-2 rounded-full transition-opacity duration-300",
@@ -754,8 +747,8 @@ function JoinRequestInboxRow({
               {label}
             </span>
             <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-              <span>requested {timeAgo(joinRequest.createdAt)} from IP {joinRequest.requestIp}</span>
-              {joinRequest.adapterType && <span>adapter: {joinRequest.adapterType}</span>}
+              <span>{i18nT("s.fcb0885159")}{" "}{timeAgo(joinRequest.createdAt)}{" "}{i18nT("s.9c32a9f9d0")}{" "}{joinRequest.requestIp}</span>
+              {joinRequest.adapterType && <span>{i18nT("s.231df8624f")}{" "}{joinRequest.adapterType}</span>}
             </span>
           </span>
         </div>
@@ -768,18 +761,14 @@ function JoinRequestInboxRow({
             className="h-8 bg-green-700 px-3 text-white hover:bg-green-600"
             onClick={onApprove}
             disabled={isPending}
-          >
-            Approve
-          </Button>
+          >{i18nT("s.7b2c7f146a")}</Button>
           <Button
             variant="destructive"
             size="sm"
             className="h-8 px-3"
             onClick={onReject}
             disabled={isPending}
-          >
-            Reject
-          </Button>
+          >{i18nT("s.2b03b59293")}</Button>
         </div>
       </div>
       <div className="mt-3 flex gap-2 sm:hidden">
@@ -788,18 +777,14 @@ function JoinRequestInboxRow({
           className="h-8 bg-green-700 px-3 text-white hover:bg-green-600"
           onClick={onApprove}
           disabled={isPending}
-        >
-          Approve
-        </Button>
+        >{i18nT("s.7b2c7f146a")}</Button>
         <Button
           variant="destructive"
           size="sm"
           className="h-8 px-3"
           onClick={onReject}
           disabled={isPending}
-        >
-          Reject
-        </Button>
+        >{i18nT("s.2b03b59293")}</Button>
       </div>
     </div>
   );
@@ -2077,7 +2062,7 @@ function StreamlinedInbox({
     },
     onError: (error) => {
       pushToast({
-        title: "Run retry failed",
+        title: i18nT("s.d865533065"),
         body: error instanceof Error ? error.message : "Unable to retry run",
         tone: "error",
       });
@@ -2744,7 +2729,7 @@ function StreamlinedInbox({
   );
 
   if (!selectedCompanyId) {
-    return <EmptyState placement={surfaceLabel === "Inbox" ? "upper" : "center"} icon={InboxIcon} message={`Select an organization to view ${surfaceLabel.toLowerCase()}.`} />;
+    return <EmptyState placement={surfaceLabel === "Inbox" ? "upper" : "center"} icon={InboxIcon} message={i18nT("s.af0661274e", { v0: surfaceLabel.toLowerCase() })} />;
   }
 
   const markAllReadIssues = (tab === "mine" ? visibleMineIssues : unreadTouchedIssues)
@@ -2773,8 +2758,8 @@ function StreamlinedInbox({
     <div className="space-y-6">
       <IssueRowDetailsNotice
         error={optionalSourceError ?? rowDetailsError}
-        message={optionalSourceError ? "Some inbox items couldn’t load. Showing available items." : undefined}
-        retryLabel={optionalSourceError ? "Retry missing items" : undefined}
+        message={optionalSourceError ? i18nT("s.dcb275926e") : undefined}
+        retryLabel={optionalSourceError ? i18nT("s.f71a596c79") : undefined}
         onRetry={optionalSourceError ? retryFailedSources : () => void retryRowDetails()}
       />
       <InboxCollectionToolbar
@@ -2786,11 +2771,11 @@ function StreamlinedInbox({
               value={tab}
               onValueChange={(value) => navigate(`/inbox/${value}`)}
               items={[
-                { value: "mine", label: "Mine" },
-                { value: "recent", label: "Recent" },
-                { value: "unread", label: "Unread" },
-                { value: "blocked", label: "Blocked" },
-                { value: "all", label: "All" },
+                { value: "mine", get label() { return i18nT("s.d42af7968b"); } },
+                { value: "recent", get label() { return i18nT("s.76eec760c9"); } },
+                { value: "unread", get label() { return i18nT("s.07b032b56f"); } },
+                { value: "blocked", get label() { return i18nT("s.99613c74ce"); } },
+                { value: "all", get label() { return i18nT("s.6a72085653"); } },
               ]}
             />
           </Tabs>
@@ -2800,7 +2785,7 @@ function StreamlinedInbox({
             <Search className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input
               type="search"
-              placeholder={`Search ${surfaceLabel.toLowerCase()}…`}
+              placeholder={i18nT("s.f86c159fec", { v0: surfaceLabel.toLowerCase() })}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => {
@@ -2851,7 +2836,7 @@ function StreamlinedInbox({
                     variant="outline"
                     size="icon"
                     className={cn("h-8 w-8 shrink-0", blockedGroupBy !== "none" && "bg-accent")}
-                    title="Group"
+                    title={i18nT("s.171a0606f7")}
                   >
                     <Layers className="h-3.5 w-3.5" />
                   </Button>
@@ -2887,7 +2872,7 @@ function StreamlinedInbox({
                   }));
                 }}
                 onResetColumns={() => setIssueColumns(DEFAULT_INBOX_ISSUE_COLUMNS)}
-                title="Choose which columns stay visible"
+                title={i18nT("s.652caab81a")}
                 iconOnly
               />
               <Popover>
@@ -2897,7 +2882,7 @@ function StreamlinedInbox({
                     variant="outline"
                     size="icon"
                     className="h-8 w-8 shrink-0"
-                    title="Sort"
+                    title={i18nT("s.adc4e96a47")}
                   >
                     <ArrowUpDown className="h-3.5 w-3.5" />
                   </Button>
@@ -2930,7 +2915,7 @@ function StreamlinedInbox({
                 size="icon"
                 className={cn("inline-flex h-8 w-8 shrink-0", nestingEnabled && "bg-accent")}
                 onClick={toggleNesting}
-                title={nestingEnabled ? "Disable parent-child nesting" : "Enable parent-child nesting"}
+                title={nestingEnabled ? i18nT("s.72a560a610") : i18nT("s.eb16d861fb")}
               >
                 <ListTree className="h-3.5 w-3.5" />
               </Button>
@@ -2970,7 +2955,7 @@ function StreamlinedInbox({
                     variant="outline"
                     size="icon"
                     className={cn("h-8 w-8 shrink-0", groupBy !== "none" && "bg-accent")}
-                    title="Group"
+                    title={i18nT("s.171a0606f7")}
                   >
                     <Layers className="h-3.5 w-3.5" />
                   </Button>
@@ -3012,7 +2997,7 @@ function StreamlinedInbox({
                   }));
                 }}
                 onResetColumns={() => setIssueColumns(DEFAULT_INBOX_ISSUE_COLUMNS)}
-                title="Choose which columns stay visible"
+                title={i18nT("s.652caab81a")}
                 iconOnly
                 rowPresentation={streamlinedUiEnabled ? "task" : "legacy"}
               />
@@ -3031,23 +3016,17 @@ function StreamlinedInbox({
                   <Dialog open={showMarkAllReadConfirm} onOpenChange={setShowMarkAllReadConfirm}>
                     <DialogContent className="sm:max-w-md">
                       <DialogHeader>
-                        <DialogTitle>Mark all as read?</DialogTitle>
-                        <DialogDescription>
-                          This will mark {unreadIssueIds.length} unread {unreadIssueIds.length === 1 ? "item" : "items"} as read.
-                        </DialogDescription>
+                        <DialogTitle>{i18nT("s.b69f52ab6f")}</DialogTitle>
+                        <DialogDescription>{i18nT("s.fd95279e5a")}{" "}{unreadIssueIds.length}{" "}{i18nT("s.1b9aebd6c0")}{" "}{unreadIssueIds.length === 1 ? i18nT("s.3a7d9767b1") : i18nT("s.7316c8b2e7")}{" "}{i18nT("s.6b26466b01")}</DialogDescription>
                       </DialogHeader>
                       <DialogFooter>
-                        <Button variant="outline" onClick={() => setShowMarkAllReadConfirm(false)}>
-                          Cancel
-                        </Button>
+                        <Button variant="outline" onClick={() => setShowMarkAllReadConfirm(false)}>{i18nT("s.77dfd2135f")}</Button>
                         <Button
                           onClick={() => {
                             setShowMarkAllReadConfirm(false);
                             markAllReadMutation.mutate(unreadIssueIds);
                           }}
-                        >
-                          Mark all as read
-                        </Button>
+                        >{i18nT("s.1b83163bfd")}</Button>
                       </DialogFooter>
                     </DialogContent>
                   </Dialog>
@@ -3066,8 +3045,8 @@ function StreamlinedInbox({
 
       {listError && (
         <div role="alert" className="flex items-center gap-2 text-sm text-destructive">
-          <p>Unable to load the inbox: {describeError(listError).body}</p>
-          <Button variant="outline" size="sm" onClick={() => { retryFailedSources(); if (externalObjectSummariesError) retryExternalObjectSummaries(); }}>Retry</Button>
+          <p>{i18nT("s.5612196e84")}{" "}{describeError(listError).body}</p>
+          <Button variant="outline" size="sm" onClick={() => { retryFailedSources(); if (externalObjectSummariesError) retryExternalObjectSummaries(); }}>{i18nT("s.9f5cd8a2e8")}</Button>
         </div>
       )}
       {actionError && <p className="text-sm text-destructive">{actionError}</p>}
@@ -3106,14 +3085,14 @@ function StreamlinedInbox({
           icon={searchQuery.trim() ? Search : InboxIcon}
           message={
             searchQuery.trim()
-              ? "No inbox items match your search."
+              ? i18nT("s.6d41b2bb37")
               : tab === "mine"
-              ? "Inbox zero."
+              ? i18nT("s.f92ddc2c3a")
               : tab === "unread"
-              ? "No new inbox items."
+              ? i18nT("s.59119b707a")
               : tab === "recent"
-                ? "No recent inbox items."
-                : "No inbox items match these filters."
+                ? i18nT("s.b0b30f7c7c")
+                : i18nT("s.08248096ec")
           }
         />
       )}
@@ -3196,7 +3175,7 @@ function StreamlinedInbox({
                           type="button"
                           data-slot="icon-button"
                           className="inline-flex h-4 w-4 shrink-0 items-center justify-center"
-                          aria-label={isExpanded ? "Collapse sub-tasks" : "Expand sub-tasks"}
+                          aria-label={isExpanded ? i18nT("s.80ec300e19") : i18nT("s.d028fc9c80")}
                           onClick={(event) => {
                             event.preventDefault();
                             event.stopPropagation();
@@ -3231,7 +3210,7 @@ function StreamlinedInbox({
                                 type="button"
                                 data-slot="icon-button"
                                 className="inline-flex w-4 shrink-0 items-center justify-center"
-                                aria-label={isExpanded ? "Collapse sub-tasks" : "Expand sub-tasks"}
+                                aria-label={isExpanded ? i18nT("s.80ec300e19") : i18nT("s.d028fc9c80")}
                                 onClick={(event) => {
                                   event.preventDefault();
                                   event.stopPropagation();
@@ -3258,7 +3237,7 @@ function StreamlinedInbox({
                       ) : undefined}
                       titleSuffix={hasChildren && !isExpanded ? (
                         <span className="ms-1.5 text-xs text-muted-foreground">
-                          ({childCount} sub-task{childCount !== 1 ? "s" : ""})
+                          ({childCount} sub-task{enOnly(childCount !== 1 ? "s" : "")})
                         </span>
                       ) : undefined}
                       mobileTitleMeta={streamlinedUiEnabled ? issueActivityTimestamp(issue) : undefined}
@@ -3338,7 +3317,7 @@ function StreamlinedInbox({
                       >
                         <div className="h-px flex-1 bg-border/80" />
                         <span className="shrink-0 text-(length:--text-micro) font-semibold uppercase tracking-wide text-muted-foreground">
-                          {group.searchSection === "archived" ? "Archived" : "Other results"}
+                          {group.searchSection === "archived" ? i18nT("s.eddc813f35") : i18nT("s.27544ce59b")}
                         </span>
                         <div className="h-px flex-1 bg-border/80" />
                       </div>,
@@ -3375,8 +3354,8 @@ function StreamlinedInbox({
                               variant="ghost"
                               size="icon-xs"
                               className="-me-2 text-muted-foreground"
-                              title={`New task in ${group.label}`}
-                              aria-label={`New task in ${group.label}`}
+                              title={i18nT("s.9d66c7c188", { label: group.label })}
+                              aria-label={i18nT("s.9d66c7c188", { label: group.label })}
                               onClick={(event) => {
                                 event.stopPropagation();
                                 openCreateIssueForGroup(group);
@@ -3445,9 +3424,7 @@ function StreamlinedInbox({
                           <span
                             className="shrink-0 text-(length:--text-micro) font-medium uppercase tracking-wider text-muted-foreground/70"
                             data-date-group-label=""
-                          >
-                            Earlier
-                          </span>
+                          >{i18nT("s.13f7aee778")}</span>
                         </div>,
                       );
                     }
@@ -3666,9 +3643,7 @@ function StreamlinedInbox({
         <>
           {showSeparatorBefore("alerts") && <Separator />}
           <div>
-            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-              Alerts
-            </h3>
+            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{i18nT("s.d0efe0b2c7")}</h3>
             <div className="divide-y divide-border border border-border">
               {showAggregateAgentError && (
                 <div className="group/alert relative flex items-center gap-3 px-4 py-3 transition-colors hover:bg-accent/50">
@@ -3679,14 +3654,13 @@ function StreamlinedInbox({
                     <AlertTriangle className="h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
                     <span className="text-sm">
                       <span className="font-medium">{dashboard!.agents.error}</span>{" "}
-                      {dashboard!.agents.error === 1 ? "agent has" : "agents have"} errors
-                    </span>
+                      {dashboard!.agents.error === 1 ? i18nT("s.24ad4f775c") : i18nT("s.6dd0c2c87b")}{" "}{i18nT("s.570043596e")}</span>
                   </Link>
                   <button
                     type="button"
                     onClick={() => dismissAlert("alert:agent-errors")}
                     className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground group-hover/alert:opacity-100"
-                    aria-label="Dismiss"
+                    aria-label={i18nT("s.70afe9eff3")}
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -3699,17 +3673,14 @@ function StreamlinedInbox({
                     className="flex flex-1 cursor-pointer items-center gap-3 no-underline text-inherit"
                   >
                     <AlertTriangle className="h-4 w-4 shrink-0 text-yellow-400" />
-                    <span className="text-sm">
-                      Budget at{" "}
-                      <span className="font-medium">{dashboard!.costs.monthUtilizationPercent}%</span>{" "}
-                      utilization this month
-                    </span>
+                    <span className="text-sm">{i18nT("s.c7b0c0da0f")}{" "}
+                      <span className="font-medium">{dashboard!.costs.monthUtilizationPercent}%</span>{" "}{i18nT("s.25e6a5ad82")}</span>
                   </Link>
                   <button
                     type="button"
                     onClick={() => dismissAlert("alert:budget")}
                     className="rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground group-hover/alert:opacity-100"
-                    aria-label="Dismiss"
+                    aria-label={i18nT("s.70afe9eff3")}
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>

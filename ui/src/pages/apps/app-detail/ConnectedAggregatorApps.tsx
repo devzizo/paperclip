@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { queryKeys } from "@/lib/queryKeys";
 import { AppLogo } from "../AppLogo";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 const catalogBySlug = new Map(AGGREGATOR_APP_CATALOG.map(app => [app.slug, app]));
 
@@ -58,23 +59,21 @@ export function ConnectedAggregatorApps({ connection }: { connection: ToolConnec
 
   return <section aria-labelledby="connected-aggregator-apps-heading" className="space-y-3">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h2 id="connected-aggregator-apps-heading" className="text-sm font-semibold">Connected apps</h2>
+      <h2 id="connected-aggregator-apps-heading" className="text-sm font-semibold">{i18nT("s.8f5e8efc6c")}</h2>
       <Button variant="outline" size="sm" aria-label={`Refresh ${providerName}`}
         disabled={!settled || queryPending || syncing || Boolean(unavailable)}
         onClick={() => refresh.mutate(userId)}>
         <RefreshCw className={syncing ? "size-4 animate-spin" : "size-4"} aria-hidden="true" />
-        {syncing ? "Refreshing…" : `Refresh ${providerName}`}
+        {syncing ? i18nT("s.96141178bb") : `Refresh ${providerName}`}
       </Button>
     </div>
     {queryView.kind === "error" ? <QueryErrorState error={query.error} action={`load ${providerName} apps`} onRetry={queryView.retry} retrying={queryView.isFetching} /> : null}
-    {failed || syncFailed ? <p role="alert" className="text-sm text-destructive">
-      Couldn’t refresh {providerName} apps.{apps.length ? " Last known apps are shown." : " Try refreshing again."}
+    {failed || syncFailed ? <p role="alert" className="text-sm text-destructive">{i18nT("s.8e1e5432f1")}{" "}{providerName}{" "}{i18nT("s.131def7749")}{apps.length ? i18nT("s.8559356ed0") : i18nT("s.c3c774cc1e")}
     </p> : null}
-    {syncing ? <p role="status" className="text-sm text-muted-foreground">
-      Refreshing apps…{data?.sync.total ? ` ${data.sync.checked} of ${data.sync.total}` : ""}
-    </p> : refresh.isSuccess && !syncFailed && !unavailable ? <p role="status" className="text-sm text-muted-foreground">Apps refreshed.</p> : null}
-    {(!settled && !failed) || queryPending ? <p role="status" className="text-sm text-muted-foreground">Loading apps…</p>
-      : apps.length ? <ul aria-label={`Connected ${providerName} apps`} tabIndex={0}
+    {syncing ? <p role="status" className="text-sm text-muted-foreground">{i18nT("s.f8a44b7e18")}{data?.sync.total ? ` ${data.sync.checked} of ${data.sync.total}` : ""}
+    </p> : refresh.isSuccess && !syncFailed && !unavailable ? <p role="status" className="text-sm text-muted-foreground">{i18nT("s.508943effa")}</p> : null}
+    {(!settled && !failed) || queryPending ? <p role="status" className="text-sm text-muted-foreground">{i18nT("s.140ddbed03")}</p>
+      : apps.length ? <ul aria-label={i18nT("s.434be8b62b", { providerName: providerName })} tabIndex={0}
         className="max-h-80 overflow-y-auto rounded-lg border border-border divide-y divide-border">
         {apps.map(snapshots => {
           const app = snapshots[0];
@@ -89,7 +88,7 @@ export function ConnectedAggregatorApps({ connection }: { connection: ToolConnec
             <AppLogo name={app.appName} brandKey={app.appSlug} logoUrl={logoUrl} />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium" title={app.appName}>{app.appName}</p>
-              {accounts.length > 1 ? <p className="text-xs text-muted-foreground">{accounts.length} accounts</p>
+              {accounts.length > 1 ? <p className="text-xs text-muted-foreground">{accounts.length}{" "}{i18nT("s.10db2797df")}</p>
                 : accounts[0]?.alias ? <p className={`truncate text-xs text-muted-foreground ${ANALYTICS_MASK_CLASS}`}>{accounts[0].alias}</p> : null}
             </div>
             <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
@@ -99,7 +98,7 @@ export function ConnectedAggregatorApps({ connection }: { connection: ToolConnec
           </li>;
         })}
       </ul> : !loadFailed && !syncFailed && !syncing ? <p className="text-sm text-muted-foreground">
-        {data?.discovery.message ?? `No connected apps found in ${providerName}.`}
+        {data?.discovery.message ?? i18nT("s.ed341960d6", { providerName: providerName })}
       </p> : null}
   </section>;
 }

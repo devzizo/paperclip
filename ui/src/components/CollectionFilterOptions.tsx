@@ -7,6 +7,7 @@ import { FlyoutAppearanceProvider, FlyoutHeader } from "./ui/flyout";
 import { Input } from "./ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { TruncatedText } from "./TruncatedText";
+import { t as i18nT } from "@/i18n";
 
 export function ToolbarFilterPopover({
   activeCount,
@@ -37,7 +38,7 @@ export function ToolbarFilterPopover({
             variant="outline"
             size="icon"
             className="design-toolbar-button design-toolbar-icon relative"
-            title={active ? `Filters: ${activeCount}` : "Filter"}
+            title={active ? `Filters: ${activeCount}` : i18nT("s.d7decf1aa2")}
             aria-label={active ? `${label} (${activeCount})` : label}
             data-active={active}
             {...(triggerDataAttr ? { [triggerDataAttr]: "" } : {})}
@@ -55,11 +56,9 @@ export function ToolbarFilterPopover({
         </PopoverTrigger>
         <PopoverContent align={align} className={cn("p-0", contentClassName)} aria-label={contentLabel}>
           <FlyoutHeader className="flex items-center justify-between">
-            <span>Filters</span>
+            <span>{i18nT("s.96e578211a")}</span>
             {active && onClear ? (
-              <Button type="button" variant="ghost" size="xs" onClick={onClear}>
-                Clear
-              </Button>
+              <Button type="button" variant="ghost" size="xs" onClick={onClear}>{i18nT("s.719ea396ad")}</Button>
             ) : null}
           </FlyoutHeader>
           {children}
@@ -75,7 +74,7 @@ export function FilterGroup({ title, searchLabel, query, onQueryChange, children
     <section className="task-filter-group" aria-labelledby={headingId}>
       <h3 id={headingId}>{title}</h3>
       <div className="task-filter-group-body">
-        {searchLabel ? <div className="task-filter-search"><Search aria-hidden /><Input aria-label={`Search ${searchLabel}`} placeholder={`Search ${searchLabel}...`} value={query} onChange={event => onQueryChange?.(event.target.value)} /></div> : null}
+        {searchLabel ? <div className="task-filter-search"><Search aria-hidden /><Input aria-label={`Search ${searchLabel}`} placeholder={i18nT("s.b8176aa77a", { searchLabel: searchLabel })} value={query} onChange={event => onQueryChange?.(event.target.value)} /></div> : null}
         <div className="task-filter-options" data-filter-options={optionsKey}>{children}</div>
       </div>
     </section>

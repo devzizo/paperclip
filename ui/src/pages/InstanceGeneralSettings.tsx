@@ -96,7 +96,7 @@ export function InstanceGeneralSettings({ embedded = false }: { embedded?: boole
     ...(showFeedbackDataSharing ? ["data sharing"] : []),
   ];
   const topicSummary = visibleTopics.length > 2
-    ? `${visibleTopics.slice(0, -1).join(", ")}, and ${visibleTopics[visibleTopics.length - 1]}`
+    ? i18nT("s.0fa1d9be06", { v0: visibleTopics.slice(0, -1).join(", "), v1: visibleTopics[visibleTopics.length - 1] })
     : visibleTopics.join(" and ");
   const visibleActionError = signOutMutation.error
     ? describeError(signOutMutation.error).body
@@ -110,7 +110,7 @@ export function InstanceGeneralSettings({ embedded = false }: { embedded?: boole
             <SlidersHorizontal className="h-5 w-5 text-muted-foreground" />
             <h1 className="text-lg font-semibold">{i18nT("s.9239ee2cda")}</h1>
           </div>
-          <p className="text-sm text-muted-foreground">{i18nT("s.12fb89435d")}{visibleTopics.length > 0 ? <> including {topicSummary}</> : null}.
+          <p className="text-sm text-muted-foreground">{i18nT("s.12fb89435d")}{visibleTopics.length > 0 ? <>{" "}{i18nT("s.d358da965c")}{" "}{topicSummary}</> : null}.
           </p>
         </div>
       ) : null}

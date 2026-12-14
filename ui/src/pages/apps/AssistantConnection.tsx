@@ -18,7 +18,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { cn } from "@/lib/utils";
 import { PluginTile } from "./PluginMarketplace";
-import { t as i18nT } from "@/i18n";
+import { t as i18nT, tx } from "@/i18n";
 
 export const ASSISTANT_CONNECTION_PATH = "/apps/assistant-connection";
 const connectionsKey = ["mcp-connections"];
@@ -60,7 +60,7 @@ export function AssistantConnectionCard({ onNavigate }: { onNavigate: (href: str
         <h2 className="text-sm font-semibold text-foreground">{i18nT("s.a953e3f28c")}</h2>
         <p className="mt-0.5 text-xs text-muted-foreground">{i18nT("s.9b6088941f")}</p>
       </div>
-      <Button type="button" size="sm" variant="outline" onClick={() => onNavigate(ASSISTANT_CONNECTION_PATH)} aria-label={`${action} Assistant Connection (MCP)`}>{action}</Button>
+      <Button type="button" size="sm" variant="outline" onClick={() => onNavigate(ASSISTANT_CONNECTION_PATH)} aria-label={i18nT("s.723edc6344", { action: action })}>{action}</Button>
     </div>
     {(connections.isPending || connections.view.kind === "reconnecting") && <p className="border-t border-border px-4 py-3 text-xs text-muted-foreground">{i18nT("s.7a2ee83c27")}</p>}
     {connections.view.kind === "error" && <div className="border-t border-border px-4 py-3">
@@ -79,11 +79,11 @@ export function AssistantConnectionTile({ onNavigate }: { onNavigate: (href: str
   return <PluginTile
     slug="assistant-connection"
     name="Assistant Connection (MCP)"
-    description={failed ? "Couldn’t load your connection status. Open it to try again." : "Use your Paperclip organization from Codex, Claude, OpenCode, or another assistant."}
+    description={failed ? i18nT("s.54630d398b") : i18nT("s.9b6088941f")}
     brandKey="paperclip"
     icon={<Paperclip className="size-8 shrink-0 p-1 text-foreground" aria-hidden="true" />}
     state={failed ? "attention" : connections.loaded && connections.rows.length > 0 ? "connected" : "available"}
-    statusLabel={failed ? "Needs attention" : "Connected"}
+    statusLabel={failed ? i18nT("s.a126722ec0") : i18nT("s.c2f9b7b489")}
     action={null}
     onOpen={() => onNavigate(ASSISTANT_CONNECTION_PATH)}
   />;
@@ -108,8 +108,8 @@ function CopyValue({ value, label }: { value: string; label: string }) {
 
 /** Setup copy that depends on the instance, not on the request: signed out, or no public URL configured. */
 function setupUnavailableCopy(errorKind: "auth" | "not_found"): string {
-  if (errorKind === "auth") return "Sign in to connect an assistant. This requires a Paperclip instance with authenticated user accounts.";
-  return "Assistant connections need an authenticated instance with a public HTTPS URL. Ask your instance administrator to configure the public URL, then try again.";
+  if (errorKind === "auth") return i18nT("s.2cb1e91758");
+  return i18nT("s.a7fef19a0d");
 }
 
 export function AssistantConnection({ initialAssistant = "codex" }: { initialAssistant?: Assistant } = {}) {
@@ -153,8 +153,8 @@ export function AssistantConnection({ initialAssistant = "codex" }: { initialAss
       <details className="space-y-4 text-sm">
         <summary className="cursor-pointer text-muted-foreground">{i18nT("s.f81b604ca9")}</summary>
         <Tabs value={assistant} onValueChange={value => setAssistant(value as Assistant)} className="min-w-0"><div className="overflow-x-auto overflow-y-hidden scrollbar-none border-b border-border"><TabsList variant="line" className="min-w-full justify-start" aria-label={i18nT("s.d6f7d7ac20")}>{Object.entries(assistants).map(([value, name]) => <TabsTrigger key={value} value={value} className="flex-none"><AssistantIcon assistant={value as Assistant} />{name}</TabsTrigger>)}</TabsList></div></Tabs>
-        <section className="space-y-4" aria-label={`Set up ${assistants[assistant]}`}>
-          {mcpSetupSteps(serverUrl, assistant).map((step, index) => <div key={`${assistant}-${index}`} className="space-y-2"><p className="text-sm text-muted-foreground">{step.text}</p>{step.code && <CopyValue value={step.code} label={`${assistants[assistant]} setup step ${index + 1}`} />}</div>)}
+        <section className="space-y-4" aria-label={i18nT("s.4a2a2eab2a", { v0: assistants[assistant] })}>
+          {mcpSetupSteps(serverUrl, assistant).map((step, index) => <div key={`${assistant}-${index}`} className="space-y-2"><p className="text-sm text-muted-foreground">{step.text}</p>{step.code && <CopyValue value={step.code} label={i18nT("s.745fb7bb23", { v0: assistants[assistant], v1: index + 1 })} />}</div>)}
           {assistant !== "browser" && <p className="text-sm text-muted-foreground">{mcpAuthorizationHandoffInstructions}</p>}
           <p className="text-sm">{i18nT("s.78b7c9f6d6")}{" "}<strong>{selectedCompany.name}</strong>{i18nT("s.13d5eecc29")}{" "}<strong>{i18nT("s.7e46a8e189")}</strong>.</p>
           <p className="text-xs text-muted-foreground">{i18nT("s.f937cdd1d2")}</p>
@@ -169,7 +169,7 @@ export function AssistantConnection({ initialAssistant = "codex" }: { initialAss
       {connections.view.kind === "error" && <QueryErrorState error={connections.error} action="load your connections" onRetry={connections.view.retry} retrying={connections.view.isFetching} />}
       {connections.loaded && connections.rows.length === 0 && <p className="text-sm text-muted-foreground">{i18nT("s.d6094dd3ee")}{" "}{selectedCompany.name}{" "}{i18nT("s.ec8602ca61")}</p>}
       <div className="divide-y divide-border">{connections.rows.map(row => <div key={row.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-        <div className="min-w-0 flex-1 space-y-1"><Identity name={assistantConnectionDisplayName(row)} avatarUrl={row.user?.image} initials={deriveInitials(row.user?.name ?? "You")} className="font-medium" /><p className="text-xs text-muted-foreground">{`Connected as you · ${row.scopes.includes("paperclip:write") ? "Read and write" : "Read only"}${row.scopes.includes("paperclip:configure") ? " · Configure agents, projects and skills" : ""}`}</p></div>
+        <div className="min-w-0 flex-1 space-y-1"><Identity name={assistantConnectionDisplayName(row)} avatarUrl={row.user?.image} initials={deriveInitials(row.user?.name ?? "You")} className="font-medium" /><p className="text-xs text-muted-foreground">{i18nT("s.1fe2ae6759", { v0: tx(row.scopes.includes("paperclip:write") ? "Read and write" : "Read only"), v1: row.scopes.includes("paperclip:configure") ? " · Configure agents, projects and skills" : "" })}</p></div>
         <Button variant="outline" size="sm" disabled={revoke.isPending} onClick={() => revoke.mutate(row.id)} aria-label={`Revoke ${assistantConnectionDisplayName(row)}`}>{i18nT("s.0be720759f")}</Button>
       </div>)}</div>
     </section>

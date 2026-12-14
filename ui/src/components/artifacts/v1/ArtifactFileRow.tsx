@@ -69,7 +69,7 @@ export function ArtifactFileRow({
         </Button>
       ) : null}
       {openPath ? (
-        <a href={openPath} target="_blank" rel="noreferrer" aria-label={`Open raw ${filename}`} title={i18nT("s.5cb935843a")} className={ROW_ACTION_CLASS}>
+        <a href={openPath} target="_blank" rel="noreferrer" aria-label={i18nT("s.84f62ba400", { filename: filename })} title={i18nT("s.5cb935843a")} className={ROW_ACTION_CLASS}>
           <ExternalLink className="h-3 w-3" aria-hidden />
         </a>
       ) : null}

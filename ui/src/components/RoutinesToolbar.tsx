@@ -52,7 +52,7 @@ export function RoutinesToolbar({ query, onQueryChange, sortField, sortDir, grou
         </PopoverContent>
       </Popover>
       <Popover>
-        <PopoverTrigger asChild><Button variant="outline" className="design-toolbar-button design-toolbar-icon" title={i18nT("s.d7decf1aa2")} aria-label={activeFilters ? `Filter routines (${activeFilters})` : "Filter routines"} data-active={activeFilters > 0}><Filter aria-hidden /></Button></PopoverTrigger>
+        <PopoverTrigger asChild><Button variant="outline" className="design-toolbar-button design-toolbar-icon" title={i18nT("s.d7decf1aa2")} aria-label={activeFilters ? i18nT("s.1c4c199c80", { activeFilters: activeFilters }) : i18nT("s.cb604577f4")} data-active={activeFilters > 0}><Filter aria-hidden /></Button></PopoverTrigger>
         <PopoverContent align="end" className="task-filters-popover">
           <FlyoutHeader className="task-filters-header"><span>{i18nT("s.96e578211a")}{activeFilters ? ` (${activeFilters})` : ""}</span>{activeFilters ? <Button variant="ghost" onClick={() => onFiltersChange?.(Object.fromEntries(routineFilterKeys.map(key => [key, []])))}>{i18nT("s.719ea396ad")}</Button> : null}</FlyoutHeader>
           <div className="task-filters-grid">

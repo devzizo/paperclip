@@ -172,7 +172,7 @@ function ScheduleRow({
       }}
     >
       <PopoverTrigger asChild>
-        <button type="button" className={rowButtonClass} aria-label={`Change schedule: ${describeScheduleTrigger(trigger)}`}>
+        <button type="button" className={rowButtonClass} aria-label={i18nT("s.38ed2b94f3", { v0: describeScheduleTrigger(trigger) })}>
           <CalendarClock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           <span className={cn("min-w-0 flex-1 truncate font-medium", dimmed && "text-muted-foreground")}>
             {describeScheduleTrigger(trigger)}
@@ -323,8 +323,8 @@ function StaticTriggerRow({
 export function triggerTitle(trigger: RoutineTrigger): string {
   if (trigger.kind === "schedule") return describeScheduleTrigger(trigger);
   if (trigger.kind === "webhook") return webhookTitle(trigger);
-  if (trigger.kind === "heartbeat") return "Standing check";
-  return "API trigger";
+  if (trigger.kind === "heartbeat") return i18nT("s.e8761794d7");
+  return i18nT("s.892bcd89a1");
 }
 
 function Instructions({
@@ -356,14 +356,14 @@ function Instructions({
           {commentCount > 0 ? (
             <Button variant="ghost" size="xs" className="text-muted-foreground" onClick={onOpenComments}>
               <MessageSquare />
-              {commentCount} {commentCount === 1 ? "comment" : "comments"}
+              {commentCount} {commentCount === 1 ? i18nT("s.118a998981") : i18nT("s.5b17a6c606")}
             </Button>
           ) : null}
           <Button
             variant="ghost"
             size="icon-xs"
             className="text-muted-foreground"
-            aria-label={copied ? "Instructions copied" : "Copy instructions"}
+            aria-label={copied ? i18nT("s.a3c1097011") : i18nT("s.81979baa04")}
             onClick={async () => {
               await copyTextToClipboard(markdown);
               setCopied(true);
@@ -474,7 +474,7 @@ export function RoutinePage({
               checked={state === "active"}
               onCheckedChange={onToggleActive}
               disabled={statusPending || archived || state === "draft"}
-              aria-label={state === "active" ? "Pause this routine" : "Turn this routine on"}
+              aria-label={state === "active" ? i18nT("s.432ba20572") : i18nT("s.9334acadc0")}
             />
             <span className={cn("text-sm font-medium", state !== "active" && "text-muted-foreground")}>
               {ROUTINE_STATE_LABELS[state]}
@@ -665,7 +665,7 @@ export function RoutinePage({
           ) : history.length === 0 ? (
             <p className="py-1.5 text-sm text-muted-foreground">
               {state === "active" && nextRun
-                ? `No tasks yet. The first one starts ${formatNextRun(nextRun)}.`
+                ? i18nT("s.2c7640e3cc", { v0: formatNextRun(nextRun) })
                 : i18nT("s.f6a0b635bf")}
             </p>
           ) : (
@@ -685,7 +685,7 @@ export function RoutinePage({
           ) : null}
           {skippedRunCount > 0 ? (
             <p className="text-xs text-muted-foreground">
-              {skippedRunCount === 1 ? i18nT("s.df16bbe8cd") : `${skippedRunCount} runs were`}{" "}{i18nT("s.0af911fef7")}</p>
+              {skippedRunCount === 1 ? i18nT("s.df16bbe8cd") : i18nT("s.fde0dff8bb", { skippedRunCount: skippedRunCount })}{" "}{i18nT("s.0af911fef7")}</p>
           ) : null}
         </Field>
       </div>

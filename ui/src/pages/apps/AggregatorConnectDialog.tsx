@@ -42,11 +42,11 @@ export function AggregatorConnectDialog({ app, connections, initialProvider, onC
   return <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
     <DialogContent className={ANALYTICS_MASK_CLASS}>
       <DialogHeader>
-        <DialogTitle>{provider ? `Connect ${app.name} through ${provider.name}` : `Connect ${app.name}`}</DialogTitle>
+        <DialogTitle>{provider ? i18nT("s.60fa9f30de", { name: app.name, name1: provider.name }) : `Connect ${app.name}`}</DialogTitle>
         <DialogDescription className={selected?.provider === "composio" ? "sr-only" : undefined}>{selected?.provider === "composio"
-          ? `Choose a saved Composio account or connect a new one to use ${app.name}.`
+          ? i18nT("s.d5687c36f4", { name: app.name })
           : provider
-          ? `Your ${provider.name} gateway is already saved. ${app.name} authorization is managed inside ${provider.name}.`
+          ? i18nT("s.bece86c761", { name: provider.name, name1: app.name, name2: provider.name })
           : i18nT("s.c00fc57967")}</DialogDescription>
       </DialogHeader>
       {!selected ? <div className="space-y-2">{[...app.routes].sort((a, b) => Number(Boolean(connections[b.provider]?.length)) - Number(Boolean(connections[a.provider]?.length))).map((route) => {
@@ -61,7 +61,7 @@ export function AggregatorConnectDialog({ app, connections, initialProvider, onC
           <span className="text-xs text-muted-foreground">{i18nT("s.6c447f2c76")}</span>
         </button>;
       })}</div> : <div className="space-y-4">
-        {selected.provider !== "composio" ? <div className="space-y-2"><Label htmlFor="aggregator-account">{provider!.name} account</Label>
+        {selected.provider !== "composio" ? <div className="space-y-2"><Label htmlFor="aggregator-account">{provider!.name}{" "}{i18nT("s.ca20728d35")}</Label>
           <select id="aggregator-account" value={account?.id ?? ""} onChange={event => setSelectedAccountId(event.target.value)} className={cn("h-9 w-full rounded-md border border-input bg-background px-3 text-sm", ANALYTICS_MASK_CLASS)}>
             {existing.map(connection => <option key={connection.id} value={connection.id}>{connection.name}</option>)}
           </select>

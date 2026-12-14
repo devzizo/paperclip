@@ -45,6 +45,7 @@ import {
   type SearchQueryParserContext,
 } from "../lib/search-query-parser";
 import { companyProjectsQuery } from "@/lib/company-projects-query";
+import { t as i18nT } from "@/i18n";
 
 const SEARCH_ALL_VALUE = "__paperclip-search-all__";
 
@@ -226,7 +227,7 @@ export function CommandPalette() {
         if (v && isMobile) setSidebarOpen(false);
       }}>
       <CommandInput
-        placeholder="Search tasks, agents, projects..."
+        placeholder={i18nT("s.173230e2d2")}
         value={query}
         onValueChange={setQuery}
         onKeyDown={(event) => {
@@ -244,18 +245,15 @@ export function CommandPalette() {
       <CommandList>
         <CommandEmpty>
           {showSearchAll ? (
-            <span>
-              No quick task matches. Press{" "}
-              <kbd className="rounded border border-border bg-muted px-1 py-0.5 text-(length:--text-nano)">↵</kbd>{" "}
-              to <span className="font-medium">search all</span> or keep typing to refine.
-            </span>
+            <span>{i18nT("s.ff31fee968")}{" "}
+              <kbd className="rounded border border-border bg-muted px-1 py-0.5 text-(length:--text-nano)">↵</kbd>{" "}{i18nT("s.4374aaee24")}{" "}<span className="font-medium">{i18nT("s.47bf39cbf5")}</span>{" "}{i18nT("s.bc73641edd")}</span>
           ) : (
-            "No results found."
+            i18nT("s.e9cc6d0e9a")
           )}
         </CommandEmpty>
 
         {showSearchAll ? (
-          <CommandGroup heading="Search">
+          <CommandGroup heading={i18nT("s.bce0641417")}>
             <CommandItem
               value={`${SEARCH_ALL_VALUE} ${searchQuery}`}
               onSelect={goFullSearch}
@@ -263,11 +261,10 @@ export function CommandPalette() {
               data-testid="command-search-all"
             >
               <Search className="me-2 h-4 w-4" />
-              <span className="flex-1 truncate">
-                Search all for <span className="font-semibold">&ldquo;{searchQuery}&rdquo;</span>
+              <span className="flex-1 truncate">{i18nT("s.7414e1f977")}{" "}<span className="font-semibold">&ldquo;{searchQuery}&rdquo;</span>
               </span>
               <span className="ms-auto inline-flex items-center gap-1 text-xs text-muted-foreground">
-                <span>open full search</span>
+                <span>{i18nT("s.da2012e5eb")}</span>
                 <kbd className="rounded border border-border bg-background px-1 py-0.5 text-(length:--text-nano)">↵</kbd>
               </span>
             </CommandItem>
@@ -276,7 +273,7 @@ export function CommandPalette() {
 
         {showSearchAll ? <CommandSeparator /> : null}
 
-        <CommandGroup heading="Quick filters">
+        <CommandGroup heading={i18nT("s.6bab4fad98")}>
           {SEARCH_OPERATOR_QUICK_FILTERS.map((chip) => (
             <CommandItem
               key={chip}
@@ -294,7 +291,7 @@ export function CommandPalette() {
 
         {showPromotedProjects && (
           <>
-            <CommandGroup heading="Projects">
+            <CommandGroup heading={i18nT("s.53e890d5f0")}>
               {matchedProjects.map((project) => (
                 <CommandItem
                   key={project.id}
@@ -316,16 +313,14 @@ export function CommandPalette() {
           </>
         )}
 
-        <CommandGroup heading="Actions">
+        <CommandGroup heading={i18nT("s.c3cd636a58")}>
           <CommandItem
             onSelect={() => {
               setOpen(false);
               openNewIssue();
             }}
           >
-            <SquarePen className="me-2 h-4 w-4" />
-            Create new task
-            <span className="ms-auto text-xs text-muted-foreground">C</span>
+            <SquarePen className="me-2 h-4 w-4" />{i18nT("s.5f80d7a8fe")}<span className="ms-auto text-xs text-muted-foreground">C</span>
           </CommandItem>
           {onIssueDetail && fileViewerEnabled && (
             <CommandItem
@@ -334,9 +329,7 @@ export function CommandPalette() {
                 window.dispatchEvent(new CustomEvent("paperclip:open-file-viewer"));
               }}
             >
-              <FileCode2 className="me-2 h-4 w-4" />
-              Open file in this issue...
-              <span className="ms-auto text-xs text-muted-foreground">g f</span>
+              <FileCode2 className="me-2 h-4 w-4" />{i18nT("s.11d036cc6c")}<span className="ms-auto text-xs text-muted-foreground">g f</span>
             </CommandItem>
           )}
           <CommandItem
@@ -345,64 +338,44 @@ export function CommandPalette() {
               openNewAgent();
             }}
           >
-            <Plus className="me-2 h-4 w-4" />
-            Create new agent
-          </CommandItem>
+            <Plus className="me-2 h-4 w-4" />{i18nT("s.b64126ff73")}</CommandItem>
           <CommandItem onSelect={() => go("/projects")}>
-            <Plus className="me-2 h-4 w-4" />
-            Create new project
-          </CommandItem>
+            <Plus className="me-2 h-4 w-4" />{i18nT("s.dcd5a8d500")}</CommandItem>
         </CommandGroup>
 
         <CommandSeparator />
 
-        <CommandGroup heading="Pages">
+        <CommandGroup heading={i18nT("s.600584c2d5")}>
           {/* One Dashboard: the Responsibilities home while that experiment is on, the classic one otherwise. */}
           {responsibilitiesEnabled ? (
             <CommandItem onSelect={() => go("/responsibilities")}>
-              <Compass className="me-2 h-4 w-4" />
-              Dashboard
-            </CommandItem>
+              <Compass className="me-2 h-4 w-4" />{i18nT("s.d87f47b47e")}</CommandItem>
           ) : (
             <CommandItem onSelect={() => go("/dashboard")}>
-              <LayoutDashboard className="me-2 h-4 w-4" />
-              Dashboard
-            </CommandItem>
+              <LayoutDashboard className="me-2 h-4 w-4" />{i18nT("s.d87f47b47e")}</CommandItem>
           )}
           <CommandItem onSelect={() => go(combinedInboxTasksEnabled ? "/issues?view=mine" : "/inbox")}>
             <Inbox className="me-2 h-4 w-4" />
-            {combinedInboxTasksEnabled ? "My work" : "Inbox"}
+            {combinedInboxTasksEnabled ? i18nT("s.57a125343d") : i18nT("s.44caf74675")}
           </CommandItem>
           <CommandItem onSelect={() => go("/issues")}>
-            <CircleDot className="me-2 h-4 w-4" />
-            Tasks
-          </CommandItem>
+            <CircleDot className="me-2 h-4 w-4" />{i18nT("s.090ec5f560")}</CommandItem>
           <CommandItem onSelect={() => go("/projects")}>
-            <Hexagon className="me-2 h-4 w-4" />
-            Projects
-          </CommandItem>
+            <Hexagon className="me-2 h-4 w-4" />{i18nT("s.53e890d5f0")}</CommandItem>
           <CommandItem onSelect={() => go("/goals")}>
-            <Target className="me-2 h-4 w-4" />
-            Goals
-          </CommandItem>
+            <Target className="me-2 h-4 w-4" />{i18nT("s.48d8c627be")}</CommandItem>
           <CommandItem onSelect={() => go("/agents")}>
-            <Bot className="me-2 h-4 w-4" />
-            Agents
-          </CommandItem>
+            <Bot className="me-2 h-4 w-4" />{i18nT("s.64acf7e2a7")}</CommandItem>
           <CommandItem onSelect={() => go("/costs")}>
-            <DollarSign className="me-2 h-4 w-4" />
-            Costs
-          </CommandItem>
+            <DollarSign className="me-2 h-4 w-4" />{i18nT("s.799b3e5c23")}</CommandItem>
           <CommandItem onSelect={() => go("/activity")}>
-            <History className="me-2 h-4 w-4" />
-            Activity
-          </CommandItem>
+            <History className="me-2 h-4 w-4" />{i18nT("s.81c0d915fa")}</CommandItem>
         </CommandGroup>
 
         {visibleIssues.length > 0 && (
           <>
             <CommandSeparator />
-            <CommandGroup heading="Tasks">
+            <CommandGroup heading={i18nT("s.090ec5f560")}>
               {visibleIssues.slice(0, taskLimit).map((issue) => (
                 <CommandItem
                   key={issue.id}
@@ -431,7 +404,7 @@ export function CommandPalette() {
         {agents.length > 0 && (
           <>
             <CommandSeparator />
-            <CommandGroup heading="Agents">
+            <CommandGroup heading={i18nT("s.64acf7e2a7")}>
               {agents.slice(0, 10).map((agent) => (
                 <CommandItem key={agent.id} onSelect={() => go(agentUrl(agent))}>
                   <Bot className="me-2 h-4 w-4" />
@@ -446,7 +419,7 @@ export function CommandPalette() {
         {projects.length > 0 && !showSearchAll && (
           <>
             <CommandSeparator />
-            <CommandGroup heading="Projects">
+            <CommandGroup heading={i18nT("s.53e890d5f0")}>
               {projects.slice(0, 10).map((project) => (
                 <CommandItem key={project.id} onSelect={() => go(projectUrl(project))}>
                   <Hexagon className="me-2 h-4 w-4" />

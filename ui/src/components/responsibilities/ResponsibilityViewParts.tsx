@@ -39,6 +39,7 @@ import { taskStatusIconProps } from "@/lib/task-status-presentation";
 import { cn } from "@/lib/utils";
 import { healthStatusStyle } from "./ResponsibilityHealthBadge";
 import type { ResponsibilityPageActions } from "./ResponsibilityPageLayout";
+import { t as i18nT, tx } from "@/i18n";
 
 /** One glyph per status, so status never rests on colour alone. */
 export const HEALTH_ICON: Record<ResponsibilityHealth, LucideIcon> = {
@@ -91,10 +92,10 @@ export function ProposalsNotice({
   if (count <= 0) return null;
   const message =
     subject === "this"
-      ? "This responsibility was proposed for you and is waiting for your review."
+      ? i18nT("s.e55eead631")
       : count === 1
         ? "1 proposed responsibility is waiting for your review."
-        : `${count} proposed responsibilities are waiting for your review.`;
+        : i18nT("s.c0427390b5", { count: count });
   return (
     <div
       role="status"
@@ -106,7 +107,7 @@ export function ProposalsNotice({
         {message}
       </p>
       <Button size="xs" variant="outline" onClick={onReview}>
-        {subject === "this" || count === 1 ? "Review it" : "Review them"}
+        {subject === "this" || count === 1 ? i18nT("s.5f4aa6194d") : i18nT("s.25402d45a2")}
       </Button>
     </div>
   );
@@ -134,9 +135,9 @@ export function ResponsibilityViewHeader({
         {actions}
       </div>
       {responsibility.status === "let_go" ? (
-        <p className="text-sm text-muted-foreground">You let go of this.</p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.b40436ff8b")}</p>
       ) : responsibility.status === "dismissed" ? (
-        <p className="text-sm text-muted-foreground">You dismissed this when it was proposed.</p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.f665c3b6bf")}</p>
       ) : null}
       {children}
     </header>
@@ -160,26 +161,22 @@ export function ResponsibilityHeaderActions({
     <div className="flex shrink-0 items-center gap-2" data-responsibility-header-actions="">
       {isActive ? (
         <Button variant="outline" onClick={() => actions.newTask({ defaultTitle: "" })}>
-          <SquarePen aria-hidden="true" />
-          New task for an agent
-        </Button>
+          <SquarePen aria-hidden="true" />{i18nT("s.726d5dc572")}</Button>
       ) : null}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button size="icon" variant="ghost" aria-label="More actions for this responsibility">
+          <Button size="icon" variant="ghost" aria-label={i18nT("s.e7af30d1c2")}>
             <MoreHorizontal aria-hidden="true" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           {isActive ? (
-            <DropdownMenuItem onSelect={() => actions.setStatus("let_go")}>Let go</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => actions.setStatus("let_go")}>{i18nT("s.f2de3ca93c")}</DropdownMenuItem>
           ) : status === "let_go" || status === "dismissed" ? (
-            <DropdownMenuItem onSelect={() => actions.setStatus("active")}>Take it back on</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => actions.setStatus("active")}>{i18nT("s.d41a4d97fc")}</DropdownMenuItem>
           ) : null}
           <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive" onSelect={actions.requestDelete}>
-            Delete…
-          </DropdownMenuItem>
+          <DropdownMenuItem variant="destructive" onSelect={actions.requestDelete}>{i18nT("s.2695739497")}</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
@@ -243,12 +240,12 @@ export function stripSlots(skills: number, artifacts: number, slots = 4): { skil
 
 function moreLine(moreSkills: number, moreArtifacts: number, artifactsCapped: boolean): string | null {
   const parts: string[] = [];
-  if (moreSkills > 0) parts.push(`${moreSkills} more ${moreSkills === 1 ? "skill" : "skills"}`);
+  if (moreSkills > 0) parts.push(`${moreSkills} more ${moreSkills === 1 ? i18nT("s.34b33e00b1") : i18nT("s.816f2b87d3")}`);
   if (moreArtifacts > 0) {
-    parts.push(artifactsCapped ? "many more artifacts" : `${moreArtifacts.toLocaleString("en-US")} more ${moreArtifacts === 1 ? "artifact" : "artifacts"}`);
+    parts.push(artifactsCapped ? "many more artifacts" : `${moreArtifacts.toLocaleString("en-US")} more ${moreArtifacts === 1 ? i18nT("s.1e5dcbb59b") : i18nT("s.3dc52886d6")}`);
   }
   if (parts.length === 0) return null;
-  return `And ${parts.join(" and ")}.`;
+  return i18nT("s.7ec3783d2d", { v0: parts.join(tx(" and ")) });
 }
 
 function StripCard({ to, icon, title, kind }: { to: string; icon: ReactNode; title: string; kind: string }) {
@@ -370,9 +367,9 @@ export function SkillCards({
   return (
     <CardsSection
       kind="skill"
-      title="Skills"
+      title={i18nT("s.e09212c7d3")}
       count={skills.length}
-      empty="No skills yet. They come from the agents doing the work."
+      empty={i18nT("s.0c2a635aab")}
       more={moreOf(skills.length - shown.length, "skill", "skills")}
     >
       {skillCards(shown, agentsById)}
@@ -394,9 +391,9 @@ export function ArtifactCards({
   return (
     <CardsSection
       kind="artifact"
-      title="Artifacts"
+      title={i18nT("s.a5b79f5961")}
       count={total}
-      empty="Nothing produced yet."
+      empty={i18nT("s.27c5e45913")}
       more={moreOf(Math.max(0, total - shown.length), "artifact", "artifacts", total >= RESPONSIBILITY_ARTIFACT_COUNT_LIMIT)}
     >
       {artifactCards(shown)}
@@ -432,11 +429,9 @@ export function SkillArtifactStrip({
   );
   return (
     <section aria-labelledby="responsibility-strip-heading" className="flex flex-col gap-2">
-      <h2 id="responsibility-strip-heading" className="text-sm font-semibold text-foreground">
-        Skills and artifacts
-      </h2>
+      <h2 id="responsibility-strip-heading" className="text-sm font-semibold text-foreground">{i18nT("s.2b9b449d41")}</h2>
       {shownSkills.length + shownArtifacts.length === 0 ? (
-        <p className="text-sm text-muted-foreground">No skills or artifacts yet.</p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.e289caf7de")}</p>
       ) : (
         <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4" data-testid="responsibility-strip">
           {shownSkills.map((skill) => {

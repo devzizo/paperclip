@@ -31,6 +31,7 @@ import {
 } from "@/lib/cloud-trial-gate";
 import { queryKeys } from "@/lib/queryKeys";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export interface CloudTrialExhaustedModalProps {
   open: boolean;
@@ -138,25 +139,25 @@ export function CloudTrialExhaustedModal({
 
   const headerTitle =
     phase === "done"
-      ? "Model provider connected"
+      ? i18nT("s.838c74804e")
       : isWorkRequiresModel
-        ? "Connect a model to run tasks"
-        : "Connect a model to keep going";
+        ? i18nT("s.753f658bf9")
+        : i18nT("s.ed2a4be332");
 
   const headerDescription =
     phase === "done"
       ? isWorkRequiresModel && hasResumedWork
-        ? "Your agents have been updated and your waiting tasks are now running."
-        : "Your agents have been updated to use your connected model provider."
+        ? i18nT("s.5172e57787")
+        : i18nT("s.bc06c84671")
       : !canMigrate
-        ? "A company administrator needs to connect a model provider before these agents can continue running."
+        ? i18nT("s.677ee6270f")
         : isWorkRequiresModel
           ? heldCount === 1
-            ? `Your subtask is ready and waiting to run. Connect a model provider and we’ll automatically update ${agentLabel} and start it.`
+            ? i18nT("s.adbcad66d7", { agentLabel: agentLabel })
             : heldCount > 1
-              ? `Your ${heldCount} tasks are ready and waiting to run. Connect a model provider and we’ll automatically update ${agentLabel} and start them.`
-              : `Connect a model provider to run tasks. We’ll automatically update ${agentLabel} and start your work right away.`
-          : `Connect a model provider to keep going. We’ll automatically update ${agentLabel} and pick up where you left off.`;
+              ? i18nT("s.86a1c6e006", { heldCount: heldCount, agentLabel: agentLabel })
+              : i18nT("s.2e65e41aa1", { agentLabel: agentLabel })
+          : i18nT("s.8f01910125", { agentLabel: agentLabel });
 
   return (
     <Dialog
@@ -207,9 +208,7 @@ export function CloudTrialExhaustedModal({
               </DialogDescription>
               {phase !== "done" && isWorkRequiresModel && heldIssues.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5 pt-2">
-                  <span className="text-xs text-muted-foreground me-1">
-                    Waiting to run:
-                  </span>
+                  <span className="text-xs text-muted-foreground me-1">{i18nT("s.0737ec4fb9")}</span>
                   {heldIssues.map((issue) => (
                     <span
                       key={issue.id}
@@ -226,7 +225,7 @@ export function CloudTrialExhaustedModal({
               {phase !== "done" && status.trialAgents.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5 pt-2">
                   <span className="text-xs text-muted-foreground me-1">
-                    {canMigrate ? "Will update:" : "Waiting on provider:"}
+                    {canMigrate ? i18nT("s.4a709b6baf") : i18nT("s.dcfeb8c1d9")}
                   </span>
                   {status.trialAgents.map((agent) => (
                     <span
@@ -250,13 +249,9 @@ export function CloudTrialExhaustedModal({
         <div className="px-6 py-4">
           {phase === "connect" && !canMigrate && (
             <div className="space-y-4 py-2">
-              <p className="text-sm text-muted-foreground">
-                You have read-only access to agent model settings in this company. Ask an administrator to connect a model provider so paused agent work can resume.
-              </p>
+              <p className="text-sm text-muted-foreground">{i18nT("s.6f060a1206")}</p>
               <div className="flex justify-end">
-                <Button variant="outline" onClick={() => onOpenChange?.(false)}>
-                  Dismiss
-                </Button>
+                <Button variant="outline" onClick={() => onOpenChange?.(false)}>{i18nT("s.70afe9eff3")}</Button>
               </div>
             </div>
           )}
@@ -266,7 +261,7 @@ export function CloudTrialExhaustedModal({
               companyId={companyId}
               hideCancel={!canClose}
               hideProviderHeading
-              submitLabel="Connect & update agents"
+              submitLabel={i18nT("s.083a118236")}
               onCancel={() => {
                 if (canClose) onOpenChange?.(false);
               }}
@@ -280,12 +275,8 @@ export function CloudTrialExhaustedModal({
             <div className="flex flex-col items-center justify-center gap-3 py-10 text-center">
               <Loader2 className="size-6 animate-spin text-primary" />
               <div className="space-y-1">
-                <p className="text-sm font-medium text-foreground">
-                  Updating your agents to your model provider…
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  Switching harnesses and resuming paused work.
-                </p>
+                <p className="text-sm font-medium text-foreground">{i18nT("s.afc5b7cdee")}</p>
+                <p className="text-xs text-muted-foreground">{i18nT("s.f0bcd89c07")}</p>
               </div>
             </div>
           )}
@@ -296,9 +287,9 @@ export function CloudTrialExhaustedModal({
                 role="alert"
                 className="rounded-lg border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive"
               >
-                <p className="font-medium">Could not finish updating your agents</p>
+                <p className="font-medium">{i18nT("s.64bc78cbca")}</p>
                 <p className="mt-1 text-xs opacity-90">
-                  {errorMessage ?? "An unexpected error occurred while updating your agents."}
+                  {errorMessage ?? i18nT("s.f37ac6d0d8")}
                 </p>
               </div>
               <div className="flex items-center justify-between gap-2">
@@ -308,14 +299,10 @@ export function CloudTrialExhaustedModal({
                     setErrorMessage(null);
                     setPhase("connect");
                   }}
-                >
-                  Choose another provider
-                </Button>
+                >{i18nT("s.d34afd834f")}</Button>
                 {lastBinding && (
                   <Button onClick={() => migrateMutation.mutate(lastBinding)}>
-                    <RotateCcw className="size-3.5 me-1.5" />
-                    Retry update
-                  </Button>
+                    <RotateCcw className="size-3.5 me-1.5" />{i18nT("s.effe5e3d43")}</Button>
                 )}
               </div>
             </div>
@@ -349,9 +336,9 @@ export function CloudTrialExhaustedModal({
                   <span>
                     {isWorkRequiresModel
                       ? resumedTaskCount > 1
-                        ? `Your ${resumedTaskCount} held tasks have been automatically started.`
-                        : "Your held task has been automatically started."
-                      : "Your paused work has been automatically resumed."}
+                        ? i18nT("s.738b31e6c6", { resumedTaskCount: resumedTaskCount })
+                        : i18nT("s.6d4fc4fee9")
+                      : i18nT("s.a9c149b7a9")}
                   </span>
                 </div>
               )}
@@ -359,16 +346,12 @@ export function CloudTrialExhaustedModal({
               {migrationResult && !hasResumedWork && isWorkRequiresModel && heldCount > 0 && (
                 <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-3.5 py-2.5 text-xs text-muted-foreground">
                   <Sparkles className="size-3.5 shrink-0" />
-                  <span>
-                    Your model provider is connected, but waiting tasks could not be started automatically. Open your tasks to start them.
-                  </span>
+                  <span>{i18nT("s.3ea25da391")}</span>
                 </div>
               )}
 
               <div className="flex justify-end">
-                <Button onClick={() => onOpenChange?.(false)}>
-                  Continue to workspace
-                  <ArrowRight className="size-3.5 ms-1.5" />
+                <Button onClick={() => onOpenChange?.(false)}>{i18nT("s.14d8c977c3")}<ArrowRight className="size-3.5 ms-1.5" />
                 </Button>
               </div>
             </div>

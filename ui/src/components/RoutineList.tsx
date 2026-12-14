@@ -43,7 +43,7 @@ export type RoutineListRowItem = {
 };
 
 export function formatLastRunTimestamp(value: Date | string | null | undefined) {
-  if (!value) return "Never";
+  if (!value) return i18nT("s.80c3052d33");
   return new Date(value).toLocaleString();
 }
 
@@ -158,7 +158,7 @@ function routineRowParts<TRoutine extends RoutineListRowItem>({
             type="checkbox"
             className="h-4 w-4 rounded border-border"
             checked={selected}
-            aria-label={`Select ${routine.title}`}
+            aria-label={i18nT("s.c7a4b8be76", { name: routine.title })}
             onChange={(event) => onSelectChange?.(routine, event.target.checked)}
           />
         </div>
@@ -169,8 +169,8 @@ function routineRowParts<TRoutine extends RoutineListRowItem>({
           <Button
             variant="outline"
             size="icon-sm"
-            aria-label={runningRoutineId === routine.id ? `Running ${routine.title}` : `Run now: ${routine.title}`}
-            title={runningRoutineId === routine.id ? "Running…" : "Run now"}
+            aria-label={runningRoutineId === routine.id ? `Running ${routine.title}` : i18nT("s.1a838e8c50", { title: routine.title })}
+            title={runningRoutineId === routine.id ? i18nT("s.7ef25a76e3") : i18nT("s.2af00e23c4")}
             disabled={runDisabled}
             onClick={() => onRunNow(routine)}
           >
@@ -182,7 +182,7 @@ function routineRowParts<TRoutine extends RoutineListRowItem>({
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon-sm" aria-label={`More actions for ${routine.title}`}>
+            <Button variant="ghost" size="icon-sm" aria-label={i18nT("s.445fd0030a", { title: routine.title })}>
               <MoreHorizontal className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>

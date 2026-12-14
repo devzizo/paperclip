@@ -84,7 +84,7 @@ function AgentChatPickerResults({ agents, onSelect, onComplete, loading, error, 
         <CommandList>
           <CommandEmpty>
             <div className="flex flex-col items-center gap-2 px-4">
-              <span>{agents.length ? `No agents match “${search}”` : i18nT("s.62561f471b")}</span>
+              <span>{agents.length ? i18nT("s.fea302f26d", { search: search }) : i18nT("s.62561f471b")}</span>
               {agents.length ? <>
                 <span className="text-xs text-muted-foreground">{i18nT("s.bb064a71ed")}</span>
                 <Button variant="ghost" size="sm" onClick={() => setSearch("")}>{i18nT("s.67300d0fed")}</Button>
@@ -108,7 +108,7 @@ function AgentChatPickerResults({ agents, onSelect, onComplete, loading, error, 
                     <span className="truncate font-medium">{agent.name}</span>
                     <span className="truncate text-xs text-muted-foreground">{agent.title ?? agent.role}</span>
                   </span>
-                  {unreadCount > 0 && <Badge variant="ghost" aria-label={`${unreadCount} unread ${unreadCount === 1 ? "message" : "messages"} from ${agent.name}`} className="shrink-0 bg-primary font-mono tabular-nums text-primary-foreground">{unreadCount}</Badge>}
+                  {unreadCount > 0 && <Badge variant="ghost" aria-label={i18nT("s.f1b5d56db4", { unreadCount: unreadCount, v1: unreadCount === 1 ? i18nT("s.6f9b9af3cd") : i18nT("s.17f3467db1"), name: agent.name })} className="shrink-0 bg-primary font-mono tabular-nums text-primary-foreground">{unreadCount}</Badge>}
                   {existingChatAgentIds && <span className="shrink-0 text-xs text-muted-foreground">{existingIds.has(agent.id) ? i18nT("s.d2104ca304") : i18nT("s.009bf6b90c")}</span>}
                   {agent.status === "paused" && <span className="text-xs text-(--status-agent-paused)">{i18nT("s.c7dfb6f1d9")}</span>}
                   {agent.status === "terminated" && <span className="text-xs text-muted-foreground">{i18nT("s.a1848f42ec")}</span>}

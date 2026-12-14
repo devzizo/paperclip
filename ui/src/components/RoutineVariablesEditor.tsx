@@ -244,7 +244,7 @@ export function RoutineVariablesEditor({
                       ...current,
                       defaultValue: event.target.value || null,
                     })))}
-                    placeholder={variable.type === "number" ? "42" : "Default value"}
+                    placeholder={variable.type === "number" ? "42" : i18nT("s.bdffe654f8")}
                   />
                 )}
               </div>
@@ -298,7 +298,7 @@ function CompactVariableRows({
                   options: type === "select" ? current.options : [],
                 }))}
               >
-                <SelectTrigger className={compactColumns.type} aria-label={`Type of ${variable.name}`}>
+                <SelectTrigger className={compactColumns.type} aria-label={i18nT("s.3e7dccd77d", { name: variable.name })}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -313,7 +313,7 @@ function CompactVariableRows({
                     value={variable.defaultValue === true ? "true" : variable.defaultValue === false ? "false" : "__unset__"}
                     onValueChange={(next) => patch({ defaultValue: next === "__unset__" ? null : next === "true" })}
                   >
-                    <SelectTrigger className="w-full" aria-label={`Default for ${variable.name}`}>
+                    <SelectTrigger className="w-full" aria-label={i18nT("s.34bee60834", { name: variable.name })}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -327,7 +327,7 @@ function CompactVariableRows({
                     value={typeof variable.defaultValue === "string" ? variable.defaultValue : "__unset__"}
                     onValueChange={(next) => patch({ defaultValue: next === "__unset__" ? null : next })}
                   >
-                    <SelectTrigger className="w-full" aria-label={`Default for ${variable.name}`}>
+                    <SelectTrigger className="w-full" aria-label={i18nT("s.34bee60834", { name: variable.name })}>
                       <SelectValue placeholder={i18nT("s.0cd213a32f")} />
                     </SelectTrigger>
                     <SelectContent>
@@ -340,7 +340,7 @@ function CompactVariableRows({
                 ) : variable.type === "textarea" ? (
                   <Textarea
                     rows={1}
-                    aria-label={`Default for ${variable.name}`}
+                    aria-label={i18nT("s.34bee60834", { name: variable.name })}
                     value={variable.defaultValue == null ? "" : String(variable.defaultValue)}
                     placeholder={i18nT("s.0cd213a32f")}
                     onChange={(event) => patch({ defaultValue: event.target.value || null })}
@@ -348,7 +348,7 @@ function CompactVariableRows({
                 ) : (
                   <Input
                     type={variable.type === "number" ? "number" : variable.type === "date" ? "date" : "text"}
-                    aria-label={`Default for ${variable.name}`}
+                    aria-label={i18nT("s.34bee60834", { name: variable.name })}
                     value={variable.defaultValue == null ? "" : String(variable.defaultValue)}
                     placeholder={i18nT("s.0cd213a32f")}
                     onChange={(event) => patch({ defaultValue: event.target.value || null })}
@@ -359,7 +359,7 @@ function CompactVariableRows({
                 <input
                   type="checkbox"
                   checked={variable.required}
-                  aria-label={`${variable.name} is required`}
+                  aria-label={i18nT("s.f1af94e95f", { name: variable.name })}
                   onChange={(event) => patch({ required: event.target.checked })}
                 />
                 <span className="sm:hidden">{i18nT("s.eed6bfb410")}</span>
@@ -370,7 +370,7 @@ function CompactVariableRows({
               <span className={`${compactColumns.name} hidden sm:block`} aria-hidden="true" />
               <Input
                 className="min-w-0 flex-1"
-                aria-label={`Options for ${variable.name}`}
+                aria-label={i18nT("s.ded601a8b6", { name: variable.name })}
                 value={variable.options.join(", ")}
                 placeholder={i18nT("s.cbedd45f1a")}
                 onChange={(event) => {

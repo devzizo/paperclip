@@ -34,6 +34,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { SidePanelTab } from "./SidePanelTab";
 import type { SidePanelTabItem } from "./types";
+import { dndAccessibility } from "@/lib/dnd-accessibility";
 
 interface SortableSidePanelTabProps {
   tab: SidePanelTabItem;
@@ -339,7 +340,7 @@ export function SidePanelTabs({
             : "overflow-x-auto",
         )}
       >
-        <DndContext
+        <DndContext accessibility={dndAccessibility()}
           sensors={sensors}
           collisionDetection={closestCenter}
           onDragStart={handleDragStart}

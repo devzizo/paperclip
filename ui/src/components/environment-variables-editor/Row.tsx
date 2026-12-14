@@ -217,10 +217,10 @@ export function EnvironmentVariableRow({
 
   const sourceLabel =
     row.source === "text"
-      ? "Text value"
+      ? i18nT("s.9fe37844c9")
       : row.source === "secret"
-        ? "Organization secret reference"
-        : "User secret reference";
+        ? i18nT("s.f065441ca6")
+        : i18nT("s.3d67320106");
   const nameErrorId = `${row.id}-name-error`;
   const healthId = `${row.id}-health`;
   const isDirty = dirtyFields.name || dirtyFields.value;
@@ -424,8 +424,7 @@ export function EnvironmentVariableRow({
                             "flex w-full items-center justify-between rounded px-2 py-1.5 text-sm hover:bg-accent",
                             row.version === "latest" && "font-medium",
                           )}
-                        >
-                          latest <span className="text-(length:--text-micro) text-muted-foreground">{i18nT("s.1be21a6d29")}</span>
+                        >{i18nT("s.1481d0a0ce")}{" "}<span className="text-(length:--text-micro) text-muted-foreground">{i18nT("s.1be21a6d29")}</span>
                         </button>
                         {Array.from({ length: versions }, (_, idx) => versions - idx)
                           .filter((v) => v > 0)
@@ -627,7 +626,7 @@ export function EnvironmentVariableRow({
           type="button"
           onClick={onRemove}
           disabled={disabled}
-          aria-label={nameLooksLikeSecret ? "Remove variable" : `Remove ${row.name.trim() || "variable"}`}
+          aria-label={nameLooksLikeSecret ? i18nT("s.5249531622") : `Remove ${row.name.trim() || "variable"}`}
           className="rounded p-1 text-muted-foreground opacity-100 hover:bg-destructive/10 hover:text-destructive @[40rem]/env:opacity-0 @[40rem]/env:group-hover/row:opacity-100 @[40rem]/env:group-focus-within/row:opacity-100"
         >
           <X className="size-4" />

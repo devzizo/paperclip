@@ -175,13 +175,13 @@ export function AppNotConnected() {
       )
       : grantsQuery.data?.capabilities.canConfigure === true);
   const reconnectUnavailableMessage = grantsQuery.isLoading || grantsView.kind === "reconnecting"
-    ? "Checking who can reconnect this identity…"
+    ? i18nT("s.343b80cf24")
     : grantsView.kind === "error"
-      ? "We couldn't verify who can reconnect this identity. Reload the page to try again."
+      ? i18nT("s.ceee3f7527")
       : previousConnection?.credentialPolicy === "per_user"
         && retainedPersonalUserId !== grantsQuery.data?.currentUserId
-        ? "The person this connection belongs to must reconnect it."
-        : "You don't have permission to reconnect this identity.";
+        ? i18nT("s.716e583853")
+        : i18nT("s.a8adf0b37f");
   const connectHref = newConnectionHref({
     applicationId,
     appName: application.name,
@@ -277,9 +277,9 @@ function ConnectionCallout({
         <p className="mt-0.5 text-sm text-muted-foreground">
           {previousConnection
             ? previousConnection.authKind === "oauth"
-              ? `Sign in to ${applicationName} again to restore access.`
-              : `Add a working ${applicationName} key to restore access.`
-            : `Connect ${applicationName} so agents can use it.`}
+              ? i18nT("s.4d5fec4a0b", { applicationName: applicationName })
+              : i18nT("s.67135c1dca", { applicationName: applicationName })
+            : i18nT("s.4a8222ffcf", { applicationName: applicationName })}
         </p>
         {previousConnection && !canReconnect ? (
           <p className="mt-1 text-sm text-muted-foreground">{reconnectUnavailableMessage}</p>

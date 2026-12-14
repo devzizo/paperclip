@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { ProviderFailure } from "@paperclipai/shared";
 import { InlineBanner } from "./InlineBanner";
+import { t as i18nT } from "@/i18n";
 
 const labels: Record<ProviderFailure["category"], string> = {
   rate_limit: "Rate limit reached", quota_exhausted: "Usage allowance exhausted",
@@ -19,9 +20,9 @@ export function ProviderFailureNotice({ failure, actions, children, className }:
         <p className="whitespace-pre-wrap break-words">{failure.message}</p>
         <p className="text-xs text-muted-foreground">
           {/* Provider codes and HTTP statuses stay in the run's diagnostics, not in front of people. */}
-          {failure.phase === "startup" ? "Failed before work started" : "Failed during work"}
+          {failure.phase === "startup" ? i18nT("s.870619bcbb") : i18nT("s.1a06d78159")}
         </p>
-        {failure.requestId && <p className="font-mono text-xs text-muted-foreground">Request: {failure.requestId}</p>}
+        {failure.requestId && <p className="font-mono text-xs text-muted-foreground">{i18nT("s.ec0e7ce9ae")}{" "}{failure.requestId}</p>}
         {children}
       </div>
     </InlineBanner>

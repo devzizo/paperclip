@@ -21,7 +21,7 @@ import { useCachedUnreadChatCount } from "@/hooks/useCachedUnreadChatCount";
 import { useCompanyHomePath } from "@/hooks/useCompanyHomePath";
 import { useResponsibilitiesEnabled } from "@/hooks/useResponsibilitiesEnabled";
 import { Badge } from "@/components/ui/badge";
-import { t as i18nT } from "@/i18n";
+import { t as i18nT, enOnly } from "@/i18n";
 
 interface MobileBottomNavProps {
   visible: boolean;
@@ -48,7 +48,7 @@ type MobileNavItem = MobileNavLinkItem | MobileNavActionItem;
 function chatTab(unread: number): MobileNavLinkItem {
   return {
     type: "link", to: "/chats", get label() { return i18nT("s.2ced57f125"); }, icon: MessageCircle, badge: unread,
-    ariaLabel: unread > 0 ? `Chat, ${unread} unread conversation${unread === 1 ? "" : "s"}` : undefined,
+    ariaLabel: unread > 0 ? `Chat, ${unread} unread conversation${enOnly(unread === 1 ? "" : "s")}` : undefined,
   };
 }
 

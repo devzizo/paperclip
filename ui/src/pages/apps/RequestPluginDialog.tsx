@@ -73,7 +73,7 @@ export function RequestPluginDialog({ searchedName }: { searchedName: string }) 
             url && `Website: ${url}`,
             notify && `Email me when available: ${data.get("email")}`,
           ].filter(Boolean).join("\n\n");
-          const title = name ? `Request plugin/tool: ${name}` : "Request plugin/tool";
+          const title = name ? i18nT("s.bb33eaa12c", { name: name }) : i18nT("s.0bf2cd102e");
           const previous = submission.variables;
           const idempotencyKey = previous?.companyId === selectedCompanyId
             && previous.title === title && previous.description === description

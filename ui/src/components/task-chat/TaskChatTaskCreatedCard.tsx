@@ -10,7 +10,7 @@ export function TaskChatTaskCreatedCard({ item }: { item: TaskChatTaskCreatedIte
   return (
     <Link
       to={`/issues/${task.identifier ?? task.id}`}
-      aria-label={`Open ${task.identifier ?? "task"}: ${task.title}`}
+      aria-label={i18nT("s.13250d531d", { identifier: task.identifier ?? i18nT("s.7fbb727db4"), title: task.title })}
       data-testid="task-chat-created-task"
       className="flex items-start gap-3 rounded-lg border border-border bg-card p-3 transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >

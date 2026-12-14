@@ -4,6 +4,7 @@ import { projectsApi } from "@/api/projects";
 import { RepositoryEditor } from "./RepositoryEditor";
 import { Button } from "./ui/button";
 import { useQueryView } from "./QueryView";
+import { t as i18nT } from "@/i18n";
 
 export const repositoryOptionsKey = (companyId: string) => ["project-repositories", companyId] as const;
 
@@ -30,9 +31,7 @@ export function ProjectRepositoryInput({ companyId, selected, onChange, onConnec
   return <div className="flex min-w-0 flex-col gap-3">
     <RepositoryEditor selected={selected.map((repo) => query.data?.repositories.find((available) => available.id === repo.id) ?? repo)} onChange={onChange} available={query.data?.repositories} state={state}
       onRetry={() => view.retry()} onConnect={onConnect} disabled={disabled} />
-    {!!query.data?.failedConnectionCount && query.data.repositories.length > 0 && <div role="alert" className="flex flex-wrap items-center gap-2 text-xs text-destructive">
-      Some GitHub connections could not load. Reconnect them in Apps or try again.
-      <Button type="button" variant="ghost" size="sm" disabled={view.isFetching} onClick={() => view.retry()}>Try again</Button>
+    {!!query.data?.failedConnectionCount && query.data.repositories.length > 0 && <div role="alert" className="flex flex-wrap items-center gap-2 text-xs text-destructive">{i18nT("s.7fee4b5bf5")}<Button type="button" variant="ghost" size="sm" disabled={view.isFetching} onClick={() => view.retry()}>{i18nT("s.042c862e44")}</Button>
     </div>}
   </div>;
 }

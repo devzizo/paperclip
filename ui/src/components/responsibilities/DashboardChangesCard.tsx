@@ -20,6 +20,7 @@ import {
 import { Link } from "@/lib/router";
 import { cn } from "@/lib/utils";
 import { NotRightForm } from "./BarProposalCard";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Applying proposed dashboard changes (optionally only some, by index) and
@@ -112,14 +113,14 @@ function ChangeRow({
         )}
         {words.note ? <p className="text-xs text-muted-foreground">{words.note}</p> : null}
         {lettingGo.length > 0 ? (
-          <p className="text-xs text-muted-foreground">Also lets go of: {lettingGo.join("; ")}</p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.64e6265051")}{" "}{lettingGo.join("; ")}</p>
         ) : null}
         {change.reason ? <p className="break-words text-xs text-muted-foreground">{change.reason}</p> : null}
       </div>
       {isDropped ? (
         <div className="flex max-w-1/3 shrink-0 flex-col items-end gap-1">
-          {withArea ? <span className="text-xs text-muted-foreground">Goes with {withArea}</span> : null}
-          <Button type="button" size="xs" variant="ghost" disabled={busy} onClick={onToggle}>Keep</Button>
+          {withArea ? <span className="text-xs text-muted-foreground">{i18nT("s.1ce9155c27")}{" "}{withArea}</span> : null}
+          <Button type="button" size="xs" variant="ghost" disabled={busy} onClick={onToggle}>{i18nT("s.466fc49274")}</Button>
         </div>
       ) : (
         <Button
@@ -127,8 +128,8 @@ function ChangeRow({
           size="icon-xs"
           variant="ghost"
           className="shrink-0 text-muted-foreground"
-          aria-label="Drop this change"
-          title="Drop"
+          aria-label={i18nT("s.fbd9f8abd2")}
+          title={i18nT("s.0a088b3115")}
           disabled={busy}
           onClick={onToggle}
           data-drop-change=""
@@ -179,14 +180,14 @@ export function DashboardChangesCard({
     return (
       <div id={`interaction-${interaction.id}`} data-testid="dashboard-changes-accepted" className="flex min-w-0 items-start gap-2 text-sm text-muted-foreground">
         <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-        <span className="min-w-0">Dashboard changed{result?.summary ? `: ${result.summary}` : ""}.</span>
+        <span className="min-w-0">{i18nT("s.f5d05c5a4b")}{result?.summary ? `: ${result.summary}` : ""}.</span>
       </div>
     );
   }
   if (interaction.status === "rejected" || result?.outcome === "replaced") {
     return (
       <p id={`interaction-${interaction.id}`} data-testid="dashboard-changes-closed" className="text-sm text-muted-foreground">
-        {result?.outcome === "replaced" ? "Proposed dashboard changes, replaced by newer ones." : "Not these dashboard changes."}
+        {result?.outcome === "replaced" ? i18nT("s.e78890b5bc") : i18nT("s.3b8559b375")}
       </p>
     );
   }
@@ -198,11 +199,11 @@ export function DashboardChangesCard({
     <article
       id={`interaction-${interaction.id}`}
       data-testid="dashboard-changes"
-      aria-label="Proposed dashboard changes"
+      aria-label={i18nT("s.923aa527d2")}
       className="flex flex-col gap-4 rounded-md border border-border bg-card px-4 py-3"
     >
       <div className="flex min-w-0 flex-col gap-1">
-        <p className="text-xs text-muted-foreground">{agentName} proposes</p>
+        <p className="text-xs text-muted-foreground">{agentName}{" "}{i18nT("s.ac5ab33f6e")}</p>
         {payload.message ? <p className="text-sm text-foreground">{payload.message}</p> : null}
       </div>
       <div className="flex flex-col gap-6">
@@ -223,11 +224,11 @@ export function DashboardChangesCard({
               {areaChanges.length > 0 ? areaChanges.map(row) : (
                 <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
                   <h3 className="min-w-0 break-words text-base font-semibold text-foreground">{group.name}</h3>
-                  {group.hasExistingArea ? <span className="text-xs text-muted-foreground">Existing area</span> : null}
+                  {group.hasExistingArea ? <span className="text-xs text-muted-foreground">{i18nT("s.f35577b3ad")}</span> : null}
                 </div>
               )}
               {responsibilityChanges.length > 0 ? (
-                <ul aria-label={`Responsibilities in ${group.name}`} className="flex min-w-0 flex-col gap-3 ps-4 sm:ps-6">
+                <ul aria-label={i18nT("s.b2b7c987d7", { name: group.name })} className="flex min-w-0 flex-col gap-3 ps-4 sm:ps-6">
                   {responsibilityChanges.map(row)}
                 </ul>
               ) : null}
@@ -243,19 +244,17 @@ export function DashboardChangesCard({
           onSend={(text) => decline.mutate(text, { onSuccess: () => setNotRight(false) })}
           onBack={() => setNotRight(false)}
           defaultText="Those dashboard changes aren't right yet."
-          placeholder="e.g. Keep Hiring, and fewer responsibilities under Fundraising"
+          placeholder={i18nT("s.c1ab27f181")}
         />
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             {showConversationLink ? (
               <Button asChild type="button" variant="ghost" size="sm">
-                <Link to={`/issues/${interaction.issueId}`}>Open the conversation</Link>
+                <Link to={`/issues/${interaction.issueId}`}>{i18nT("s.96e8e8b4e4")}</Link>
               </Button>
             ) : null}
-            <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setNotRight(true)}>
-              Not right
-            </Button>
+            <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setNotRight(true)}>{i18nT("s.e48fbff393")}</Button>
           </div>
           <Button
             type="button"
@@ -263,9 +262,7 @@ export function DashboardChangesCard({
             disabled={busy || keptCount === 0}
             onClick={() => accept.mutate(keptDashboardChanges(changes, dropped))}
           >
-            {accept.isPending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
-            Apply changes
-          </Button>
+            {accept.isPending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}{i18nT("s.b8fb717785")}</Button>
         </div>
       )}
     </article>

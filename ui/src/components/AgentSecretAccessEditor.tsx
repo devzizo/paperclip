@@ -373,7 +373,7 @@ export function AgentSecretAccessEditor({
                       title={
                         envKeyOccupied
                           ? `$${suggestedEnvKey} already exists — click to choose a new name or confirm replacement`
-                          : `Bind as $${suggestedEnvKey} under Environment variables`
+                          : i18nT("s.e22cc5a8a7", { suggestedEnvKey: suggestedEnvKey })
                       }
                     >
                       <Variable className="size-3" />{i18nT("s.19b281c5f5")}</button>
@@ -610,7 +610,7 @@ export function AgentSecretAccessEditor({
                         disabled={disabled || !selectedSecret}
                         aria-label={i18nT("s.2da600bf94")}
                       >
-                        <option value="latest">latest</option>
+                        <option value="latest">{i18nT("s.1481d0a0ce")}</option>
                         {selectedSecret
                           ? Array.from({ length: Math.max(0, selectedSecret.latestVersion) }, (_, index) => {
                               const version = selectedSecret.latestVersion - index;

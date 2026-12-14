@@ -36,6 +36,7 @@ import {
   toolTaxonomy,
 } from "./tool-taxonomy";
 import { safeExternalHttpUrl } from "@/lib/safe-url";
+import { t as i18nT } from "@/i18n";
 
 const TERMINAL_STATUSES = new Set([
   "failed",
@@ -154,7 +155,7 @@ export function contextCompactedMarker(
     id,
     kind: "marker",
     variant: "context_compacted",
-    label: "Context compacted",
+    get label() { return i18nT("s.c924beba0b"); },
     ...(detail ? { detail } : {}),
     createdAtIso: entry.ts,
   };
@@ -272,7 +273,7 @@ export function summarizeToolInput(input: unknown): string | undefined {
  */
 export function toolDisplayName(name: string | undefined | null): string {
   const raw = (name ?? "").trim();
-  return isGenericToolName(raw) ? "Unnamed tool" : humanizeToolName(raw);
+  return isGenericToolName(raw) ? i18nT("s.86da5c7c35") : humanizeToolName(raw);
 }
 
 /** "Thought for Ns" once a coalesced thinking group spans ≥1s. */
@@ -287,8 +288,8 @@ function thoughtDurationLabel(
   const secs = Math.round((end - start) / 1000);
   if (secs < 1) return undefined;
   return secs < 60
-    ? `Thought for ${secs}s`
-    : `Thought for ${Math.floor(secs / 60)}m ${secs % 60}s`;
+    ? i18nT("s.34bbcee246", { secs: secs })
+    : i18nT("s.4271626eb3", { v0: Math.floor(secs / 60), v1: secs % 60 });
 }
 
 /** Append token deltas onto the open logical line while preserving real newlines. */
@@ -325,7 +326,7 @@ function stringValue(value: unknown): string | undefined {
 function scalarValue(value: unknown): string | undefined {
   if (typeof value === "string" && value.trim()) return value.trim();
   if (typeof value === "number" && Number.isFinite(value)) return String(value);
-  if (typeof value === "boolean") return value ? "Yes" : "No";
+  if (typeof value === "boolean") return value ? i18nT("s.5397e0583f") : i18nT("s.816c52fd2b");
   return undefined;
 }
 
@@ -1232,7 +1233,7 @@ export function transcriptToTaskChatItems(
           kind: "usage",
           ...(entry.subtype === "paperclip_runner_session_usage"
             ? {
-                label: "Provider session total",
+                get label() { return i18nT("s.11ed52890c"); },
                 detail:
                   entry.text ||
                   "This cumulative usage can include earlier runs in the resumed provider session.",
@@ -1867,9 +1868,9 @@ function phaseSummary(
     if (count)
       phrases.push({ text: count === 1 ? singular : plural(count), count });
   };
-  add("read", "Read a file", (count) => `Read ${count} files`);
-  add("edit", "Edited a file", (count) => `Edited ${count} files`);
-  add("terminal", "Ran a command", (count) => `Ran ${count} commands`);
+  add("read", "Read a file", (count) => i18nT("s.4823c08742", { count: count }));
+  add("edit", "Edited a file", (count) => i18nT("s.07c458235f", { count: count }));
+  add("terminal", "Ran a command", (count) => i18nT("s.e139a1e08b", { count: count }));
   const searched = (counts.get("grep") ?? 0) + (counts.get("search") ?? 0);
   if (searched)
     phrases.push({
@@ -1898,58 +1899,58 @@ function phaseSummary(
     if (count)
       phrases.push({ text: count === 1 ? singular : plural(count), count });
   };
-  addProvider("plan", "Updated the plan", (count) => `Updated ${count} plans`);
+  addProvider("plan", "Updated the plan", (count) => i18nT("s.b7435a0741", { count: count }));
   addProvider(
     "research",
     "Searched once",
-    (count) => `Searched ${count} times`,
+    (count) => i18nT("s.202dc51bac", { count: count }),
   );
   addProvider(
     "delegation",
     "Used a subagent",
-    (count) => `Used ${count} subagents`,
+    (count) => i18nT("s.6d38cc1391", { count: count }),
   );
   addProvider(
     "model_identity",
     "Updated the model",
-    (count) => `Updated the model ${count} times`,
+    (count) => i18nT("s.2b5d617cb0", { count: count }),
   );
   addProvider(
     "context",
     "Compacted context",
-    (count) => `Compacted context ${count} times`,
+    (count) => i18nT("s.0d4d0a397d", { count: count }),
   );
   addProvider(
     "artifact",
     "Handled an artifact",
-    (count) => `Handled ${count} artifacts`,
+    (count) => i18nT("s.c476432a91", { count: count }),
   );
   addProvider(
     "review",
     "Changed review mode",
-    (count) => `Changed review mode ${count} times`,
+    (count) => i18nT("s.05574268b7", { count: count }),
   );
-  addProvider("hook", "Ran a hook", (count) => `Ran ${count} hooks`);
+  addProvider("hook", "Ran a hook", (count) => i18nT("s.0c0d65a641", { count: count }));
   addProvider(
     "memory",
     "Referenced memory",
-    (count) => `Referenced memory ${count} times`,
+    (count) => i18nT("s.b6ff2a292c", { count: count }),
   );
   addProvider(
     "safety",
     "Ran a safety review",
-    (count) => `Ran ${count} safety reviews`,
+    (count) => i18nT("s.48cfa25952", { count: count }),
   );
   addProvider(
     "terminal",
     "Sent terminal input",
-    (count) => `Sent terminal input ${count} times`,
+    (count) => i18nT("s.e25c6a7fc2", { count: count }),
   );
-  addProvider("wait", "Waited", (count) => `Waited ${count} times`);
+  addProvider("wait", "Waited", (count) => i18nT("s.902398d32c", { count: count }));
   addProvider(
     "provider_notice",
     "Received a provider notice",
-    (count) => `Received ${count} provider notices`,
+    (count) => i18nT("s.5e793cc137", { count: count }),
   );
   // A canonical tool-execution row can be the only tool representation for a
   // provider. Avoid double-counting when the adapter also produced native
@@ -2030,15 +2031,15 @@ function phaseSummary(
   const protocolCount = items.filter((item) => item.kind === "protocol").length;
   if (protocolCount > 0)
     return protocolCount === 1
-      ? "Runner activity"
-      : `${protocolCount} runner updates`;
-  if (items.some((item) => item.kind === "thinking")) return "Reasoning";
+      ? i18nT("s.a4496d1331")
+      : i18nT("s.280b91d06d", { protocolCount: protocolCount });
+  if (items.some((item) => item.kind === "thinking")) return i18nT("s.e272c597fd");
   const interrupted = items.find(
     (item) => item.kind === "marker" && item.variant === "interrupted",
   );
   return interrupted?.kind === "marker"
     ? interrupted.label
-    : "No tool activity";
+    : i18nT("s.5b5c870238");
 }
 
 /**
@@ -2719,11 +2720,11 @@ export function deriveRunStatusLabel(entries: readonly TranscriptEntry[]): {
         }
       }
       const selfTalk = flattenSelfTalk(parts.join(""));
-      return { label: "Responding", selfTalk: selfTalk || undefined };
+      return { get label() { return i18nT("s.7fafe94e3d"); }, selfTalk: selfTalk || undefined };
     }
-    if (entry.kind === "thinking") return { label: "Thinking" };
+    if (entry.kind === "thinking") return { get label() { return i18nT("s.d08d8da0b3"); } };
     if (entry.kind === "system" && entry.text === "Reasoning started")
-      return { label: "Thinking" };
+      return { get label() { return i18nT("s.d08d8da0b3"); } };
   }
-  return { label: "Running" };
+  return { get label() { return i18nT("s.73989d9c59"); } };
 }

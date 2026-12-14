@@ -48,8 +48,8 @@ function StatusMark({ state, name }: { state: Exclude<PluginTileState, "availabl
   return (
     <span
       role="img"
-      aria-label={attention ? `${name} needs attention` : `${name} connected`}
-      title={attention ? "Needs attention" : "Connected"}
+      aria-label={attention ? i18nT("s.f10dad8f06", { name: name }) : `${name} connected`}
+      title={attention ? i18nT("s.a126722ec0") : i18nT("s.c2f9b7b489")}
       className={cn("grid size-7 shrink-0 place-items-center rounded-lg", attention ? "bg-(--status-task-todo)/15 text-(--status-task-icon-todo)" : "bg-(--status-task-done)/15 text-(--status-task-icon-done)")}
     >
       <Icon className="size-4" aria-hidden />

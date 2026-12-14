@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 
 import { Button } from "../ui/button";
 import { CTA_LABEL_IN, CTA_WIDTH } from "./onboarding-motion";
+import { t as i18nT } from "@/i18n";
 
 /** What sits after the primary label. */
 export type FooterPrimaryIcon = "arrow" | "spinner" | "none";
@@ -67,9 +68,7 @@ export function FooterNav({
           onClick={onBack}
           disabled={loading}
         >
-          <ArrowLeft className="me-1 size-3.5" />
-          Back
-        </Button>
+          <ArrowLeft className="me-1 size-3.5" />{i18nT("s.b52b36b726")}</Button>
       ) : (
         <span />
       )}

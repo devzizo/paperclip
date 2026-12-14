@@ -29,12 +29,12 @@ import {
   type EnvRow,
 } from "./model";
 import type { EnvironmentVariableDirtyFields } from "./Row";
-import { t as i18nT } from "@/i18n";
+import { t as i18nT, enOnly } from "@/i18n";
 
 const DEFAULT_RESERVED_PREFIXES = ["PAPERCLIP_"];
 
 const DEFAULT_HINT =
-  "Set the KEY to the env var name the process expects, for example GH_TOKEN. Choose a secret to resolve a stored value at run start. PAPERCLIP_* variables are injected automatically.";
+  i18nT("s.72bbf5c85f");
 
 // Canonical entries for dirty comparison. Must mirror the emit semantics of
 // valueFromRows (trimmed names, incomplete refs dropped, last-writer-wins on
@@ -86,7 +86,7 @@ function formatChangedNames(names: readonly string[]): string {
   const safeNames = names.map((name) => (looksLikeCredentialToken(name) ? "[redacted]" : name));
   const shown = safeNames.slice(0, CHANGE_SUMMARY_MAX_NAMES).join(", ");
   return safeNames.length > CHANGE_SUMMARY_MAX_NAMES
-    ? `${shown} +${safeNames.length - CHANGE_SUMMARY_MAX_NAMES} more`
+    ? i18nT("s.96bbf33d53", { shown: shown, v1: safeNames.length - CHANGE_SUMMARY_MAX_NAMES })
     : shown;
 }
 
@@ -176,7 +176,7 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
   onDirtyChange,
   hideDraftActions = false,
   startWithEmptyRow = false,
-  addLabel = "Add variable",
+  addLabel = i18nT("s.2969ff566e"),
 }: EnvironmentVariablesEditorProps, ref) {
   const toast = useOptionalToastActions();
   const editorRootRef = useRef<HTMLDivElement | null>(null);
@@ -409,7 +409,7 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
       }
     }
     updateDraft(working);
-    toast?.pushToast({ title: `Imported ${pairs.length} variable${pairs.length === 1 ? "" : "s"}`, tone: "success" });
+    toast?.pushToast({ title: `Imported ${pairs.length} variable${enOnly(pairs.length === 1 ? "" : "s")}`, tone: "success" });
     return true;
   }
 

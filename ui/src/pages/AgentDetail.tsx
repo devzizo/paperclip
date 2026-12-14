@@ -189,7 +189,8 @@ export {
   RunInvocationCard,
 } from "../components/run-log/RunDetails";
 import { ANALYTICS_MASK_CLASS, ANALYTICS_NO_CAPTURE_CLASS } from "@/lib/analytics/privacy";
-import { t as i18nT } from "@/i18n";
+import { t as i18nT, enOnly } from "@/i18n";
+import { tx } from "@/i18n";
 
 const AgentAdvancedTab = lazy(() => import("./AgentAdvancedTab").then(module => ({ default: module.AgentAdvancedTab })));
 
@@ -231,7 +232,7 @@ const sourceLabels: Record<string, string> = {
   automation: "Automation",
 };
 
-export const DISCARD_AGENT_CONFIG_CHANGES_MESSAGE = "Discard unsaved agent configuration changes?";
+export const DISCARD_AGENT_CONFIG_CHANGES_MESSAGE = i18nT("s.42af7426d5");
 
 export function confirmAgentConfigNavigation(
   dirty: boolean,
@@ -324,17 +325,17 @@ const OVERVIEW_ACTIVITY_LIMIT = 200;
 function agentViewDescription(view: AgentDetailView, name: string): string | null {
   switch (view) {
     case "runtime":
-      return `How ${name} runs: harness, model and environment.`;
+      return i18nT("s.1d9ce6ed6e", { name: name });
     case "secrets":
-      return "Secrets this agent can reach. Values are never shown here.";
+      return i18nT("s.110cafdcdf");
     case "permissions":
-      return `What ${name} may do without asking, and where.`;
+      return i18nT("s.bda5bbb4cf", { name: name });
     case "activity":
-      return `Everything ${name} did and everything done to ${name}.`;
+      return i18nT("s.ed91f09f20", { name: name, name1: name });
     case "runs":
-      return `Every execution of ${name}, newest first.`;
+      return i18nT("s.a6c58a65e4", { name: name });
     case "costs":
-      return `What ${name} spent, by model.`;
+      return i18nT("s.5754d8037a", { name: name });
     default:
       return null;
   }
@@ -871,7 +872,7 @@ export function AgentDetail() {
       ) : null}
       {/* Header */}
       <header className="agent-character-header flex items-center gap-2">
-        <div role="img" aria-label={`${agent.name} avatar`} className="relative shrink-0">
+        <div role="img" aria-label={i18nT("s.dd5b9bd835", { name: agent.name })} className="relative shrink-0">
           <AgentCharacter agent={agent} state={characterState === "rest" ? "idle" : characterState} size={128} className="agent-header-character" transitionStates trackingScope="page" followCursor />
           {sleeping && !agent.appearance?.customAvatarAssetId && <SleepingZs />}
         </div>
@@ -891,7 +892,7 @@ export function AgentDetail() {
           <div className="mt-1 flex min-w-0 items-center gap-2 text-sm leading-5 text-muted-foreground">
             <Link
               to={agentDetailHref(canonicalAgentRef, "runtime")}
-              aria-label={`Open ${getAdapterDisplay(agentDisplayAdapterType(agent)).label} harness settings`}
+              aria-label={i18nT("s.3979770a5b", { label: getAdapterDisplay(agentDisplayAdapterType(agent)).label })}
               className="flex shrink-0 items-center gap-1 rounded-sm no-underline transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               {agent.adapterType === "claude_local" || agent.adapterType === "codex_local"
@@ -904,7 +905,7 @@ export function AgentDetail() {
               fitContent
               value={agent.title ?? ""}
               nullable
-              placeholder={roleLabels[agent.role] ?? agent.role}
+              placeholder={tx(roleLabels[agent.role] ?? agent.role)}
               className="agent-header-custom-title min-w-0 truncate text-sm leading-5 text-muted-foreground"
               onSave={(title) => saveHeaderField({ title: title || null })}
             />
@@ -927,7 +928,7 @@ export function AgentDetail() {
         ) : <AgentActionButtons
           agent={currentAgent}
           companyId={resolvedCompanyId}
-          assignLabel="New task"
+          assignLabel={tx("New task")}
           size="default"
           assignIcon={Paperclip}
           showChat
@@ -1425,9 +1426,9 @@ export function AgentOverview({
   const agentRef = agentRouteRef(agent);
   const { openNewIssue } = useDialogActions();
   const taskSuggestions = [
-    "Research a topic and summarize the key findings",
-    "Create a step-by-step plan for a project",
-    "Review a document and suggest improvements",
+    tx("Research a topic and summarize the key findings"),
+    tx("Create a step-by-step plan for a project"),
+    tx("Review a document and suggest improvements"),
   ];
   const hasHumanCreator = Boolean(humanAgentCreatorUserId(agent.createdByUserId));
   const userDirectory = useQuery({
@@ -1464,7 +1465,7 @@ export function AgentOverview({
           icon={PlayCircle}
           value={formatWindowCount(runsThisWeek)}
           label={i18nT("s.fcde5c325d")}
-          description={`${formatWindowCount(recentFailures)} failed in the last 2 days`}
+          description={i18nT("s.e7462ff5b6", { v0: formatWindowCount(recentFailures) })}
           to={agentDetailHref(agentRef, "runs")}
         />
         <AgentMetricTile
@@ -1478,12 +1479,12 @@ export function AgentOverview({
           icon={Gauge}
           value={budgetPercent === null ? "–" : `${budgetPercent}%`}
           label={i18nT("s.98c64cf978")}
-          description={budgetPercent === null ? "No monthly budget set" : `of ${formatCents(budget)} this month`}
+          description={budgetPercent === null ? i18nT("s.843a9920d3") : `of ${formatCents(budget)} this month`}
           to={agentDetailHref(agentRef, "budgets")}
         />
         <AgentPanel title={i18nT("s.ff4fc0276e")} className="min-h-(--agent-detail-tile-min-h) sm:col-span-2" aria-label={i18nT("s.ff4fc0276e")}
           meta={<span className={creatorFailed ? "text-destructive" : undefined}>
-            {creatorFailed ? i18nT("s.4af8e027d8") : creatorLabel ? `Created by ${creatorLabel} · ${formatDate(agent.createdAt)}` : `Created ${formatDate(agent.createdAt)}`}
+            {creatorFailed ? i18nT("s.4af8e027d8") : creatorLabel ? i18nT("s.81c8f722d7", { creatorLabel: creatorLabel, v1: formatDate(agent.createdAt) }) : `Created ${formatDate(agent.createdAt)}`}
           </span>}>
           <div className="flex flex-col pb-3">
             <AgentReportingManager key={agent.id} agent={agent} />
@@ -1496,7 +1497,7 @@ export function AgentOverview({
         </AgentPanel>
         <AgentPanel
           title={i18nT("s.e09212c7d3")}
-          meta={<span>{skillNames.length} enabled</span>}
+          meta={<span>{skillNames.length}{" "}{i18nT("s.3ea3f9802a")}</span>}
           className="min-h-(--agent-detail-tile-min-h) sm:col-span-2"
           aria-label={i18nT("s.e09212c7d3")}
         >
@@ -1576,7 +1577,7 @@ export function AgentRevisionsTab({
     <div className="max-w-3xl space-y-3">
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="text-sm font-medium">{i18nT("s.40a6c22258")}</h3>
-        <span className="text-xs text-muted-foreground">{configRevisions?.length ?? 0} total</span>
+        <span className="text-xs text-muted-foreground">{configRevisions?.length ?? 0}{" "}{i18nT("s.5a537e2091")}</span>
       </div>
       {(configRevisions ?? []).length === 0 ? (
         <p className="text-sm text-muted-foreground">{i18nT("s.8b81403472")}</p>
@@ -1685,7 +1686,7 @@ export function ConfigurationTab({
         || !syncAgentRouteAfterRename(queryClient, navigate, target, updated, urlTab ?? content)) {
         queryClient.invalidateQueries({ queryKey: queryKeys.agents.detail(target.urlKey) });
       }
-      pushToast({ title: "Agent saved", tone: updated.configurationWarnings?.length ? "warn" : "success",
+      pushToast({ title: i18nT("s.6f1f0808b3"), tone: updated.configurationWarnings?.length ? "warn" : "success",
         body: updated.configurationWarnings?.map(warning => warning.message).join("\n") });
     },
     onError: (err) => {
@@ -1695,8 +1696,8 @@ export function ConfigurationTab({
           ? err.message
           : err instanceof Error
             ? err.message
-            : "Could not save agent";
-      pushToast({ title: "Save failed", body: message, tone: "error" });
+            : i18nT("s.b2a80692ca");
+      pushToast({ title: i18nT("s.0a44446762"), body: message, tone: "error" });
     },
   });
 
@@ -1726,14 +1727,14 @@ export function ConfigurationTab({
   const taskAssignLocked = agent.role === "ceo" || canCreateAgents;
   const taskAssignHint =
     taskAssignSource === "ceo_role"
-      ? "Enabled automatically for CEO agents."
+      ? i18nT("s.0806d9fbd7")
       : taskAssignSource === "agent_creator"
-        ? "Enabled automatically while this agent can create new agents."
+        ? i18nT("s.3cc0949d2b")
         : taskAssignSource === "explicit_grant"
-          ? "Enabled via explicit organization permission grant."
+          ? i18nT("s.83e864590e")
           : taskAssignSource === "simple_default"
-            ? "Enabled by simple organization-wide task assignment defaults."
-            : "Disabled unless explicitly granted.";
+            ? i18nT("s.7107b23ce8")
+            : i18nT("s.cf9d141d85");
 
   return (
     <div className={cn("agent-settings-form", content === "permissions" ? "flex flex-col gap-(--agent-detail-module-gap)" : "space-y-6")}>
@@ -2591,8 +2592,8 @@ export function PromptsTab({
                 size="icon-xs"
                 className={cn("size-8", instructionMode === "edit" && "bg-(--agent-detail-tile-chip) text-foreground")}
                 aria-pressed={instructionMode === "edit"}
-                aria-label={instructionMode === "edit" ? `Stop editing ${selectedOrEntryFile}` : `Edit ${selectedOrEntryFile}`}
-                title={instructionMode === "edit" ? "Stop editing" : "Edit"}
+                aria-label={instructionMode === "edit" ? i18nT("s.9e9832c354", { selectedOrEntryFile: selectedOrEntryFile }) : `Edit ${selectedOrEntryFile}`}
+                title={instructionMode === "edit" ? i18nT("s.70a7cc48b2") : i18nT("s.5301648dcf")}
                 disabled={Boolean(selectedFileDetail?.binary)}
                 onClick={() => setInstructionMode(instructionMode === "edit" ? "raw" : "edit")}
               >
@@ -2670,9 +2671,9 @@ export function PromptsTab({
                   {candidate.errorMessage && <p className="text-sm text-muted-foreground">{candidate.errorMessage}</p>}
                   {candidate.entryFile !== currentEntryFile && <p className="text-sm text-muted-foreground">{i18nT("s.1460de62f7")}</p>}
                   {candidate.entryFile !== currentEntryFile && candidate.content !== null && readOnlyCandidateRunId === candidate.runId && (
-                    <div role="region" aria-label={`Preserved edits for ${candidate.entryFile}`} className="w-full space-y-3">
+                    <div role="region" aria-label={i18nT("s.5394006cc0", { entryFile: candidate.entryFile })} className="w-full space-y-3">
                       <p className="text-sm text-muted-foreground">{i18nT("s.c14fef936d")}{" "}{candidate.entryFile}{i18nT("s.3c15903a16")}{" "}{currentEntryFile}{i18nT("s.e515111db4")}</p>
-                      <CopyText text={candidate.content} ariaLabel={`Copy preserved edits for ${candidate.entryFile}`}
+                      <CopyText text={candidate.content} ariaLabel={i18nT("s.7234a839b2", { entryFile: candidate.entryFile })}
                         className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">
                         <Copy className="h-3.5 w-3.5" />{i18nT("s.0e805ac6a3")}</CopyText>
                       <pre className={cn("overflow-x-auto whitespace-pre-wrap break-words rounded-md border border-border bg-muted p-3 font-mono text-sm", ANALYTICS_MASK_CLASS)}>{candidate.content}</pre>
@@ -2730,7 +2731,7 @@ export function PromptsTab({
               placeholder={i18nT("s.3b4cbfba4b")}
             />
           ) : (
-            <div role="button" tabIndex={0} aria-label={`Edit ${selectedOrEntryFile} contents`}
+            <div role="button" tabIndex={0} aria-label={i18nT("s.b826be69c3", { selectedOrEntryFile: selectedOrEntryFile })}
               className="cursor-text outline-none focus-visible:ring-2 focus-visible:ring-ring"
               onClick={() => setInstructionMode("edit")}
               onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setInstructionMode("edit"); } }}>
@@ -2849,7 +2850,7 @@ function RunListItem({ run, isSelected, agentId }: { run: HeartbeatRun; isSelect
       {(metrics.usageUnavailable || (metrics.totalTokens ?? 0) > 0 || (metrics.cost ?? 0) > 0) && (
         <div className="flex items-center gap-2 ps-5.5 text-(length:--text-micro) text-muted-foreground tabular-nums">
           {metrics.usageUnavailable && <span>{i18nT("s.9c7bdad78c")}</span>}
-          {metrics.totalTokens !== null && metrics.totalTokens > 0 && <span>{formatTokens(metrics.totalTokens)} tok</span>}
+          {metrics.totalTokens !== null && metrics.totalTokens > 0 && <span>{formatTokens(metrics.totalTokens)}{" "}{i18nT("s.79bead8e6d")}</span>}
           {metrics.cost !== null && metrics.cost > 0 && <span>${metrics.cost.toFixed(3)}</span>}
         </div>
       )}
@@ -3455,7 +3456,7 @@ function RunDetail({ run: initialRun, agentRouteId, adapterType, adapterConfig }
                       onClick={() => {
                         const issueCount = touchedIssueIds.length;
                         const confirmed = window.confirm(
-                          `Clear session for ${issueCount} issue${issueCount === 1 ? "" : "s"} touched by this run?`,
+                          `Clear session for ${issueCount} issue${enOnly(issueCount === 1 ? "" : "s")} touched by this run?`,
                         );
                         if (!confirmed) return;
                         clearSessionsForTouchedIssues.mutate();
@@ -3505,7 +3506,7 @@ function RunDetail({ run: initialRun, agentRouteId, adapterType, adapterConfig }
       {/* stderr excerpt for failed runs */}
       {run.stderrExcerpt && (
         <div className="space-y-1">
-          <span className="text-xs font-medium text-red-600 dark:text-red-400">stderr</span>
+          <span className="text-xs font-medium text-red-600 dark:text-red-400">{i18nT("s.351eb7019c")}</span>
           <pre className={cn("bg-neutral-100 dark:bg-neutral-950 rounded-md p-3 text-xs font-mono text-red-700 dark:text-red-300 overflow-x-auto whitespace-pre-wrap", ANALYTICS_MASK_CLASS)}>{run.stderrExcerpt}</pre>
         </div>
       )}
@@ -3513,7 +3514,7 @@ function RunDetail({ run: initialRun, agentRouteId, adapterType, adapterConfig }
       {/* stdout excerpt when no log is available */}
       {run.stdoutExcerpt && !run.logRef && (
         <div className="space-y-1">
-          <span className="text-xs font-medium text-muted-foreground">stdout</span>
+          <span className="text-xs font-medium text-muted-foreground">{i18nT("s.476d9ec701")}</span>
           <pre className={cn("bg-neutral-100 dark:bg-neutral-950 rounded-md p-3 text-xs font-mono text-foreground overflow-x-auto whitespace-pre-wrap", ANALYTICS_MASK_CLASS)}>{run.stdoutExcerpt}</pre>
         </div>
       )}
@@ -3583,7 +3584,7 @@ export function KeysTab({ agentId, companyId }: { agentId: string; companyId?: s
         setTimeout(() => setCopied(false), 2000);
       })
       .catch(() => {
-        pushToast({ title: "Copy failed", body: "Clipboard access is unavailable.", tone: "error" });
+        pushToast({ title: i18nT("s.bd5acbff63"), body: i18nT("s.0d01be9d3a"), tone: "error" });
       });
   }
 
@@ -3604,7 +3605,7 @@ export function KeysTab({ agentId, companyId }: { agentId: string; companyId?: s
               variant="ghost"
               size="icon-sm"
               onClick={() => setTokenVisible((v) => !v)}
-              title={tokenVisible ? "Hide" : "Show"}
+              title={tokenVisible ? i18nT("s.34d8b60fe2") : i18nT("s.d97d1ee339")}
             >
               {tokenVisible ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
             </Button>

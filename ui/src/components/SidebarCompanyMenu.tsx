@@ -47,6 +47,8 @@ import { FlyoutHeader, FlyoutOptions } from "./ui/flyout";
 
 import { PluginOrganizationSwitcher } from "./PluginOrganizationSwitcher";
 import { useCompanyHomePath } from "@/hooks/useCompanyHomePath";
+import { t as i18nT } from "@/i18n";
+import { dndAccessibility } from "@/lib/dnd-accessibility";
 
 interface SidebarCompanyMenuProps {
   open?: boolean;
@@ -198,7 +200,7 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange, showChevron = 
     hiddenSettingsLoaded &&
     !hidesCompanyPage(hiddenSettings, "company.members") &&
     !hidesCompanyPage(hiddenSettings, "company.invites");
-  const switcherNoun = "organization";
+  const switcherNoun = i18nT("s.7cb06027e8");
   const currentName = selectedCompany?.name ?? null;
   // Managed hosts forbid local company creation. Their extension owns that action.
   const companyCreationManaged = Boolean(useCloudInstance());
@@ -273,8 +275,8 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange, showChevron = 
           className="h-9 min-w-0 flex-1 justify-start gap-2 px-4 text-start hover:bg-sidebar-accent hover:text-sidebar-accent-foreground has-[>svg]:px-4 dark:hover:bg-sidebar-accent dark:hover:text-sidebar-accent-foreground"
           aria-label={
             currentName
-              ? `Open ${currentName} ${switcherNoun} switcher`
-              : `Open ${switcherNoun} switcher`
+              ? i18nT("s.1a4c29e106", { currentName: currentName, switcherNoun: switcherNoun })
+              : i18nT("s.5450d60943", { switcherNoun: switcherNoun })
           }
         >
           {/* Customer data: the organization name stays masked in session replay. */}
@@ -289,7 +291,7 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange, showChevron = 
               className="min-w-0 truncate text-sm font-bold text-foreground"
               title={currentName ?? undefined}
             >
-              {currentName ?? `Select ${switcherNoun}`}
+              {currentName ?? i18nT("s.328f31e3b4", { switcherNoun })}
             </TruncatedText>
           </span>
           {showChevron && <ChevronsUpDown className="size-3.5 shrink-0 text-muted-foreground" />}
@@ -301,9 +303,7 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange, showChevron = 
         className="ms-2 w-(--organization-popover-width) max-w-(--sz-calc-24) overflow-hidden rounded-xl border-border bg-popover p-0 shadow-(--shadow-profile-popover)"
       >
         <FlyoutHeader className="flex h-(--organization-popover-header-height) items-center justify-between gap-2 px-3.5">
-          <DropdownMenuLabel className="p-0 text-(length:--text-compact) font-semibold text-foreground">
-            Organizations
-          </DropdownMenuLabel>
+          <DropdownMenuLabel className="p-0 text-(length:--text-compact) font-semibold text-foreground">{i18nT("s.07605242f7")}</DropdownMenuLabel>
           <button
             type="button"
             onClick={(event) => {
@@ -313,11 +313,11 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange, showChevron = 
             }}
             className="rounded px-1.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
-            {isEditingOrder ? "Done" : "Edit"}
+            {isEditingOrder ? i18nT("s.e9b450d14b") : i18nT("s.5301648dcf")}
           </button>
         </FlyoutHeader>
         <FlyoutOptions className="flex max-h-96 flex-col gap-0.5 overflow-y-auto px-2.5 pb-2 pt-1">
-          <DndContext
+          <DndContext accessibility={dndAccessibility()}
             sensors={sensors}
             collisionDetection={closestCenter}
             onDragEnd={handleDragEnd}
@@ -344,7 +344,7 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange, showChevron = 
             // offer the way back.
             companyListUnavailable ? (
               <>
-                <DropdownMenuItem disabled>Couldn&apos;t load organizations</DropdownMenuItem>
+                <DropdownMenuItem disabled>{i18nT("s.411064f336")}</DropdownMenuItem>
                 <DropdownMenuItem
                   onSelect={(event) => {
                     // Keep the menu open so the result of the retry is visible.
@@ -352,12 +352,10 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange, showChevron = 
                     void retryCompanies();
                   }}
                 >
-                  <RefreshCw className="h-4 w-4 me-2" />
-                  Try again
-                </DropdownMenuItem>
+                  <RefreshCw className="h-4 w-4 me-2" />{i18nT("s.042c862e44")}</DropdownMenuItem>
               </>
             ) : (
-              <DropdownMenuItem disabled>No organizations</DropdownMenuItem>
+              <DropdownMenuItem disabled>{i18nT("s.9468e6380f")}</DropdownMenuItem>
             )
           ) : null}
         </FlyoutOptions>
@@ -371,7 +369,7 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange, showChevron = 
               <span className="flex size-5 shrink-0 items-center justify-center text-muted-foreground">
                 <Plus className="size-4" />
               </span>
-              <TruncatedText className="min-w-0 flex-1 truncate">Create organization</TruncatedText>
+              <TruncatedText className="min-w-0 flex-1 truncate">{i18nT("s.4370c68c30")}</TruncatedText>
             </DropdownMenuItem>
           )}
           {showInvitePeople ? (
@@ -390,7 +388,7 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange, showChevron = 
                   <UserPlus className="size-4" />
                 </span>
                 <TruncatedText className="min-w-0 flex-1 truncate">
-                  {currentName ? `Invite people to ${currentName}` : "Invite people"}
+                  {currentName ? i18nT("s.6b65aef5c0", { currentName: currentName }) : i18nT("s.e1eb97afa7")}
                 </TruncatedText>
               </Link>
             </DropdownMenuItem>
@@ -405,7 +403,7 @@ function BuiltinCompanyMenu({ open: controlledOpen, onOpenChange, showChevron = 
                 <LogOut className="size-4" />
               </span>
               <TruncatedText className="min-w-0 flex-1 truncate">
-                {signOutMutation.isPending ? "Signing out..." : "Sign out"}
+                {signOutMutation.isPending ? i18nT("s.b9412f7715") : i18nT("s.dc1649a16c")}
               </TruncatedText>
             </DropdownMenuItem>
           ) : null}

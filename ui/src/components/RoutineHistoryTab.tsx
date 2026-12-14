@@ -159,7 +159,7 @@ export function RoutineHistoryTab({
     },
     onError: (error) => {
       pushToast({
-        title: "Failed to restore revision",
+        title: i18nT("s.bdc9af0e62"),
         body: describeError(error, { action: "restore the revision" }).body,
         tone: "error",
       });
@@ -242,7 +242,7 @@ export function RoutineHistoryTab({
           <div className="space-y-2">
             <EmptyState
               icon={HistoryIcon}
-              message="No edits yet"
+              message={i18nT("s.1de6477f24")}
             />
             <p className="text-center text-xs text-muted-foreground">{i18nT("s.503c470677")}</p>
           </div>
@@ -411,7 +411,7 @@ function RevisionList({
     <aside className="space-y-1">
       <header className="flex items-center justify-between pb-2">
         <p className="text-xs font-medium uppercase tracking-(--tracking-caps) text-muted-foreground">{i18nT("s.2dba79611a")}</p>
-        <span className="text-(length:--text-micro) text-muted-foreground">{totalRevisions} total</span>
+        <span className="text-(length:--text-micro) text-muted-foreground">{totalRevisions}{" "}{i18nT("s.5a537e2091")}</span>
       </header>
       {revisions.map((revision) => {
         const isSelected = revision.id === selectedRevisionId;
@@ -439,7 +439,7 @@ function RevisionList({
             data-testid={`revision-row-${revision.revisionNumber}`}
           >
             <div className="flex items-center gap-2 text-sm font-medium">
-              <span>rev {revision.revisionNumber}</span>
+              <span>{i18nT("s.03e404fd16")}{" "}{revision.revisionNumber}</span>
               {isCurrent && (
                 <Badge variant="outline" className="border-border px-1.5 text-(length:--text-nano) uppercase tracking-(--tracking-eyebrow) text-muted-foreground">{i18nT("s.4fc0e2bc80")}</Badge>
               )}
@@ -485,7 +485,7 @@ function RevisionPreview({
   const snapshot = revision.snapshot.routine;
   const triggers = revision.snapshot.triggers;
   const currentSnapshot = currentRevision?.snapshot.routine ?? null;
-  const restoreLabel = isHistorical ? "Restore this revision" : "Restore this revision";
+  const restoreLabel = isHistorical ? i18nT("s.2c804a3f23") : i18nT("s.2c804a3f23");
   const cardWrapper = `rounded-md border transition-colors duration-1000 ${
     highlighted ? "border-emerald-500/40 bg-emerald-500/10" : "border-border"
   }`;
@@ -550,8 +550,8 @@ function RevisionPreview({
       <header className={`${cardWrapper} p-4 space-y-2`}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1 min-w-0">
-            <p className="text-sm font-medium">rev {revision.revisionNumber}</p>
-            <p className="text-xs text-muted-foreground truncate">{i18nT("s.c0ae8f6ea8")}{" "}{relativeTime(revision.createdAt)} by {getActorLabel(revision)}
+            <p className="text-sm font-medium">{i18nT("s.03e404fd16")}{" "}{revision.revisionNumber}</p>
+            <p className="text-xs text-muted-foreground truncate">{i18nT("s.c0ae8f6ea8")}{" "}{relativeTime(revision.createdAt)}{" "}{i18nT("s.408158643e")}{" "}{getActorLabel(revision)}
               {revision.changeSummary ? ` · ${revision.changeSummary}` : ""}
             </p>
           </div>
@@ -707,7 +707,7 @@ function RestoreConfirmDialog({
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={pending}>{i18nT("s.77dfd2135f")}</Button>
           <Button onClick={onConfirm} disabled={pending}>
             <RotateCcw className="me-1.5 h-3.5 w-3.5" />
-            {pending ? i18nT("s.90190b48d6") : `Restore as revision ${newRevisionNumber}`}
+            {pending ? i18nT("s.90190b48d6") : i18nT("s.1d6f907a0d", { newRevisionNumber: newRevisionNumber })}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -861,8 +861,7 @@ function RevisionPicker({
         className="h-8 min-w-(--sz-12rem) rounded-md border border-border/60 bg-background px-2 text-xs"
       >
         {revisions.map((revision) => (
-          <option key={revision.id} value={revision.id}>
-            rev {revision.revisionNumber} — {relativeTime(revision.createdAt)}
+          <option key={revision.id} value={revision.id}>{i18nT("s.03e404fd16")}{" "}{revision.revisionNumber} — {relativeTime(revision.createdAt)}
             {revision.changeSummary ? ` • ${revision.changeSummary}` : ""}
           </option>
         ))}
@@ -926,12 +925,12 @@ function getActorLabel(revision: RoutineRevision): string {
 }
 
 function resolveAgentName(agentId: string | null, lookup: AgentLookup) {
-  if (!agentId) return "Unassigned";
+  if (!agentId) return i18nT("s.e57016edce");
   return lookup.get(agentId)?.name ?? agentId;
 }
 
 function resolveProjectName(projectId: string | null, lookup: ProjectLookup) {
-  if (!projectId) return "No project";
+  if (!projectId) return i18nT("s.c326b75775");
   return lookup.get(projectId)?.name ?? projectId;
 }
 
@@ -943,7 +942,7 @@ function summarizeTriggerSnapshot(trigger: RoutineRevisionSnapshotTriggerV1): st
     const replay = trigger.replayWindowSec != null ? `replay ${trigger.replayWindowSec}s` : "";
     return [trigger.signingMode, replay].filter(Boolean).join(" · ");
   }
-  if (trigger.kind === "heartbeat") return "Standing check on each wake-up";
+  if (trigger.kind === "heartbeat") return i18nT("s.9437694524");
   return "API";
 }
 
@@ -956,7 +955,7 @@ function formatDirtyFieldList(labels: string[]): string {
   if (labels.length === 0) return "the routine";
   if (labels.length === 1) return labels[0];
   if (labels.length === 2) return `${labels[0]} and ${labels[1]}`;
-  return `${labels.slice(0, -1).join(", ")}, and ${labels[labels.length - 1]}`;
+  return i18nT("s.0fa1d9be06", { v0: labels.slice(0, -1).join(", "), v1: labels[labels.length - 1] });
 }
 
 function collectWebhookTriggerDifferences(
@@ -1068,9 +1067,9 @@ function summarizeEnv(env: RoutineEnvConfig | null): string {
   const entries = Object.entries(normalizeEnv(env));
   if (entries.length === 0) return "";
   const secretCount = entries.filter(([, binding]) => envBindingKind(binding) === "secret_ref").length;
-  const keyLabel = entries.length === 1 ? "key" : "keys";
+  const keyLabel = entries.length === 1 ? i18nT("s.a62f2225bf") : i18nT("s.5944ae2541");
   if (secretCount === 0) return `${entries.length} ${keyLabel}`;
-  return `${entries.length} ${keyLabel} (${secretCount} secret ${secretCount === 1 ? "ref" : "refs"})`;
+  return i18nT("s.d2ea755046", { length: entries.length, keyLabel: keyLabel, secretCount: secretCount, v3: secretCount === 1 ? i18nT("s.69449f994d") : i18nT("s.c269221ca5") });
 }
 
 type EnvDiffCounts = {
@@ -1110,9 +1109,9 @@ function summarizeEnvDiffCounts(
 
 function formatEnvDiffCounts(counts: EnvDiffCounts): string {
   const parts: string[] = [];
-  if (counts.added > 0) parts.push(`${counts.added} ${counts.added === 1 ? "key" : "keys"} added`);
-  if (counts.removed > 0) parts.push(`${counts.removed} ${counts.removed === 1 ? "key" : "keys"} removed`);
-  if (counts.changed > 0) parts.push(`${counts.changed} ${counts.changed === 1 ? "key" : "keys"} changed`);
+  if (counts.added > 0) parts.push(`${counts.added} ${counts.added === 1 ? i18nT("s.a62f2225bf") : i18nT("s.5944ae2541")} added`);
+  if (counts.removed > 0) parts.push(`${counts.removed} ${counts.removed === 1 ? i18nT("s.a62f2225bf") : i18nT("s.5944ae2541")} removed`);
+  if (counts.changed > 0) parts.push(`${counts.changed} ${counts.changed === 1 ? i18nT("s.a62f2225bf") : i18nT("s.5944ae2541")} changed`);
   return parts.join(", ");
 }
 

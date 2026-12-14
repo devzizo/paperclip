@@ -9,6 +9,7 @@ import { actionLabel } from "./action-permissions";
 import { appDefinitionSlug } from "../app-definition-display";
 import type { AppDetailSectionProps } from "./types";
 import { googleSheetsConfigWithAllowlist, parseGoogleSheetIds } from "../google-sheets";
+import { t as i18nT } from "@/i18n";
 
 export function SetupPanel({
   connection,
@@ -39,9 +40,9 @@ export function SetupPanel({
   return (
     <div className="space-y-10">
       {identities}
-      <SetupLinkSection title="Agents" summary={agentsSummary} onClick={onOpenPermissions} />
+      <SetupLinkSection title={i18nT("s.64acf7e2a7")} summary={agentsSummary} onClick={onOpenPermissions} />
       <SetupLinkSection
-        title="Actions"
+        title={i18nT("s.c3cd636a58")}
         summary={permissionsLoading ? "Loading permissions…" : permissionsSummary ?? "Manage permissions"}
         onClick={onOpenPermissions}
       />
@@ -93,13 +94,13 @@ export function connectionProviderName(
 ): string {
   switch (appDefinitionSlug(galleryEntry)) {
     case "notion":
-      return "Notion";
+      return i18nT("s.486af5da11");
     case "posthog":
-      return "PostHog";
+      return i18nT("s.cd317e9f99");
     case "gmail":
-      return "Gmail";
+      return i18nT("s.eabdf94e13");
     case "google-sheets":
-      return "Google Sheets";
+      return i18nT("s.729b9130b2");
     default:
       return fallback;
   }
@@ -123,10 +124,8 @@ function PostHogConfigurationSection({ connection }: { connection: ToolConnectio
   ];
   return (
     <section>
-      <h2 className="text-sm font-bold text-foreground">PostHog access scope</h2>
-      <p className="mt-0.5 text-sm text-muted-foreground">
-        PostHog uses its normal account defaults unless you narrow the optional controls below.
-      </p>
+      <h2 className="text-sm font-bold text-foreground">{i18nT("s.a686ca2ef3")}</h2>
+      <p className="mt-0.5 text-sm text-muted-foreground">{i18nT("s.c0b6f48f23")}</p>
       <dl className="mt-4 divide-y divide-border">
         {rows.map(([label, value]) => (
           <div key={label} className="grid gap-1 py-2 sm:grid-cols-3 sm:gap-4">
@@ -166,15 +165,13 @@ function GoogleSheetsAllowlistSection({
   return (
     <section>
       <div>
-        <h2 className="text-sm font-bold text-foreground">Sheets agents can use</h2>
-        <p className="mt-0.5 text-sm text-muted-foreground">
-          Agents can only use the sheets listed here.
-        </p>
+        <h2 className="text-sm font-bold text-foreground">{i18nT("s.67deaf8180")}</h2>
+        <p className="mt-0.5 text-sm text-muted-foreground">{i18nT("s.d9f0102f96")}</p>
       </div>
 
       <div className="mt-4 space-y-2">
         {ids.length === 0 ? (
-          <div className="text-sm text-muted-foreground">No sheets are connected yet.</div>
+          <div className="text-sm text-muted-foreground">{i18nT("s.3bc485b80d")}</div>
         ) : (
           ids.map((id) => {
             const sheetUrl = googleSheetsUrlForId(id);
@@ -186,12 +183,11 @@ function GoogleSheetsAllowlistSection({
                   rel="noreferrer"
                   className="min-w-0 flex-1 text-sm font-medium text-foreground underline-offset-2 hover:underline"
                 >
-                  <span className="block truncate">Open sheet</span>
+                  <span className="block truncate">{i18nT("s.1b33c7c406")}</span>
                   <span className="block truncate font-mono text-xs font-normal text-muted-foreground">
                     {sheetUrl}
                   </span>
-                  <span className="block truncate font-mono text-(length:--text-micro) font-normal text-muted-foreground/80">
-                    ID: {id}
+                  <span className="block truncate font-mono text-(length:--text-micro) font-normal text-muted-foreground/80">{i18nT("s.d789a1e992")}{" "}{id}
                   </span>
                 </a>
                 <Button
@@ -199,11 +195,9 @@ function GoogleSheetsAllowlistSection({
                   size="sm"
                   variant="outline"
                   disabled={disabled || ids.length <= 1}
-                  title={ids.length <= 1 ? "Add another sheet before removing this one." : undefined}
+                  title={ids.length <= 1 ? i18nT("s.458a162ac2") : undefined}
                   onClick={() => saveIds(ids.filter((current) => current !== id))}
-                >
-                  Remove
-                </Button>
+                >{i18nT("s.e963907dac")}</Button>
               </div>
             );
           })
@@ -237,9 +231,7 @@ function GoogleSheetsAllowlistSection({
             saveIds(Array.from(new Set([...ids, ...parsed.ids])));
             setDraft("");
           }}
-        >
-          Add sheet
-        </Button>
+        >{i18nT("s.1f93984847")}</Button>
       </div>
       {error && <div className="mt-2 text-xs text-destructive">{error}</div>}
     </section>
@@ -263,12 +255,9 @@ export function QuarantinedActionsReview({
     <section className="space-y-3">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <div className="text-sm font-semibold text-amber-800 dark:text-amber-200">
-            Review {count} new {count === 1 ? "action" : "actions"}
+          <div className="text-sm font-semibold text-amber-800 dark:text-amber-200">{i18nT("s.e29a79fe0c")}{" "}{count}{" "}{i18nT("s.c2a6b03f19")}{" "}{count === 1 ? i18nT("s.34eb4c4ef0") : i18nT("s.326b426f9a")}
           </div>
-          <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">
-            Turn on the actions agents may use. Anything left off stays blocked when you save.
-          </p>
+          <p className="mt-1 text-xs text-amber-700 dark:text-amber-300">{i18nT("s.4dad82eb54")}</p>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -276,17 +265,13 @@ export function QuarantinedActionsReview({
             className="text-xs font-medium text-amber-800 hover:text-amber-950 dark:text-amber-200 dark:hover:text-amber-50"
             disabled={disabled}
             onClick={() => setEnabledIds(new Set(entries.map((entry) => entry.id)))}
-          >
-            Turn all on
-          </button>
+          >{i18nT("s.8de319b795")}</button>
           <button
             type="button"
             className="text-xs font-medium text-amber-800 hover:text-amber-950 dark:text-amber-200 dark:hover:text-amber-50"
             disabled={disabled}
             onClick={() => setEnabledIds(new Set())}
-          >
-            Turn all off
-          </button>
+          >{i18nT("s.c1f0624e08")}</button>
         </div>
       </div>
       <div className="divide-y divide-border">
@@ -319,16 +304,13 @@ export function QuarantinedActionsReview({
         })}
       </div>
       {visibleLimit < count ? (
-        <Button type="button" variant="outline" size="sm" onClick={() => setVisibleLimit(limit => limit + ACTION_PAGE_SIZE)}>
-          Show more new actions
-        </Button>
+        <Button type="button" variant="outline" size="sm" onClick={() => setVisibleLimit(limit => limit + ACTION_PAGE_SIZE)}>{i18nT("s.5ee21a61a3")}</Button>
       ) : null}
       <div className="flex items-center justify-between gap-3">
         <span className="text-xs text-amber-700 dark:text-amber-300">
-          {selectedIds.length} of {count} will be on
-        </span>
+          {selectedIds.length}{" "}{i18nT("s.de04fa0e29")}{" "}{count}{" "}{i18nT("s.9dc2e74ca6")}</span>
         <Button size="sm" disabled={disabled} onClick={() => onSubmit(selectedIds)}>
-          {disabled ? "Saving…" : "Save choices"}
+          {disabled ? i18nT("s.56a2285c5b") : i18nT("s.956fa7c245")}
         </Button>
       </div>
     </section>

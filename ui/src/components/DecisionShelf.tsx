@@ -9,6 +9,7 @@ import { attentionIdleDays } from "../lib/attention";
 import { AttentionQueueRow } from "./AttentionQueueRow";
 import { IssueGroupHeader } from "./IssueGroupHeader";
 import { Button } from "./ui/button";
+import { t as i18nT } from "@/i18n";
 
 /**
  * A collapsible shelf header + body (snoozed / dismissed / aging / decided /
@@ -80,11 +81,11 @@ export function AgingItemRow({
     mutationFn: () => decisionQueuesApi.setKeep(companyId, item.sourceKind, item.subject.id, true),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.attention(companyId) });
-      pushToast({ title: "Kept on desk", body: item.subject.title ?? undefined, tone: "success" });
+      pushToast({ title: i18nT("s.836450b385"), body: item.subject.title ?? undefined, tone: "success" });
     },
     onError: (error) =>
       pushToast({
-        title: "Could not keep this decision",
+        title: i18nT("s.b9f6742393"),
         body: error instanceof Error ? error.message : "Please try again.",
         tone: "error",
       }),
@@ -93,8 +94,7 @@ export function AgingItemRow({
   return (
     <div className="space-y-1.5">
       <div className="flex items-center justify-between gap-2 px-1">
-        <span className="text-(length:--text-nano) text-muted-foreground">
-          Idle {idleDays} {idleDays === 1 ? "day" : "days"}
+        <span className="text-(length:--text-nano) text-muted-foreground">{i18nT("s.cc1ebdd04e")}{" "}{idleDays} {idleDays === 1 ? i18nT("s.a2620cbc10") : i18nT("s.5548ae4f34")}
         </span>
         <Button
           type="button"
@@ -106,7 +106,7 @@ export function AgingItemRow({
         >
           {keep.isPending && <Loader2 className="h-3 w-3 animate-spin" />}
           <Sun className="h-3.5 w-3.5" />
-          {item.keep ? "Kept" : "Keep on desk"}
+          {item.keep ? i18nT("s.727edd6bf4") : i18nT("s.eee9a3cbfe")}
         </Button>
       </div>
       <AttentionQueueRow

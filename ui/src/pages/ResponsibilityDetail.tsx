@@ -42,6 +42,7 @@ import {
   RESPONSIBILITY_PAGE_DEFAULT_VIEW,
   RESPONSIBILITY_PAGE_VIEW_OPTIONS,
 } from "@/lib/responsibility-views";
+import { t as i18nT } from "@/i18n";
 
 interface NewTaskLaunch {
   defaultTitle: string;
@@ -140,26 +141,21 @@ function ResponsibilityView({ responsibility, companyId }: { responsibility: Res
   const notices = (
     <>
       {update.error ? (
-        <p role="alert" className="text-sm text-destructive">
-          Couldn’t save the change. {describeError(update.error).body}
+        <p role="alert" className="text-sm text-destructive">{i18nT("s.2aafb4dc08")}{" "}{describeError(update.error).body}
         </p>
       ) : null}
       {removed ? (
         <div role="status" className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <span>Removed “{removed.label}” from this responsibility. It still exists, and stays under any other responsibility it is filed under.</span>
-          <Button size="xs" variant="ghost" disabled={relink.isPending} onClick={() => relink.mutate(removed.relink)}>
-            Undo
-          </Button>
+          <span>{i18nT("s.7c326999ff")}{removed.label}{i18nT("s.e7d117355c")}</span>
+          <Button size="xs" variant="ghost" disabled={relink.isPending} onClick={() => relink.mutate(removed.relink)}>{i18nT("s.39fc721248")}</Button>
         </div>
       ) : null}
       {unlink.error ? (
-        <p role="alert" className="text-sm text-destructive">
-          Couldn’t remove it from this responsibility. {describeError(unlink.error).body}
+        <p role="alert" className="text-sm text-destructive">{i18nT("s.d2ae768743")}{" "}{describeError(unlink.error).body}
         </p>
       ) : null}
       {relink.error ? (
-        <p role="alert" className="text-sm text-destructive">
-          Couldn’t put it back. {describeError(relink.error).body}
+        <p role="alert" className="text-sm text-destructive">{i18nT("s.dea6951407")}{" "}{describeError(relink.error).body}
         </p>
       ) : null}
     </>
@@ -186,9 +182,7 @@ function ResponsibilityView({ responsibility, companyId }: { responsibility: Res
       <div className="flex flex-col gap-3">
         {visiting ? (
           <div className="mx-auto flex w-full max-w-5xl justify-end">
-            <Button variant="ghost" onClick={leave} data-responsibility-back="">
-              Back
-            </Button>
+            <Button variant="ghost" onClick={leave} data-responsibility-back="">{i18nT("s.b52b36b726")}</Button>
           </div>
         ) : null}
         {view === "scorecard" ? (
@@ -220,21 +214,17 @@ function ResponsibilityView({ responsibility, companyId }: { responsibility: Res
       <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete {responsibility.title}?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This removes the responsibility, its bar and its number. The projects, tasks and routines filed under it
-              stay. To stop owning it but keep its history, let it go instead.
-            </AlertDialogDescription>
+            <AlertDialogTitle>{i18nT("s.f6fdbe48dc")}{" "}{responsibility.title}?</AlertDialogTitle>
+            <AlertDialogDescription>{i18nT("s.be8347d819")}</AlertDialogDescription>
           </AlertDialogHeader>
           {remove.error ? (
-            <p role="alert" className="text-sm text-destructive">
-              Couldn’t delete it. {describeError(remove.error).body}
+            <p role="alert" className="text-sm text-destructive">{i18nT("s.d55c0e8138")}{" "}{describeError(remove.error).body}
             </p>
           ) : null}
           <AlertDialogFooter className="items-center sm:justify-between">
-            <AlertDialogCancel>Keep it</AlertDialogCancel>
+            <AlertDialogCancel>{i18nT("s.d9f3692497")}</AlertDialogCancel>
             <Button variant="destructive" disabled={remove.isPending} onClick={() => remove.mutate()}>
-              {remove.isPending ? "Deleting…" : "Delete responsibility"}
+              {remove.isPending ? i18nT("s.c7ac551ef0") : i18nT("s.a7792f1822")}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -258,7 +248,7 @@ export function ResponsibilityDetail() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Dashboard", href: "/responsibilities" },
+      { get label() { return i18nT("s.d87f47b47e"); }, href: "/responsibilities" },
       ...(title ? [{ label: title }] : []),
     ]);
   }, [setBreadcrumbs, title]);
@@ -273,10 +263,10 @@ export function ResponsibilityDetail() {
       loading={<PageSkeleton variant="detail" />}
       notFound={
         <div className="mx-auto flex max-w-xl flex-col items-start gap-3 py-10">
-          <h1 className="text-xl font-semibold text-foreground">This responsibility is not available</h1>
-          <p className="text-sm text-muted-foreground">It may have been deleted, or it belongs to someone else.</p>
+          <h1 className="text-xl font-semibold text-foreground">{i18nT("s.63d9fdd093")}</h1>
+          <p className="text-sm text-muted-foreground">{i18nT("s.129919f901")}</p>
           <Button asChild variant="outline">
-            <Link to="/responsibilities">Back to the dashboard</Link>
+            <Link to="/responsibilities">{i18nT("s.0225a54c7c")}</Link>
           </Button>
         </div>
       }
@@ -286,9 +276,9 @@ export function ResponsibilityDetail() {
           <ResponsibilityView responsibility={responsibility} companyId={selectedCompanyId} />
         ) : (
           <div className="mx-auto flex max-w-xl flex-col items-start gap-3 py-10">
-            <h1 className="text-xl font-semibold text-foreground">This responsibility belongs to another organization</h1>
+            <h1 className="text-xl font-semibold text-foreground">{i18nT("s.71cd538fe8")}</h1>
             <Button asChild variant="outline">
-              <Link to="/responsibilities">Back to the dashboard</Link>
+              <Link to="/responsibilities">{i18nT("s.0225a54c7c")}</Link>
             </Button>
           </div>
         )

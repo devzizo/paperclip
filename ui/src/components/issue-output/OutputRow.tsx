@@ -4,6 +4,7 @@ import { cn, relativeTime } from "@/lib/utils";
 import { formatBytes, outputFilename, type IssueOutputItem } from "@/lib/issue-output";
 import { OutputFileTile } from "./OutputFileTile";
 import { Card } from "@/components/ui/card";
+import { t as i18nT } from "@/i18n";
 
 interface OutputRowProps {
   item: IssueOutputItem;
@@ -36,17 +37,17 @@ export function OutputRow({ item, creatorName }: OutputRowProps) {
             item.degraded ? "text-destructive" : "text-muted-foreground",
           )}
         >
-          {item.degraded ? "File details unavailable" : metaBits.join(" · ")}
+          {item.degraded ? i18nT("s.8168bd442b") : metaBits.join(" · ")}
         </p>
       </div>
       {meta ? (
         <div className="flex shrink-0 items-center gap-1">
-          <Button asChild variant="ghost" size="icon-sm" title="Open in new tab">
+          <Button asChild variant="ghost" size="icon-sm" title={i18nT("s.71bf47a728")}>
             <a href={meta.openPath} target="_blank" rel="noreferrer" aria-label={`Open ${filename}`}>
               <ExternalLink className="h-4 w-4" />
             </a>
           </Button>
-          <Button asChild variant="ghost" size="icon-sm" title="Download">
+          <Button asChild variant="ghost" size="icon-sm" title={i18nT("s.a479c9c34e")}>
             <a href={meta.downloadPath} aria-label={`Download ${filename}`}>
               <Download className="h-4 w-4" />
             </a>

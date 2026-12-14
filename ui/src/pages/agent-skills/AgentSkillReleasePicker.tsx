@@ -7,11 +7,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { t as i18nT } from "@/i18n";
 
 /** Sentinel value for the "no pin / live default" option (Radix forbids ""). */
 export const RELEASE_DEFAULT_VALUE = "default";
 
-const DEFAULT_LABEL = "Default — current (recommended)";
+const DEFAULT_LABEL = i18nT("s.ac63d539ee");
 
 /**
  * Render a bundled release's calendar date. Plain `YYYY-MM-DD` strings (like the
@@ -32,14 +33,14 @@ export function formatReleaseDate(value: CompanySkillVersionSummary["releasedAt"
 
 /** Release display name, e.g. `V7 — Roster champion` (no date). */
 export function releaseName(release: CompanySkillVersionSummary): string {
-  return release.releaseName ?? release.label ?? release.releaseId ?? "Release";
+  return release.releaseName ?? release.label ?? release.releaseId ?? i18nT("s.d41f56cea1");
 }
 
 /** Full option label, e.g. `V7 — Roster champion · released 2026-07-21`. */
 export function releaseOptionLabel(release: CompanySkillVersionSummary): string {
   const name = releaseName(release);
   const date = formatReleaseDate(release.releasedAt);
-  return date ? `${name} · released ${date}` : name;
+  return date ? i18nT("s.039dfeb1ac", { name: name, date: date }) : name;
 }
 
 /** Compact badge label for a pinned release, e.g. `V7`. */
@@ -82,7 +83,7 @@ export function AgentSkillReleasePicker({
       <SelectTrigger
         size="sm"
         className="w-full max-w-(--sz-16rem) sm:w-(--sz-16rem)"
-        aria-label="Skill release"
+        aria-label={i18nT("s.65268cc083")}
       >
         <SelectValue placeholder={DEFAULT_LABEL}>{triggerLabel}</SelectValue>
       </SelectTrigger>
@@ -92,9 +93,7 @@ export function AgentSkillReleasePicker({
           <SelectItem key={release.id} value={release.id}>
             <span className="flex items-center gap-2">
               <span className="truncate">{releaseOptionLabel(release)}</span>
-              <Badge variant="secondary" className="shrink-0 text-(length:--text-nano)">
-                Beta
-              </Badge>
+              <Badge variant="secondary" className="shrink-0 text-(length:--text-nano)">{i18nT("s.f03b60f7e5")}</Badge>
             </span>
           </SelectItem>
         ))}

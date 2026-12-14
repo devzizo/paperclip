@@ -104,7 +104,7 @@ export function PluginSkills({
           retrying={failed.some((query) => query.isFetching)}
         />
       ) : null}
-      {count > 0 ? <ul aria-label={`Skills that come with ${name}`} className="divide-y divide-border rounded-2xl bg-muted/50">
+      {count > 0 ? <ul aria-label={i18nT("s.17092e99b0", { name: name })} className="divide-y divide-border rounded-2xl bg-muted/50">
         {builtIn ? (
           <SkillRow name={builtIn.name} detail={builtIn.description}>
             <span className="shrink-0 text-xs text-muted-foreground">{i18nT("s.4e9b92f928")}{" "}{name}</span>

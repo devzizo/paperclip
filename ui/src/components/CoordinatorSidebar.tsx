@@ -40,6 +40,7 @@ import { NavigationPinButton, type PinControls } from "./NavigationPinButton";
 import { SidebarProjectTasks } from "./SidebarProjectTasks";
 import { PaperclipMark } from "./PaperclipLockup";
 import { useTranslation } from "@/i18n";
+import { t as i18nT } from "@/i18n";
 
 const NO_AGENTS: readonly Agent[] = [];
 const NO_CHATS: readonly Issue[] = [];
@@ -49,16 +50,16 @@ const TASK_PIN_ID_PATTERN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const taskPinKey = (companyId: string, id: string) => `task:${companyId}:${id}`;
 
 const moreDestinations = [
-  { key: "search", label: "Search", to: "/search", icon: Search },
-  { key: "dashboard", label: "Dashboard", to: "/dashboard", icon: LayoutDashboard },
-  { key: "projects", label: "Projects", to: "/projects", icon: Folder },
-  { key: "routines", label: "Routines", to: "/routines", icon: Repeat },
-  { key: "artifacts", label: "Artifacts", to: "/artifacts", icon: Boxes },
-  { key: "agents", label: "Agents", to: "/agents/all", icon: Network },
-  { key: "skills", label: "Skills", to: "/skills", icon: Boxes },
-  { key: "plugins", label: "Plugins", to: "/apps", icon: Unplug },
-  { key: "audit", label: "Audit", to: "/activity", icon: History },
-  { key: "settings", label: "Settings", to: "/settings", icon: Settings },
+  { key: "search", get label() { return i18nT("s.bce0641417"); }, to: "/search", icon: Search },
+  { key: "dashboard", get label() { return i18nT("s.d87f47b47e"); }, to: "/dashboard", icon: LayoutDashboard },
+  { key: "projects", get label() { return i18nT("s.53e890d5f0"); }, to: "/projects", icon: Folder },
+  { key: "routines", get label() { return i18nT("s.a445e5ad1f"); }, to: "/routines", icon: Repeat },
+  { key: "artifacts", get label() { return i18nT("s.a5b79f5961"); }, to: "/artifacts", icon: Boxes },
+  { key: "agents", get label() { return i18nT("s.64acf7e2a7"); }, to: "/agents/all", icon: Network },
+  { key: "skills", get label() { return i18nT("s.e09212c7d3"); }, to: "/skills", icon: Boxes },
+  { key: "plugins", get label() { return i18nT("s.ab2e26dd8b"); }, to: "/apps", icon: Unplug },
+  { key: "audit", get label() { return i18nT("s.fa1703dd78"); }, to: "/activity", icon: History },
+  { key: "settings", get label() { return i18nT("s.c7f73bb54d"); }, to: "/settings", icon: Settings },
 ] as const;
 
 export function buildPinnedNavigationItems(
@@ -123,7 +124,7 @@ function RecentNavigationList({ children }: { children: ReactNode }) {
     if (contentRef.current) observer?.observe(contentRef.current);
     return () => { viewport.removeEventListener("scroll", measure); observer?.disconnect(); };
   }, []);
-  return <div ref={scrollRef} className="design-sidebar-recent-list scrollbar-while-scrolling" onScroll={handleScroll} role="region" aria-label="Recents" tabIndex={0}>
+  return <div ref={scrollRef} className="design-sidebar-recent-list scrollbar-while-scrolling" onScroll={handleScroll} role="region" aria-label={i18nT("s.84380106d9")} tabIndex={0}>
     <div ref={contentRef} className="design-sidebar-recent-content">{children}</div>
   </div>;
 }
@@ -155,7 +156,7 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
     const base = responsibilitiesHome
       ? moreDestinations.filter((item) => item.to !== "/dashboard")
       : moreDestinations;
-    const withCases = experimental?.enableCases ? [...base, { key: "cases", label: "Cases", to: "/cases", icon: Boxes } as const] : base;
+    const withCases = experimental?.enableCases ? [...base, { key: "cases", get label() { return i18nT("s.eccd8c22c7"); }, to: "/cases", icon: Boxes } as const] : base;
     return withCases.map((item) => ({ ...item, label: t(`nav.${item.key}`, { defaultValue: item.label }) }));
   }, [experimental?.enableCases, responsibilitiesHome, t]);
   const [moreOpen, setMoreOpen] = useState(false);

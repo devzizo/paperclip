@@ -22,7 +22,7 @@ function ReviewButton() {
   const { count, apps } = useReviewQueue();
   return (
     <Button asChild variant="ghost" className="h-9 shrink-0 gap-3 px-2 pe-3 text-muted-foreground">
-      <Link to="/apps/review" aria-label={count > 0 ? `${count} to review, open Reviews` : "Open Reviews"}>
+      <Link to="/apps/review" aria-label={count > 0 ? i18nT("s.526e195785", { count: count }) : i18nT("s.56de88e5ca")}>
         {count > 0 ? (
           <>
             {apps.length > 0 ? (

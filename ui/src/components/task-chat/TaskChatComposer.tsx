@@ -273,17 +273,17 @@ function AssigneeIdentityAvatar({
 /** v7 per-mode placeholder copy; `{agent}` is the pending assignee's name. */
 function modePlaceholder(mode: IssueWorkMode, agentName: string, mobile: boolean): string {
   if (mobile) {
-    if (mode === "planning") return `Plan with ${agentName}…`;
-    if (mode === "ask") return `Ask ${agentName}…`;
-    return `Work with ${agentName}`;
+    if (mode === "planning") return i18nT("s.81a528ae43", { agentName: agentName });
+    if (mode === "ask") return i18nT("s.8e30aa2efc", { agentName: agentName });
+    return i18nT("s.eadce1b3a8", { agentName: agentName });
   }
   switch (mode) {
     case "planning":
-      return `Plan with ${agentName} — shapes the plan doc, no code changes…`;
+      return i18nT("s.87898d5021", { agentName: agentName });
     case "ask":
-      return `Ask ${agentName} a question — read-only, nothing runs…`;
+      return i18nT("s.2c77c68fda", { agentName: agentName });
     default:
-      return `Work with ${agentName}`;
+      return i18nT("s.eadce1b3a8", { agentName: agentName });
   }
 }
 
@@ -637,11 +637,11 @@ export function TaskChatComposer({
     antigravitySwarmAvailable(modelAgents?.get(assigneeValue.slice(6)), swarmSetting, pendingMode) &&
     Boolean(parseSwarmCommand(body)?.request);
   const assigneeLabel =
-    reassignOptions?.find((o) => o.id === assigneeValue)?.label ?? "Unassigned";
+    reassignOptions?.find((o) => o.id === assigneeValue)?.label ?? i18nT("s.e57016edce");
   const assigneeName =
     assigneeLabel === "Unassigned" ? "the agent" : assigneeLabel;
   const effectivePlaceholder = queuedEdit
-    ? "Edit queued message…"
+    ? i18nT("s.6462448e0e")
     : (placeholder ?? modePlaceholder(pendingMode, assigneeName, mobile));
   const planCommandOption: ActionCommandOption = {
     id: "action:plan",
@@ -1365,8 +1365,7 @@ export function TaskChatComposer({
             <div className="ms-auto flex shrink-0 items-center gap-1">
               {takeover.pendingCount > 1 ? (
                 <Button type="button" size="sm" variant="ghost" className="h-7 px-2" onClick={takeover.onShowNext}>
-                  {takeover.pendingCount} pending
-                </Button>
+                  {takeover.pendingCount}{" "}{i18nT("s.e22586930a")}</Button>
               ) : null}
               <div ref={setTakeoverControlsSlot} className={cn("flex shrink-0 items-center", takeoverCollapsed && "hidden")} data-testid="task-chat-composer-takeover-controls-slot" />
               <Button type="button" size="icon-xs" variant="ghost" className="text-muted-foreground hover:text-foreground"
@@ -1459,8 +1458,7 @@ export function TaskChatComposer({
             {pendingTakeover?.label ?? takeover?.label ?? i18nT("s.8b017a8035")}
           </span>
           <span className="shrink-0 font-medium">
-            {pendingTakeover?.count ?? takeover?.pendingCount ?? 1} pending
-          </span>
+            {pendingTakeover?.count ?? takeover?.pendingCount ?? 1}{" "}{i18nT("s.e22586930a")}</span>
         </button>
       ) : null}
           {pause && conversationMode ? (
@@ -1488,7 +1486,7 @@ export function TaskChatComposer({
               onChange={changeBody}
               placeholder={
                 disabled
-                  ? (disabledReason ?? "Composer disabled")
+                  ? (disabledReason ?? i18nT("s.1a701b46d2"))
                   : effectivePlaceholder
               }
               readOnly={disabled || !!uncertainSubmission || Boolean(creation && (submitting || creation.readOnly))}
@@ -1757,28 +1755,28 @@ export function TaskChatComposer({
               title={
                 showStop
                   ? stopControl.stopping
-                    ? "Stopping…"
-                    : "Stop response"
+                    ? i18nT("s.827c9721c4")
+                    : i18nT("s.68a76b55a2")
                   : queuedEdit
                     ? queuedEdit.stale
-                      ? "Queue as new message"
-                      : "Save queued message"
+                      ? i18nT("s.0b2f8cfb2f")
+                      : i18nT("s.ed7f1b73af")
                     : uploadPending
-                      ? "Waiting for upload to finish"
+                      ? i18nT("s.029afc68d6")
                       : uploadFailed
-                        ? "Remove the failed attachment to send"
+                        ? i18nT("s.4568ce7ba5")
                         : `${creation?.submitLabel ?? "Send"} (${submitKey === "mod-enter" ? "⌘/Ctrl+Enter" : "Enter"})`
               }
               aria-label={
                 showStop
                   ? stopControl.stopping
-                    ? "Stopping…"
-                    : "Stop"
+                    ? i18nT("s.827c9721c4")
+                    : i18nT("s.9e253470c8")
                   : queuedEdit
                     ? queuedEdit.stale
-                      ? "Queue as new message"
-                      : "Save queued message"
-                    : creation?.submitLabel ?? "Send"
+                      ? i18nT("s.0b2f8cfb2f")
+                      : i18nT("s.ed7f1b73af")
+                    : creation?.submitLabel ?? i18nT("s.9bc2575c39")
               }
               aria-busy={submitting}
               className={cn(

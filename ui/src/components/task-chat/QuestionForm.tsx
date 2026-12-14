@@ -82,27 +82,27 @@ function answerError(
   answer: Answer | undefined,
 ): string | null {
   if (question.required && !answerHasValue(answer))
-    return "This question is required.";
+    return i18nT("s.1b74b93b35");
   if (
     question.answerMode !== "text" &&
     answer?.customText !== undefined &&
     !answer.customText.trim()
   ) {
-    return "Enter a custom answer.";
+    return i18nT("s.0e39d05091");
   }
   const value =
     question.answerMode === "text" ? answer?.text : answer?.customText;
   if (value == null || value.length === 0) return null;
   const validation = question.textValidation;
   if (validation?.minLength != null && value.length < validation.minLength)
-    return `Enter at least ${validation.minLength} characters.`;
+    return i18nT("s.204ff39126", { minLength: validation.minLength });
   if (validation?.maxLength != null && value.length > validation.maxLength)
-    return `Enter no more than ${validation.maxLength} characters.`;
+    return i18nT("s.20cc1c43a7", { maxLength: validation.maxLength });
   if (validation?.pattern) {
     const result = matchSafeQuestionValidationPattern(validation.pattern, value);
     if (result === "unsupported")
-      return "This question has an unsupported validation pattern.";
-    if (result === "no_match") return "Use the requested format.";
+      return i18nT("s.85ab75f242");
+    if (result === "no_match") return i18nT("s.d01605292a");
   }
   if (
     validation?.inputType === "number" ||
@@ -113,12 +113,12 @@ function answerError(
       !Number.isFinite(numeric) ||
       (validation.inputType === "integer" && !Number.isInteger(numeric))
     ) {
-      return `Enter a valid ${validation.inputType}.`;
+      return i18nT("s.beb8fe2338", { inputType: validation.inputType });
     }
     if (validation.minimum != null && numeric < validation.minimum)
-      return `Enter a value of at least ${validation.minimum}.`;
+      return i18nT("s.8e36481931", { minimum: validation.minimum });
     if (validation.maximum != null && numeric > validation.maximum)
-      return `Enter a value no greater than ${validation.maximum}.`;
+      return i18nT("s.021cf9b9d9", { maximum: validation.maximum });
   }
   return null;
 }
@@ -470,7 +470,7 @@ function QuestionFormForRequest({
           <ChevronLeft aria-hidden />
         </Button>
         <span className="min-w-10 text-center tabular-nums">
-          {page + 1} of {questionSet.questions.length}
+          {page + 1}{" "}{i18nT("s.de04fa0e29")}{" "}{questionSet.questions.length}
         </span>
         <Button
           type="button"
@@ -557,7 +557,7 @@ function QuestionFormForRequest({
             value={answer.text ?? ""}
             disabled={disabled || working != null}
             onChange={(value) => updateAnswer({ text: value })}
-            placeholder={decision ? "Add context for the agent…" : "Write your answer"}
+            placeholder={decision ? i18nT("s.be5c2b4fdf") : i18nT("s.9a32a2c810")}
             imageUploadHandler={imageUploadHandler}
             mentions={mentions}
             autoFocus={!decision}
@@ -565,7 +565,7 @@ function QuestionFormForRequest({
             onSubmit={() => {
               progressOrSubmit();
             }}
-            attachAriaLabel={`Attach image to answer for ${question.prompt}`}
+            attachAriaLabel={i18nT("s.c6a31a8eed", { prompt: question.prompt })}
           />
         </div>
       ) : (
@@ -589,7 +589,7 @@ function QuestionFormForRequest({
                   }))
                 }
                 placeholder={i18nT("s.3298e16cc4")}
-                aria-label={`Filter choices for ${question.prompt}`}
+                aria-label={i18nT("s.c5320b64af", { prompt: question.prompt })}
                 className="ps-8"
               />
             </label>
@@ -611,7 +611,7 @@ function QuestionFormForRequest({
             <div className="space-y-1.5">
               <SelectOption
                 id={`${id}-${question.id}-custom`}
-                label={question.customAnswer?.label ?? "Other"}
+                label={question.customAnswer?.label ?? i18nT("s.6e6a6f2086")}
                 selected={isCustomActive}
                 multiple={multiple}
                 disabled={disabled || working != null}
@@ -624,7 +624,7 @@ function QuestionFormForRequest({
                   testId="question-other-answer-composer"
                   value={answer.customText ?? ""}
                   placeholder={
-                    question.customAnswer?.placeholder ?? "Type your answer"
+                    question.customAnswer?.placeholder ?? i18nT("s.2dd63e83ad")
                   }
                   disabled={disabled || working != null}
                   onChange={(value) =>
@@ -637,7 +637,7 @@ function QuestionFormForRequest({
                   onSubmit={() => {
                     progressOrSubmit();
                   }}
-                  attachAriaLabel={`Attach image to other answer for ${question.prompt}`}
+                  attachAriaLabel={i18nT("s.3823396255", { prompt: question.prompt })}
                 />
               ) : null}
             </div>

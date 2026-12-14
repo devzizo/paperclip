@@ -3,6 +3,7 @@ import { captureBrowserException } from "../lib/sentry";
 import { PaperclipLoading } from "./AnimatedPaperclipIcon";
 import { Button } from "./ui/button";
 import { Dialog, DialogContent, DialogTitle } from "./ui/dialog";
+import { t as i18nT } from "@/i18n";
 
 interface DeferredOverlayProps {
   requested: boolean;
@@ -14,11 +15,11 @@ interface DeferredOverlayProps {
 function OverlayNotice({ title, onClose, failed = false }: Pick<DeferredOverlayProps, "title" | "onClose"> & { failed?: boolean }) {
   return <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
     <DialogContent showCloseButton={false} aria-describedby={undefined}>
-      <DialogTitle>{failed ? `Couldn't open ${title.toLowerCase()}` : `Loading ${title.toLowerCase()}…`}</DialogTitle>
+      <DialogTitle>{failed ? i18nT("s.d04c2909bb", { v0: title.toLowerCase() }) : i18nT("s.f3435d37c1", { v0: title.toLowerCase() })}</DialogTitle>
       {failed
-        ? <p className="text-sm text-muted-foreground">Close this window to keep working. Reload the page before trying again.</p>
+        ? <p className="text-sm text-muted-foreground">{i18nT("s.003cf089c2")}</p>
         : <PaperclipLoading className="min-h-0" />}
-      <div className="flex justify-end"><Button variant="outline" onClick={onClose}>{failed ? "Close" : "Cancel"}</Button></div>
+      <div className="flex justify-end"><Button variant="outline" onClick={onClose}>{failed ? i18nT("s.bbfa773e5a") : i18nT("s.77dfd2135f")}</Button></div>
     </DialogContent>
   </Dialog>;
 }

@@ -1,5 +1,6 @@
 import { Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export interface SourceResolvedFoldBadgeProps {
   className?: string;
@@ -22,11 +23,9 @@ export function SourceResolvedFoldBadge({
         className,
       )}
       title={title}
-      aria-label="Source-resolved watchdog fold"
+      aria-label={i18nT("s.3aa6bc3fd6")}
     >
-      {showIcon ? <Sparkles className="h-3 w-3 text-emerald-700 dark:text-emerald-300" aria-hidden /> : null}
-      Source-resolved
-    </span>
+      {showIcon ? <Sparkles className="h-3 w-3 text-emerald-700 dark:text-emerald-300" aria-hidden /> : null}{i18nT("s.ae87f0e055")}</span>
   );
 }
 

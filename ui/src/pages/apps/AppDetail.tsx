@@ -282,13 +282,13 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
     : grantsQuery.data?.capabilities.canConfigure === true;
   const grantsPending = grantsQuery.isLoading || grantsView.kind === "reconnecting";
   const reconnectUnavailableMessage = grantsPending
-    ? "Checking who can reconnect this identity…"
+    ? i18nT("s.343b80cf24")
     : grantsView.kind === "error"
-      ? "We couldn't verify who can reconnect this identity. Reload the page to try again."
+      ? i18nT("s.ceee3f7527")
       : managedIdentityGrant?.kind === "user"
         && managedPersonalUserId !== grantsQuery.data?.currentUserId
-        ? "The person this connection belongs to must reconnect it."
-        : "You don't have permission to reconnect this identity.";
+        ? i18nT("s.716e583853")
+        : i18nT("s.a8adf0b37f");
   const logoEntry = useMemo(
     () => galleryEntryFor((galleryQuery.data?.apps ?? []) as AppGalleryDisplayEntry[], connection, application),
     [galleryQuery.data, connection, application],
@@ -365,7 +365,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
     connectionId,
     connection,
     catalog,
-    onError: error => pushToast({ title: "Couldn't save that", body: describeError(error).body, tone: "error" }),
+    onError: error => pushToast({ title: i18nT("s.ea05af31ac"), body: describeError(error).body, tone: "error" }),
   });
   const profile = useMemo(
     () => (profilesQuery.data?.profiles ?? []).find((p) => p.profileKey === `app:${connectionId}`),
@@ -394,7 +394,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
     [connectionId, connection?.applicationId, active, profilesQuery.data?.profiles, policiesQuery.data?.policies, agents],
   );
   const dedicatedSharing = useDedicatedAccountSharing(connectionId, agentsQuery.data, grantsQuery.data?.dedicatedAgentIds,
-    (error) => pushToast({ title: "Couldn't share this account", body: describeError(error).body, tone: "error" }));
+    (error) => pushToast({ title: i18nT("s.ec2c5d48c9"), body: describeError(error).body, tone: "error" }));
   const disconnectRemote = useMutation({
     mutationFn: () => toolsApi.archiveConnection(connectionId),
     onSuccess: (removed) => {
@@ -409,7 +409,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       }));
       navigate("/apps");
     },
-    onError: (error) => pushToast({ title: "Couldn't disconnect", body: describeError(error).body, tone: "error" }),
+    onError: (error) => pushToast({ title: i18nT("s.7daa76f042"), body: describeError(error).body, tone: "error" }),
   });
   const [renaming, setRenaming] = useState(false);
   const [nameDraft, setNameDraft] = useState("");
@@ -423,7 +423,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't rename the app",
+        title: i18nT("s.02497952c7"),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -538,7 +538,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't update the connection",
+        title: i18nT("s.1addf0421b"),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -558,7 +558,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
         const message = oauthStartFailureMessage(error, describeError(error).body);
         setSignInError(message);
         pushToast({
-          title: "Couldn't start sign-in",
+          title: i18nT("s.7ead712aad"),
           body: message,
           tone: "error",
         });
@@ -570,7 +570,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       const message = oauthStartFailureMessage(error, describeError(error).body);
       setSignInError(message);
       pushToast({
-        title: "Couldn't start sign-in",
+        title: i18nT("s.7ead712aad"),
         body: message,
         tone: "error",
       });
@@ -608,7 +608,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
         const message = oauthStartFailureMessage(error, describeError(error).body);
         setSignInError(message);
         pushToast({
-          title: "Couldn't start sign-in",
+          title: i18nT("s.7ead712aad"),
           body: message,
           tone: "error",
         });
@@ -620,7 +620,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       const message = oauthStartFailureMessage(error, describeError(error).body);
       setSignInError(message);
       pushToast({
-        title: "Couldn't start sign-in",
+        title: i18nT("s.7ead712aad"),
         body: message,
         tone: "error",
       });
@@ -645,7 +645,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       queryClient.invalidateQueries({ queryKey: queryKeys.apps.attention(selectedCompanyId) });
       pushToast({
         title: `${appName} connected`,
-        body: "Sign-in finished and tools are ready.",
+        body: i18nT("s.3c7f48050e"),
         tone: "success",
       });
     };
@@ -756,10 +756,10 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       invalidateGrants();
       setAudienceOpenGrantId(null);
       pushToast({
-        title: "Audience saved",
+        title: i18nT("s.f96b2b362a"),
         body: (grant.members?.length ?? 0) === 0
           ? "Every organization member can use this identity."
-          : `${grant.members?.length} ${grant.members?.length === 1 ? "member" : "members"} can use this identity.`,
+          : `${grant.members?.length} ${grant.members?.length === 1 ? i18nT("s.6467baa3b1") : i18nT("s.f13eb5859f")} can use this identity.`,
         tone: "success",
       });
     },
@@ -779,16 +779,16 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       queryClient.invalidateQueries({ queryKey: queryKeys.tools.connections(selectedCompanyId!) });
       queryClient.invalidateQueries({ queryKey: queryKeys.apps.attention(selectedCompanyId!) });
       pushToast({
-        title: `Found ${result.discoveredCount} ${result.discoveredCount === 1 ? "action" : "actions"}`,
+        title: `Found ${result.discoveredCount} ${result.discoveredCount === 1 ? i18nT("s.34eb4c4ef0") : i18nT("s.326b426f9a")}`,
         body: result.quarantinedCount > 0
-          ? `${result.quarantinedCount} new ${result.quarantinedCount === 1 ? "action needs" : "actions need"} your OK.`
+          ? `${result.quarantinedCount} new ${result.quarantinedCount === 1 ? i18nT("s.acadcc4a43") : i18nT("s.3457d9ea5d")} your OK.`
           : undefined,
         tone: "success",
       });
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't refresh actions",
+        title: i18nT("s.3aa0594294"),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -800,8 +800,8 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       queryClient.invalidateQueries({ queryKey: queryKeys.tools.connectionGrants(connectionId) });
       queryClient.invalidateQueries({ queryKey: queryKeys.apps.attention(selectedCompanyId!) });
       pushToast({
-        title: "GitHub access refreshed",
-        body: "Account, installation, and repository access are current.",
+        title: i18nT("s.a160188d54"),
+        body: i18nT("s.8013371869"),
         tone: "success",
       });
     },
@@ -811,7 +811,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       queryClient.invalidateQueries({ queryKey: queryKeys.tools.connection(connectionId) });
       queryClient.invalidateQueries({ queryKey: queryKeys.apps.attention(selectedCompanyId!) });
       pushToast({
-        title: "Couldn't refresh GitHub access",
+        title: i18nT("s.890707558f"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -987,7 +987,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 pb-12">
       {workspaceGate.dialog}
       <div className="flex flex-col gap-4">
-      <ConnectionBackLink label={pluginHref ? baseAppName : "Plugins"} href={pluginHref ?? "/apps"} />
+      <ConnectionBackLink label={pluginHref ? baseAppName : i18nT("s.ab2e26dd8b")} href={pluginHref ?? "/apps"} />
       <AppDetailHeader
         appName={appName}
         connection={connection}
@@ -1359,8 +1359,7 @@ export function AppDetailHeader({
           <StatusBadge status={status} />
           {connection.config?.provider !== "agentmail" && actionCount !== null && (
             <span className="tabular-nums">
-              {actionCount} {actionCount === 1 ? "action" : "actions"} available
-            </span>
+              {actionCount} {actionCount === 1 ? i18nT("s.34eb4c4ef0") : i18nT("s.326b426f9a")}{" "}{i18nT("s.7b231a50a4")}</span>
           )}
           {hint ? <span>{hint}</span> : null}
           {unverifiedHost ? <UnverifiedServerBadge host={unverifiedHost} /> : null}
@@ -1375,7 +1374,7 @@ export function AppDetailHeader({
 export function ConnectionBackLink({ label, href }: { label: string; href: string }) {
   return (
     <Button asChild variant="ghost" size="sm" className="-ms-3 h-8 self-start text-muted-foreground">
-      <Link to={href} aria-label={`Back to ${label}`}>
+      <Link to={href} aria-label={i18nT("s.0cc8a529ed", { label: label })}>
         <ArrowLeft aria-hidden />
         {label}
       </Link>

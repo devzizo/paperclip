@@ -24,7 +24,7 @@ export const ARTIFACT_GROUP_OPTIONS: { value: ArtifactGroupBy; label: string }[]
 ];
 
 export function artifactGroupByLabel(value: ArtifactGroupBy): string {
-  return ARTIFACT_GROUP_OPTIONS.find((option) => option.value === value)?.label ?? "None";
+  return ARTIFACT_GROUP_OPTIONS.find((option) => option.value === value)?.label ?? i18nT("s.6eef664840");
 }
 
 /** Canonical collection filters; compact standalone, standard in the toolbar. */
@@ -78,7 +78,7 @@ export function ArtifactsToolbar({ query: draftQuery, onQueryChange: setDraftQue
               type="button"
               variant="outline"
               size="icon"
-              aria-label={`Group artifacts (currently ${artifactGroupByLabel(groupBy)})`}
+              aria-label={i18nT("s.114c1cea0b", { v0: artifactGroupByLabel(groupBy) })}
               title={i18nT("s.32de41bce6")}
               data-testid="artifact-group-control"
               data-group-by={groupBy}

@@ -54,7 +54,7 @@ function AccountObservations({ app, connection, onClose }: { app: AggregatorAppC
         <p className={cn("text-sm font-medium", ANALYTICS_MASK_CLASS)}>{account.alias || `${app.name} account`}</p>
         <p className="text-xs text-muted-foreground">{snapshot.freshness === "stale" || snapshot.errorAt || Date.now() - new Date(snapshot.checkedAt).getTime() > 5 * 60_000 || account.status === "UNVERIFIED" ? i18nT("s.fbc0fa8650") : account.status === "ACTIVE" ? i18nT("s.c2f9b7b489") : account.status === "INITIATED" ? i18nT("s.8e02d8c418") : i18nT("s.660cb8155d")}</p>
       </div>)}
-    </div> : <p className="text-sm text-muted-foreground">{query.data?.discovery.message ?? `No connected ${app.name} accounts.`}</p>}
+    </div> : <p className="text-sm text-muted-foreground">{query.data?.discovery.message ?? i18nT("s.d707b326de", { name: app.name })}</p>}
     <p className="text-xs text-muted-foreground">{i18nT("s.69a7be7d74")}{" "}<Link to={`/apps/${connection.id}/permissions`} onClick={onClose} className={cn("underline underline-offset-2", ANALYTICS_MASK_CLASS)}>“{connection.name}”</Link></p>
     <DialogFooter className="sm:justify-between"><Button variant="ghost" onClick={onClose}>{i18nT("s.bbfa773e5a")}</Button><div className="flex flex-wrap items-center gap-2">
       <Button variant="ghost" disabled={!settled || refresh.isPending || query.data?.discovery.availability !== "available"} onClick={() => refresh.mutate()}>{i18nT("s.56e3badc4e")}</Button>

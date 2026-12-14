@@ -83,7 +83,7 @@ export function RoutineSuggestionCard({ interaction }: { interaction: SuggestRou
   const error = accept.error ?? decline.error;
   return (
     <article id={`interaction-${interaction.id}`} data-testid="routine-suggestion"
-      aria-label={`Offer to repeat ${payload.title}`}
+      aria-label={i18nT("s.a7c607cc71", { title: payload.title })}
       className="rounded-md border border-border bg-card/60 px-3 py-3">
       <div className="flex items-start gap-3">
         <AgentAvatar agent={agentQuery.data ?? undefined} name={agentName} size={24} />

@@ -151,7 +151,7 @@ function ReviewRow({
     mutationFn: () => toolsApi.approveActionRequest(companyId, item.request.id),
     onMutate: () => setResolving("allow"),
     onSuccess: () => {
-      pushToast({ title: "Allowed once", body: `${actionLabel(item)} can run this time.`, tone: "success" });
+      pushToast({ title: i18nT("s.1b24bcc529"), body: `${actionLabel(item)} can run this time.`, tone: "success" });
       invalidate();
     },
     onError: (error) => {
@@ -168,7 +168,7 @@ function ReviewRow({
     onMutate: () => setResolving("always"),
     onSuccess: () => {
       pushToast({
-        title: "Always allowed",
+        title: i18nT("s.297470ed37"),
         body: `${actionLabel(item)} won’t ask again.`,
         tone: "success",
       });
@@ -186,7 +186,7 @@ function ReviewRow({
     mutationFn: () => toolsApi.declineActionRequest(companyId, item.request.id),
     onMutate: () => setResolving("decline"),
     onSuccess: () => {
-      pushToast({ title: "Declined", body: `${actionLabel(item)} won’t run.`, tone: "info" });
+      pushToast({ title: i18nT("s.ff59b80fe4"), body: `${actionLabel(item)} won’t run.`, tone: "info" });
       invalidate();
     },
     onError: (error) => {
@@ -237,7 +237,7 @@ function ReviewRow({
             {agent ? (
               <span className="inline-flex min-w-0 items-center gap-2 text-xs leading-4.5 text-muted-foreground">
                 <AgentAvatar agent={agent} size={20} />
-                <span className="truncate">from {agent.name}</span>
+                <span className="truncate">{i18nT("s.0b1e95cfd9")}{" "}{agent.name}</span>
               </span>
             ) : null}
             <time className="shrink-0 text-xs leading-4.5 text-muted-foreground" dateTime={new Date(item.request.createdAt).toISOString()}>
@@ -246,7 +246,7 @@ function ReviewRow({
             {canAlwaysAllow ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button type="button" variant="ghost" size="icon-sm" className="-me-1.5 size-7 text-muted-foreground" aria-label={`More for ${action}`} disabled={busy}>
+                  <Button type="button" variant="ghost" size="icon-sm" className="-me-1.5 size-7 text-muted-foreground" aria-label={i18nT("s.ada9e4633a", { action: action })} disabled={busy}>
                     <MoreHorizontal aria-hidden />
                   </Button>
                 </DropdownMenuTrigger>
@@ -263,7 +263,7 @@ function ReviewRow({
         <div className="space-y-1.5">
           <h2>{app ? `${action} in ${app}` : action}</h2>
           <p className="text-sm text-muted-foreground">
-            {app ? `${action} is set to Ask first in ${app}, so it waits for your OK.` : i18nT("s.c9b6557dc3")}{" "}{i18nT("s.854bb68e1e")}</p>
+            {app ? i18nT("s.f06ac9a4c7", { action: action, app: app }) : i18nT("s.c9b6557dc3")}{" "}{i18nT("s.854bb68e1e")}</p>
         </div>
         <NeedsYouPanel>
           {app ? (
@@ -279,7 +279,7 @@ function ReviewRow({
         <DecisionCardFooter
           leading={item.request.issueId ? (
             <Link to={`/issues/${item.request.issueId}`} className="flex max-w-full min-w-0 items-center gap-1.5 text-(length:--text-compact) leading-5 text-muted-foreground hover:text-foreground">
-              <span className="min-w-0 truncate">{agent ? `Open task · Chat with ${agent.name}` : i18nT("s.a1f1752a56")}</span>
+              <span className="min-w-0 truncate">{agent ? i18nT("s.d7ebb20b42", { name: agent.name }) : i18nT("s.a1f1752a56")}</span>
               <ArrowUpRight className="size-4 shrink-0" aria-hidden />
             </Link>
           ) : undefined}
@@ -298,8 +298,7 @@ function ReviewRow({
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
         <span className="font-bold text-foreground">{actionLabel(item)}</span>
         {item.applicationName && (
-          <span className="text-muted-foreground">
-            in {humanizeConnectionDisplayName(item.applicationName)}
+          <span className="text-muted-foreground">{i18nT("s.af10ef20dd")}{" "}{humanizeConnectionDisplayName(item.applicationName)}
           </span>
         )}
         <span className="text-xs text-muted-foreground">{i18nT("s.32b89be70a")}{" "}{timeAgo(item.request.createdAt)}</span>
@@ -343,7 +342,7 @@ export function indexAgentsById<T extends { id: string }>(agents: readonly T[]):
 }
 
 function actionLabel(item: ToolActionRequestListItem): string {
-  if (!item.toolTitle && !item.toolName) return "This action";
+  if (!item.toolTitle && !item.toolName) return i18nT("s.4287d24f55");
   return humanizeConnectionDisplayName(item.toolName ?? "", { title: googleWorkspaceToolTitle(item.toolName ?? "", item.toolTitle) });
 }
 
@@ -352,7 +351,7 @@ function failToast(
   error: unknown,
 ) {
   pushToast({
-    title: "Couldn’t save that",
+    title: i18nT("s.6a7300e2b0"),
     body: describeError(error).body,
     tone: "error",
   });

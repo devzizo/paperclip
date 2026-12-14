@@ -54,6 +54,7 @@ import {
 } from "@/lib/responsibility-outline-v2";
 import { DASHBOARD_DEFAULT_VIEW, DASHBOARD_VIEW_OPTIONS } from "@/lib/responsibility-views";
 import { cn, formatShortDate } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 type AreaRef = Pick<ResponsibilityArea, "id" | "title" | "status">;
 
@@ -77,8 +78,8 @@ function ProvenanceLine({
   const name = provenance.agentId ? agentName(provenance.agentId) : undefined;
   return (
     <p className="text-xs text-muted-foreground">
-      {name ? `Drafted by ${name} during onboarding.` : "Drafted during onboarding."}
-      {provenance.confirmedAt ? ` Confirmed by you on ${formatShortDate(provenance.confirmedAt)}.` : null}
+      {name ? i18nT("s.325f94064c", { name: name }) : i18nT("s.5d65311518")}
+      {provenance.confirmedAt ? i18nT("s.625fb340c2", { v0: formatShortDate(provenance.confirmedAt) }) : null}
     </p>
   );
 }
@@ -120,7 +121,7 @@ function OwnerDashboard({ selectedCompanyId, ownerUserId }: { selectedCompanyId:
   useAgentlessOnboardingAutoOpen();
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Dashboard" }]);
+    setBreadcrumbs([{ get label() { return i18nT("s.d87f47b47e"); } }]);
   }, [setBreadcrumbs]);
 
   const overviewQuery = useQuery({
@@ -193,28 +194,28 @@ function OwnerDashboard({ selectedCompanyId, ownerUserId }: { selectedCompanyId:
                 <ToolbarSearch
                   query={search}
                   onQueryChange={setSearch}
-                  label="Search your dashboard"
-                  placeholder="Search"
+                  label={i18nT("s.6b5f354fae")}
+                  placeholder={i18nT("s.bce0641417")}
                   inputType="search"
                 />
                 <ToolbarFilterPopover
                   activeCount={routineFilter === "all" ? 0 : 1}
                   onClear={clearRoutineFilter}
-                  label="Filter responsibilities"
+                  label={i18nT("s.99b8c4f177")}
                   contentLabel="Filter responsibilities"
                   align="start"
                   contentClassName="w-56"
                   triggerDataAttr="data-outline-v2-filter"
                 >
                   <div className="task-filters-grid">
-                    <FilterGroup title="Routines" optionsKey="routines">
+                    <FilterGroup title={i18nT("s.a445e5ad1f")} optionsKey="routines">
                       <FilterRow
-                        label="Has routines"
+                        label={i18nT("s.fb4b6c8109")}
                         checked={routineFilter === "has_routines"}
                         onToggle={() => setRoutineFilter((current) => (current === "has_routines" ? "all" : "has_routines"))}
                       />
                       <FilterRow
-                        label="No routines"
+                        label={i18nT("s.1cd3f57294")}
                         checked={routineFilter === "no_routines"}
                         onToggle={() => setRoutineFilter((current) => (current === "no_routines" ? "all" : "no_routines"))}
                       />
@@ -227,10 +228,10 @@ function OwnerDashboard({ selectedCompanyId, ownerUserId }: { selectedCompanyId:
           ) : null
         ) : (
           <div className="flex min-w-0 flex-col gap-1">
-            <h1 className="text-2xl font-semibold text-foreground">Dashboard</h1>
+            <h1 className="text-2xl font-semibold text-foreground">{i18nT("s.d87f47b47e")}</h1>
             {view === "full" ? (
               <>
-                <p className="text-sm text-muted-foreground">What you own, whether each one is meeting its bar, and the work underneath.</p>
+                <p className="text-sm text-muted-foreground">{i18nT("s.10fe0bdd46")}</p>
                 {overview ? <ProvenanceLine responsibilities={overview.responsibilities} agentName={agentName} /> : null}
               </>
             ) : null}
@@ -238,28 +239,20 @@ function OwnerDashboard({ selectedCompanyId, ownerUserId }: { selectedCompanyId:
         )}
         <div className="flex flex-wrap items-center justify-end gap-2">
           {visiting ? (
-            <Button variant="ghost" onClick={leave} data-dashboard-back="">
-              Back
-            </Button>
+            <Button variant="ghost" onClick={leave} data-dashboard-back="">{i18nT("s.b52b36b726")}</Button>
           ) : null}
           {view === "outline_v2" ? (
             // The page's one primary action, last in the row after search.
             <Button onClick={() => setAddingArea(true)}>
-              <Plus aria-hidden="true" />
-              New area
-            </Button>
+              <Plus aria-hidden="true" />{i18nT("s.f0929db80c")}</Button>
           ) : null}
           {view === "full" || view === "board" ? (
             <>
               <Button variant="outline" onClick={() => setAddingArea(true)}>
-                <Plus aria-hidden="true" />
-                Add area
-              </Button>
+                <Plus aria-hidden="true" />{i18nT("s.09692bd011")}</Button>
               {isEmpty ? null : (
                 <Button onClick={() => openAdd(null)}>
-                  <Plus aria-hidden="true" />
-                  Add responsibility
-                </Button>
+                  <Plus aria-hidden="true" />{i18nT("s.a75691f5b1")}</Button>
               )}
             </>
           ) : null}
@@ -267,8 +260,7 @@ function OwnerDashboard({ selectedCompanyId, ownerUserId }: { selectedCompanyId:
       </header>
 
       {restore.error ? (
-        <p role="alert" className="text-sm text-destructive">
-          Couldn’t restore the area. {describeError(restore.error).body}
+        <p role="alert" className="text-sm text-destructive">{i18nT("s.19ab9d8195")}{" "}{describeError(restore.error).body}
         </p>
       ) : null}
 

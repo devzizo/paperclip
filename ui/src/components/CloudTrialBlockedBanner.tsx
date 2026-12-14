@@ -5,6 +5,7 @@ import type {
   CloudTrialHeldIssueSummaryCompat,
 } from "@/lib/cloud-trial-gate";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export interface CloudTrialBlockedBannerProps {
   gateReason: CloudTrialGateReason | null;
@@ -30,18 +31,18 @@ export function CloudTrialBlockedBanner({
   const heldCount = heldIssues.length;
 
   const title = isWorkRequiresModel
-    ? "Connect a model to run tasks and keep chatting"
-    : "Connect a model to keep chatting";
+    ? i18nT("s.a2b3ea7353")
+    : i18nT("s.08d829c55d");
 
   const description = !canMigrate
-    ? "Ask a company administrator to connect a model provider before agents can continue."
+    ? i18nT("s.d4cba91efc")
     : isWorkRequiresModel
       ? heldCount === 1
-        ? `${heldIssues[0]?.identifier ? `${heldIssues[0].identifier} (${heldIssues[0].title})` : heldIssues[0]?.title || "Your subtask"} is waiting to run once you connect a model provider.`
+        ? i18nT("s.7f7baadd00", { v0: heldIssues[0]?.identifier ? `${heldIssues[0].identifier} (${heldIssues[0].title})` : heldIssues[0]?.title || "Your subtask" })
         : heldCount > 1
-          ? `${heldCount} tasks are waiting to run once you connect a model provider.`
-          : "Connect a model provider to run waiting tasks and resume chatting."
-      : "Connect a model provider to continue chatting with your agents.";
+          ? i18nT("s.e5ab3ac0ea", { heldCount: heldCount })
+          : i18nT("s.9f298507fa")
+      : i18nT("s.e78467fde5");
 
   return (
     <div
@@ -67,9 +68,7 @@ export function CloudTrialBlockedBanner({
           size="sm"
           onClick={onConnect}
           className="shrink-0"
-        >
-          Connect a model
-          <ArrowRight className="ms-1.5 size-3.5" aria-hidden="true" />
+        >{i18nT("s.aaf2b3ec7d")}<ArrowRight className="ms-1.5 size-3.5" aria-hidden="true" />
         </Button>
       )}
     </div>

@@ -27,6 +27,7 @@ import { cn } from "../lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageToggle } from "./LanguageToggle";
 import { SidebarServerInfo } from "./SidebarServerInfo";
+import { t as i18nT } from "@/i18n";
 
 const INVITES_PATH = "/company/settings/members?tab=invites";
 const DOCS_URL = "https://docs.paperclip.ing/";
@@ -156,7 +157,7 @@ export function SidebarAccountMenu({
 
   const displayName = session?.user.name?.trim() || "User";
   const secondaryLabel =
-    session?.user.email?.trim() || (deploymentMode === "authenticated" ? "Signed in" : "Local workspace");
+    session?.user.email?.trim() || (deploymentMode === "authenticated" ? i18nT("s.1b6c524ffb") : i18nT("s.6caab273e6"));
   const initials = deriveInitials(displayName);
   const profileHref = userProfilePath(session?.user);
 
@@ -180,7 +181,7 @@ export function SidebarAccountMenu({
               "flex min-w-0 items-center gap-2.5 rounded-lg text-start text-(length:--text-compact) font-medium text-foreground/80 transition-colors hover:bg-accent/50 hover:text-foreground",
               "flex-1 px-2 py-1.5",
             )}
-            aria-label="Open account menu"
+            aria-label={i18nT("s.50b7241ee0")}
           >
             <Avatar size="sm">
               {session?.user.image ? <AvatarImage src={session.user.image} alt={displayName} /> : null}
@@ -201,7 +202,7 @@ export function SidebarAccountMenu({
             <div className="relative flex items-start gap-3">
               <Link
                 to={profileHref}
-                aria-label="View profile"
+                aria-label={i18nT("s.b98795a246")}
                 onClick={closeNavigationChrome}
                 className="absolute inset-0 rounded-xl transition-colors hover:bg-accent/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
@@ -220,10 +221,9 @@ export function SidebarAccountMenu({
                     href={`https://github.com/paperclipai/paperclip/commit/${stagingCommit}`}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`View commit ${stagingCommit} on GitHub`}
+                    aria-label={i18nT("s.740de81d42", { stagingCommit: stagingCommit })}
                     title={stagingCommit}
-                  >
-                    SHA {stagingCommit.slice(0, 7)}
+                  >{i18nT("s.9faed964fe")}{" "}{stagingCommit.slice(0, 7)}
                   </a>
                 ) : null}
               </div>
@@ -232,8 +232,8 @@ export function SidebarAccountMenu({
             <div className="mt-4 space-y-1">
               {showInvite && inviteHref ? (
                 <MenuAction
-                  label="Invite"
-                  description="Invite people to your organization."
+                  label={i18nT("s.b136609f06")}
+                  description={i18nT("s.b775950a40")}
                   icon={UserPlus}
                   href={inviteHref}
                   topLevel={isCloud}
@@ -241,8 +241,8 @@ export function SidebarAccountMenu({
                 />
               ) : null}
               <MenuAction
-                label="Documentation"
-                description="Open Paperclip docs in a new tab."
+                label={i18nT("s.9e9cf3221a")}
+                description={i18nT("s.30bd26a9c5")}
                 icon={BookOpen}
                 href={DOCS_URL}
                 external
@@ -265,11 +265,9 @@ export function SidebarAccountMenu({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-medium text-foreground">
-                      {signOutMutation.isPending ? "Signing out..." : "Sign out"}
+                      {signOutMutation.isPending ? i18nT("s.b9412f7715") : i18nT("s.dc1649a16c")}
                     </span>
-                    <span className="block text-xs text-muted-foreground">
-                      End this browser session.
-                    </span>
+                    <span className="block text-xs text-muted-foreground">{i18nT("s.2325ffc065")}</span>
                   </span>
                 </button>
               ) : null}
@@ -286,13 +284,13 @@ export function SidebarAccountMenu({
                 href={FEEDBACK_URL}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="Share feedback"
+                aria-label={i18nT("s.21af3b1c23")}
                 className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground/50 transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Flag className="h-4 w-4" aria-hidden="true" />
               </a>
             </TooltipTrigger>
-            <TooltipContent side="top">Share feedback</TooltipContent>
+            <TooltipContent side="top">{i18nT("s.21af3b1c23")}</TooltipContent>
           </Tooltip>
         ) : null}
       </div>

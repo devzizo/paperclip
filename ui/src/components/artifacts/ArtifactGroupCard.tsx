@@ -5,7 +5,7 @@ import { Link } from "@/lib/router";
 import { ArtifactPreview } from "@/components/artifacts/ArtifactCard";
 import { formatDate } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { t as i18nT } from "@/i18n";
+import { t as i18nT, enOnly } from "@/i18n";
 
 interface ArtifactGroupCardProps {
   group: CompanyArtifactGroup;
@@ -22,7 +22,7 @@ interface ArtifactGroupCardProps {
 export function ArtifactGroupCard({ group, to }: ArtifactGroupCardProps) {
   const stacked = group.count > 1;
   const preview = group.previewArtifacts[0];
-  const countLabel = `${group.count} artifact${group.count === 1 ? "" : "s"}`;
+  const countLabel = `${group.count} artifact${enOnly(group.count === 1 ? "" : "s")}`;
 
   return (
     <div className="relative">

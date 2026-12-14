@@ -66,7 +66,7 @@ export function RoutineDetail() {
   const { routineId, section } = useParams<{ routineId: string; section?: string }>();
   const [searchParams] = useSearchParams();
   const { selectedCompanyId } = useCompany();
-  if (!selectedCompanyId) return <EmptyState icon={Repeat} message="Select an organization to view routines." />;
+  if (!selectedCompanyId) return <EmptyState icon={Repeat} message={i18nT("s.3ad8b05750")} />;
   if (!routineId) return <Navigate to="/routines" replace />;
   const address = resolveRoutineAddress({ routineId, section, legacyTab: searchParams.get("tab") });
   if (address.redirectTo) return <Navigate to={address.redirectTo} replace />;
@@ -222,7 +222,7 @@ function RoutineDetailPage({ companyId, routineId, view }: { companyId: string; 
       }),
     onSuccess: async (run) => {
       recordRoutineRunInRecents(run);
-      pushToast({ title: "Routine run started", tone: "success" });
+      pushToast({ title: i18nT("s.ddb07d7ade"), tone: "success" });
       setRunOpen(false);
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: routineHistoryQueryKey(companyId, routineId) }),
@@ -502,7 +502,7 @@ function RoutineDetailPage({ companyId, routineId, view }: { companyId: string; 
       />
     );
   }
-  if (!routine) return <EmptyState icon={AlertCircle} message="We couldn't load this routine." />;
+  if (!routine) return <EmptyState icon={AlertCircle} message={i18nT("s.0160efa0bc")} />;
 
   const agent = options.allAgents.find((candidate) => candidate.id === routine.assigneeAgentId)
     ?? (routine.assignee ? { id: routine.assignee.id, name: routine.assignee.name, urlKey: routine.assignee.urlKey } : null);
@@ -607,7 +607,7 @@ function RoutineDetailPage({ companyId, routineId, view }: { companyId: string; 
     ) : (
       <RoutineSubpage
         routineTitle={routine.title}
-        title={view === "history" ? "Version history" : "Audit log"}
+        title={view === "history" ? i18nT("s.91f86581f1") : i18nT("s.3cfc5f1cc9")}
         onBack={() => navigate(routinePath(routine.id))}
       >
         {view === "history" ? (

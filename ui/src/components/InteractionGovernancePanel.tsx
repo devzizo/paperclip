@@ -271,7 +271,7 @@ export function InteractionGovernancePanel({
                 <GovernanceSelect
                   field="defaultPolicy"
                   testId={`governance-${kind}-default`}
-                  ariaLabel={`Default resolver audience for ${kindLabel}`}
+                  ariaLabel={i18nT("s.ede24d47b8", { kindLabel: kindLabel })}
                   mobileLabel="Default policy"
                   value={toGovernanceSelectValue(entry.defaultPolicy)}
                   disabled={isPending}
@@ -280,7 +280,7 @@ export function InteractionGovernancePanel({
                 <GovernanceSelect
                   field="cap"
                   testId={`governance-${kind}-cap`}
-                  ariaLabel={`Resolver cap for ${kindLabel}`}
+                  ariaLabel={i18nT("s.80e1c78735", { kindLabel: kindLabel })}
                   mobileLabel="Cap"
                   value={toGovernanceSelectValue(entry.cap)}
                   disabled={isPending}

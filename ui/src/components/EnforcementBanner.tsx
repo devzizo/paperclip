@@ -5,6 +5,7 @@ import { ShieldAlert, ShieldCheck, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { queryKeys } from "@/lib/queryKeys";
 import { toolsApi } from "@/api/tools";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Persistent enforcement-state banner for the Tools & Access surface (PAP-10389).
@@ -151,16 +152,9 @@ export function EnforcementBanner(props: EnforcementBannerProps) {
       <div className="min-w-0 flex-1">
         {variant === "denied-detected" ? (
           <p>
-            <span className="font-medium">{computedCount}</span> governed tool call
-            {computedCount === 1 ? " was" : "s were"} denied or failed in the last hour. Access is enforced
-            server-side by the tool gateway — open the affected connector to review what was blocked and why.
-          </p>
+            <span className="font-medium">{computedCount}</span>{" "}{i18nT("s.59d5efc0cc")}{computedCount === 1 ? i18nT("s.a2f22d3913") : i18nT("s.2695bd5e4b")}{" "}{i18nT("s.bbc00a64f4")}</p>
         ) : (
-          <p>
-            Tool access is enforced server-side by the tool gateway. These screens configure and observe that
-            enforcement — they do not replace it. Agents see and call only the tools their profiles and policies
-            allow; everything else is denied by default.
-          </p>
+          <p>{i18nT("s.2daac08abc")}</p>
         )}
       </div>
     </div>

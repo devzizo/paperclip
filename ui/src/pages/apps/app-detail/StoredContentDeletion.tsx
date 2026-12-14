@@ -19,6 +19,7 @@ import { useToast } from "@/context/ToastContext";
 import { queryKeys } from "@/lib/queryKeys";
 import { relativeTime } from "@/lib/utils";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 function plural(count: number, one: string, many: string) {
   return `${count.toLocaleString()} ${count === 1 ? one : many}`;
@@ -32,26 +33,26 @@ export function storedContentSummary(content: ToolConnectionStoredContent, appNa
     appViews > 0 ? plural(appViews, "app view", "app views") : null,
     runs > 0 ? `the full transcripts of ${plural(runs, "run", "runs")}` : null,
   ].filter((part): part is string => part !== null);
-  if (parts.length === 0) return `Paperclip found no saved data from ${appName}'s tool calls. You can still delete to check again.`;
+  if (parts.length === 0) return i18nT("s.aa0cb17ad1", { appName: appName });
   const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts[0];
-  return `Paperclip will delete what it saved from ${list} that used ${appName}${runs > 0 ? " or received its results" : ""}.`;
+  return i18nT("s.03b9ec06c3", { list: list, appName: appName, v2: runs > 0 ? " or received its results" : "" });
 }
 
 export function storedContentStatus(content: ToolConnectionStoredContent): string | null {
   const deletion = content.deletion;
   if (deletion?.status === "pending" && deletion.reason !== "requested") {
-    return "Access to this app ended, so Paperclip is deleting this data automatically. It waits for runs that are still working, and keeps trying until every step succeeds.";
+    return i18nT("s.d7d1837c19");
   }
   if (deletion?.status === "pending") {
     return deletion.retrying
-      ? "Deleting was interrupted. Paperclip keeps trying until it finishes."
-      : "Deleting now. You can close this window.";
+      ? i18nT("s.b50c3e63c1")
+      : i18nT("s.874fd5093a");
   }
   if (deletion?.status === "completed" && deletion.completedAt) {
     const skipped = deletion.counts.runsInProgress;
     return skipped > 0
-      ? `Last deleted ${relativeTime(deletion.completedAt)}. ${plural(skipped, "run was", "runs were")} still working and kept their data.`
-      : `Last deleted ${relativeTime(deletion.completedAt)}.`;
+      ? i18nT("s.9b5b6ae38d", { v0: relativeTime(deletion.completedAt), v1: plural(skipped, "run was", "runs were") })
+      : i18nT("s.56523b5276", { v0: relativeTime(deletion.completedAt) });
   }
   return null;
 }
@@ -61,14 +62,10 @@ export function StoredContentDeletionRow({ connectionId, appName }: { connection
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 py-4">
       <div>
-        <p className="text-sm font-medium text-foreground">Delete data read through this app</p>
-        <p className="text-xs text-muted-foreground">
-          Permanently removes the results and run transcripts Paperclip saved from this app's tool calls.
-        </p>
+        <p className="text-sm font-medium text-foreground">{i18nT("s.e33816ea76")}</p>
+        <p className="text-xs text-muted-foreground">{i18nT("s.6745b43188")}</p>
       </div>
-      <Button variant="destructive" size="sm" onClick={() => setOpen(true)}>
-        Delete data
-      </Button>
+      <Button variant="destructive" size="sm" onClick={() => setOpen(true)}>{i18nT("s.cfbcfa19af")}</Button>
       {open ? (
         <StoredContentDeletionDialog connectionId={connectionId} appName={appName} onClose={() => setOpen(false)} />
       ) : null}
@@ -118,7 +115,7 @@ export function StoredContentDeletionDialog({
       queryClient.setQueryData(statusKey, result);
       setTracking(true);
     },
-    onError: (error) => pushToast({ title: "Couldn't delete the data", body: describeError(error).body, tone: "error" }),
+    onError: (error) => pushToast({ title: i18nT("s.98203c16b4"), body: describeError(error).body, tone: "error" }),
   });
   const content = query.data ? { ...query.data, deletion: latest } : undefined;
   const pending = deletion.isPending || latest?.status === "pending";
@@ -129,9 +126,9 @@ export function StoredContentDeletionDialog({
     <AlertDialog open onOpenChange={(next) => { if (!next) onClose(); }}>
       <AlertDialogContent className={ANALYTICS_MASK_CLASS}>
         <AlertDialogHeader>
-          <AlertDialogTitle>{`Delete data read through ${appName}?`}</AlertDialogTitle>
+          <AlertDialogTitle>{i18nT("s.9a2fb351b2", { appName: appName })}</AlertDialogTitle>
           <AlertDialogDescription>
-            {content ? storedContentSummary(content, appName) : "Counting saved data…"}
+            {content ? storedContentSummary(content, appName) : i18nT("s.4570bfd08a")}
           </AlertDialogDescription>
         </AlertDialogHeader>
         {query.error ? (
@@ -139,12 +136,12 @@ export function StoredContentDeletionDialog({
         ) : null}
         {content ? (
           <div className="space-y-2 text-sm text-muted-foreground">
-            <p>Whole transcripts are deleted, including other steps of those runs. Call times, sizes and outcomes stay in the activity history.</p>
-            <p className="font-medium text-foreground">This does not remove anything your agents wrote into tasks, such as comments, documents and files. Delete or edit those yourself.</p>
+            <p>{i18nT("s.c0754f3114")}</p>
+            <p className="font-medium text-foreground">{i18nT("s.5320486bc7")}</p>
             {inProgress > 0 ? (
-              <p>{`${plural(inProgress, "run is", "runs are")} still working and will be skipped. Delete again after ${inProgress === 1 ? "it finishes" : "they finish"}.`}</p>
+              <p>{i18nT("s.5139749e96", { v0: plural(inProgress, "run is", "runs are"), v1: inProgress === 1 ? i18nT("s.86ed8c9b04") : i18nT("s.59253e6770") })}</p>
             ) : null}
-            <p className="font-medium text-foreground">This cannot be undone.</p>
+            <p className="font-medium text-foreground">{i18nT("s.ad25261d32")}</p>
           </div>
         ) : null}
         {status ? (
@@ -154,7 +151,7 @@ export function StoredContentDeletionDialog({
           </p>
         ) : null}
         <AlertDialogFooter>
-          <AlertDialogCancel autoFocus>{pending ? "Close" : "Cancel"}</AlertDialogCancel>
+          <AlertDialogCancel autoFocus>{pending ? i18nT("s.bbfa773e5a") : i18nT("s.77dfd2135f")}</AlertDialogCancel>
           {content ? (
             <AlertDialogAction
               className={buttonVariants({ variant: "destructive" })}
@@ -164,9 +161,7 @@ export function StoredContentDeletionDialog({
                 deletion.mutate();
               }}
             >
-              {pending ? <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" /> : null}
-              Delete data
-            </AlertDialogAction>
+              {pending ? <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" /> : null}{i18nT("s.cfbcfa19af")}</AlertDialogAction>
           ) : null}
         </AlertDialogFooter>
       </AlertDialogContent>

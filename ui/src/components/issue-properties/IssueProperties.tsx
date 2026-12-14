@@ -156,6 +156,7 @@ import {
   type TaskDetailRelationItem,
 } from "../task-detail/TaskDetailRelationsPanel";
 import { taskStatusIconProps } from "@/lib/task-status-presentation";
+import { t as i18nT } from "@/i18n";
 
 function splitMiddleTruncation(value: string): { prefix: string; suffix: string } | null {
   const splitAt = Math.max(value.lastIndexOf("/"), value.lastIndexOf("\\"));
@@ -953,9 +954,9 @@ export function IssueProperties({
             <InlineEntitySelector
               value={assigneeOverrideModel}
               options={modelOverrideOptions}
-              placeholder="Default model"
+              placeholder={i18nT("s.5fbae11ede")}
               disablePortal
-              noneLabel="Default model"
+              noneLabel={i18nT("s.5fbae11ede")}
               searchPlaceholder="Search models..."
               emptyMessage="No models found."
               onChange={updateAssigneeOverrideModel}

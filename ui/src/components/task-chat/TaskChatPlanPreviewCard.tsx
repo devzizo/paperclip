@@ -20,7 +20,7 @@ export function planPreviewContent(markdown: string) {
   const headingIndex = lines.findIndex((line) => /^#\s+/.test(line));
   const title = headingIndex >= 0
     ? lines[headingIndex]!.replace(/^#\s+/, "").trim()
-    : "Plan";
+    : i18nT("s.ae2f98a099");
   const preview = lines
     // Section headings ("## Steps") are structure, not plan content.
     .filter((line, index) => index !== headingIndex && !/^#{1,6}\s+/.test(line) && !/^(```|~~~|---+$|\*\*\*+$|___+$)/.test(line))
@@ -67,7 +67,7 @@ function livePlanContent(activity: TaskChatProviderActivityItem) {
   }
   const title = activity.title.trim() && activity.title.trim().toLowerCase() !== "plan"
     ? activity.title.trim()
-    : "Plan";
+    : i18nT("s.ae2f98a099");
   const preview = activity.steps
     .map((step) => step.label.trim())
     .filter(Boolean)
@@ -128,11 +128,11 @@ export function TaskChatPlanPreviewCard({
       <span className={cn("min-w-0 truncate text-foreground", targetHref && "underline underline-offset-4", live && shimmer && "shimmer-text shimmer-text-muted")}>{content.title}</span>
       {targetHref ? <span className="hidden shrink-0 sm:inline">{" "}{i18nT("s.06a529489e")}</span> : null}</>;
     return targetHref ? <SidebarDocumentLink href={targetHref} testId={testId}
-      ariaLabel={ariaLabel ?? `Open ${content.title}${revision == null ? "" : ` revision ${revision}`} in task sidebar`} className={className}>
+      ariaLabel={ariaLabel ?? i18nT("s.d27eba1d91", { title: content.title, v1: revision == null ? "" : ` revision ${revision}` })} className={className}>
       <span className="shrink-0">{i18nT("s.cf9b77061f")}</span>{" "}<span className="min-w-0 truncate text-foreground underline underline-offset-4">{content.title}</span>
       <span className="hidden shrink-0 sm:inline">{" "}{i18nT("s.06a529489e")}</span>
     </SidebarDocumentLink>
-      : <section data-testid={testId} aria-label={ariaLabel ?? "Writing plan"} className={compactClassName}>{compactBody}</section>;
+      : <section data-testid={testId} aria-label={ariaLabel ?? i18nT("s.48b0e1c71e")} className={compactClassName}>{compactBody}</section>;
   }
   const headerDetail = revision == null
     ? null
@@ -193,7 +193,7 @@ export function TaskChatPlanPreviewCard({
         href={href}
         data-plan-expand
         data-testid={testId}
-        aria-label={ariaLabel ?? `Open Plan${revision == null ? "" : ` revision ${revision}`}`}
+        aria-label={ariaLabel ?? i18nT("s.e1e326b109", { v0: revision == null ? "" : ` revision ${revision}` })}
         className={sharedClassName}
       >
         {body}
@@ -203,7 +203,7 @@ export function TaskChatPlanPreviewCard({
 
   return (
     <section
-      aria-label={ariaLabel ?? "Streaming Plan preview"}
+      aria-label={ariaLabel ?? i18nT("s.74f24dc75b")}
       data-testid={testId}
       className={sharedClassName}
     >

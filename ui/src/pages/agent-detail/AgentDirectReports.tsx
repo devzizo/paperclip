@@ -4,6 +4,7 @@ import { AgentIdentityChipContent, agentIdentityChipClass } from "@/components/a
 import { Link } from "@/lib/router";
 import { agentRouteRef } from "@/lib/utils";
 import { agentDetailHref } from "../agent-detail-navigation";
+import { t as i18nT } from "@/i18n";
 
 const MAX_LINES = 2;
 const toggleClass = "text-muted-foreground transition-colors hover:text-foreground";
@@ -72,13 +73,10 @@ export function AgentDirectReports({ reports }: { reports: Agent[] }) {
         ))}
         {hidden > 0 ? (
           <button type="button" className={toggleClass} onClick={() => setExpanded(true)}>
-            +{hidden} more
-          </button>
+            +{hidden}{" "}{i18nT("s.e7c95b4c28")}</button>
         ) : null}
         {expanded && shown < reports.length ? (
-          <button type="button" className={toggleClass} onClick={() => setExpanded(false)}>
-            Show less
-          </button>
+          <button type="button" className={toggleClass} onClick={() => setExpanded(false)}>{i18nT("s.4c852b26d1")}</button>
         ) : null}
       </div>
       <div aria-hidden className="pointer-events-none invisible absolute inset-x-0 top-0 h-0 overflow-hidden">
@@ -88,7 +86,7 @@ export function AgentDirectReports({ reports }: { reports: Agent[] }) {
               <AgentIdentityChipContent agent={report} />
             </span>
           ))}
-          <span>+{reports.length} more</span>
+          <span>+{reports.length}{" "}{i18nT("s.e7c95b4c28")}</span>
         </div>
       </div>
     </div>

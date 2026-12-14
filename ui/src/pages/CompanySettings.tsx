@@ -401,7 +401,7 @@ export function CompanySettings() {
           label={i18nT("s.70e62f0b1e")}
           hint={i18nT("s.d50de92a98")}
           testId="company-settings-default-decision-owner"
-          unsetLabel="Unassigned (no default owner)"
+          unsetLabel={i18nT("s.26972b62ca")}
           savedUserId={selectedCompany.defaultDecisionOwnerUserId ?? null}
           memberOptions={memberOptions}
           membersLoading={membersQuery.isLoading}
@@ -412,7 +412,7 @@ export function CompanySettings() {
           label={i18nT("s.611ec5a7d0")}
           hint={i18nT("s.c4a438007b")}
           testId="company-settings-budget-owner"
-          unsetLabel="No budget owner (Company view only)"
+          unsetLabel={i18nT("s.39003b6f3a")}
           savedUserId={selectedCompany.budgetOwnerUserId ?? null}
           memberOptions={memberOptions}
           membersLoading={membersQuery.isLoading}

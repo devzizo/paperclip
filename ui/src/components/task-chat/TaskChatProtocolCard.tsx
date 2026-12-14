@@ -276,7 +276,7 @@ function PlanProposalCard({ item }: { item: TaskChatProviderActivityItem }) {
   if (item.status === "running") {
     return <TaskChatPlanPreviewCard source={{ kind: "live", activity: item }} testId="task-chat-plan-proposal" />;
   }
-  const title = item.output ? planPreviewContent(item.output).title : "Plan";
+  const title = item.output ? planPreviewContent(item.output).title : i18nT("s.ae2f98a099");
   // The saved Plan document normally carries the proposal, but a conflicting
   // edit can keep it out. The proposal itself stays readable here.
   return (
@@ -458,7 +458,7 @@ function WorkspaceChangeFileRow({
             {OPERATION_LABEL[file.operation] ?? file.operation.replaceAll("_", " ")}
           </span>
         ) : file.binary ? (
-          <span className="shrink-0 text-(length:--text-micro) text-muted-foreground">binary</span>
+          <span className="shrink-0 text-(length:--text-micro) text-muted-foreground">{i18nT("s.7e57cfe843")}</span>
         ) : null}
         <TaskChatDiffCounts added={file.additions} removed={file.deletions} />
       </button>
@@ -491,8 +491,8 @@ function WorkspaceChangeCard({ item }: { item: TaskChatWorkspaceChangeItem }) {
   const [expanded, setExpanded] = useState(false);
   const visibleFiles = expanded ? item.files : item.files.slice(0, 5);
   const fileCount = item.totals.files || item.files.length;
-  const fileLabel = `${fileCount} ${fileCount === 1 ? "file" : "files"}`;
-  const summary = item.complete ? `${fileLabel} changed` : `${fileLabel} so far`;
+  const fileLabel = `${fileCount} ${fileCount === 1 ? i18nT("s.971c419dd6") : i18nT("s.a1f13b3bc2")}`;
+  const summary = item.complete ? `${fileLabel} changed` : i18nT("s.6576cea48e", { fileLabel: fileLabel });
   const toggle = (path: string) =>
     setOpenPaths((current) => {
       const next = new Set(current);
@@ -503,7 +503,7 @@ function WorkspaceChangeCard({ item }: { item: TaskChatWorkspaceChangeItem }) {
   return (
     <CardShell
       icon={GitBranch}
-      title={item.complete ? "Changed in this turn" : "Changing files"}
+      title={item.complete ? i18nT("s.ab200ced9e") : i18nT("s.4331621fac")}
       status={item.complete ? null : "running"}
       testId="task-chat-workspace-change"
     >
@@ -542,12 +542,12 @@ function WorkspaceChangeCard({ item }: { item: TaskChatWorkspaceChangeItem }) {
           className="mt-1"
           onClick={() => setExpanded((value) => !value)}
         >
-          {expanded ? i18nT("s.19ee77cf2c") : `Show ${item.files.length - 5} more files`}
+          {expanded ? i18nT("s.19ee77cf2c") : i18nT("s.1ca3195559", { v0: item.files.length - 5 })}
         </Button>
       ) : null}
       {fileCount > item.files.length ? (
         <p className="mt-1 px-2 text-xs text-muted-foreground" data-testid="task-chat-workspace-change-omitted">
-          {fileCount - item.files.length} more {fileCount - item.files.length === 1 ? "file" : "files"}{" "}{i18nT("s.440bd89143")}</p>
+          {fileCount - item.files.length}{" "}{i18nT("s.e7c95b4c28")}{" "}{fileCount - item.files.length === 1 ? i18nT("s.971c419dd6") : i18nT("s.a1f13b3bc2")}{" "}{i18nT("s.440bd89143")}</p>
       ) : null}
     </CardShell>
   );
@@ -559,7 +559,7 @@ function WorkspaceFileCard({ item }: { item: TaskChatWorkspaceFileItem }) {
     ? item.displayName.split(".").at(-1)?.toUpperCase()
     : "FILE";
   const label =
-    item.presentation === "generic" ? "File" : titleCaseKey(item.presentation);
+    item.presentation === "generic" ? i18nT("s.2c3cafa4db") : titleCaseKey(item.presentation);
   const workspaceFileRef = useMemo(
     () => ({
       path: item.path,
@@ -667,7 +667,7 @@ function RuntimeQuestionHistory({
           <p className="text-xs text-muted-foreground">
             {item.status === "resolved"
               ? i18nT("s.6cd95a6ee4")
-              : `No answers were submitted; this request was ${item.status}.`}
+              : i18nT("s.11a9e86e8a", { status: item.status })}
           </p>
         </div>
       )}
@@ -682,12 +682,12 @@ function RuntimeQuestionReceipt({
 }) {
   const label =
     item.status === "resolved"
-      ? "Questions answered"
+      ? i18nT("s.368453e8fb")
       : item.status === "cancelled"
-        ? "Questions cancelled"
+        ? i18nT("s.ca389cd5f8")
         : item.status === "expired"
-          ? "Questions expired"
-          : "Questions resolved";
+          ? i18nT("s.4faee11a35")
+          : i18nT("s.36dc1bdcbc");
   return (
     <details className="group" data-testid="task-chat-runtime-request">
       <summary className="flex min-h-8 cursor-pointer list-none items-center gap-2 rounded-sm px-1 py-1.5 text-sm leading-5 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -747,8 +747,8 @@ function RuntimeRequestCard({
   const title =
     item.questionSet?.title ??
     (item.requestType === "permission"
-      ? "Runtime permission"
-      : "Runtime input");
+      ? i18nT("s.b5e7315704")
+      : i18nT("s.5e0e20e66b"));
   const fields =
     item.fields.length > 0
       ? item.fields

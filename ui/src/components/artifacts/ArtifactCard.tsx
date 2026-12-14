@@ -138,7 +138,7 @@ function VideoPreview({ artifact }: { artifact: PreviewArtifact }) {
 function TextPreview({ artifact }: { artifact: PreviewArtifact }) {
   const preview = artifact.previewText?.trim();
   if (!preview) {
-    return <PlaceholderPreview label={artifact.source === "document" ? "Document" : "Text"} />;
+    return <PlaceholderPreview label={artifact.source === "document" ? i18nT("s.e214b8a299") : i18nT("s.c3328c39b0")} />;
   }
   return (
     <PreviewFrame className="bg-card">

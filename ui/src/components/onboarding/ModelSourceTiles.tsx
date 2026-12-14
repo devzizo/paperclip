@@ -10,6 +10,7 @@ import {
   TAG_SWAP_EXIT,
   TAG_SWAP_TRAVEL,
 } from "./onboarding-motion";
+import { t as i18nT } from "@/i18n";
 
 /**
  * The connect step's row of model sources, and the tag under each one saying
@@ -35,7 +36,7 @@ export type ModelSource = {
 
 export const otherModelsTile: ModelSource = {
   id: "other",
-  label: "Other Models",
+  get label() { return i18nT("s.a2ed8eb6f4"); },
   icon: <Cpu className="size-5" />,
 };
 
@@ -44,7 +45,7 @@ export function AccountProviderTiles({ source, mode, onOtherModels }: {
   mode: ModelConnectionMode;
   onOtherModels: () => void;
 }) {
-  return <ModelSourceTiles label="Connect your model provider" sources={[source, otherModelsTile]}
+  return <ModelSourceTiles label={i18nT("s.fe42200afc")} sources={[source, otherModelsTile]}
     selectedId={source.id} mode={mode} collapsed={false} animateLayout={false}
     onSelect={id => { if (id === otherModelsTile.id) onOtherModels(); }} />;
 }

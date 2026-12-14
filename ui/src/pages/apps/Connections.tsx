@@ -190,7 +190,7 @@ export function Connections() {
     },
     onError: (error) => {
       authorization.cancel();
-      pushToast({ title: "Couldn’t reach Paperclip Cloud", body: describeError(error).body, tone: "error" });
+      pushToast({ title: i18nT("s.c925e61653"), body: describeError(error).body, tone: "error" });
     },
   });
 
@@ -207,14 +207,14 @@ export function Connections() {
       queryClient.invalidateQueries({ queryKey: queryKeys.tools.applications(selectedCompanyId!) });
       queryClient.invalidateQueries({ queryKey: queryKeys.apps.attention(selectedCompanyId!) });
       const body = target.remainingConnectionCount > 0
-        ? `${target.appName} still has ${target.remainingConnectionCount} active ${target.remainingConnectionCount === 1 ? "connection" : "connections"} available to agents.`
+        ? `${target.appName} still has ${target.remainingConnectionCount} active ${target.remainingConnectionCount === 1 ? i18nT("s.814605c64a") : i18nT("s.c0e3cefcb0")} available to agents.`
         : `${target.appName} is no longer available to agents and its credentials are deleted. Connecting it again needs a new sign-in or key.`;
       pushToast(connectionRemovalToast({ title: "Connection deleted", body, providerAccess: removed?.removal?.providerAccess, signInRemoval: removed?.removal?.signInRemoval }));
       setConnectionToDelete(null);
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't delete the connection",
+        title: i18nT("s.d47f38c2b1"),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -336,7 +336,7 @@ export function Connections() {
           onEnable={() => {
             authorization.reserve();
             const verificationUrl = connectorEnrollmentQuery.data?.verificationUrl;
-            if (verificationUrl) void authorization.open(verificationUrl).catch(error => pushToast({ title: "Couldn’t open sign-in", body: error.message, tone: "error" }));
+            if (verificationUrl) void authorization.open(verificationUrl).catch(error => pushToast({ title: i18nT("s.c6afd0d3a9"), body: error.message, tone: "error" }));
             else startConnectorEnrollment.mutate();
           }}
         />
@@ -395,8 +395,7 @@ export function Connections() {
               <ShieldAlert className="h-5 w-5 shrink-0 text-red-600 dark:text-red-400" />
               <div className="min-w-0 flex-1">
                 <div className="text-sm font-semibold text-red-900 dark:text-red-100">
-                  {rowsNeedingAttention.length} {rowsNeedingAttention.length === 1 ? i18nT("s.913c023acb") : i18nT("s.9eaa3ed219")} attention
-                </div>
+                  {rowsNeedingAttention.length} {rowsNeedingAttention.length === 1 ? i18nT("s.913c023acb") : i18nT("s.9eaa3ed219")}{" "}{i18nT("s.d0278de5f6")}</div>
                 <div className="truncate text-xs text-red-700 dark:text-red-300">
                   {floatSummary(rowsNeedingAttention)}
                 </div>
@@ -426,12 +425,12 @@ export function Connections() {
                     connection && isRetiredComposioConnection(connection) ? RETIRED_COMPOSIO_MESSAGE :
                     status.tone === "attention"
                       ? connection?.authKind === "oauth"
-                        ? "Reconnect required — sign in again to restore access."
-                        : "The key stopped working — reconnect to fix."
+                        ? i18nT("s.68140abfde")
+                        : i18nT("s.66bb441073")
                       : status.tone === "paused"
-                        ? "Paused — agents can’t use it right now."
+                        ? i18nT("s.c0b9ef683d")
                         : status.tone === "not_connected"
-                          ? "Connect it so agents can use it."
+                          ? i18nT("s.c3a930fad3")
                           : row.displayName !== application.name
                             ? application.name
                             : null;
@@ -439,11 +438,11 @@ export function Connections() {
                     ? `/apps/${connection.id}/permissions`
                     : `/apps/app/${application.id}/permissions`;
                   const actionLabel = !connection
-                    ? "Connect"
-                    : connection && isRetiredComposioConnection(connection) ? "Review"
+                    ? i18nT("s.b65463cb6a")
+                    : connection && isRetiredComposioConnection(connection) ? i18nT("s.e29a79fe0c")
                     : status.tone === "attention"
-                      ? "Reconnect"
-                      : "Permissions";
+                      ? i18nT("s.6988b16a8f")
+                      : i18nT("s.d06d555709");
                   return (
                     <tr
                       key={connection?.id ?? application.id}
@@ -475,7 +474,7 @@ export function Connections() {
                       </td>
                       <td className="px-4 py-3">
                         <span className="text-xs font-medium text-foreground">
-                          {connection ? connectionTypeLabel(connection.credentialPolicy) : "—"}
+                          {connection ? tx(connectionTypeLabel(connection.credentialPolicy)) : "—"}
                         </span>
                       </td>
                       <td className="px-4 py-3">
@@ -492,7 +491,7 @@ export function Connections() {
                         </span>
                       </td>
                       <td className="px-4 py-3">
-                        <span className="text-xs text-muted-foreground">{row.actionCount} on</span>
+                        <span className="text-xs text-muted-foreground">{row.actionCount}{" "}{i18nT("s.db3d405b10")}</span>
                       </td>
                       <td className="px-4 py-3">
                         <span className="text-xs text-muted-foreground">
@@ -516,7 +515,7 @@ export function Connections() {
                               variant="ghost"
                               size="icon-sm"
                               className="text-muted-foreground hover:text-destructive"
-                              aria-label={`Delete ${row.displayName} connection`}
+                              aria-label={i18nT("s.39402dcdf5", { displayName: row.displayName })}
                               onClick={(event) => {
                                 event.stopPropagation();
                                 setConnectionToDelete({
@@ -557,7 +556,7 @@ export function Connections() {
             <AlertDialogTitle>{i18nT("s.f6fdbe48dc")}{" "}{connectionToDelete?.appName ?? "this"}{" "}{i18nT("s.1aad811ac9")}</AlertDialogTitle>
             <AlertDialogDescription>
               {connectionToDelete && connectionToDelete.remainingConnectionCount > 0
-                ? `This connection's saved credentials are deleted and agents lose access through it immediately. Agents can still use ${connectionToDelete.appName} through ${connectionToDelete.remainingConnectionCount} other active ${connectionToDelete.remainingConnectionCount === 1 ? "connection" : "connections"}.`
+                ? i18nT("s.a49201490f", { appName: connectionToDelete.appName, remainingConnectionCount: connectionToDelete.remainingConnectionCount, v2: connectionToDelete.remainingConnectionCount === 1 ? i18nT("s.814605c64a") : i18nT("s.c0e3cefcb0") })
                 : i18nT("s.611071c3f6")}
               {connectionToDelete?.googleWorkspace ? ` ${GOOGLE_CONTENT_DELETION_NOTICE}` : null}
             </AlertDialogDescription>
@@ -683,7 +682,7 @@ function enabledActionCount(profile: ToolProfileWithDetails): number {
 function floatSummary(rows: AppRow[]): string {
   const names = rows.map((row) => humanizeConnectionDisplayName(row.application.name));
   if (names.length <= 2) return names.join(" and ");
-  return `${names.slice(0, 2).join(", ")} and ${names.length - 2} more`;
+  return i18nT("s.5e5e85e379", { v0: names.slice(0, 2).join(", "), v1: names.length - 2 });
 }
 
 function EmptyConnections({ onBrowse }: { onBrowse: () => void }) {

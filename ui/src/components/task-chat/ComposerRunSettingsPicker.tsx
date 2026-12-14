@@ -62,20 +62,20 @@ const NO_ASSIGNEE_OPTION: InlineEntityOption = { id: "", get label() { return i1
 const RECENT_ASSIGNEE_LIMIT = 5;
 
 function harnessLabel(agent: Agent | undefined): string {
-  if (!agent) return "Choose an agent";
+  if (!agent) return i18nT("s.faaaf2b469");
   const harness = HARNESS_LABELS[agentHarnessType(agent.adapterType, agent.adapterConfig)] ?? agent.adapterType;
   const provider = composerCatalogProvider(agent);
   const binding = aiRuntimeConnectionBindingSchema.safeParse(agent?.runtimeConfig?.aiConnection).data;
   const poolId = binding?.mode === "router" ? binding.connectionId : undefined;
-  return provider === "openrouter" ? `${harness} · OpenRouter` : harness;
+  return provider === "openrouter" ? i18nT("s.43f43f539a", { harness: harness }) : harness;
 }
 
 function unavailableModelReason(agent: Agent | undefined): string {
-  if (!agent) return "Choose an agent to select its model and effort.";
-  if (agent.adapterType === "paperclip_runner" && agent.adapterConfig.provider === "muse") return "Muse chooses its model and effort. Paperclip has no per-task override.";
-  if (agent?.adapterType === "process") return "This agent runs a command. Its harness does not expose a model or effort setting.";
-  if (agent?.adapterType === "http") return "This agent calls an HTTP endpoint. The destination service chooses its model.";
-  return "This gateway chooses its model remotely; Paperclip has no per-task model setting for it.";
+  if (!agent) return i18nT("s.b9e66087b6");
+  if (agent.adapterType === "paperclip_runner" && agent.adapterConfig.provider === "muse") return i18nT("s.0d5387e379");
+  if (agent?.adapterType === "process") return i18nT("s.4c3c09b4d3");
+  if (agent?.adapterType === "http") return i18nT("s.1114ed49a0");
+  return i18nT("s.e56764ac99");
 }
 
 function AnimatedBody({ children }: { children: ReactNode }) {
@@ -174,7 +174,7 @@ export function ComposerRunSettingsPicker({
   const choices = composerEfforts(agent, model, knownEffortModels);
   const effort = selected.effort && choices.includes(selected.effort) ? selected.effort : null;
   const effortIndex = effort ? choices.indexOf(effort) + 1 : 0;
-  const effortLabel = effort ? EFFORT_LABELS[effort] ?? effort : "Default";
+  const effortLabel = effort ? EFFORT_LABELS[effort] ?? effort : i18nT("s.808d7dca8a");
   const fastAvailable = composerFastAvailable(agent, model);
   const preferredEffort = hasTaskOverrides ? undefined : remembered ? remembered.effort : getLastComposerEffort(companyId);
   const restoredEffort = preferredEffort && choices.includes(preferredEffort) ? preferredEffort : null;
@@ -298,7 +298,7 @@ export function ComposerRunSettingsPicker({
 
   const body = view === "settings" ? <div className="min-h-0 overflow-y-auto overscroll-contain touch-pan-y p-3" data-testid="composer-run-settings-view">
     <div className="flex items-center gap-2">
-      <AssigneeHeader type={allowAssigneeChange ? "button" : undefined} aria-label={allowAssigneeChange ? "Choose assignee" : undefined} onClick={allowAssigneeChange ? () => setView("agents") : undefined}
+      <AssigneeHeader type={allowAssigneeChange ? "button" : undefined} aria-label={allowAssigneeChange ? i18nT("s.3f1566555a") : undefined} onClick={allowAssigneeChange ? () => setView("agents") : undefined}
         className={cn("flex min-w-0 flex-1 items-center gap-2 rounded-md px-1 py-1 text-start", allowAssigneeChange && "hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring")}>
         {renderAssigneeIdentity?.(assigneeValue, agent?.name ?? "Unassigned", "option") ?? <span className="grid size-6 shrink-0 place-items-center rounded-md bg-secondary text-xs font-semibold text-secondary-foreground">{agent?.name.slice(0, 1) ?? "?"}</span>}
         <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{agent?.name ?? options.find((item) => item.id === assigneeValue)?.label ?? i18nT("s.e57016edce")}</span><span className="block truncate text-xs text-muted-foreground">{harnessLabel(agent)}</span></span>
@@ -317,7 +317,7 @@ export function ComposerRunSettingsPicker({
           <label htmlFor="composer-run-effort" data-testid="selected-effort" className="composer-run-settings-accent min-w-0 flex-1 text-center text-sm font-medium">{effortLabel}</label>
           <button type="button" aria-label={i18nT("s.ef0f8b15df")} title={i18nT("s.ef0f8b15df")} disabled={!changed} onClick={reset} className="grid size-8 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-accent disabled:opacity-40"><RotateCcw className="size-4" /></button>
         </div>
-        <input id="composer-run-effort" type="range" min={0} max={choices.length} step={1} value={effortIndex} aria-label={agent?.adapterType === "pi_local" ? "Thinking" : "Effort"} aria-valuetext={effortLabel}
+        <input id="composer-run-effort" type="range" min={0} max={choices.length} step={1} value={effortIndex} aria-label={agent?.adapterType === "pi_local" ? i18nT("s.d08d8da0b3") : i18nT("s.8c974bc651")} aria-valuetext={effortLabel}
           onChange={(event) => {
             const nextEffort = Number(event.target.value) === 0 ? null : choices[Number(event.target.value) - 1]!;
             rememberComposerEffort(companyId, nextEffort);

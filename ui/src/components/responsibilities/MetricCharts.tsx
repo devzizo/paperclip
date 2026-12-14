@@ -18,6 +18,7 @@ import {
 } from "@/lib/metric-charts";
 import { RESPONSIBILITY_HEALTH_TEXT_VAR } from "@/lib/responsibilities";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Small charts for a responsibility's metrics, drawn as inline SVG with
@@ -52,8 +53,8 @@ function ReadingsTable({ metric }: { metric: ChartMetric & Pick<ResponsibilityMe
       <caption>{metric.title}</caption>
       <thead>
         <tr>
-          <th scope="col">{metric.period === "week" ? "Week of" : "Read on"}</th>
-          <th scope="col">Value</th>
+          <th scope="col">{metric.period === "week" ? i18nT("s.62f0f1bc19") : i18nT("s.1de9b5aa8e")}</th>
+          <th scope="col">{i18nT("s.8dce170de2")}</th>
         </tr>
       </thead>
       <tbody>
@@ -150,7 +151,7 @@ export function MetricLineChart({ metric, className }: { metric: ChartMetric; cl
     <div className={cn("flex flex-col gap-1", className)}>
       <ChartFrame
         metric={metric}
-        empty={points.length === 0 ? "No readings yet" : null}
+        empty={points.length === 0 ? i18nT("s.9b6d98a4e3") : null}
         overlay={
           <>
             <ReferenceLines lines={references} domain={domain} />
@@ -215,7 +216,7 @@ export function MetricBarChart({ metric, className }: { metric: ChartMetric; cla
     <div className={cn("flex flex-col gap-1", className)}>
       <ChartFrame
         metric={metric}
-        empty={bars.length === 0 ? "No readings yet" : null}
+        empty={bars.length === 0 ? i18nT("s.9b6d98a4e3") : null}
         overlay={<ReferenceLines lines={references} domain={domain} />}
       >
         <line x1={0} x2={CHART_WIDTH} y1={CHART_HEIGHT} y2={CHART_HEIGHT} className="stroke-border" strokeWidth={1} vectorEffect="non-scaling-stroke" />
@@ -231,7 +232,7 @@ export function MetricBarChart({ metric, className }: { metric: ChartMetric; cla
             data-bar=""
             data-zero={bar.zero ? "" : undefined}
           >
-            <title>{`Week of ${formatChartDate(bar.recordedAt)}: ${formatMetricViewValue(metric, bar.value)}`}</title>
+            <title>{i18nT("s.1b70c23d26", { v0: formatChartDate(bar.recordedAt), v1: formatMetricViewValue(metric, bar.value) })}</title>
           </rect>
         ))}
         {references.map((line) => (

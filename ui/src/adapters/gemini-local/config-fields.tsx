@@ -6,11 +6,12 @@ import {
   Field,
 } from "../../components/agent-config-primitives";
 import { ChoosePathButton } from "../../components/PathInstructionsModal";
+import { t as i18nT } from "@/i18n";
 
 const inputClass =
   "w-full rounded-md border border-border px-2.5 py-1.5 bg-transparent outline-none text-sm font-mono placeholder:text-muted-foreground/40";
 const instructionsFileHint =
-  "Absolute path to a markdown file (e.g. AGENTS.md) that defines this agent's behavior. Prepended to the Gemini prompt at runtime.";
+  i18nT("s.e2bfe4f8b6");
 
 export function GeminiLocalConfigFields({
   section,
@@ -36,7 +37,7 @@ export function GeminiLocalConfigFields({
         the ACP sub-fields below name host paths. The platform-managed
         environment owns both, so the managed-sandbox-only policy hides them.
       */}
-      {!managedSandboxOnly && <Field label="Execution engine" hint="Default uses ACP. If ACP is unavailable, the run fails with a setup error. Choose CLI explicitly to use it.">
+      {!managedSandboxOnly && <Field label={i18nT("s.1f5a0b661b")} hint={i18nT("s.b2b91a8ed4")}>
         <select
           className={inputClass}
           value={engine}
@@ -47,17 +48,17 @@ export function GeminiLocalConfigFields({
               : mark("adapterConfig", "engine", value === "auto" ? undefined : value);
           }}
         >
-          <option value="auto">Default (ACP)</option>
-          <option value="cli">Gemini CLI</option>
-          <option value="acp">ACP</option>
+          <option value="auto">{i18nT("s.b0e3551a2d")}</option>
+          <option value="cli">{i18nT("s.484411543b")}</option>
+          <option value="acp">{i18nT("s.2601cb8163")}</option>
         </select>
       </Field>}
       {acpSelected && (
         <>
           {!managedSandboxOnly && (
             <Field configSection="advanced"
-              label="ACP server command"
-              hint="Optional override for the Gemini ACP server command. Defaults to gemini --acp."
+              label={i18nT("s.d6765f6f36")}
+              hint={i18nT("s.e7a563ef5d")}
             >
               <DraftInput
                 value={
@@ -72,11 +73,11 @@ export function GeminiLocalConfigFields({
                 }
                 immediate
                 className={inputClass}
-                placeholder="gemini --acp"
+                placeholder={i18nT("s.3486c13d88")}
               />
             </Field>
           )}
-          <Field configSection="runPolicy" label="ACP session mode" hint="Persistent keeps ACP session state between runs. One-shot starts fresh each run.">
+          <Field configSection="runPolicy" label={i18nT("s.ceac1644eb")} hint={i18nT("s.360b5f3923")}>
             <select
               className={inputClass}
               value={
@@ -91,13 +92,13 @@ export function GeminiLocalConfigFields({
                   : mark("adapterConfig", "mode", value);
               }}
             >
-              <option value="persistent">Persistent</option>
-              <option value="oneshot">One-shot</option>
+              <option value="persistent">{i18nT("s.9260ffcb7f")}</option>
+              <option value="oneshot">{i18nT("s.d9d60df71a")}</option>
             </select>
           </Field>
           <Field
-            label="ACP non-interactive permissions"
-            hint="Fallback if the ACP agent asks for input outside an interactive session."
+            label={i18nT("s.99ec0600ef")}
+            hint={i18nT("s.b707badbb9")}
           >
             <select
               className={inputClass}
@@ -113,14 +114,14 @@ export function GeminiLocalConfigFields({
                   : mark("adapterConfig", "nonInteractivePermissions", value);
               }}
             >
-              <option value="deny">Deny</option>
-              <option value="fail">Fail</option>
+              <option value="deny">{i18nT("s.53577bb5df")}</option>
+              <option value="fail">{i18nT("s.2758e3273d")}</option>
             </select>
           </Field>
           {!managedSandboxOnly && (
             <Field
-              label="ACP state directory"
-              hint="Optional ACP session state directory. Defaults to Paperclip-managed organization/agent scoped storage."
+              label={i18nT("s.a828d34ed6")}
+              hint={i18nT("s.57e9565230")}
             >
               <div className="flex items-center gap-2">
                 <DraftInput
@@ -143,8 +144,8 @@ export function GeminiLocalConfigFields({
             </Field>
           )}
           <Field configSection="runPolicy"
-            label="ACP warm process idle ms"
-            hint="Defaults to 0, which closes the ACP process after each run while retaining persistent session state."
+            label={i18nT("s.99fe6aa8e0")}
+            hint={i18nT("s.5a6f61e9c2")}
           >
             {isCreate ? (
               <input
@@ -169,7 +170,7 @@ export function GeminiLocalConfigFields({
         </>
       )}
       {!hideInstructionsFile && (
-        <Field label="Agent instructions file" hint={instructionsFileHint}>
+        <Field label={i18nT("s.9765d145de")} hint={instructionsFileHint}>
           <div className="flex items-center gap-2">
             <DraftInput
               value={

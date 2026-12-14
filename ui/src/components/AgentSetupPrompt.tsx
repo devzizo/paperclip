@@ -267,12 +267,12 @@ export function AgentSetupPrompt({
               {status === "copied" ? i18nT("s.0e73834873") : status === "copying" ? i18nT("s.d00448986d") : status === "failed" ? i18nT("s.dabf41b0f2") : i18nT("s.dcf5b41b80")}
             </Button>
             <p className="text-center text-xs text-muted-foreground">
-              {status === "copied" ? `Ready to paste into ${recipient}.` : agent ? `Give this prompt to ${recipient}.` : i18nT("s.5def7953fa")}
+              {status === "copied" ? i18nT("s.9bfa7a4102", { recipient: recipient }) : agent ? i18nT("s.96c2cf5286", { recipient: recipient }) : i18nT("s.5def7953fa")}
             </p>
           </div>
         </PopoverContent>
       </Popover>
-      <span role="status" className="sr-only">{status === "copied" ? `Setup prompt copied. Ready to paste into ${recipient}.` : ""}</span>
+      <span role="status" className="sr-only">{status === "copied" ? i18nT("s.36bc29c788", { recipient: recipient }) : ""}</span>
       {flight && createPortal(
         <span ref={flyingLogos} className="agent-setup-flight-layer" aria-hidden="true">
           {agents.map((agent, index) => (

@@ -118,7 +118,7 @@ export function TaskChatDiffView({
               type="button"
               className="text-foreground underline-offset-2 hover:underline"
               onClick={() => setShowAll(true)}
-            >{i18nT("s.d97d1ee339")}{" "}{hidden} more {hidden === 1 ? "line" : "lines"}
+            >{i18nT("s.d97d1ee339")}{" "}{hidden}{" "}{i18nT("s.e7c95b4c28")}{" "}{hidden === 1 ? i18nT("s.264f39cab8") : i18nT("s.8525aaa835")}
             </button>
           ) : null}
           {truncated && hidden === 0 ? <span>{i18nT("s.4eae5d8501")}</span> : null}

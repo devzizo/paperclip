@@ -1,5 +1,6 @@
 import { ApiError } from "@/api/client";
 import { Button } from "@/components/ui/button";
+import { t as i18nT } from "@/i18n";
 
 /** GitHub page that resolves a failed Refresh access, such as Unsuspend. */
 function githubAccessRecoveryUrl(error: unknown): string | null {
@@ -28,15 +29,13 @@ export function AccessRetryBanner({ message, error, pending, onRetry }: {
   const recoveryUrl = githubAccessRecoveryUrl(error);
   return (
     <div role="status">
-      <p>{message || "GitHub access could not be checked. Try again."}</p>
+      <p>{message || i18nT("s.a346710b0b")}</p>
       {recoveryUrl ? (
         <Button asChild variant="outline">
-          <a href={recoveryUrl} target="_blank" rel="noreferrer">Open installation settings on GitHub</a>
+          <a href={recoveryUrl} target="_blank" rel="noreferrer">{i18nT("s.b429955aea")}</a>
         </Button>
       ) : null}
-      <Button variant="outline" disabled={pending} onClick={onRetry}>
-        Retry access
-      </Button>
+      <Button variant="outline" disabled={pending} onClick={onRetry}>{i18nT("s.d2b13dc5ca")}</Button>
     </div>
   );
 }

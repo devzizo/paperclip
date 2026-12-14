@@ -155,7 +155,7 @@ function Diff({ additions, deletions, filesChanged }: DiffProps) {
       )}
       {filesChanged != null && (
         <span className="text-muted-foreground">
-          {filesChanged} {filesChanged === 1 ? "file" : "files"}
+          {filesChanged} {filesChanged === 1 ? i18nT("s.971c419dd6") : i18nT("s.a1f13b3bc2")}
         </span>
       )}
     </div>
@@ -506,9 +506,9 @@ export function DataCard(props: DataCardProps) {
       <div className="flex flex-col gap-3 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
           <Table2 className="size-4" />{" "}{i18nT("s.0347c739e8")}{" "}{props.truncated ? i18nT("s.df65146c33") : ""}
-          {props.rows.length} {props.rows.length === 1 ? "row" : "rows"} ·{" "}
+          {props.rows.length} {props.rows.length === 1 ? i18nT("s.e8cdc05b34") : i18nT("s.6c30d26153")} ·{" "}
           {props.columns.length}{" "}
-          {props.columns.length === 1 ? "column" : "columns"}
+          {props.columns.length === 1 ? i18nT("s.aa60230ab0") : i18nT("s.4f1b1dbede")}
         </span>
         <Identity {...props} />
         <span className="break-all font-mono text-xs text-muted-foreground">
@@ -593,7 +593,7 @@ export function ImageCard(props: ImageCardProps) {
             <Button
               size="sm"
               variant="outline"
-              aria-label={`View image: ${props.title}`}
+              aria-label={i18nT("s.d859841fca", { title: props.title })}
               onClick={props.onOpen}
             >{i18nT("s.d1773222fa")}</Button>
           ) : (
@@ -646,7 +646,7 @@ export function VideoCard(props: VideoCardProps) {
             <Button
               size="sm"
               variant="outline"
-              aria-label={`Open video: ${props.title}`}
+              aria-label={i18nT("s.2974078a8b", { title: props.title })}
               onClick={props.onOpen}
             >{i18nT("s.ce7781b434")}</Button>
           ) : (

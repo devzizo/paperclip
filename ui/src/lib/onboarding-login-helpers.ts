@@ -1,4 +1,5 @@
 import { isValidBrowserCode } from "@paperclipai/shared";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Clean up pasted authorization codes from mobile/desktop clipboards:
@@ -37,10 +38,10 @@ export function normalizeSubmittedBrowserCode(raw: string): string {
 export function validateSubmittedBrowserCode(raw: string): string | null {
   const normalized = normalizeSubmittedBrowserCode(raw);
   if (!normalized) {
-    return "Paste the authorization code from your sign-in window, then try again.";
+    return i18nT("s.ee965e375b");
   }
   if (!isValidBrowserCode(normalized)) {
-    return "That doesn’t look like an authorization code. Copy the code shown after signing in and paste it here.";
+    return i18nT("s.2980047194");
   }
   return null;
 }
@@ -96,27 +97,27 @@ export function providerApiKeysHelp(adapterType: string): ProviderApiKeysHelp | 
     case "codex_local":
       return {
         url: "https://platform.openai.com/api-keys",
-        label: "OpenAI API keys",
-        hint: "Check that you copied the full sk-… key, that it hasn’t been revoked, and that project keys have models access.",
+        get label() { return i18nT("s.53b748bf43"); },
+        get hint() { return i18nT("s.b66bd3d1c1"); },
       };
     case "claude_local":
       return {
         url: "https://console.anthropic.com/settings/keys",
-        label: "Anthropic API keys",
-        hint: "Check that you copied the full sk-ant-… key and that it hasn’t been revoked.",
+        get label() { return i18nT("s.f933534dc4"); },
+        get hint() { return i18nT("s.fecee70454"); },
       };
     case "grok_local":
       return {
         url: "https://console.x.ai",
-        label: "xAI API keys",
-        hint: "Check that you copied the full xai-… key and that it hasn’t been revoked.",
+        get label() { return i18nT("s.be804cbe9c"); },
+        get hint() { return i18nT("s.0df7fa680c"); },
       };
     case "gemini_local":
     case "antigravity_runtime":
       return {
         url: "https://aistudio.google.com/apikey",
-        label: "Google AI Studio API keys",
-        hint: "Check that you copied the full API key and that it is active.",
+        get label() { return i18nT("s.3e4cb43a8d"); },
+        get hint() { return i18nT("s.060fd32662"); },
       };
     default:
       return null;

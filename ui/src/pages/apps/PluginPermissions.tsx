@@ -46,7 +46,7 @@ export function groupPolicy(ids: readonly string[], enabledIds: ReadonlySet<stri
 }
 
 function PolicyMenu({ value, label, disabled, onChange }: { value: ActionPolicy | "custom"; label: string; disabled: boolean; onChange: (next: ActionPolicy) => void }) {
-  const text = value === "custom" ? "Custom" : POLICY_LABEL[value];
+  const text = value === "custom" ? i18nT("s.081ae3fdc4") : POLICY_LABEL[value];
   if (disabled) return <span className={cn("shrink-0 text-sm", TONE[value])}>{text}</span>;
   return (
     <DropdownMenu>

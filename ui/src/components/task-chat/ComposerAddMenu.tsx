@@ -125,7 +125,7 @@ export function ComposerPrivacyChip({ inherited, onRemove, disabled }: { inherit
         onKeyDown={inherited ? (event) => {
           if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setHintOpen(true); }
         } : undefined}>
-        <button type="button" onClick={onRemove} aria-label={inherited ? "Private task" : "Remove private task"}
+        <button type="button" onClick={onRemove} aria-label={inherited ? i18nT("s.fc2d31e408") : i18nT("s.2336de6fcb")}
           title={explanation}
           disabled={disabled || Boolean(inherited)} data-testid="composer-private-chip"
           className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full border border-border bg-muted px-2 text-xs font-medium text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">

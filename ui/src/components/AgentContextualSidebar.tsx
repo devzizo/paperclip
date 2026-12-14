@@ -1,3 +1,4 @@
+import { t as i18nT } from "@/i18n";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -125,7 +126,7 @@ export function AgentContextualSidebar(props: AgentContextualNavigationProps) {
       className="border-e border-border bg-background"
     >
       <nav
-        aria-label={`${resolvedName} navigation`}
+        aria-label={i18nT("s.c65b557d43", { name: resolvedName })}
         data-slot="contextual-sidebar-nav"
         className={contextualSidebarStyles.nav}
       >
@@ -157,7 +158,7 @@ export function AgentContextualMobileNav(props: AgentContextualNavigationProps) 
   return (
     <MobileContextualNav
       surface="agent"
-      ariaLabel={`${resolvedName} navigation`}
+      ariaLabel={i18nT("s.c65b557d43", { name: resolvedName })}
       groups={groups}
     />
   );

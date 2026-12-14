@@ -60,7 +60,7 @@ import {
 } from "../components/folders/FolderControls";
 import { useUpdateIssueMutation } from "../hooks/useUpdateIssueMutation";
 import { useRecordRoutineRunInRecents } from "@/hooks/useRecordRoutineRunInRecents";
-import { t as i18nT } from "@/i18n";
+import { t as i18nT, tx } from "@/i18n";
 
 type RoutinesTab = "routines" | "runs";
 
@@ -120,8 +120,8 @@ export function buildRoutineGroups(
     const groups = groupBy(routines, (routine) => routine.projectId ?? "__no_project");
     return Object.keys(groups)
       .sort((left, right) => {
-        const leftLabel = left === "__no_project" ? "No project" : (projectById.get(left)?.name ?? "Unknown project");
-        const rightLabel = right === "__no_project" ? "No project" : (projectById.get(right)?.name ?? "Unknown project");
+        const leftLabel = left === "__no_project" ? i18nT("s.c326b75775") : (projectById.get(left)?.name ?? i18nT("s.057c8f2f01"));
+        const rightLabel = right === "__no_project" ? i18nT("s.c326b75775") : (projectById.get(right)?.name ?? i18nT("s.057c8f2f01"));
         return leftLabel.localeCompare(rightLabel);
       })
       .map((key) => ({
@@ -134,8 +134,8 @@ export function buildRoutineGroups(
   const groups = groupBy(routines, (routine) => routine.assigneeAgentId ?? "__unassigned");
   return Object.keys(groups)
     .sort((left, right) => {
-      const leftLabel = left === "__unassigned" ? "Unassigned" : (agentById.get(left)?.name ?? "Unknown agent");
-      const rightLabel = right === "__unassigned" ? "Unassigned" : (agentById.get(right)?.name ?? "Unknown agent");
+      const leftLabel = left === "__unassigned" ? i18nT("s.e57016edce") : (agentById.get(left)?.name ?? i18nT("s.4c29434972"));
+      const rightLabel = right === "__unassigned" ? i18nT("s.e57016edce") : (agentById.get(right)?.name ?? i18nT("s.4c29434972"));
       return leftLabel.localeCompare(rightLabel);
     })
     .map((key) => ({
@@ -307,7 +307,7 @@ export function Routines() {
           ]);
         } catch (moveError) {
           pushToast({
-            title: "Folder created, move failed",
+            title: i18nT("s.5ce405054f"),
             body: describeError(moveError, { action: "move the selected routines" }).body,
             tone: "error",
           });
@@ -316,11 +316,11 @@ export function Routines() {
       } else {
         setFolderSelection(folder.id);
       }
-      pushToast({ title: "Folder created", body: folder.name, tone: "success" });
+      pushToast({ title: i18nT("s.d757fedebf"), body: folder.name, tone: "success" });
     },
     onError: (mutationError) => {
       pushToast({
-        title: "Failed to save folder",
+        title: i18nT("s.22142c89fc"),
         body: describeError(mutationError, { action: "save the folder" }).body,
         tone: "error",
       });
@@ -336,7 +336,7 @@ export function Routines() {
     },
     onError: (mutationError) => {
       pushToast({
-        title: "Folder save failed",
+        title: i18nT("s.1f54f817e4"),
         body: describeError(mutationError, { action: "update the folder" }).body,
         tone: "error",
       });
@@ -351,11 +351,11 @@ export function Routines() {
         queryClient.invalidateQueries({ queryKey: queryKeys.routines.list(selectedCompanyId!) }),
         queryClient.invalidateQueries({ queryKey: queryKeys.folders.list(selectedCompanyId!, "routine") }),
       ]);
-      pushToast({ title: "Folder deleted", body: "Items moved to Unfiled.", tone: "success" });
+      pushToast({ title: i18nT("s.80fa7315b0"), body: i18nT("s.b280287929"), tone: "success" });
     },
     onError: (mutationError) => {
       pushToast({
-        title: "Folder delete failed",
+        title: i18nT("s.f8771f638b"),
         body: describeError(mutationError, { action: "delete the folder" }).body,
         tone: "error",
       });
@@ -372,7 +372,7 @@ export function Routines() {
     },
     onError: (mutationError) => {
       pushToast({
-        title: "Move failed",
+        title: i18nT("s.795434c4e8"),
         body: describeError(mutationError, { action: "move the routine" }).body,
         tone: "error",
       });
@@ -394,7 +394,7 @@ export function Routines() {
     },
     onError: (mutationError) => {
       pushToast({
-        title: "Failed to update routine",
+        title: i18nT("s.6adb814a7a"),
         body: describeError(mutationError, { action: "update the routine" }).body,
         tone: "error",
       });
@@ -431,7 +431,7 @@ export function Routines() {
     },
     onError: (mutationError) => {
       pushToast({
-        title: "Routine run failed",
+        title: i18nT("s.9221cb8ee0"),
         body: describeError(mutationError, { action: "start the routine run" }).body,
         tone: "error",
       });
@@ -511,8 +511,8 @@ export function Routines() {
   function handleToggleEnabled(routine: RoutineListItem, enabled: boolean) {
     if (!enabled && !routine.assigneeAgentId) {
       pushToast({
-        title: "Default agent required",
-        body: "Set a default agent before enabling routine automation.",
+        title: i18nT("s.9823977c51"),
+        body: i18nT("s.27f60ca63c"),
         tone: "warn",
       });
       return;
@@ -531,7 +531,7 @@ export function Routines() {
   }
 
   if (!selectedCompanyId) {
-    return <EmptyState placement="upper" icon={Repeat} message="Select an organization to view routines." />;
+    return <EmptyState placement="upper" icon={Repeat} message={i18nT("s.3ad8b05750")} />;
   }
 
   if (streamlinedUiEnabled && legacyRunsRequested) {
@@ -681,11 +681,11 @@ export function Routines() {
             />
           ) : null}
           {visibleRoutines.length === 0 && !routineViewState.statuses.length ? (
-            <EmptyState placement="upper" message="No active routines." action="New routine" onAction={openCreateRoutine} />
+            <EmptyState placement="upper" message={i18nT("s.6eec453832")} action={tx("New routine")} onAction={openCreateRoutine} />
           ) : sortedRoutines.length === 0 ? (
             <EmptyState placement="upper"
-              message={query.trim() ? "No routines match your search." : routineFilterKeys.some(key => routineViewState[key].length) || folderSelection === "all" ? "No routines match this view." : "This folder is empty."}
-              action={folderSelection !== "all" ? "New routine in this folder" : undefined}
+              message={query.trim() ? i18nT("s.3554ba58f9") : routineFilterKeys.some(key => routineViewState[key].length) || folderSelection === "all" ? i18nT("s.ccd395fa59") : i18nT("s.60db81ce6b")}
+              action={folderSelection !== "all" ? i18nT("s.ab98ae69a5") : undefined}
               onAction={openCreateRoutine}
             />
           ) : (
@@ -713,7 +713,7 @@ export function Routines() {
                       />
                     ) : null}
                     <CollapsibleContent className="min-w-0 max-w-full">
-                      <RoutineTable columns={routineViewState.columns} label={group.label ?? "Routines"}>
+                      <RoutineTable columns={routineViewState.columns} label={group.label ?? i18nT("s.a445e5ad1f")}>
                       {group.items.map((routine) => (
                         <RoutineTableRow
                           key={routine.id}
@@ -739,7 +739,7 @@ export function Routines() {
                                 const previousFolderId = routine.folderId ?? null;
                                 moveRoutineToFolder.mutate({ itemId: routine.id, folderId });
                                 pushToast({
-                                  title: "Routine moved",
+                                  title: i18nT("s.bffc104801"),
                                   body: folderId
                                     ? `Moved "${routine.title}" to ${routineFolders?.folders.find((folder) => folder.id === folderId)?.name ?? "folder"}.`
                                     : `Moved "${routine.title}" to Unfiled.`,

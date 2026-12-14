@@ -1,5 +1,6 @@
 import type { RoutineDetail, RoutineTrigger } from "@paperclipai/shared";
 import { describeSchedule } from "@/components/ScheduleEditor";
+import { t as i18nT } from "@/i18n";
 
 export type RoutineAutomationState = "active" | "paused" | "draft" | "archived";
 
@@ -28,9 +29,9 @@ export function routinePausedNotice({
   hasSchedule: boolean;
 }): string | null {
   if (state !== "paused" && state !== "draft") return null;
-  if (hasWebhooks && hasSchedule) return "Scheduled runs are skipped and webhook events are ignored until this routine is on.";
-  if (hasWebhooks) return "Webhook events are ignored until this routine is on. The sending app gets an error.";
-  if (hasSchedule) return "Scheduled runs are skipped until this routine is on.";
+  if (hasWebhooks && hasSchedule) return i18nT("s.76591b38c4");
+  if (hasWebhooks) return i18nT("s.7aed977d00");
+  if (hasSchedule) return i18nT("s.50b5038a6b");
   return null;
 }
 
@@ -49,12 +50,12 @@ export function routineStatusDetail({
   now?: Date;
 }): string | null {
   if (state === "draft") return null;
-  if (state === "archived") return "No longer runs";
-  if (state === "paused") return "Run now still works";
-  if (nextRun) return `Next run ${formatNextRun(nextRun, now)}`;
-  if (hasEnabledWebhook) return "Runs when a webhook arrives";
-  if (hasStandingCheck) return "Checked each time the agent wakes up";
-  return "Only runs when you start it";
+  if (state === "archived") return i18nT("s.da898eab7d");
+  if (state === "paused") return i18nT("s.9139477f94");
+  if (nextRun) return i18nT("s.f06fcc98a6", { v0: formatNextRun(nextRun, now) });
+  if (hasEnabledWebhook) return i18nT("s.ec42566550");
+  if (hasStandingCheck) return i18nT("s.4523bbe802");
+  return i18nT("s.7fbb09e305");
 }
 
 export function nextScheduledRun(triggers: readonly RoutineTrigger[]): Date | null {
@@ -77,7 +78,7 @@ export function formatNextRun(date: Date, now: Date = new Date()): string {
 }
 
 export function describeScheduleTrigger(trigger: Pick<RoutineTrigger, "cronExpression">): string {
-  return trigger.cronExpression ? describeSchedule(trigger.cronExpression) : "Schedule";
+  return trigger.cronExpression ? describeSchedule(trigger.cronExpression) : i18nT("s.0a8adac9d6");
 }
 
 export function webhookTitle(trigger: Pick<RoutineTrigger, "signingMode" | "label">): string {

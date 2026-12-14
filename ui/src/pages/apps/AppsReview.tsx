@@ -47,7 +47,7 @@ export function AppsReview() {
             <p className="text-sm leading-5 text-muted-foreground">
               {queue.count === 0
                 ? i18nT("s.200ec39ad0")
-                : `${queue.count} ${queue.count === 1 ? "request" : "requests"} from your plugins ${queue.count === 1 ? "is" : "are"} waiting on you.`}
+                : i18nT("s.904f7b1bec", { count: queue.count, v1: queue.count === 1 ? i18nT("s.088e29b0ab") : i18nT("s.54faec366d"), v2: queue.count === 1 ? i18nT("s.b47f363e2b") : i18nT("s.5f9e5802bb") })}
             </p>
           ) : null}
         </div>

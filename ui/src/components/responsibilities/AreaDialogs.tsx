@@ -24,6 +24,7 @@ import {
 import { useResolvedViewerId } from "@/hooks/useResolvedViewerId";
 import { Input } from "@/components/ui/input";
 import { queryKeys } from "@/lib/queryKeys";
+import { t as i18nT, enOnly } from "@/i18n";
 
 type AreaRef = Pick<ResponsibilityArea, "id" | "title" | "status">;
 
@@ -82,33 +83,27 @@ export function AddAreaDialog({
       <DialogContent>
         <form className="flex flex-col gap-5" onSubmit={submit}>
           <DialogHeader>
-            <DialogTitle>Add an area</DialogTitle>
-            <DialogDescription>
-              What do you care about? An area is broad, like Fundraising or Hiring. Nobody owns it and it has no
-              deadline; the responsibilities you own sit under it.
-            </DialogDescription>
+            <DialogTitle>{i18nT("s.ee29dacb56")}</DialogTitle>
+            <DialogDescription>{i18nT("s.5b641a1076")}</DialogDescription>
           </DialogHeader>
           <label className="flex flex-col gap-1.5 text-sm">
-            <span className="font-medium text-foreground">Name</span>
+            <span className="font-medium text-foreground">{i18nT("s.709a23220f")}</span>
             <Input
               autoFocus
               value={title}
               maxLength={200}
-              placeholder="e.g. Fundraising"
+              placeholder={i18nT("s.7360a2f641")}
               onChange={(event) => setTitle(event.target.value)}
             />
           </label>
           {create.error ? (
-            <p role="alert" className="text-sm text-destructive">
-              Couldn’t add the area. {describeError(create.error).body}
+            <p role="alert" className="text-sm text-destructive">{i18nT("s.492a221d98")}{" "}{describeError(create.error).body}
             </p>
           ) : null}
           <DialogFooter className="items-center sm:justify-between">
-            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
-            </Button>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{i18nT("s.77dfd2135f")}</Button>
             <Button type="submit" disabled={!title.trim() || create.isPending}>
-              {create.isPending ? "Adding…" : "Add area"}
+              {create.isPending ? i18nT("s.ffb2e628b0") : i18nT("s.09692bd011")}
             </Button>
           </DialogFooter>
         </form>
@@ -154,24 +149,21 @@ export function RenameAreaDialog({
       <DialogContent>
         <form className="flex flex-col gap-5" onSubmit={submit}>
           <DialogHeader>
-            <DialogTitle>Rename area</DialogTitle>
-            <DialogDescription>Everyone in the company sees the new name.</DialogDescription>
+            <DialogTitle>{i18nT("s.961b75ddbc")}</DialogTitle>
+            <DialogDescription>{i18nT("s.d7f334cae3")}</DialogDescription>
           </DialogHeader>
           <label className="flex flex-col gap-1.5 text-sm">
-            <span className="font-medium text-foreground">Name</span>
+            <span className="font-medium text-foreground">{i18nT("s.709a23220f")}</span>
             <Input autoFocus value={title} maxLength={200} onChange={(event) => setTitle(event.target.value)} />
           </label>
           {rename.error ? (
-            <p role="alert" className="text-sm text-destructive">
-              Couldn’t rename the area. {describeError(rename.error).body}
+            <p role="alert" className="text-sm text-destructive">{i18nT("s.56940acc15")}{" "}{describeError(rename.error).body}
             </p>
           ) : null}
           <DialogFooter className="items-center sm:justify-between">
-            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
-            </Button>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{i18nT("s.77dfd2135f")}</Button>
             <Button type="submit" disabled={!title.trim() || unchanged || rename.isPending}>
-              {rename.isPending ? "Saving…" : "Save name"}
+              {rename.isPending ? i18nT("s.56a2285c5b") : i18nT("s.8ce686405a")}
             </Button>
           </DialogFooter>
         </form>
@@ -211,24 +203,19 @@ export function ArchiveAreaDialog({
     <AlertDialog open={area !== null} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Archive {area?.title}?</AlertDialogTitle>
-          <AlertDialogDescription>
-            It is archived for everyone in the company, and nothing new can be filed under it.
-            {ownedHere > 0
-              ? ` Your ${ownedHere === 1 ? "responsibility" : `${ownedHere} responsibilities`} in it stay${ownedHere === 1 ? "s" : ""} there until you move ${ownedHere === 1 ? "it" : "them"} to another area.`
-              : ""}{" "}
-            You can restore it later.
-          </AlertDialogDescription>
+          <AlertDialogTitle>{i18nT("s.2621c6fd51")}{" "}{area?.title}?</AlertDialogTitle>
+          <AlertDialogDescription>{i18nT("s.53f7e9976d")}{ownedHere > 0
+              ? i18nT("s.1b8755041e", { v0: ownedHere === 1 ? "responsibility" : `${ownedHere} responsibilities`, v1: enOnly(ownedHere === 1 ? "s" : ""), v2: ownedHere === 1 ? i18nT("s.6c5522ca8a") : i18nT("s.98910a6e9a") })
+              : ""}{" "}{i18nT("s.7b6285e08d")}</AlertDialogDescription>
         </AlertDialogHeader>
         {archive.error ? (
-          <p role="alert" className="text-sm text-destructive">
-            Couldn’t archive the area. {describeError(archive.error).body}
+          <p role="alert" className="text-sm text-destructive">{i18nT("s.efb5880b79")}{" "}{describeError(archive.error).body}
           </p>
         ) : null}
         <AlertDialogFooter className="items-center sm:justify-between">
-          <AlertDialogCancel>Keep it</AlertDialogCancel>
+          <AlertDialogCancel>{i18nT("s.d9f3692497")}</AlertDialogCancel>
           <Button disabled={archive.isPending} onClick={() => archive.mutate()}>
-            {archive.isPending ? "Archiving…" : "Archive area"}
+            {archive.isPending ? i18nT("s.b5a3d796a6") : i18nT("s.e110216e3d")}
           </Button>
         </AlertDialogFooter>
       </AlertDialogContent>

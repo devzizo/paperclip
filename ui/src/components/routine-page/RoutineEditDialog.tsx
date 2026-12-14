@@ -454,7 +454,7 @@ export function RoutineEditDialog({
                   }}
                 />
                 {throughProject ? (
-                  <p className="text-xs text-muted-foreground">{i18nT("s.b8dd400cd6")}{" "}{throughProject.title} through {projectById.get(draft.projectId)?.name ?? i18nT("s.baad22f016")}.
+                  <p className="text-xs text-muted-foreground">{i18nT("s.b8dd400cd6")}{" "}{throughProject.title}{" "}{i18nT("s.be6a563e76")}{" "}{projectById.get(draft.projectId)?.name ?? i18nT("s.baad22f016")}.
                   </p>
                 ) : null}
               </div>
@@ -496,7 +496,7 @@ export function RoutineEditDialog({
                 footerHint={null}
                 hideDraftActions
                 startWithEmptyRow
-                addLabel="Add secret"
+                addLabel={i18nT("s.7b93276dbc")}
               />
             ) : (
               <Button type="button" variant="outline" size="sm" className="w-fit" onClick={() => setSecretsOpen(true)}>

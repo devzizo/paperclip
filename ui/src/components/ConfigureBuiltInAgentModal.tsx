@@ -25,6 +25,7 @@ import {
   type BuiltInAgentState,
 } from "@/api/builtInAgents";
 import { adapterCuratesModelOrder } from "../lib/model-utils";
+import { t as i18nT } from "@/i18n";
 
 /** Adapters whose config completeness is keyed on a non-empty `model`. */
 function isModelBasedAdapter(adapterType: string): boolean {
@@ -122,7 +123,7 @@ export function ConfigureBuiltInAgentModal({
     modelKnown &&
     (setupSupportedInModal ? !modelRequired || normalizedModel.length > 0 : true);
   const submitLabel = setupSupportedInModal
-    ? `Configure & enable ${definition.displayName}`
+    ? i18nT("s.d2ab57599d", { displayName: definition.displayName })
     : `Provision ${definition.displayName}`;
 
   const provision = useMutation({
@@ -160,17 +161,15 @@ export function ConfigureBuiltInAgentModal({
     <Dialog open={open} onOpenChange={(next) => (provision.isPending ? undefined : onOpenChange(next))}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Set up the {definition.displayName}</DialogTitle>
+          <DialogTitle>{i18nT("s.043bda0a7f")}{" "}{definition.displayName}</DialogTitle>
           <DialogDescription>{definition.shortPurpose}</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
-          <InlineBanner tone="info" compact>
-            Creates <strong>{definition.displayName}</strong> in your roster, badged{" "}
-            <strong>Built-in</strong>. If your organization requires approval for new hires, this agent will wait for approval.
-          </InlineBanner>
+          <InlineBanner tone="info" compact>{i18nT("s.4e852e0f43")}{" "}<strong>{definition.displayName}</strong>{" "}{i18nT("s.f5f916f02a")}{" "}
+            <strong>{i18nT("s.20f409cc87")}</strong>{i18nT("s.a536012cbb")}</InlineBanner>
 
-          <Field label="Harness">
+          <Field label={i18nT("s.2b7cfd597f")}>
             <AdapterTypeDropdown
               value={adapterType}
               onChange={(next) => {
@@ -204,13 +203,10 @@ export function ConfigureBuiltInAgentModal({
           )}
 
           {!setupSupportedInModal && (
-            <InlineBanner tone="warning" compact>
-              This adapter needs command or endpoint fields before it can run. Provision the
-              built-in row now, then finish those fields from the full agent configuration.
-            </InlineBanner>
+            <InlineBanner tone="warning" compact>{i18nT("s.e931c6ff19")}</InlineBanner>
           )}
 
-          <Field label="Monthly budget (optional)" hint="Leave blank for no cap.">
+          <Field label={i18nT("s.7b65f9e540")} hint={i18nT("s.9a5b94d5ae")}>
             <div className="flex items-center gap-2">
               <span className="text-sm text-muted-foreground">$</span>
               <Input
@@ -239,9 +235,7 @@ export function ConfigureBuiltInAgentModal({
             variant="ghost"
             onClick={() => onOpenChange(false)}
             disabled={provision.isPending}
-          >
-            Not now
-          </Button>
+          >{i18nT("s.e457149073")}</Button>
           <Button
             onClick={() => {
               setError(null);
@@ -249,7 +243,7 @@ export function ConfigureBuiltInAgentModal({
             }}
             disabled={!canSubmit || provision.isPending}
           >
-            {provision.isPending ? "Configuring…" : submitLabel}
+            {provision.isPending ? i18nT("s.adc866077b") : submitLabel}
           </Button>
         </DialogFooter>
       </DialogContent>

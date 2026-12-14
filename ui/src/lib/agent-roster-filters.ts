@@ -2,6 +2,7 @@ import type { Agent, AiConnectionList } from "@paperclipai/shared";
 import { getAdapterLabel } from "@/adapters/adapter-display-registry";
 import { pendingAgentSetupDisplayAdapter } from "./agent-setup-choice";
 import { agentConnection, agentDefaultModel, bulkAgentHarness } from "./bulk-agent-settings";
+import { t as i18nT } from "@/i18n";
 
 export const agentRosterFilterFields = ["model", "status", "harness", "connection"] as const;
 export type AgentRosterFilterField = (typeof agentRosterFilterFields)[number];
@@ -23,16 +24,16 @@ export function buildAgentRosterIndex(agents: readonly Agent[], accounts?: AiCon
     const model = agentDefaultModel(agent);
     const binding = agentConnection(agent);
     let connection: AgentRosterOption;
-    if (pending) connection = { value: "unconfigured", label: "Not configured" };
-    else if (["http", "process"].includes(agent.adapterType)) connection = { value: "external", label: "Managed externally" };
-    else if (!binding) connection = { value: "local", label: "Local credentials" };
-    else if (binding.mode === "responsible_user") connection = { value: "responsible_user", label: "Responsible user's default" };
+    if (pending) connection = { value: "unconfigured", get label() { return i18nT("s.811931bba8"); } };
+    else if (["http", "process"].includes(agent.adapterType)) connection = { value: "external", get label() { return i18nT("s.c44f15def5"); } };
+    else if (!binding) connection = { value: "local", get label() { return i18nT("s.a06f840380"); } };
+    else if (binding.mode === "responsible_user") connection = { value: "responsible_user", get label() { return i18nT("s.3e042d3d4b"); } };
     else if (binding.mode === "router") connection = { value: `pool:${binding.connectionId}`, label: poolNames.get(binding.connectionId) ?? "Connection pool" };
     else connection = { value: `connection:${binding.connectionId}`, label: connectionNames.get(JSON.stringify([binding.connectionId, binding.grantId])) ?? "Assigned connection" };
     const values: Record<AgentRosterFilterField, AgentRosterOption> = {
       harness: { value: harness, label: getAdapterLabel(harness) },
-      model: pending ? { value: "unconfigured", label: "Not available yet" }
-        : model ? { value: `model:${model}`, label: model } : { value: "default", label: "Harness default" },
+      model: pending ? { value: "unconfigured", get label() { return i18nT("s.a1db9d598b"); } }
+        : model ? { value: `model:${model}`, label: model } : { value: "default", get label() { return i18nT("s.6dd2a2f1b1"); } },
       status: { value: agent.status, label: agent.status.charAt(0).toUpperCase() + agent.status.slice(1) },
       connection,
     };

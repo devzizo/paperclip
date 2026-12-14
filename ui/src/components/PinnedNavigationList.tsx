@@ -8,6 +8,8 @@ import { SidebarNavItem } from "./SidebarNavItem";
 import { cn } from "@/lib/utils";
 import type { Project } from "@paperclipai/shared";
 import { SidebarProjectTasks } from "./SidebarProjectTasks";
+import { t as i18nT } from "@/i18n";
+import { dndAccessibility } from "@/lib/dnd-accessibility";
 
 export type PinnedNavigationItem = { key: string; label: string } & (
   | { project: Pick<Project, "id" | "companyId" | "name"> }
@@ -21,7 +23,7 @@ export function SortablePinnedRow({ id, label, disabled = false, className, hand
 }) {
   const sortable = useSortable({ id, disabled, transition: null });
   const handle = !disabled && <button ref={sortable.setActivatorNodeRef} type="button" {...sortable.attributes} {...sortable.listeners}
-    aria-label={`Reorder pinned ${label}`} title={`Drag to reorder ${label}`}
+    aria-label={i18nT("s.8189c82db0", { label: label })} title={i18nT("s.f27013ed06", { label: label })}
     className={cn("absolute top-1/2 flex -translate-y-1/2 touch-none cursor-grab items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity active:cursor-grabbing hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:opacity-100", handleClassName)}>
     <GripVertical aria-hidden className={handleIconClassName} />
   </button>;
@@ -36,7 +38,7 @@ function PinnedItem({ item, userId, onUnpin }: { item: PinnedNavigationItem; use
   const rowClassName = "design-sidebar-item design-sidebar-pinned-item";
   const row = (primary: ReactNode, handle: ReactNode) => <div className="design-sidebar-pinned-row relative">
     {primary}
-    <button type="button" aria-label={`Unpin ${item.label}`} title={`Unpin ${item.label}`}
+    <button type="button" aria-label={i18nT("s.48344b8dec", { label: item.label })} title={i18nT("s.48344b8dec", { label: item.label })}
       onMouseDown={event => event.stopPropagation()} onClick={() => onUnpin(item.key)}
       className="absolute end-10 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity hover:bg-sidebar-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:opacity-100"><PinOff className="size-3.5" /></button>
     {handle}
@@ -66,7 +68,7 @@ export function SortablePinnedList({ keys, onReorder, children }: {
     const from = keys.indexOf(String(active.id)), to = keys.indexOf(String(over.id));
     if (from >= 0 && to >= 0) onReorder?.(arrayMove(keys, from, to));
   }
-  return <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={move}>
+  return <DndContext accessibility={dndAccessibility()} sensors={sensors} collisionDetection={closestCenter} onDragEnd={move}>
     <SortableContext items={keys} strategy={verticalListSortingStrategy}>
       {children}
     </SortableContext>

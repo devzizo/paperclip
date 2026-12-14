@@ -5,6 +5,7 @@ import { IssueGalleryContext } from "@/context/IssueGalleryContext";
 import { RichWorkProductCard } from "./RichWorkProductCard";
 import { imageResourceSource } from "./image-resources";
 import type { TaskChatMaterializedResourceItem } from "./task-chat-model";
+import { t as i18nT } from "@/i18n";
 
 export function TaskChatImageGrid({ items }: { items: TaskChatMaterializedResourceItem[] }) {
   const openIssueGallery = useContext(IssueGalleryContext);
@@ -21,7 +22,7 @@ export function TaskChatImageGrid({ items }: { items: TaskChatMaterializedResour
       setSelected(index);
       return true;
     }}>
-      <div className="tc-image-grid" role="group" aria-label={`${images.length} ${images.length === 1 ? "image" : "images"}`} data-testid="task-chat-image-grid">
+      <div className="tc-image-grid" role="group" aria-label={`${images.length} ${images.length === 1 ? i18nT("s.0e76292794") : i18nT("s.19f49d8526")}`} data-testid="task-chat-image-grid">
         {images.map(({ item, source }) => (
           <div key={item.id} className="min-w-0" data-thread-anchor={item.id}>
             {item.workProduct ? <RichWorkProductCard workProduct={item.workProduct} href={item.href} variant="gallery" /> : <MediaArtifactCard id={source.id} title={item.title} contentPath={source.contentPath}

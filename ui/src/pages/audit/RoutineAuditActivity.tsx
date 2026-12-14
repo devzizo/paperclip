@@ -5,6 +5,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { QueryErrorState, useQueryView } from "@/components/QueryView";
 import { RoutineActivityRow } from "@/components/RoutineActivityRow";
 import { queryKeys } from "@/lib/queryKeys";
+import { t as i18nT } from "@/i18n";
 
 export function RoutineAuditActivity({
   companyId,
@@ -32,9 +33,7 @@ export function RoutineAuditActivity({
   // the first load reads as loading, and only a real failure shows copy.
   if (activityView.kind === "loading" || activityView.kind === "reconnecting") {
     return (
-      <div className="border-y border-border py-14 text-center text-sm text-muted-foreground">
-        Loading routine activity…
-      </div>
+      <div className="border-y border-border py-14 text-center text-sm text-muted-foreground">{i18nT("s.ab513be6e5")}</div>
     );
   }
 
@@ -51,11 +50,11 @@ export function RoutineAuditActivity({
 
   const events = activityView.data ?? [];
   if (events.length === 0) {
-    return <EmptyState icon={Activity} message="No routine activity yet." />;
+    return <EmptyState icon={Activity} message={i18nT("s.91a962dea7")} />;
   }
 
   return (
-    <div className="border-y border-border" aria-label="Routine activity">
+    <div className="border-y border-border" aria-label={i18nT("s.ef9b357577")}>
       {events.map((event) => (
         <RoutineActivityRow key={event.id} event={event} />
       ))}

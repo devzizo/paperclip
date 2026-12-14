@@ -93,7 +93,7 @@ export function RoutineWebhookDialog({
           <DialogTitle>{trigger ? webhookTitle(trigger) : i18nT("s.29e740a769")}</DialogTitle>
           <DialogDescription>
             {trigger
-              ? `Starts “${routineTitle}” when ${github ? "GitHub" : "another app"} sends an event.`
+              ? i18nT("s.244c01daa1", { routineTitle: routineTitle, v1: github ? "GitHub" : "another app" })
               : i18nT("s.7434e458c3")}
           </DialogDescription>
         </DialogHeader>
@@ -137,7 +137,7 @@ export function RoutineWebhookDialog({
                 </div>
               ) : null}
               <WebhookUrlWarning url={url} />
-              <CopyField label={github ? "Payload URL" : "Webhook URL"} value={url} />
+              <CopyField label={github ? i18nT("s.a097fab3eb") : i18nT("s.fa7517b6b6")} value={url} />
               {trigger.signingMode === "hmac_sha256" ? (
                 <p className="text-sm text-muted-foreground">{i18nT("s.29ae918fb5")}</p>
               ) : null}
@@ -145,7 +145,7 @@ export function RoutineWebhookDialog({
                 <p className="text-sm text-muted-foreground">{i18nT("s.e988c9e132")}</p>
               ) : secret ? (
                 <CopyField
-                  label={github ? "Secret" : bearer ? "Authorization header value" : "Secret key"}
+                  label={github ? i18nT("s.f4e7a8740d") : bearer ? i18nT("s.f531afbd12") : i18nT("s.341f53dc3a")}
                   value={!github && bearer ? `Bearer ${secret}` : secret}
                   help="Copy it now. It’s hidden after you close this."
                 />

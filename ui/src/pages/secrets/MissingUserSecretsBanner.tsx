@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { secretsApi, type MyUserSecretEntry } from "../../api/secrets";
 import { queryKeys } from "../../lib/queryKeys";
 import { SetMyUserSecretDialog } from "./SetMyUserSecretDialog";
-import { t as i18nT } from "@/i18n";
+import { t as i18nT, enOnly } from "@/i18n";
 
 /**
  * Warning surface for user secrets the current user has not yet set. Renders
@@ -61,7 +61,7 @@ export function MissingUserSecretsBanner({
         <div className="min-w-0 flex-1">
           <p className="font-medium">{title}</p>
           <p className="mt-0.5 text-amber-700/90 dark:text-amber-300/90">
-            {missing.length}{" "}{i18nT("s.b9a68c1e97")}{missing.length === 1 ? "" : "s"}{" "}{i18nT("s.84530c0788")}{missing.length === 1 ? i18nT("s.2489b57489") : i18nT("s.8a7624ae56")}{" "}{i18nT("s.5bb084578e")}{missing.length === 1 ? i18nT("s.495f6e410e") : i18nT("s.bdc62bbfa1")}{" "}{i18nT("s.2f4056f7e6")}</p>
+            {missing.length}{" "}{i18nT("s.b9a68c1e97")}{enOnly(missing.length === 1 ? "" : "s")}{" "}{i18nT("s.84530c0788")}{missing.length === 1 ? i18nT("s.2489b57489") : i18nT("s.8a7624ae56")}{" "}{i18nT("s.5bb084578e")}{missing.length === 1 ? i18nT("s.495f6e410e") : i18nT("s.bdc62bbfa1")}{" "}{i18nT("s.2f4056f7e6")}</p>
           <ul className="mt-2 space-y-1.5">
             {missing.map((entry) => (
               <li

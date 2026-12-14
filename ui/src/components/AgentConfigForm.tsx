@@ -1182,8 +1182,8 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
   const inheritedEnvironmentLabel = instanceDefaultEnvironment
     ? environmentDisplayLabel(instanceDefaultEnvironment)
     : managedSandboxOnly
-      ? "Paperclip Sandbox"
-      : "Local";
+      ? i18nT("s.9c962d1e01")
+      : i18nT("s.dc99d54d99");
 
   const modelProvider = adapterType === "opencode_local" && aiConnectionBindingSchema.safeParse(currentAiConnection).data?.provider === "openrouter" ? "openrouter" : runnerProvider;
   const runnerAcpxAgent = adapterType === "paperclip_runner" && runnerProvider === "acpx"
@@ -1469,7 +1469,7 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
   const lifecycle = useAgentLifecycleStatus(props.mode === "edit" ? props.agent : undefined);
   const agentSettingUp = props.mode === "edit"
     && agentSetupInProgress(lifecycle.data?.lifecycleState ?? props.agent.lifecycleState);
-  const testActionLabel = "Test";
+  const testActionLabel = i18nT("s.640ab2bae0");
   const isSavePending = !isCreate && Boolean(props.isSaving);
   const testEnvironmentDisabled = testActionPending || isSavePending || agentSettingUp || !selectedCompanyId;
 
@@ -2281,7 +2281,7 @@ export function AgentConfigForm(props: AgentConfigFormProps) {
                 }}
                 open={modelOpen}
                 onOpenChange={setModelOpen}
-                defaultLabel={adapterType === "claude_local" ? `Default (${DEFAULT_CLAUDE_LOCAL_MODEL})` : undefined}
+                defaultLabel={adapterType === "claude_local" ? i18nT("s.413e4bf3ab", { DEFAULT_CLAUDE_LOCAL_MODEL: DEFAULT_CLAUDE_LOCAL_MODEL }) : undefined}
                 allowDefault={adapterType !== "opencode_local" && adapterType !== "pi_local" && adapterType !== "paperclip_runner" && !isCursorCloudRunner}
                 required={adapterType === "opencode_local" || adapterType === "pi_local" || isCursorCloudRunner || runnerAcpxAgent === "antigravity"}
                 groupByProvider={!connectionModels && (adapterType === "opencode_local" || adapterType === "pi_local")}
@@ -2765,10 +2765,10 @@ function AdapterLoginTerminalState({
   }
   const label =
     status === "timed_out"
-      ? "Login timed out"
+      ? i18nT("s.2d22008bc9")
       : status === "cancelled"
-        ? "Login cancelled"
-        : "Login failed";
+        ? i18nT("s.ddc979b5e1")
+        : i18nT("s.c00f6627f6");
   return (
     <div className="flex items-start gap-2 text-(length:--text-micro) text-destructive">
       <TriangleAlert className="size-3 shrink-0" />
@@ -2881,7 +2881,7 @@ const ADAPTER_LOGIN_PROVIDER: Record<string, string> = {
 
 function adapterLoginTitle(adapterType: string): string {
   const provider = ADAPTER_LOGIN_PROVIDER[adapterType];
-  return provider ? `Sign in to ${provider}` : "Sign in to the environment";
+  return provider ? i18nT("s.688660bce0", { provider: provider }) : i18nT("s.0d001233f0");
 }
 
 export function isReportableAdapterLoginFailure(input: {
@@ -3472,7 +3472,7 @@ const CLAUDE_LOGIN_FAILURE_STATUSES = new Set<AdapterAuthSessionStatus>([
 // The fixed, non-secret message for a failed Claude login. The panel shows this
 // text and returns to its start state. It never shows a provider message that
 // could carry a secret.
-const CLAUDE_LOGIN_FAILED_MESSAGE = "The login did not finish. Start the login again.";
+const CLAUDE_LOGIN_FAILED_MESSAGE = i18nT("s.7c5c26d99c");
 
 // The client wall-clock cap for one active login. The panel polls the status
 // route and the prompt route every two seconds. The server can leave a session
@@ -3489,7 +3489,7 @@ const CLAUDE_LOGIN_FAILSAFE_TIMEOUT_MS = 15 * 60_000;
 
 // The fixed, non-secret message for a timed-out Claude login. The panel shows
 // this text, stops both polls, and returns to its start state.
-const CLAUDE_LOGIN_TIMED_OUT_MESSAGE = "The login timed out. Start the login again.";
+const CLAUDE_LOGIN_TIMED_OUT_MESSAGE = i18nT("s.0cb1032a6d");
 
 // The submitted-browser-code login panel for the Claude adapter. It starts a
 // setup-token login, polls the status route, and reads the authorization URL
@@ -4137,7 +4137,7 @@ function SubmittedBrowserCodeLoginPanel({
     const onboardingFailureMessage = requiresAgent && startError
       ? startError
       : submittedAttemptFailed && failure === "failed"
-        ? "That code wasn’t accepted. Copy the full code from Claude (including any # part) or retry sign-in."
+        ? i18nT("s.500dd1b5fd")
         : undefined;
     return (
       <ProviderSubscriptionCard
@@ -4365,7 +4365,7 @@ function SubmittedBrowserCodeLoginPanel({
 
 export function AdapterEnvironmentResult({ result }: { result: AdapterEnvironmentTestResult }) {
   const statusLabel =
-    result.status === "pass" ? "Passed" : result.status === "warn" ? "Warnings" : "Failed";
+    result.status === "pass" ? i18nT("s.271d60f487") : result.status === "warn" ? i18nT("s.1430f976c5") : i18nT("s.09fef5d8d9");
   const statusClass =
     result.status === "pass"
       ? "text-green-700 dark:text-green-300 border-green-300 dark:border-green-500/40 bg-green-50 dark:bg-green-500/10"
@@ -4634,7 +4634,7 @@ export function ModelDropdown({
           <div className="relative mb-1">
             <input
               className="w-full px-2 py-1.5 pe-6 text-xs bg-transparent outline-none border-b border-border placeholder:text-muted-foreground/50"
-              placeholder={creatable ? "Search models... (type to create)" : "Search models..."}
+              placeholder={creatable ? i18nT("s.e7540d7f58") : i18nT("s.61c1b9fec0")}
               value={modelSearch}
               onChange={(e) => setModelSearch(e.target.value)}
               autoFocus
@@ -4700,9 +4700,7 @@ export function ModelDropdown({
               <span className="block w-full text-start truncate font-mono text-xs" title={value}>
                 {models.find((m) => m.id === value)?.label ?? value}
               </span>
-              <Badge variant="outline" className="ms-auto text-(length:--text-nano) px-1.5 bg-green-500/15 text-green-400 border-green-500/20">
-                current
-              </Badge>
+              <Badge variant="outline" className="ms-auto text-(length:--text-nano) px-1.5 bg-green-500/15 text-green-400 border-green-500/20">{i18nT("s.405ab5d2b9")}</Badge>
             </button>
           )}
           {detectedModel && detectedModel !== value && (
@@ -4720,9 +4718,7 @@ export function ModelDropdown({
               <span className="block w-full text-start truncate font-mono text-xs" title={detectedModel}>
                 {models.find((m) => m.id === detectedModel)?.label ?? detectedModel}
               </span>
-              <Badge variant="outline" className="ms-auto text-(length:--text-nano) px-1.5 bg-blue-500/15 text-blue-400 border-blue-500/20">
-                detected
-              </Badge>
+              <Badge variant="outline" className="ms-auto text-(length:--text-nano) px-1.5 bg-blue-500/15 text-blue-400 border-blue-500/20">{i18nT("s.bcbfffd8ae")}</Badge>
             </button>
           )}
           {detectedModelCandidates
@@ -4745,9 +4741,7 @@ export function ModelDropdown({
                   <span className="block w-full text-start truncate font-mono text-xs" title={candidate}>
                     {entry?.label ?? candidate}
                   </span>
-                  <Badge variant="outline" className="ms-auto text-(length:--text-nano) px-1.5 bg-sky-500/15 text-sky-400 border-sky-500/20">
-                    config
-                  </Badge>
+                  <Badge variant="outline" className="ms-auto text-(length:--text-nano) px-1.5 bg-sky-500/15 text-sky-400 border-sky-500/20">{i18nT("s.dfba7aade0")}</Badge>
                 </button>
               );
             })}

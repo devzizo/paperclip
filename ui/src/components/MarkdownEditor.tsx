@@ -67,6 +67,7 @@ import { pasteNormalizationPlugin } from "../lib/paste-normalization";
 import { cn } from "../lib/utils";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { useEditorAutocomplete, type SlashCommandOption } from "../context/EditorAutocompleteContext";
+import { t as i18nT, tx } from "@/i18n";
 
 /* ---- Mention types ---- */
 
@@ -262,7 +263,7 @@ function isSafeMarkdownLinkUrl(url: string): boolean {
 function richEditorErrorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
   if (typeof error === "string") return error;
-  return "Rich editor failed to render";
+  return i18nT("s.e89e405902");
 }
 
 /**
@@ -1024,7 +1025,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
             }, 100);
             return src;
           } catch (err) {
-            const message = err instanceof Error ? err.message : "Image upload failed";
+            const message = err instanceof Error ? err.message : i18nT("s.ed893f3754");
             setUploadError(message);
             throw err;
           }
@@ -1384,8 +1385,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
         )}
       >
         <div className="flex items-start justify-between gap-3 px-3 pt-2 text-xs text-muted-foreground">
-          <p>
-            Rich editor unavailable for this markdown. Showing raw source instead.{" "}
+          <p>{i18nT("s.23d7629e60")}{" "}
             <span data-testid="markdown-editor-fallback-code" className="font-mono">
               {richEditorError.code}
             </span>
@@ -1400,9 +1400,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
               initialChildOnChangeRef.current = true;
               setRichEditorError(null);
             }}
-          >
-            Retry rich editor
-          </button>
+          >{i18nT("s.44e0eb791f")}</button>
         </div>
         <textarea
           ref={fallbackTextareaRef}
@@ -1622,7 +1620,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
               ? ariaLabel
               : Object.entries(interpolations).reduce(
                   (text, [name, value]) => text.replaceAll(`{{${name}}}`, String(value)),
-                  fallback,
+                  tx(fallback),
                 )
           }
           markdown={editorValue}
@@ -1790,29 +1788,19 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
                   </span>
                 )}
                 {option.kind === "issue" && (
-                  <span className="ms-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
-                    Task
-                  </span>
+                  <span className="ms-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">{i18nT("s.7bb0ddf922")}</span>
                 )}
                 {option.kind === "project" && option.projectId && (
-                  <span className="ms-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
-                    Project
-                  </span>
+                  <span className="ms-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">{i18nT("s.f6f4da8d93")}</span>
                 )}
                 {option.kind === "user" && (
-                  <span className="ms-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
-                    User
-                  </span>
+                  <span className="ms-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">{i18nT("s.9f8a2389a2")}</span>
                 )}
                 {option.kind === "skill" && (
-                  <span className="ms-auto shrink-0 text-(length:--text-nano) uppercase tracking-wide text-popover-foreground/70">
-                    Skill
-                  </span>
+                  <span className="ms-auto shrink-0 text-(length:--text-nano) uppercase tracking-wide text-popover-foreground/70">{i18nT("s.ec9f630c86")}</span>
                 )}
                 {option.kind === "routine" && (
-                  <span className="ms-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
-                    Routine
-                  </span>
+                  <span className="ms-auto text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">{i18nT("s.482273d7cc")}</span>
                 )}
                 {option.kind === "action" && (
                   <span className="ms-auto max-w-28 truncate text-(length:--text-nano) text-popover-foreground/70">
@@ -1831,9 +1819,7 @@ export const MarkdownEditor = forwardRef<MarkdownEditorRef, MarkdownEditorProps>
             "pointer-events-none absolute inset-1 z-40 flex items-center justify-center rounded-md border border-dashed border-primary/80 bg-primary/10 text-xs font-medium text-primary",
             !bordered && "inset-0 rounded-sm",
           )}
-        >
-          Drop {onDropFile ? "file" : "image"} to upload
-        </div>
+        >{i18nT("s.0a088b3115")}{" "}{onDropFile ? "file" : "image"}{" "}{i18nT("s.690c5a2722")}</div>
       )}
       {uploadError && (
         <p className="px-3 pb-2 text-xs text-destructive">{uploadError}</p>

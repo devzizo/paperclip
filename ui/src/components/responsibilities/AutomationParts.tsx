@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { copyTextToClipboard } from "@/lib/clipboard";
 import { Link } from "@/lib/router";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Small pieces the Automation view and the automation proposal card share:
@@ -45,10 +46,10 @@ function CopyField({ label, value }: { label: string; value: string }) {
         <Input aria-label={label} value={value} readOnly className="h-8 min-w-0 flex-1 font-mono text-xs" onFocus={(event) => event.currentTarget.select()} />
         <Button type="button" variant="outline" size="sm" onClick={copy} aria-label={`Copy ${label.toLowerCase()}`}>
           {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-          {copied ? "Copied" : "Copy"}
+          {copied ? i18nT("s.8e3df45a49") : i18nT("s.af74f7c536")}
         </Button>
       </div>
-      {failed ? <span role="alert" className="text-xs text-destructive">Couldn’t copy; select the text and copy it.</span> : null}
+      {failed ? <span role="alert" className="text-xs text-destructive">{i18nT("s.247cfb4016")}</span> : null}
     </div>
   );
 }
@@ -59,11 +60,11 @@ export function webhookSecuredWords(signingMode: string | null | undefined): str
     case "bearer":
     case null:
     case undefined:
-      return "Each call sends the secret as a bearer token: Authorization: Bearer <secret>.";
+      return i18nT("s.b474ce009b");
     case "none":
-      return "Calls are not signed: the address itself is the secret.";
+      return i18nT("s.552090a834");
     default:
-      return "Calls are signed with the secret.";
+      return i18nT("s.8116abf8c3");
   }
 }
 
@@ -88,21 +89,17 @@ export function WebhookDetails({
 }) {
   return (
     <div className={cn("flex min-w-0 flex-col gap-3 rounded-md border border-border bg-muted/30 p-3", className)} data-webhook-details="">
-      <p className="text-sm text-foreground">
-        Give the other system this address. Each call (POST) starts one run.
-      </p>
-      <CopyField label="Address to call" value={url} />
+      <p className="text-sm text-foreground">{i18nT("s.90831fc3dd")}</p>
+      <CopyField label={i18nT("s.5f3d3e430a")} value={url} />
       {secret ? (
         <>
-          <CopyField label="Secret" value={secret} />
-          <p className="text-xs text-muted-foreground">
-            Save the secret now: it is shown only this once. {webhookSecuredWords(signingMode)}
+          <CopyField label={i18nT("s.f4e7a8740d")} value={secret} />
+          <p className="text-xs text-muted-foreground">{i18nT("s.a703d03e3b")}{" "}{webhookSecuredWords(signingMode)}
           </p>
         </>
       ) : (
         <p className="text-xs text-muted-foreground">
-          {webhookSecuredWords(signingMode)} The secret was shown once, when it was set up.
-          {routineHref ? <> You can make a new one from <Link to={routineHref} className="underline underline-offset-4 hover:text-foreground">the automation’s page</Link>.</> : null}
+          {webhookSecuredWords(signingMode)}{" "}{i18nT("s.16b3ed2f55")}{routineHref ? <>{" "}{i18nT("s.4247312c06")}{" "}<Link to={routineHref} className="underline underline-offset-4 hover:text-foreground">{i18nT("s.cb1cbf1284")}</Link>.</> : null}
         </p>
       )}
     </div>

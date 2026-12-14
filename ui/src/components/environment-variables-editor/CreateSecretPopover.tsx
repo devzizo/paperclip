@@ -105,13 +105,13 @@ export function SecretPopoverForm({
   );
 
   const nameError = (() => {
-    if (!trimmedName) return touched ? "Name is required" : null;
-    if (!SECRET_NAME_RE.test(trimmedName)) return "Use lowercase letters, digits and _";
+    if (!trimmedName) return touched ? i18nT("s.222c72b195") : null;
+    if (!SECRET_NAME_RE.test(trimmedName)) return i18nT("s.e9ccabc8b8");
     if (hasNameCollision) {
-      return hasCollisionActions ? null : "A secret with this name already exists";
+      return hasCollisionActions ? null : i18nT("s.4bd26806d8");
     }
     if (existingSecretNameSet.has(normalizedName)) {
-      return "A secret with this name already exists";
+      return i18nT("s.4bd26806d8");
     }
     return null;
   })();
@@ -155,8 +155,8 @@ export function SecretPopoverForm({
     }
   }
 
-  const ctaLabel = mode === "create" ? "Create & bind" : "Store & bind";
-  const heading = mode === "create" ? "Create secret" : "Store value as secret";
+  const ctaLabel = mode === "create" ? i18nT("s.8203405f94") : i18nT("s.3f3db720a2");
+  const heading = mode === "create" ? i18nT("s.f13847385d") : i18nT("s.ad48301a52");
 
   return (
     <div className="w-72 space-y-3">
@@ -280,7 +280,7 @@ export function SecretPopoverForm({
           <button
             type="button"
             className="absolute end-1.5 top-1/2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:text-foreground"
-            aria-label={reveal ? "Hide value" : "Show value"}
+            aria-label={reveal ? i18nT("s.945e0cbf92") : i18nT("s.8b9ac89dc0")}
             onClick={() => setReveal((prev) => !prev)}
           >
             {reveal ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}

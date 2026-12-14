@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { IssueAttachment } from "@paperclipai/shared";
+import { t as i18nT } from "@/i18n";
 
 export interface FileKind {
   icon: LucideIcon;
@@ -37,48 +38,48 @@ const IMAGE_EXTENSIONS = new Set([
 ]);
 
 const KIND_BY_EXTENSION: Record<string, FileKind> = {
-  pdf: { icon: FileText, label: "PDF" },
-  doc: { icon: FileText, label: "Doc" },
-  docx: { icon: FileText, label: "Doc" },
-  txt: { icon: FileText, label: "Text" },
-  md: { icon: FileText, label: "Markdown" },
-  rtf: { icon: FileText, label: "Text" },
-  csv: { icon: FileSpreadsheet, label: "CSV" },
-  tsv: { icon: FileSpreadsheet, label: "TSV" },
-  xls: { icon: FileSpreadsheet, label: "Sheet" },
-  xlsx: { icon: FileSpreadsheet, label: "Sheet" },
-  zip: { icon: FileArchive, label: "ZIP" },
-  gz: { icon: FileArchive, label: "Archive" },
-  tar: { icon: FileArchive, label: "Archive" },
-  tgz: { icon: FileArchive, label: "Archive" },
-  rar: { icon: FileArchive, label: "Archive" },
-  "7z": { icon: FileArchive, label: "Archive" },
-  mp3: { icon: FileAudio, label: "Audio" },
-  wav: { icon: FileAudio, label: "Audio" },
-  m4a: { icon: FileAudio, label: "Audio" },
-  ogg: { icon: FileAudio, label: "Audio" },
-  mp4: { icon: FileVideo, label: "Video" },
-  mov: { icon: FileVideo, label: "Video" },
-  webm: { icon: FileVideo, label: "Video" },
-  json: { icon: FileCode, label: "JSON" },
-  yaml: { icon: FileCode, label: "YAML" },
-  yml: { icon: FileCode, label: "YAML" },
-  xml: { icon: FileCode, label: "XML" },
-  html: { icon: FileCode, label: "HTML" },
-  css: { icon: FileCode, label: "CSS" },
-  js: { icon: FileCode, label: "Code" },
-  jsx: { icon: FileCode, label: "Code" },
-  ts: { icon: FileCode, label: "Code" },
-  tsx: { icon: FileCode, label: "Code" },
-  py: { icon: FileCode, label: "Code" },
-  rb: { icon: FileCode, label: "Code" },
-  go: { icon: FileCode, label: "Code" },
-  rs: { icon: FileCode, label: "Code" },
-  sh: { icon: FileCode, label: "Code" },
-  sql: { icon: FileCode, label: "SQL" },
-  log: { icon: FileText, label: "Log" },
-  patch: { icon: FileCode, label: "Patch" },
-  diff: { icon: FileCode, label: "Patch" },
+  pdf: { icon: FileText, get label() { return i18nT("s.d613d88cb2"); } },
+  doc: { icon: FileText, get label() { return i18nT("s.cdba60a525"); } },
+  docx: { icon: FileText, get label() { return i18nT("s.cdba60a525"); } },
+  txt: { icon: FileText, get label() { return i18nT("s.c3328c39b0"); } },
+  md: { icon: FileText, get label() { return i18nT("s.23e67fceae"); } },
+  rtf: { icon: FileText, get label() { return i18nT("s.c3328c39b0"); } },
+  csv: { icon: FileSpreadsheet, get label() { return i18nT("s.3281188351"); } },
+  tsv: { icon: FileSpreadsheet, get label() { return i18nT("s.18e411dc39"); } },
+  xls: { icon: FileSpreadsheet, get label() { return i18nT("s.53bc47a77a"); } },
+  xlsx: { icon: FileSpreadsheet, get label() { return i18nT("s.53bc47a77a"); } },
+  zip: { icon: FileArchive, get label() { return i18nT("s.d9d220ab29"); } },
+  gz: { icon: FileArchive, get label() { return i18nT("s.2621c6fd51"); } },
+  tar: { icon: FileArchive, get label() { return i18nT("s.2621c6fd51"); } },
+  tgz: { icon: FileArchive, get label() { return i18nT("s.2621c6fd51"); } },
+  rar: { icon: FileArchive, get label() { return i18nT("s.2621c6fd51"); } },
+  "7z": { icon: FileArchive, get label() { return i18nT("s.2621c6fd51"); } },
+  mp3: { icon: FileAudio, get label() { return i18nT("s.acdac205f5"); } },
+  wav: { icon: FileAudio, get label() { return i18nT("s.acdac205f5"); } },
+  m4a: { icon: FileAudio, get label() { return i18nT("s.acdac205f5"); } },
+  ogg: { icon: FileAudio, get label() { return i18nT("s.acdac205f5"); } },
+  mp4: { icon: FileVideo, get label() { return i18nT("s.bc17c1f017"); } },
+  mov: { icon: FileVideo, get label() { return i18nT("s.bc17c1f017"); } },
+  webm: { icon: FileVideo, get label() { return i18nT("s.bc17c1f017"); } },
+  json: { icon: FileCode, get label() { return i18nT("s.031a4e76f0"); } },
+  yaml: { icon: FileCode, get label() { return i18nT("s.ffbcb202b0"); } },
+  yml: { icon: FileCode, get label() { return i18nT("s.ffbcb202b0"); } },
+  xml: { icon: FileCode, get label() { return i18nT("s.c0aa9ef764"); } },
+  html: { icon: FileCode, get label() { return i18nT("s.9f738ce845"); } },
+  css: { icon: FileCode, get label() { return i18nT("s.194e13da72"); } },
+  js: { icon: FileCode, get label() { return i18nT("s.adac69379a"); } },
+  jsx: { icon: FileCode, get label() { return i18nT("s.adac69379a"); } },
+  ts: { icon: FileCode, get label() { return i18nT("s.adac69379a"); } },
+  tsx: { icon: FileCode, get label() { return i18nT("s.adac69379a"); } },
+  py: { icon: FileCode, get label() { return i18nT("s.adac69379a"); } },
+  rb: { icon: FileCode, get label() { return i18nT("s.adac69379a"); } },
+  go: { icon: FileCode, get label() { return i18nT("s.adac69379a"); } },
+  rs: { icon: FileCode, get label() { return i18nT("s.adac69379a"); } },
+  sh: { icon: FileCode, get label() { return i18nT("s.adac69379a"); } },
+  sql: { icon: FileCode, get label() { return i18nT("s.2064cb643c"); } },
+  log: { icon: FileText, get label() { return i18nT("s.8bf95ea372"); } },
+  patch: { icon: FileCode, get label() { return i18nT("s.190aa84247"); } },
+  diff: { icon: FileCode, get label() { return i18nT("s.190aa84247"); } },
 };
 
 function extensionOf(name: string): string {
@@ -115,7 +116,7 @@ export function isImageAttachment(ref: AttachmentRef): boolean {
 
 /** Kind icon + short label for a filename; unknown extensions get File/"File". */
 export function fileKindForName(name: string): FileKind {
-  return KIND_BY_EXTENSION[extensionOf(name)] ?? { icon: FileIcon, label: "File" };
+  return KIND_BY_EXTENSION[extensionOf(name)] ?? { icon: FileIcon, get label() { return i18nT("s.2c3cafa4db"); } };
 }
 
 export function fileKindForAttachment(ref: AttachmentRef): FileKind {
@@ -123,18 +124,18 @@ export function fileKindForAttachment(ref: AttachmentRef): FileKind {
   if (byName.label !== "File") return byName;
 
   const contentType = normalizedContentType(ref.contentType);
-  if (contentType === "application/pdf") return { icon: FileText, label: "PDF" };
+  if (contentType === "application/pdf") return { icon: FileText, get label() { return i18nT("s.d613d88cb2"); } };
   if (contentType === "application/json" || contentType.endsWith("+json")) {
-    return { icon: FileCode, label: "JSON" };
+    return { icon: FileCode, get label() { return i18nT("s.031a4e76f0"); } };
   }
   if (contentType === "text/csv" || contentType === "application/csv") {
-    return { icon: FileSpreadsheet, label: "CSV" };
+    return { icon: FileSpreadsheet, get label() { return i18nT("s.3281188351"); } };
   }
-  if (contentType.startsWith("text/")) return { icon: FileText, label: "Text" };
-  if (contentType.startsWith("audio/")) return { icon: FileAudio, label: "Audio" };
-  if (contentType.startsWith("video/")) return { icon: FileVideo, label: "Video" };
+  if (contentType.startsWith("text/")) return { icon: FileText, get label() { return i18nT("s.c3328c39b0"); } };
+  if (contentType.startsWith("audio/")) return { icon: FileAudio, get label() { return i18nT("s.acdac205f5"); } };
+  if (contentType.startsWith("video/")) return { icon: FileVideo, get label() { return i18nT("s.bc17c1f017"); } };
   if (contentType.includes("zip") || contentType.includes("archive")) {
-    return { icon: FileArchive, label: "Archive" };
+    return { icon: FileArchive, get label() { return i18nT("s.2621c6fd51"); } };
   }
   return byName;
 }

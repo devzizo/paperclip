@@ -18,6 +18,7 @@ import {
   auditSectionHref,
   type AuditSection,
 } from "./audit-navigation";
+import { t as i18nT } from "@/i18n";
 
 export function AuditHub({ section }: { section: AuditSection }) {
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ export function AuditHub({ section }: { section: AuditSection }) {
   useEffect(() => {
     const current = AUDIT_SECTIONS.find((candidate) => candidate.value === section);
     setBreadcrumbs([
-      { label: "Audit", href: section === "activity" ? undefined : "/activity" },
+      { get label() { return i18nT("s.fa1703dd78"); }, href: section === "activity" ? undefined : "/activity" },
       ...(section === "activity" || !current ? [] : [{ label: current.label }]),
     ]);
   }, [section, setBreadcrumbs]);
@@ -117,13 +118,13 @@ export function AuditHub({ section }: { section: AuditSection }) {
   );
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={History} message="Select an organization to view Audit." />;
+    return <EmptyState icon={History} message={i18nT("s.22434d53a0")} />;
   }
 
   return (
     <div className="min-w-0 max-w-full space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-foreground">Audit</h1>
+        <h1 className="text-3xl font-semibold tracking-tight text-foreground">{i18nT("s.fa1703dd78")}</h1>
       </div>
 
       <Tabs

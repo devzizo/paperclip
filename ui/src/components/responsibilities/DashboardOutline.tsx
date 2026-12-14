@@ -26,6 +26,7 @@ import { useDashboardDemoPerson } from "./DashboardPersonaSwitcher";
 import { ResponsibilitiesEmpty } from "./ResponsibilitiesEmpty";
 import { HealthDot, HealthMark, ProposalsNotice } from "./ResponsibilityViewParts";
 import type { DashboardViewProps } from "./view-props";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Who is looking: their avatar and name from the signed-in session, opening
@@ -126,8 +127,8 @@ function OutlineArea({ group, onAddResponsibility }: { group: OutlineAreaGroup; 
         <div className="flex items-start justify-between gap-4 px-5 py-4">
           <div className="flex min-w-0 flex-col gap-0.5">
             <h3 id={headingId} className="truncate text-base font-semibold text-foreground">
-              {group.area?.title ?? "Not in an area"}
-              {group.area?.status === "archived" ? <span className="font-normal text-muted-foreground"> · Archived</span> : null}
+              {group.area?.title ?? i18nT("s.694c84912c")}
+              {group.area?.status === "archived" ? <span className="font-normal text-muted-foreground">{" "}{i18nT("s.25c25add4e")}</span> : null}
             </h3>
             <p className="text-sm text-muted-foreground">{group.ownedLabel}</p>
           </div>
@@ -140,15 +141,13 @@ function OutlineArea({ group, onAddResponsibility }: { group: OutlineAreaGroup; 
             ))}
           </ul>
         ) : (
-          <p className="border-t border-border py-3 ps-10 pe-5 text-sm text-muted-foreground">Nothing you own is filed here yet.</p>
+          <p className="border-t border-border py-3 ps-10 pe-5 text-sm text-muted-foreground">{i18nT("s.7ffc2a845d")}</p>
         )}
       </Card>
       {group.area?.status === "archived" ? null : (
         <div className="flex justify-end">
           <Button size="xs" variant="ghost" className="text-muted-foreground" onClick={() => onAddResponsibility(group.area?.id ?? null)}>
-            <Plus aria-hidden="true" />
-            New responsibility
-          </Button>
+            <Plus aria-hidden="true" />{i18nT("s.ef7ca0835c")}</Button>
         </div>
       )}
     </div>
@@ -192,27 +191,25 @@ export function DashboardOutline({
 
       <section aria-labelledby="outline-overview-heading" className="flex flex-col gap-5">
         <div className="flex flex-col gap-1">
-          <h2 id="outline-overview-heading" className="text-lg font-semibold text-foreground">Overview</h2>
-          <p className="text-sm text-muted-foreground">A snapshot of your work</p>
+          <h2 id="outline-overview-heading" className="text-lg font-semibold text-foreground">{i18nT("s.0efc2e6be4")}</h2>
+          <p className="text-sm text-muted-foreground">{i18nT("s.2788c2160e")}</p>
         </div>
         <dl className="grid grid-cols-2 gap-6 md:grid-cols-4">
-          <Figure label="Areas" figure={snapshot.areas} />
-          <Figure label="Responsibilities" figure={snapshot.responsibilities} />
-          <Figure label="Projects" figure={snapshot.projects} />
-          <Figure label="Tasks" figure={snapshot.tasks} />
+          <Figure label={i18nT("s.14ce09a8dd")} figure={snapshot.areas} />
+          <Figure label={i18nT("s.2294a7fcc7")} figure={snapshot.responsibilities} />
+          <Figure label={i18nT("s.53e890d5f0")} figure={snapshot.projects} />
+          <Figure label={i18nT("s.090ec5f560")} figure={snapshot.tasks} />
         </dl>
       </section>
 
       <section aria-labelledby="outline-areas-heading" className="flex flex-col gap-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div className="flex flex-col gap-1">
-            <h2 id="outline-areas-heading" className="text-lg font-semibold text-foreground">Areas</h2>
-            <p className="text-sm text-muted-foreground">What do you care about?</p>
+            <h2 id="outline-areas-heading" className="text-lg font-semibold text-foreground">{i18nT("s.14ce09a8dd")}</h2>
+            <p className="text-sm text-muted-foreground">{i18nT("s.aae5918c9c")}</p>
           </div>
           <Button size="sm" onClick={onAddArea}>
-            <Plus aria-hidden="true" />
-            New area
-          </Button>
+            <Plus aria-hidden="true" />{i18nT("s.f0929db80c")}</Button>
         </div>
         {groups.length > 0 ? (
           <div className="flex flex-col gap-6">
@@ -221,7 +218,7 @@ export function DashboardOutline({
             ))}
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">Nothing you own yet. Review what was proposed for you, or add a new responsibility.</p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.e7d8c7fb74")}</p>
         )}
       </section>
     </div>

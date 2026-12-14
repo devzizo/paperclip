@@ -127,7 +127,7 @@ export function AgentObservabilitySettingsView(props: AgentObservabilitySettings
             {headers.length === 0 && <p className="text-sm text-muted-foreground">{i18nT("s.f1d4f04189")}</p>}
             {headers.map(row => <div key={row.id} className="flex flex-wrap items-center gap-2">
               <Input className="min-w-0 flex-1" aria-label={i18nT("s.b46f85a9b7")} value={row.name} onChange={event => setHeaders(rows => rows.map(item => item.id === row.id ? { ...item, name: event.target.value } : item))} autoComplete="off" />
-              <Input className="min-w-0 flex-1" aria-label={`Value for ${row.name || "header"}`} type="password" value={row.value} placeholder={row.originalName && !requireFreshHeaders ? i18nT("s.3056b1acc1") : i18nT("s.418adf04f2")}
+              <Input className="min-w-0 flex-1" aria-label={i18nT("s.c77e2db48a", { v0: row.name || "header" })} type="password" value={row.value} placeholder={row.originalName && !requireFreshHeaders ? i18nT("s.3056b1acc1") : i18nT("s.418adf04f2")}
                 onChange={event => setHeaders(rows => rows.map(item => item.id === row.id ? { ...item, value: event.target.value } : item))} autoComplete="new-password" />
               <Button type="button" size="sm" variant="ghost" aria-label={`Remove ${row.name || "header"}`} onClick={() => setHeaders(rows => rows.filter(item => item.id !== row.id))}>{i18nT("s.e963907dac")}</Button>
             </div>)}

@@ -2,6 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { brandChipBadge } from "@/lib/status-colors";
 import type { BuiltInAgentStatus } from "@/api/builtInAgents";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Derived lifecycle chip. Rendered for the amber attention states
@@ -29,11 +30,11 @@ export function BuiltInLifecycleChip({
       )}
       title={
         isPendingApproval
-          ? "Waiting on hire approval before the feature can run"
-          : "Needs adapter/model setup before the feature can run"
+          ? i18nT("s.29b65e6dc8")
+          : i18nT("s.19070f6d88")
       }
     >
-      {isPendingApproval ? (compact ? "Approval" : "Pending approval") : compact ? "Setup" : "Needs setup"}
+      {isPendingApproval ? (compact ? i18nT("s.8cc047ac17") : i18nT("s.25d1b4bbf1")) : compact ? i18nT("s.cdd7bb2816") : i18nT("s.522ebae4c4")}
     </Badge>
   );
 }

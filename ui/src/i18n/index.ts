@@ -86,3 +86,8 @@ export function tx(text: string): string {
   const key = englishTextIndex.get(text);
   return key ? i18n.t(`s.${key}`, { defaultValue: text }) : text;
 }
+
+/** English-only grammar fragments (plural "s", ordinal "st") that other languages drop. */
+export function enOnly(fragment: string): string {
+  return (i18n.language ?? "en").startsWith("en") ? fragment : "";
+}

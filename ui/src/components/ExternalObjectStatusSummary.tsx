@@ -9,6 +9,7 @@ import {
 import { externalObjectStatusBadge, externalObjectStatusBadgeDefault } from "../lib/status-colors";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { cn } from "../lib/utils";
+import { t as i18nT } from "@/i18n";
 
 interface ExternalObjectStatusSummaryProps {
   summary: ExternalObjectSummary | null | undefined;
@@ -36,7 +37,7 @@ function buildBreakdownTitle(summary: ExternalObjectSummary): string {
   }
   if (summary.staleCount > 0) parts.push(`${summary.staleCount} stale`);
   parts.push(`${summary.total} total`);
-  return `External objects: ${parts.join(", ")}`;
+  return i18nT("s.92c10056f9", { v0: parts.join(", ") });
 }
 
 /**
