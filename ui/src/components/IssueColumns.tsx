@@ -26,6 +26,8 @@ import { Identity } from "./Identity";
 import { StatusIcon } from "./StatusIcon";
 import { Badge } from "@/components/ui/badge";
 import { taskStatusIconProps } from "@/lib/task-status-presentation";
+import { t as i18nT } from "@/i18n";
+import { enOnly } from "@/i18n";
 
 export const issueTrailingColumns: InboxIssueColumn[] = ["assignee", "kickedOffBy", "project", "workspace", "parent", "labels", "updated"];
 
@@ -58,10 +60,10 @@ export function issueColumnDescription(
   presentation: "legacy" | "task" = "legacy",
 ): string {
   if (column === "id" && presentation === "task") {
-    return "Task identifier like PAP-1009 on the trailing edge.";
+    return i18nT("s.a10ced028b");
   }
   if (column === "status" && presentation === "task") {
-    return "Task state icon on the leading edge.";
+    return i18nT("s.bbe1f181d9");
   }
   return issueColumnDescriptions[column];
 }
@@ -71,7 +73,7 @@ export function issueActivityTimestamp(issue: Issue): string {
 }
 
 export function issueActivityText(issue: Issue): string {
-  return `Updated ${issueActivityTimestamp(issue)}`;
+  return i18nT("s.47479135c3", { when: issueActivityTimestamp(issue) });
 }
 
 function issueTrailingGridTemplate(columns: InboxIssueColumn[]): string {
@@ -117,18 +119,16 @@ export function IssueColumnPicker({
           variant={iconOnly ? "outline" : "ghost"}
           size={iconOnly ? "icon" : "sm"}
           className={iconOnly ? "h-8 w-8 shrink-0" : "hidden h-8 shrink-0 px-2 text-xs sm:inline-flex"}
-          title="Columns"
+          title={i18nT("s.cf723c59b6")}
         >
-          <Columns3 className={iconOnly ? "h-3.5 w-3.5" : "mr-1 h-3.5 w-3.5"} />
-          {!iconOnly && "Columns"}
+          <Columns3 className={iconOnly ? "h-3.5 w-3.5" : "me-1 h-3.5 w-3.5"} />
+          {!iconOnly && i18nT("s.cf723c59b6")}
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-(--sz-300px) rounded-xl border-border/70 p-1.5 shadow-xl shadow-black/10">
         <DropdownMenuLabel className="px-2 pb-1 pt-1.5">
           <div className="space-y-1">
-            <div className="text-(length:--text-nano) font-semibold uppercase tracking-(--tracking-caps) text-muted-foreground">
-              Desktop task rows
-            </div>
+            <div className="text-(length:--text-nano) font-semibold uppercase tracking-(--tracking-caps) text-muted-foreground">{i18nT("s.aef4db0cb3")}</div>
             <div className="text-sm font-medium text-foreground">
               {title}
             </div>
@@ -141,7 +141,7 @@ export function IssueColumnPicker({
             checked={visibleColumnSet.has(column)}
             onSelect={(event) => event.preventDefault()}
             onCheckedChange={(checked) => onToggleColumn(column, checked === true)}
-            className="items-start rounded-lg px-3 py-2.5 pl-8"
+            className="items-start rounded-lg px-3 py-2.5 ps-8"
           >
             <span className="flex flex-col gap-0.5">
               <span className="text-sm font-medium text-foreground">
@@ -158,15 +158,11 @@ export function IssueColumnPicker({
             checked={showDateGroupSeparators}
             onSelect={(event) => event.preventDefault()}
             onCheckedChange={(checked) => onToggleDateGroupSeparators(checked === true)}
-            className="items-start rounded-lg px-3 py-2.5 pl-8"
+            className="items-start rounded-lg px-3 py-2.5 ps-8"
           >
             <span className="flex flex-col gap-0.5">
-              <span className="text-sm font-medium text-foreground">
-                Date group separators
-              </span>
-              <span className="text-xs leading-relaxed text-muted-foreground">
-                Show Today, Yesterday, and Earlier rules on newest-first task lists.
-              </span>
+              <span className="text-sm font-medium text-foreground">{i18nT("s.44f4329d7a")}</span>
+              <span className="text-xs leading-relaxed text-muted-foreground">{i18nT("s.2f7486f7d5")}</span>
             </span>
           </DropdownMenuCheckboxItem>
         ) : null}
@@ -174,9 +170,7 @@ export function IssueColumnPicker({
         <DropdownMenuItem
           onSelect={onResetColumns}
           className="rounded-lg px-3 py-2 text-sm"
-        >
-          Reset defaults
-          <span className="ml-auto text-xs text-muted-foreground">status, id, updated</span>
+        >{i18nT("s.7871b34dda")}<span className="ms-auto text-xs text-muted-foreground">{i18nT("s.991ee75f11")}</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -245,9 +239,7 @@ export function InboxIssueMetaLeading({
               "hidden text-(length:--text-micro) font-medium sm:inline",
               "text-blue-600 dark:text-blue-400",
             )}
-          >
-            Live
-          </span>
+          >{i18nT("s.65c821a596")}</span>
         </Badge>
       )}
       {showSubtreeLiveChip && !isLive && subtreeLiveCount > 0 && (
@@ -256,7 +248,7 @@ export function InboxIssueMetaLeading({
             "px-1.5 sm:gap-1.5 sm:px-2",
             "border-border bg-transparent",
           )}
-          title={`${subtreeLiveCount} sub-task${subtreeLiveCount === 1 ? "" : "s"} running below`}
+          title={i18nT("s.b0a0ba06cf", { subtreeLiveCount: subtreeLiveCount, v1: enOnly(subtreeLiveCount === 1 ? "" : "s") })}
         >
           <span
             className={cn(
@@ -266,8 +258,7 @@ export function InboxIssueMetaLeading({
             aria-hidden="true"
           />
           <span className="hidden text-(length:--text-micro) font-medium text-muted-foreground sm:inline">
-            {subtreeLiveCount} live below
-          </span>
+            {subtreeLiveCount}{" "}{i18nT("s.c8d79e4d6a")}</span>
         </Badge>
       )}
     </>
@@ -318,10 +309,10 @@ export function InboxIssueTrailingColumns({
   onFilterWorkspace?: (workspaceId: string) => void;
 }) {
   const activityText = issueActivityTimestamp(issue);
-  const userLabel = assigneeUserName ?? formatAssigneeUserLabel(issue.assigneeUserId, currentUserId) ?? "User";
+  const userLabel = assigneeUserName ?? formatAssigneeUserLabel(issue.assigneeUserId, currentUserId) ?? i18nT("s.9f8a2389a2");
   const originatingActor = deriveOriginatingActor(issue);
   const originatingUserId = originatingActor?.kind === "user" ? originatingActor.id : null;
-  const creatorUserLabel = creatorUserName ?? formatAssigneeUserLabel(originatingUserId, currentUserId) ?? "User";
+  const creatorUserLabel = creatorUserName ?? formatAssigneeUserLabel(originatingUserId, currentUserId) ?? i18nT("s.9f8a2389a2");
 
   return (
     <span
@@ -360,9 +351,7 @@ export function InboxIssueTrailingColumns({
           }
 
           return (
-            <span key={column} className="min-w-0 truncate text-xs text-muted-foreground">
-              Unassigned
-            </span>
+            <span key={column} className="min-w-0 truncate text-xs text-muted-foreground">{i18nT("s.e57016edce")}</span>
           );
         }
 
@@ -386,7 +375,7 @@ export function InboxIssueTrailingColumns({
           }
 
           if (originatingActor?.kind === "user") {
-            const tooltipText = viaAgentName ? `${creatorUserLabel} · via ${viaAgentName}` : creatorUserLabel;
+            const tooltipText = viaAgentName ? i18nT("s.ce6d5af435", { creatorUserLabel: creatorUserLabel, viaAgentName: viaAgentName }) : creatorUserLabel;
             return (
               <Tooltip key={column}>
                 <TooltipTrigger asChild>
@@ -405,9 +394,7 @@ export function InboxIssueTrailingColumns({
           }
 
           return (
-            <span key={column} className="min-w-0 truncate text-xs text-muted-foreground">
-              Unknown
-            </span>
+            <span key={column} className="min-w-0 truncate text-xs text-muted-foreground">{i18nT("s.bc7819b34f")}</span>
           );
         }
 
@@ -431,9 +418,7 @@ export function InboxIssueTrailingColumns({
           }
 
           return (
-            <span key={column} className="min-w-0 truncate text-xs text-muted-foreground">
-              No project
-            </span>
+            <span key={column} className="min-w-0 truncate text-xs text-muted-foreground">{i18nT("s.c326b75775")}</span>
           );
         }
 
@@ -478,7 +463,7 @@ export function InboxIssueTrailingColumns({
                   <TooltipTrigger asChild>
                     <button
                       type="button"
-                      className="truncate rounded-sm text-left text-xs text-muted-foreground transition-colors hover:text-foreground hover:underline"
+                      className="truncate rounded-sm text-start text-xs text-muted-foreground transition-colors hover:text-foreground hover:underline"
                       onClick={(event) => {
                         event.preventDefault();
                         event.stopPropagation();
@@ -488,9 +473,7 @@ export function InboxIssueTrailingColumns({
                       {workspaceName}
                     </button>
                   </TooltipTrigger>
-                  <TooltipContent side="top" sideOffset={6}>
-                    Filter by workspace
-                  </TooltipContent>
+                  <TooltipContent side="top" sideOffset={6}>{i18nT("s.be8b62a583")}</TooltipContent>
                 </Tooltip>
               ) : (
                 workspaceName
@@ -509,7 +492,7 @@ export function InboxIssueTrailingColumns({
               {parentIdentifier ? (
                 <span className="font-mono">{parentIdentifier}</span>
               ) : (
-                <span className="italic">Sub-task</span>
+                <span className="italic">{i18nT("s.adc6c45cba")}</span>
               )}
             </span>
           );
@@ -517,7 +500,7 @@ export function InboxIssueTrailingColumns({
 
         if (column === "updated") {
           return (
-            <span key={column} className="min-w-0 truncate text-right text-(length:--text-micro) font-medium text-muted-foreground">
+            <span key={column} className="min-w-0 truncate text-end text-(length:--text-micro) font-medium text-muted-foreground">
               {activityText}
             </span>
           );

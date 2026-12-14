@@ -40,6 +40,7 @@ import {
   VideoCard,
   type ArtifactIdentity,
 } from "./RichArtifactCards";
+import { t as i18nT } from "@/i18n";
 
 export interface IssueArtifactFileProps extends ArtifactIdentity {
   id: string;
@@ -67,9 +68,7 @@ export function IssueArtifactFile(props: IssueArtifactFileProps) {
       size="sm"
       aria-label={`Open in tab: ${props.title}`}
       onClick={() => openTextAttachment(attachmentId, props.filename)}
-    >
-      Open in tab
-    </Button>
+    >{i18nT("s.0817870145")}</Button>
   ) : null;
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [csvRequested, setCsvRequested] = useState(false);
@@ -153,7 +152,7 @@ export function IssueArtifactFile(props: IssueArtifactFileProps) {
   if (patchEligible && patchData.data !== undefined) {
     return <DocumentCard {...props} patch body={patchData.data} actions={<>
       {openTextAction}
-      {downloadPath ? <Button asChild size="sm" variant="outline"><a href={downloadPath} download={props.filename}>Download file</a></Button> : null}
+      {downloadPath ? <Button asChild size="sm" variant="outline"><a href={downloadPath} download={props.filename}>{i18nT("s.774025da27")}</a></Button> : null}
     </>} />;
   }
   if (localCsv && !tooLarge && data.data) {
@@ -167,9 +166,7 @@ export function IssueArtifactFile(props: IssueArtifactFileProps) {
             {openTextAction}
             {downloadPath ? (
               <Button asChild size="sm" variant="outline">
-                <a href={downloadPath} download={props.filename}>
-                  Download file
-                </a>
+                <a href={downloadPath} download={props.filename}>{i18nT("s.774025da27")}</a>
               </Button>
             ) : null}
           </>
@@ -190,7 +187,7 @@ export function IssueArtifactFile(props: IssueArtifactFileProps) {
             {openTextAction}
             {patchEligible && patchView.kind !== "error" ? (
               <Button variant="outline" size="sm" disabled={patchData.isFetching} onClick={() => setPatchRequested(true)}>
-                {patchData.isFetching ? "Loading preview…" : "Preview patch"}
+                {patchData.isFetching ? i18nT("s.1b6d8c99db") : i18nT("s.44d5f85c07")}
               </Button>
             ) : null}
             {localCsv && !tooLarge && dataView.kind !== "error" ? (
@@ -200,7 +197,7 @@ export function IssueArtifactFile(props: IssueArtifactFileProps) {
                 disabled={data.isFetching}
                 onClick={() => setCsvRequested(true)}
               >
-                {data.isFetching ? "Loading preview…" : "Preview data"}
+                {data.isFetching ? i18nT("s.1b6d8c99db") : i18nT("s.4403fd8f57")}
               </Button>
             ) : null}
           </>
@@ -208,14 +205,14 @@ export function IssueArtifactFile(props: IssueArtifactFileProps) {
       />
       {patchEligible && patchView.kind === "error" ? (
         <QueryErrorState size="inline" error={patchView.error} action="load the patch preview" onRetry={patchView.retry} retrying={patchView.isFetching} />
-      ) : patchEligible && patchData.isFetching ? <p role="status" className="text-xs text-muted-foreground">Loading patch preview…</p> : null}
+      ) : patchEligible && patchData.isFetching ? <p role="status" className="text-xs text-muted-foreground">{i18nT("s.4b2b1fabc9")}</p> : null}
       {csv && (tooLarge || dataView.kind === "error" || !localCsv) && (
         <div className="px-2 text-xs text-muted-foreground" role="status">
           {tooLarge
-            ? "CSV is too large to preview. Download the file to view it."
+            ? i18nT("s.d47060718a")
             : dataView.kind === "error"
               ? <QueryErrorState size="inline" error={dataView.error} action="load the CSV preview" onRetry={dataView.retry} retrying={dataView.isFetching} />
-              : "CSV preview is unavailable. Download the file to view it."}
+              : i18nT("s.5fb06f397b")}
         </div>
       )}
     </div>
@@ -239,7 +236,7 @@ export function IssueWorkProductArtifactCard({
     updatedAt: formatDateTime(wp.updatedAt),
     statusBadge:
       wp.healthStatus === "unhealthy" ? (
-        <Badge variant="destructive">Unhealthy</Badge>
+        <Badge variant="destructive">{i18nT("s.718edf7593")}</Badge>
       ) : chip ? (
         <Badge variant="outline">{chip.label}</Badge>
       ) : undefined,

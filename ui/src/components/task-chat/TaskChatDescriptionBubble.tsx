@@ -12,6 +12,7 @@ import type { MentionOption } from "@/components/MarkdownEditor";
 import { formatTaskChatTimestamp } from "./task-chat-adapter";
 import { useCoordinatorPresentation } from "../coordinator/CoordinatorPresentation";
 import { CoordinatorRelativeTime } from "../coordinator/CoordinatorRelativeTime";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Host binding for the description-as-first-bubble (PAP-375): the LIVE issue
@@ -81,7 +82,7 @@ export function TaskChatDescriptionBubble({ brief }: TaskChatDescriptionBubblePr
           onSave={brief.onSave}
           as="p"
           className="text-sm leading-7 text-foreground"
-          placeholder="Add a description..."
+          placeholder={i18nT("s.8c1d830e9b")}
           multiline
           defaultEditing
           onEditingChange={(next) => {
@@ -101,13 +102,11 @@ export function TaskChatDescriptionBubble({ brief }: TaskChatDescriptionBubblePr
     return (
       <button
         type="button"
-        className="flex w-full items-center gap-1.5 rounded-lg px-1 py-1.5 text-left text-sm text-muted-foreground/70 transition-colors hover:bg-accent/20 hover:text-muted-foreground"
+        className="flex w-full items-center gap-1.5 rounded-lg px-1 py-1.5 text-start text-sm text-muted-foreground/70 transition-colors hover:bg-accent/20 hover:text-muted-foreground"
         onClick={() => setEditing(true)}
         data-testid="task-chat-description-ghost"
       >
-        <Pencil className="h-3.5 w-3.5 shrink-0" aria-hidden />
-        Add a description...
-      </button>
+        <Pencil className="h-3.5 w-3.5 shrink-0" aria-hidden />{i18nT("s.8c1d830e9b")}</button>
     );
   }
 
@@ -139,8 +138,8 @@ export function TaskChatDescriptionBubble({ brief }: TaskChatDescriptionBubblePr
           className={cn(
             "max-w-(--pct-85) break-words px-3.5 py-2 text-sm",
             isHuman
-              ? "rounded-2xl rounded-br-sm bg-(--liveness-blue) text-white"
-              : "rounded-2xl rounded-bl-sm bg-(--bubble-agent) text-foreground",
+              ? "rounded-2xl rounded-ee-sm bg-(--liveness-blue) text-white"
+              : "rounded-2xl rounded-es-sm bg-(--bubble-agent) text-foreground",
           )}
         >
           <FoldCurtain
@@ -171,7 +170,7 @@ export function TaskChatDescriptionBubble({ brief }: TaskChatDescriptionBubblePr
             type="button"
             className="mt-1 shrink-0 rounded-md p-1 text-muted-foreground opacity-0 transition-opacity hover:bg-accent/50 hover:text-foreground focus-visible:opacity-100 group-hover/brief:opacity-100"
             onClick={() => setEditing(true)}
-            aria-label="Edit description"
+            aria-label={i18nT("s.2ebe5b371b")}
             data-testid="task-chat-description-edit"
           >
             <Pencil className="h-3.5 w-3.5" aria-hidden />

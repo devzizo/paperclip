@@ -7,6 +7,7 @@ import { Link, useCaseHref } from "@/lib/router";
 import { copyTextToClipboard } from "@/lib/clipboard";
 import { cn } from "@/lib/utils";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 // -----------------------------------------------------------------------------
 // CaseFieldsPanel (PAP-12968 §3) — the generic key-value renderer for a case's
@@ -98,7 +99,7 @@ function CopyableCompactValue({
     <span className="relative inline-flex min-w-0 max-w-full">
       <button
         type="button"
-        className={cn("min-w-0 max-w-full cursor-copy truncate text-left transition-colors hover:text-foreground", className)}
+        className={cn("min-w-0 max-w-full cursor-copy truncate text-start transition-colors hover:text-foreground", className)}
         title={text}
         onClick={handleCopy}
       >
@@ -110,9 +111,7 @@ function CopyableCompactValue({
           aria-live="polite"
           className="pointer-events-none absolute bottom-full left-1/2 mb-1.5 inline-flex -translate-x-1/2 items-center gap-1 rounded-md bg-foreground px-2 py-1 text-xs whitespace-nowrap text-background"
         >
-          <Check className="h-3 w-3 shrink-0" />
-          Copied
-        </span>
+          <Check className="h-3 w-3 shrink-0" />{i18nT("s.8e3df45a49")}</span>
       ) : null}
     </span>
   );
@@ -328,14 +327,14 @@ function TableFieldValue({ value, fieldKey }: { value: unknown; fieldKey: string
 export function CaseFieldsTable({ fields }: { fields: Record<string, unknown> }) {
   const rows = flattenCaseFields(fields);
   if (rows.length === 0) {
-    return <p className="text-sm text-muted-foreground">No fields set</p>;
+    return <p className="text-sm text-muted-foreground">{i18nT("s.550a6b4078")}</p>;
   }
   return (
-    <table aria-label="Case fields" className={cn("w-full table-fixed border-collapse font-mono text-xs leading-5", ANALYTICS_MASK_CLASS)}>
+    <table aria-label={i18nT("s.2914c19269")} className={cn("w-full table-fixed border-collapse font-mono text-xs leading-5", ANALYTICS_MASK_CLASS)}>
       <tbody>
         {rows.map(({ id, path, value }) => (
           <tr key={id} className="even:bg-muted/50">
-            <th scope="row" className="w-1/3 break-all px-2 py-1 text-left align-top font-normal text-muted-foreground md:w-1/4">
+            <th scope="row" className="w-1/3 break-all px-2 py-1 text-start align-top font-normal text-muted-foreground md:w-1/4">
               {path}
             </th>
             <td className="break-all whitespace-pre-wrap px-2 py-1 align-top">
@@ -354,18 +353,18 @@ export function CaseFieldsPanel({ fields }: { fields: Record<string, unknown> })
   return (
     <section className="space-y-2">
       <div className="flex items-baseline gap-2">
-        <h2 className="text-sm font-semibold">Fields</h2>
-        <span className="text-xs text-muted-foreground">from the skill&apos;s schema — rendered generically</span>
+        <h2 className="text-sm font-semibold">{i18nT("s.e8b6852712")}</h2>
+        <span className="text-xs text-muted-foreground">{i18nT("s.e731757cbb")}</span>
       </div>
       <Card className="gap-0 py-0">
         {entries.length === 0 ? (
-          <div className="px-4 py-3 text-sm text-muted-foreground">No fields set</div>
+          <div className="px-4 py-3 text-sm text-muted-foreground">{i18nT("s.550a6b4078")}</div>
         ) : (
           <dl className="divide-y divide-border">
             {entries.map(([key, value]) => (
               <div key={key} className="flex items-start justify-between gap-4 px-4 py-1.5">
                 <dt className="shrink-0 text-xs text-muted-foreground">{key}</dt>
-                <dd className="min-w-0 max-w-(--pct-70) text-right">
+                <dd className="min-w-0 max-w-(--pct-70) text-end">
                   <CaseFieldValue value={value} fieldKey={key} />
                 </dd>
               </div>

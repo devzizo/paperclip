@@ -26,7 +26,7 @@ function McpAppRunView({ issueId, view }: { issueId: string; view: McpAppViewSum
           type="button"
           variant="ghost"
           size="sm"
-          className="ml-auto shrink-0 text-xs text-muted-foreground"
+          className="ms-auto shrink-0 text-xs text-muted-foreground"
           onClick={() => { setNear(true); setDisplayMode("fullscreen"); }}
           disabled={displayMode === "fullscreen"}
           aria-label={`Open ${view.applicationName} ${displayName} full screen`}

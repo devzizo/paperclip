@@ -17,6 +17,7 @@ import { instanceSettingsApi } from "@/api/instanceSettings";
 import { queryKeys } from "@/lib/queryKeys";
 import { resolveAdapterTestEnvironmentId, resolveLocalDefaultEnvironmentId, resolveManagedSandboxEnvironmentId } from "@/lib/adapter-test-environment";
 import { resolveForcedKubernetesEnvironment } from "@/lib/forced-kubernetes-environment";
+import { t as i18nT } from "@/i18n";
 
 type Props = {
   companyId: string;
@@ -115,12 +116,12 @@ function SubscriptionConnectionStep({ defaultAccountDialog, connectPage, provide
   const loadError = views.find((view) => view.kind === "error");
   const intent: AiConnectionLoginIntent = { provider: provider as AiConnectionLoginIntent["provider"], method: "subscription", name, ownership, agentIds, allAgents, connectionId };
   const dialogFields = connectPage || (defaultAccountDialog && (provider === "anthropic" || provider === "openai"));
-  const accountFields = <>{!hideName && <label className="grid gap-2 text-sm">Connection name<Input className={connectPage ? "h-auto px-4 py-3 md:leading-5" : undefined} value={name} onChange={(event) => setName(event.target.value)} disabled={Boolean(connectionId)} /></label>}{!providerDialog && (connectPage && defaults ? <div className="*:mt-0">{defaults}</div> : defaults)}</>;
+  const accountFields = <>{!hideName && <label className="grid gap-2 text-sm">{i18nT("s.5584ef8e0c")}<Input className={connectPage ? "h-auto px-4 py-3 md:leading-5" : undefined} value={name} onChange={(event) => setName(event.target.value)} disabled={Boolean(connectionId)} /></label>}{!providerDialog && (connectPage && defaults ? <div className="*:mt-0">{defaults}</div> : defaults)}</>;
   return <div className={connectPage ? "mx-auto w-full min-w-0 max-w-xl space-y-6" : dialogFields || providerDialog ? "w-full min-w-0 space-y-6" : "mx-auto w-full min-w-0 max-w-xl space-y-6"}>
     {!dialogFields && accountFields}
     {loadError ? <QueryErrorState size="inline" error={loadError.error} action="prepare sign-in" onRetry={loadError.retry} retrying={loadError.isFetching} />
       : environmentError && !loading ? <p role="alert" className="text-sm text-destructive">{environmentError}</p> : null}
-    {loading && !dialogFields ? <p role="status" className="text-sm text-muted-foreground">Preparing sign-in…</p> : <AgentProviderConnection
+    {loading && !dialogFields ? <p role="status" className="text-sm text-muted-foreground">{i18nT("s.514845a812")}</p> : <AgentProviderConnection
       key={JSON.stringify([companyId, provider, connectionId, requestedEnvironment?.id])}
       companyId={companyId}
       adapterType={provider === "google" ? "antigravity_runtime" : provider === "anthropic" ? "claude_local" : provider === "xai" ? "grok_local" : "codex_local"}
@@ -154,13 +155,13 @@ function ApiKeyConnectionStep({ providerDialog, connectPage, onOtherModels, adva
   });
   return <div className={providerDialog ? "w-full min-w-0 space-y-4" : "mx-auto w-full min-w-0 max-w-xl space-y-4"}>
     {onOtherModels && <AccountProviderTiles source={{ id: provider, label: copilot ? "GitHub Copilot" : "OpenRouter", icon: <AppLogo name={copilot ? "GitHub Copilot" : "OpenRouter"} brandKey={provider} /> }} mode="api" onOtherModels={onOtherModels} />}
-    {!hideName && <label className="block space-y-2 text-sm">Connection name<Input value={name} onChange={(event) => setName(event.target.value)} disabled={Boolean(connectionId)} /></label>}
+    {!hideName && <label className="block space-y-2 text-sm">{i18nT("s.5584ef8e0c")}<Input value={name} onChange={(event) => setName(event.target.value)} disabled={Boolean(connectionId)} /></label>}
     {save.error && <p role="alert" className="text-sm text-destructive">{describeError(save.error).body}</p>}
-    {copilot && <p className="text-sm text-muted-foreground">Use a personal fine-grained token with Copilot Requests permission. <a className="underline" href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli" target="_blank" rel="noreferrer">GitHub token instructions</a>. Verification discovers models automatically and sends no model prompt. Repository access uses a separate connection.</p>}
+    {copilot && <p className="text-sm text-muted-foreground">{i18nT("s.08194ab9da")}{" "}<a className="underline" href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/authenticate-copilot-cli" target="_blank" rel="noreferrer">{i18nT("s.c4f0b2efe6")}</a>{i18nT("s.99ed580dfd")}</p>}
     {environmentError && <p role="alert" className="text-sm text-destructive">{environmentError}</p>}
-    <ProviderApiKeyCard providerName={copilot ? "GitHub Copilot" : provider === "google" ? "Antigravity" : "OpenRouter"} value={apiKey} onChange={setApiKey} onSubmit={() => { if (!preparing && !environmentError && name.trim() && apiKey.trim()) save.mutate(); }} disabled={disabled || save.isPending || preparing || Boolean(environmentError)} placeholder={copilot ? "github_pat_..." : "Enter API key here"} autoFocus />
+    <ProviderApiKeyCard providerName={copilot ? "GitHub Copilot" : provider === "google" ? "Antigravity" : "OpenRouter"} value={apiKey} onChange={setApiKey} onSubmit={() => { if (!preparing && !environmentError && name.trim() && apiKey.trim()) save.mutate(); }} disabled={disabled || save.isPending || preparing || Boolean(environmentError)} placeholder={copilot ? i18nT("s.4e1997ceaa") : i18nT("s.4991fd6260")} autoFocus />
     {defaults}
     {advancedProviders}
-    <div className="flex justify-between gap-2">{!onOtherModels && !connectPage && <Button variant="ghost" onClick={onCancel}>Cancel</Button>}<Button className="ml-auto" disabled={disabled || !name.trim() || !apiKey.trim() || save.isPending || preparing || Boolean(environmentError)} onClick={() => save.mutate()}>{save.isPending ? "Connecting…" : "Connect"}</Button></div>
+    <div className="flex justify-between gap-2">{!onOtherModels && !connectPage && <Button variant="ghost" onClick={onCancel}>{i18nT("s.77dfd2135f")}</Button>}<Button className="ms-auto" disabled={disabled || !name.trim() || !apiKey.trim() || save.isPending || preparing || Boolean(environmentError)} onClick={() => save.mutate()}>{save.isPending ? i18nT("s.fd3e796994") : i18nT("s.b65463cb6a")}</Button></div>
   </div>;
 }

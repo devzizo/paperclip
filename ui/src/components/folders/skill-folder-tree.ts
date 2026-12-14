@@ -1,4 +1,5 @@
 import type { FolderListItem, FolderListResult } from "@paperclipai/shared";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Pure tree helpers for the skill folder browser (Idea A, PAP-14038).
@@ -148,11 +149,11 @@ export function folderBreadcrumbTrail(
 export function reservedRootLabel(folder: Pick<FolderListItem, "systemKey" | "name">): string {
   switch (folder.systemKey) {
     case "my":
-      return "My Skills";
+      return i18nT("s.ef540365ec");
     case "projects":
-      return "Projects";
+      return i18nT("s.53e890d5f0");
     case "bundled":
-      return "Bundled";
+      return i18nT("s.e10c085497");
     default:
       return folder.name;
   }

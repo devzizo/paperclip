@@ -23,6 +23,7 @@ import {
 import { Link, useNavigate } from "@/lib/router";
 import { formatDateTime } from "@/lib/utils";
 import { DashboardChangesCard } from "./DashboardChangesCard";
+import { t as i18nT } from "@/i18n";
 
 /**
  * The Dashboard's edit module, in the Outline v2 view (experimental
@@ -87,15 +88,13 @@ function LatestChange({
     <div className="flex min-w-0 items-center gap-2" data-dashboard-latest-change={change.cause}>
       <p className="min-w-0 flex-1 text-sm text-muted-foreground">{dashboardChangeLine(change)}</p>
       <Button type="button" size="xs" variant="outline" disabled={busy} onClick={onUndo} data-dashboard-undo="">
-        {busy ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
-        Undo
-      </Button>
+        {busy ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}{i18nT("s.39fc721248")}</Button>
       <Button
         type="button"
         size="icon-xs"
         variant="ghost"
         className="text-muted-foreground"
-        aria-label="Dismiss"
+        aria-label={i18nT("s.70afe9eff3")}
         onClick={() => {
           writeDismissedUndo(change.id);
           setDismissed(change.id);
@@ -119,7 +118,7 @@ export function DashboardVersionList({
   restoringId: string | null;
   onRestore: (versionId: string) => void;
 }) {
-  if (list.versions.length === 0) return <p className="text-sm text-muted-foreground">No versions yet.</p>;
+  if (list.versions.length === 0) return <p className="text-sm text-muted-foreground">{i18nT("s.b728017b21")}</p>;
   const agentName = (id: string) => agentsById.get(id)?.name;
   return (
     <ul className="flex flex-col divide-y divide-border" data-dashboard-versions="">
@@ -132,7 +131,7 @@ export function DashboardVersionList({
             </p>
           </div>
           {position === 0 ? (
-            <span className="shrink-0 text-xs text-muted-foreground">Now</span>
+            <span className="shrink-0 text-xs text-muted-foreground">{i18nT("s.e3b8204056")}</span>
           ) : (
             <Button
               type="button"
@@ -141,9 +140,7 @@ export function DashboardVersionList({
               disabled={restoringId !== null}
               onClick={() => onRestore(version.id)}
             >
-              {restoringId === version.id ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
-              Restore
-            </Button>
+              {restoringId === version.id ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}{i18nT("s.3cbe6d6b9a")}</Button>
           )}
         </li>
       ))}
@@ -178,8 +175,8 @@ function VersionsDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Previous versions</DialogTitle>
-          <DialogDescription className="sr-only">Saved versions of your dashboard, newest first.</DialogDescription>
+          <DialogTitle>{i18nT("s.881b867d98")}</DialogTitle>
+          <DialogDescription className="sr-only">{i18nT("s.1a2fda53bc")}</DialogDescription>
         </DialogHeader>
         {versions.kind === "error" ? (
           <QueryErrorState error={versions.error} size="inline" action="load the versions" onRetry={versions.retry} retrying={versions.isFetching} />
@@ -191,10 +188,10 @@ function VersionsDialog({
             onRestore={(versionId) => restore.mutate(versionId)}
           />
         ) : (
-          <Loader2 aria-label="Loading" className="size-4 animate-spin text-muted-foreground" />
+          <Loader2 aria-label={i18nT("s.8f26c6520d")} className="size-4 animate-spin text-muted-foreground" />
         )}
         {restore.error ? (
-          <p role="alert" className="text-sm text-destructive">Couldn’t restore it. {describeError(restore.error).body}</p>
+          <p role="alert" className="text-sm text-destructive">{i18nT("s.bce0493ca4")}{" "}{describeError(restore.error).body}</p>
         ) : null}
       </DialogContent>
     </Dialog>
@@ -236,14 +233,12 @@ export function DashboardEditModuleView({
   const talkingWith = nameOf(talking?.agentId) ?? "an agent";
   const latest = state?.latestChange ?? null;
   const conversationLink = talking ? (
-    <Link to={`/issues/${talking.identifier ?? talking.issueId}`} className="font-medium text-foreground underline-offset-4 hover:underline">
-      Open the conversation
-    </Link>
+    <Link to={`/issues/${talking.identifier ?? talking.issueId}`} className="font-medium text-foreground underline-offset-4 hover:underline">{i18nT("s.96e8e8b4e4")}</Link>
   ) : null;
   const error = startError ? (
-    <p role="alert" className="text-sm text-destructive">Couldn’t start it. {describeError(startError).body}</p>
+    <p role="alert" className="text-sm text-destructive">{i18nT("s.80c325521e")}{" "}{describeError(startError).body}</p>
   ) : undoError ? (
-    <p role="alert" className="text-sm text-destructive">Couldn’t undo it. {describeError(undoError).body}</p>
+    <p role="alert" className="text-sm text-destructive">{i18nT("s.49e5c2eb40")}{" "}{describeError(undoError).body}</p>
   ) : null;
   const undo = latest?.previousVersionId ? (
     <LatestChange change={latest} busy={undoing} onUndo={() => onUndo(latest.previousVersionId!)} />
@@ -256,25 +251,21 @@ export function DashboardEditModuleView({
     return (
       <Card elevation="low" className="gap-4 px-5 py-5" data-dashboard-module="create">
         <div className="flex flex-col gap-1">
-          <h2 className="text-lg font-semibold text-foreground">Create your custom dashboard</h2>
-          <p className="text-sm text-muted-foreground">
-            Have an agent research and interview you to generate a custom dashboard of areas and responsibilities that matter to you.
-          </p>
+          <h2 className="text-lg font-semibold text-foreground">{i18nT("s.4a504a966b")}</h2>
+          <p className="text-sm text-muted-foreground">{i18nT("s.0dcbbce97b")}</p>
         </div>
         {card}
         {talking ? (
-          <p className="text-sm text-muted-foreground" data-dashboard-talking="">
-            Talking it through with {talkingWith}. {conversationLink}
+          <p className="text-sm text-muted-foreground" data-dashboard-talking="">{i18nT("s.4751e80132")}{" "}{talkingWith}. {conversationLink}
           </p>
         ) : null}
         {!card && !talking ? (
           noAgent ? (
-            <p className="text-sm text-muted-foreground">No agent is free to do this. Add your areas yourself.</p>
+            <p className="text-sm text-muted-foreground">{i18nT("s.df60f2c5d9")}</p>
           ) : (
             <div>
               <Button disabled={!loaded || starting} onClick={onStart} data-dashboard-start="">
-                {starting ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
-                Start with {agentName}
+                {starting ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}{i18nT("s.8dc3261b77")}{" "}{agentName}
               </Button>
             </div>
           )
@@ -288,9 +279,7 @@ export function DashboardEditModuleView({
             className={noAgent ? undefined : "text-muted-foreground"}
             onClick={onAddArea}
             data-dashboard-add-area=""
-          >
-            Add an area yourself
-          </Button>
+          >{i18nT("s.dfd04a04de")}</Button>
         </div>
       </Card>
     );
@@ -301,13 +290,12 @@ export function DashboardEditModuleView({
       {undo}
       {card}
       {error}
-      <div className="flex min-h-11 items-center gap-2 rounded-lg border border-dashed border-border pl-2 pr-2">
+      <div className="flex min-h-11 items-center gap-2 rounded-lg border border-dashed border-border ps-2 pe-2">
         {talking ? (
-          <p className="min-w-0 flex-1 px-3 text-sm text-muted-foreground" data-dashboard-talking="">
-            Editing it with {talkingWith}. {conversationLink}
+          <p className="min-w-0 flex-1 px-3 text-sm text-muted-foreground" data-dashboard-talking="">{i18nT("s.569adab827")}{" "}{talkingWith}. {conversationLink}
           </p>
         ) : noAgent ? (
-          <p className="min-w-0 flex-1 px-3 text-sm text-muted-foreground">No agent is free to edit your dashboard.</p>
+          <p className="min-w-0 flex-1 px-3 text-sm text-muted-foreground">{i18nT("s.d8e2ef297d")}</p>
         ) : (
           <Button
             variant="ghost"
@@ -316,13 +304,9 @@ export function DashboardEditModuleView({
             onClick={onStart}
             data-dashboard-edit=""
           >
-            {starting ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
-            Edit your dashboard
-          </Button>
+            {starting ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}{i18nT("s.02b87b401e")}</Button>
         )}
-        <Button size="xs" variant="ghost" className="shrink-0 text-muted-foreground" onClick={onOpenVersions} data-dashboard-versions-open="">
-          Versions
-        </Button>
+        <Button size="xs" variant="ghost" className="shrink-0 text-muted-foreground" onClick={onOpenVersions} data-dashboard-versions-open="">{i18nT("s.a239107ef2")}</Button>
       </div>
     </div>
   );

@@ -31,6 +31,7 @@ import {
   type NameIssue,
   type RowSource,
 } from "./model";
+import { t as i18nT } from "@/i18n";
 
 const nameInputClass =
   "w-full rounded-md border border-border px-2.5 py-1.5 bg-transparent outline-none text-sm font-mono placeholder:text-muted-foreground/40 focus-visible:ring-2 focus-visible:ring-ring/40";
@@ -216,10 +217,10 @@ export function EnvironmentVariableRow({
 
   const sourceLabel =
     row.source === "text"
-      ? "Text value"
+      ? i18nT("s.9fe37844c9")
       : row.source === "secret"
-        ? "Organization secret reference"
-        : "User secret reference";
+        ? i18nT("s.f065441ca6")
+        : i18nT("s.3d67320106");
   const nameErrorId = `${row.id}-name-error`;
   const healthId = `${row.id}-health`;
   const isDirty = dirtyFields.name || dirtyFields.value;
@@ -248,11 +249,11 @@ export function EnvironmentVariableRow({
             showNameIssue && nameIssue?.level === "error" && "border-destructive focus-visible:ring-destructive/40",
             showNameIssue && nameIssue?.level === "warn" && "border-amber-500 focus-visible:ring-amber-500/40",
           )}
-          placeholder="KEY"
+          placeholder={i18nT("s.dd65c1b4b3")}
           value={row.name}
           spellCheck={false}
           disabled={disabled}
-          aria-label="Variable name"
+          aria-label={i18nT("s.39179cd35b")}
           aria-invalid={showNameIssue && nameIssue?.level === "error" ? true : undefined}
           aria-describedby={showNameIssue && nameIssue ? nameErrorId : undefined}
           onChange={(event) => onPatch({ name: event.target.value })}
@@ -296,8 +297,8 @@ export function EnvironmentVariableRow({
                     <DropdownMenuTrigger asChild disabled={disabled}>
                       <button
                         type="button"
-                        aria-label="Value source"
-                        className="flex shrink-0 items-center gap-0.5 border-r border-border px-2 text-muted-foreground hover:bg-accent/50 disabled:pointer-events-none"
+                        aria-label={i18nT("s.c0ae151382")}
+                        className="flex shrink-0 items-center gap-0.5 border-e border-border px-2 text-muted-foreground hover:bg-accent/50 disabled:pointer-events-none"
                       >
                         {row.source === "text" ? (
                           <TypeIcon className="size-3.5" />
@@ -314,18 +315,16 @@ export function EnvironmentVariableRow({
                 </Tooltip>
                 <DropdownMenuContent align="start" className="w-56">
                   <DropdownMenuItem className="flex-col items-start gap-0.5" onSelect={() => switchSource("text")}>
-                    <span className="text-sm">Text value</span>
-                    <span className="text-(length:--text-micro) text-muted-foreground">Store the value inline as plain text.</span>
+                    <span className="text-sm">{i18nT("s.9fe37844c9")}</span>
+                    <span className="text-(length:--text-micro) text-muted-foreground">{i18nT("s.33cd170904")}</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="flex-col items-start gap-0.5" onSelect={() => switchSource("secret")}>
-                    <span className="text-sm">Organization secret</span>
-                    <span className="text-(length:--text-micro) text-muted-foreground">Resolve a stored organization secret at run start.</span>
+                    <span className="text-sm">{i18nT("s.98e5a3169e")}</span>
+                    <span className="text-(length:--text-micro) text-muted-foreground">{i18nT("s.ee67d02f0d")}</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="flex-col items-start gap-0.5" onSelect={() => switchSource("user_secret")}>
-                    <span className="text-sm">User secret</span>
-                    <span className="text-(length:--text-micro) text-muted-foreground">
-                      Resolve the responsible user&apos;s own value at run start.
-                    </span>
+                    <span className="text-sm">{i18nT("s.c62e9d9426")}</span>
+                    <span className="text-(length:--text-micro) text-muted-foreground">{i18nT("s.93d98f7463")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -340,7 +339,7 @@ export function EnvironmentVariableRow({
                     type={sensitive ? "password" : "text"}
                     spellCheck={false}
                     disabled={disabled}
-                    aria-label="Variable value"
+                    aria-label={i18nT("s.2e07a2e2c0")}
                     onChange={(event) => onPatch({ textValue: event.target.value })}
                     onKeyDown={(event) => {
                       if (event.key === "Enter" && isLast) {
@@ -350,23 +349,23 @@ export function EnvironmentVariableRow({
                     }}
                   />
                   {sensitive ? (
-                    <div className="flex shrink-0 items-stretch border-l border-border">
+                    <div className="flex shrink-0 items-stretch border-s border-border">
                       <button
                         type="button"
                         onClick={openStoreAsSecret}
                         disabled={disabled}
                         className="flex items-center gap-1 px-2 text-(length:--text-micro) text-amber-700 hover:bg-amber-500/10 dark:text-amber-400"
-                        title="This value looks sensitive — store it as a secret"
+                        title={i18nT("s.1af63e42de")}
                       >
                         <ShieldAlert className="size-3.5" />
-                        <span className="hidden @[30rem]/env:inline">Store as secret</span>
+                        <span className="hidden @[30rem]/env:inline">{i18nT("s.2c40b25367")}</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => onPatch({ sensitiveDismissed: true })}
                         disabled={disabled}
-                        aria-label="Dismiss sensitive-value suggestion"
-                        title="Dismiss — keep this value as plain text"
+                        aria-label={i18nT("s.e7039a7084")}
+                        title={i18nT("s.ef9a02ccb3")}
                         className="flex items-center px-1.5 text-amber-700/60 hover:bg-amber-500/10 hover:text-amber-700 dark:text-amber-400/60 dark:hover:text-amber-400"
                       >
                         <X className="size-3" />
@@ -387,7 +386,7 @@ export function EnvironmentVariableRow({
                     }
                     triggerClassName={cn(
                       "rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0",
-                      boundSecret && boundSecret.status === "active" && "pr-24 has-[>svg]:!pr-24",
+                      boundSecret && boundSecret.status === "active" && "pe-24 has-[>svg]:!pe-24",
                     )}
                   />
                   {boundSecret && boundSecret.status === "active" ? (
@@ -401,9 +400,9 @@ export function EnvironmentVariableRow({
                             event.stopPropagation();
                             setVersionOpen((prev) => !prev);
                           }}
-                          aria-label="Version"
+                          aria-label={i18nT("s.2da600bf94")}
                           className={cn(
-                            "absolute right-8 top-1/2 z-10 -translate-y-1/2 rounded px-1.5 py-0.5 text-(length:--text-nano) font-medium",
+                            "absolute end-8 top-1/2 z-10 -translate-y-1/2 rounded px-1.5 py-0.5 text-(length:--text-nano) font-medium",
                             versionPinned
                               ? "bg-amber-500/15 text-amber-700 dark:text-amber-400"
                               : "text-muted-foreground hover:bg-accent",
@@ -412,7 +411,7 @@ export function EnvironmentVariableRow({
                           {versionTagLabel}
                         </button>
                       </PopoverAnchor>
-                      <PopoverContent align="end" className="w-44 p-1" role="radiogroup" aria-label="Secret version">
+                      <PopoverContent align="end" className="w-44 p-1" role="radiogroup" aria-label={i18nT("s.8c74efcb68")}>
                         <button
                           type="button"
                           role="radio"
@@ -425,8 +424,7 @@ export function EnvironmentVariableRow({
                             "flex w-full items-center justify-between rounded px-2 py-1.5 text-sm hover:bg-accent",
                             row.version === "latest" && "font-medium",
                           )}
-                        >
-                          latest <span className="text-(length:--text-micro) text-muted-foreground">(recommended)</span>
+                        >{i18nT("s.1481d0a0ce")}{" "}<span className="text-(length:--text-micro) text-muted-foreground">{i18nT("s.1be21a6d29")}</span>
                         </button>
                         {Array.from({ length: versions }, (_, idx) => versions - idx)
                           .filter((v) => v > 0)
@@ -456,7 +454,7 @@ export function EnvironmentVariableRow({
                 <div className="grid min-w-0 flex-1 grid-cols-(--gtc-13)">
                   {userSecretsEnabled ? (
                     <select
-                      aria-label="User secret"
+                      aria-label={i18nT("s.c62e9d9426")}
                       value={row.userSecretKey}
                       disabled={disabled}
                       onChange={(event) => {
@@ -469,9 +467,9 @@ export function EnvironmentVariableRow({
                       }}
                       className="min-w-0 bg-transparent px-2 py-1.5 text-sm font-mono outline-none disabled:pointer-events-none"
                     >
-                      <option value="">Select user secret...</option>
+                      <option value="">{i18nT("s.f7c1875588")}</option>
                       {row.userSecretKey && !userSecretDefinitions?.some((definition) => definition.key === row.userSecretKey) ? (
-                        <option value={row.userSecretKey}>Unknown ({row.userSecretKey})</option>
+                        <option value={row.userSecretKey}>{i18nT("s.c391e5f0d8")}{row.userSecretKey})</option>
                       ) : null}
                       {(userSecretDefinitions ?? []).map((definition) => (
                         <option key={definition.id} value={definition.key}>
@@ -483,23 +481,23 @@ export function EnvironmentVariableRow({
                   ) : (
                     <input
                       className={valueTextInputClass}
-                      placeholder="user-secret key"
+                      placeholder={i18nT("s.da607a1dcf")}
                       value={row.userSecretKey}
                       spellCheck={false}
                       disabled={disabled}
-                      aria-label="User secret key"
+                      aria-label={i18nT("s.75154549e5")}
                       onChange={(event) => onPatch({ userSecretKey: event.target.value })}
                     />
                   )}
                   <select
-                    aria-label="Requirement"
+                    aria-label={i18nT("s.e9c366b4f3")}
                     value={row.required ? "required" : "optional"}
                     disabled={disabled}
                     onChange={(event) => onPatch({ required: event.target.value === "required" })}
-                    className="border-l border-border bg-transparent px-2 py-1.5 text-xs font-medium text-muted-foreground outline-none disabled:pointer-events-none"
+                    className="border-s border-border bg-transparent px-2 py-1.5 text-xs font-medium text-muted-foreground outline-none disabled:pointer-events-none"
                   >
-                    <option value="required">Required</option>
-                    <option value="optional">Optional</option>
+                    <option value="required">{i18nT("s.eed6bfb410")}</option>
+                    <option value="optional">{i18nT("s.0c6c4102d4")}</option>
                   </select>
                 </div>
               )}
@@ -570,8 +568,7 @@ export function EnvironmentVariableRow({
 
         {/* 5s undo after Secret→Text */}
         {undoPrev ? (
-          <p className="mt-0.5 inline-flex items-center gap-2 text-(length:--text-micro) text-muted-foreground">
-            Reverted to text —{" "}
+          <p className="mt-0.5 inline-flex items-center gap-2 text-(length:--text-micro) text-muted-foreground">{i18nT("s.4d19485f91")}{" "}
             <button
               type="button"
               className="font-medium text-foreground underline underline-offset-2 hover:text-primary"
@@ -579,9 +576,7 @@ export function EnvironmentVariableRow({
                 onPatch({ source: "secret", secretId: undoPrev.secretId, version: undoPrev.version, textValue: "" });
                 setUndoPrev(null);
               }}
-            >
-              Undo
-            </button>
+            >{i18nT("s.39fc721248")}</button>
           </p>
         ) : null}
       </div>
@@ -605,7 +600,7 @@ export function EnvironmentVariableRow({
             <DropdownMenuTrigger asChild disabled={disabled}>
               <button
                 type="button"
-                aria-label="More actions"
+                aria-label={i18nT("s.a1e34f9157")}
                 className="rounded p-1 text-muted-foreground opacity-100 hover:bg-accent hover:text-foreground @[40rem]/env:opacity-0 @[40rem]/env:group-hover/row:opacity-100 @[40rem]/env:group-focus-within/row:opacity-100"
               >
                 <MoreHorizontal className="size-4" />
@@ -623,9 +618,7 @@ export function EnvironmentVariableRow({
                   // closing race as the picker's + Create item (PAP-12476/12477).
                   window.setTimeout(openStoreAsSecret, 0);
                 }}
-              >
-                Store as secret…
-              </DropdownMenuItem>
+              >{i18nT("s.cd296846fe")}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         ) : null}
@@ -633,7 +626,7 @@ export function EnvironmentVariableRow({
           type="button"
           onClick={onRemove}
           disabled={disabled}
-          aria-label={nameLooksLikeSecret ? "Remove variable" : `Remove ${row.name.trim() || "variable"}`}
+          aria-label={nameLooksLikeSecret ? i18nT("s.5249531622") : `Remove ${row.name.trim() || "variable"}`}
           className="rounded p-1 text-muted-foreground opacity-100 hover:bg-destructive/10 hover:text-destructive @[40rem]/env:opacity-0 @[40rem]/env:group-hover/row:opacity-100 @[40rem]/env:group-focus-within/row:opacity-100"
         >
           <X className="size-4" />

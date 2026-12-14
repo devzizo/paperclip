@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ImageIcon, Loader2, RotateCw, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export interface ComposerImageAttachment {
   id: string;
@@ -43,12 +44,12 @@ function ImageAttachment({ image, disabled, onRemove, onRetry }: {
         {image.status === "uploading" ? (
           <div className="absolute inset-0 flex items-center justify-center bg-background/60" role="status">
             <Loader2 className="size-5 animate-spin" aria-hidden />
-            <span className="sr-only">Uploading {image.name}…</span>
+            <span className="sr-only">{i18nT("s.de27240983")}{" "}{image.name}…</span>
           </div>
         ) : null}
         <Button
           type="button" variant="secondary" size="icon-xs"
-          className="absolute right-1 top-1 rounded-full"
+          className="absolute end-1 top-1 rounded-full"
           aria-label={`Remove ${image.name}`}
           disabled={disabled} onClick={() => onRemove(image.id)}
         >
@@ -57,7 +58,7 @@ function ImageAttachment({ image, disabled, onRemove, onRetry }: {
         {image.status === "error" && onRetry ? (
           <Button
             type="button" variant="secondary" size="icon-xs"
-            className="absolute bottom-1 left-1 rounded-full"
+            className="absolute bottom-1 start-1 rounded-full"
             aria-label={`Retry ${image.name}`}
             disabled={disabled} onClick={() => onRetry(image.id)}
           >
@@ -66,7 +67,7 @@ function ImageAttachment({ image, disabled, onRemove, onRetry }: {
         ) : null}
       </div>
       {image.status === "error" ? (
-        <p className="mt-1 text-xs text-destructive" role="alert">{image.error ?? "Upload failed"}</p>
+        <p className="mt-1 text-xs text-destructive" role="alert">{image.error ?? i18nT("s.ad0d0603e2")}</p>
       ) : null}
     </div>
   );
@@ -82,7 +83,7 @@ export function ComposerImageAttachments({ images, disabled, onRemove, onRetry }
   return (
     <div
       className="mb-2 flex flex-wrap gap-2 px-1"
-      role="group" aria-label="Image attachments"
+      role="group" aria-label={i18nT("s.d90eb29651")}
       data-testid="task-chat-composer-images"
     >
       {images.map(image => (

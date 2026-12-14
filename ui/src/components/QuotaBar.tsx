@@ -52,7 +52,7 @@ export function QuotaBar({
           aria-valuemax={100}
           aria-label={`${label}: ${Math.round(clampedPct)}%`}
           className={cn(
-            "absolute inset-y-0 left-0 transition-(--tp-width-background-color) duration-150",
+            "absolute inset-y-0 start-0 transition-(--tp-width-background-color) duration-150",
             fillColor(clampedPct),
           )}
           style={{ width: `${clampedPct}%` }}

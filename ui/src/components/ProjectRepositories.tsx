@@ -11,6 +11,7 @@ import { ProjectRepositoryInput, repositoryOptionsKey } from "./ProjectRepositor
 import { Dialog, DialogContent, DialogTitle } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { QueryErrorState, QueryPlaceholder, useQueryView } from "./QueryView";
+import { t as i18nT } from "@/i18n";
 
 export function ProjectRepositories({ project }: { project: Project }) {
   const client = useQueryClient();
@@ -46,21 +47,21 @@ export function ProjectRepositories({ project }: { project: Project }) {
       setGitGrantId("");
     },
   });
-  return <section aria-label="Repositories" className="flex min-w-0 flex-col gap-4 py-4">
+  return <section aria-label={i18nT("s.c91e6e6a53")} className="flex min-w-0 flex-col gap-4 py-4">
     <ProjectRepositoryInput companyId={project.companyId} selected={draft ?? saved} onChange={(repos) => { setDraft(repos); setGitGrantId(""); save.reset(); }} onConnect={() => setConnecting(true)} disabled={save.isPending} />
-    {draft && needsBackgroundAccess && (authorizationView.kind === "loading" || authorizationView.kind === "reconnecting") && <QueryPlaceholder size="inline" label="Checking GitHub access" />}
+    {draft && needsBackgroundAccess && (authorizationView.kind === "loading" || authorizationView.kind === "reconnecting") && <QueryPlaceholder size="inline" label={i18nT("s.28cb7920d3")} />}
     {draft && needsBackgroundAccess && authorizationView.kind === "error" && <QueryErrorState size="inline" error={authorizationView.error} action="check GitHub access" onRetry={authorizationView.retry} retrying={authorizationView.isFetching} />}
     {draft && needsGitConsent && <ProjectGitConnectionChoice companyId={project.companyId} value={gitGrantId} onChange={setGitGrantId} onConnect={() => setConnecting(true)}
       repositoryIds={draft.filter(repo => repo.private).map(repo => repo.id)} disabled={save.isPending} />}
     {project.workspaces.filter((workspace) => workspace.repoUrl && !workspace.metadata?.githubRepositoryId).map((workspace) => <LegacyProjectRepository key={workspace.id} workspace={workspace} projectRef={project.urlKey} />)}
     <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border pt-4">
-      {save.status === "error" && <p role="alert" className="mr-auto text-sm text-destructive">{describeError(save.error).body}</p>}
-      {save.isSuccess && <span role="status" className="mr-auto text-sm text-muted-foreground">Changes saved</span>}
-      {draft && <Button type="button" variant="ghost" disabled={save.isPending} onClick={() => { setDraft(null); save.reset(); }}>Discard changes</Button>}
-      <Button type="button" disabled={!draft || save.isPending || (needsBackgroundAccess && !authorizationReady) || (needsGitConsent && !gitGrantId)} onClick={() => save.mutate()}>{save.isPending ? "Saving…" : "Save changes"}</Button>
+      {save.status === "error" && <p role="alert" className="me-auto text-sm text-destructive">{describeError(save.error).body}</p>}
+      {save.isSuccess && <span role="status" className="me-auto text-sm text-muted-foreground">{i18nT("s.0bbe9ed79a")}</span>}
+      {draft && <Button type="button" variant="ghost" disabled={save.isPending} onClick={() => { setDraft(null); save.reset(); }}>{i18nT("s.fa8fc04321")}</Button>}
+      <Button type="button" disabled={!draft || save.isPending || (needsBackgroundAccess && !authorizationReady) || (needsGitConsent && !gitGrantId)} onClick={() => save.mutate()}>{save.isPending ? i18nT("s.56a2285c5b") : i18nT("s.179359b39e")}</Button>
     </div>
     <Dialog open={connecting} onOpenChange={setConnecting}><DialogContent showCloseButton={false} aria-describedby={undefined} className="max-h-(--sz-calc-18) overflow-y-auto sm:max-w-2xl">
-      <DialogTitle className="sr-only">Connect GitHub</DialogTitle>
+      <DialogTitle className="sr-only">{i18nT("s.ab6f5ed0e9")}</DialogTitle>
       <ConnectionSetupFlow host="dialog" serviceSlug="github" forceNewConnection onCancel={() => setConnecting(false)} onComplete={() => {
         void client.invalidateQueries({ queryKey: repositoryOptionsKey(project.companyId) });
         void client.invalidateQueries({ queryKey: ["project-git-authorization-options", project.companyId] });

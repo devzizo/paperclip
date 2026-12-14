@@ -455,7 +455,7 @@ export function Search() {
     function pill(value: number) {
       if (!data) return null;
       return (
-        <Badge variant="outline" className="ml-1.5 px-1.5 py-0 text-(length:--text-nano) tabular-nums font-normal">
+        <Badge variant="outline" className="ms-1.5 px-1.5 py-0 text-(length:--text-nano) tabular-nums font-normal">
           {value}
         </Badge>
       );
@@ -485,7 +485,7 @@ export function Search() {
           <span className="flex items-center">
             {SCOPE_LABELS[value as CompanySearchScope]}
             {dashOut ? (
-              <span className="ml-1.5 text-(length:--text-nano) text-muted-foreground">—</span>
+              <span className="ms-1.5 text-(length:--text-nano) text-muted-foreground">—</span>
             ) : count !== null ? (
               pill(count)
             ) : null}
@@ -552,7 +552,7 @@ export function Search() {
       <div className="border-b border-border px-4 py-3 sm:px-6">
         <h1 className="sr-only">Search</h1>
         <div className="relative">
-          <SearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <SearchIcon className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             ref={inputRef}
             autoFocus
@@ -572,21 +572,21 @@ export function Search() {
             }}
             placeholder="Search tasks, comments, documents, artifacts, agents, projects…"
             aria-label="Search query"
-            className="h-10 pl-9 pr-20 text-sm"
+            className="h-10 ps-9 pe-20 text-sm"
           />
           {draftQuery.length > 0 ? (
             <button
               type="button"
               onClick={handleClear}
               aria-label="Clear search"
-              className="absolute right-12 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-accent/50"
+              className="absolute end-12 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-accent/50"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           ) : null}
           <kbd
             aria-hidden
-            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-border bg-muted px-1.5 py-0.5 text-(length:--text-nano) font-medium text-muted-foreground"
+            className="pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 rounded border border-border bg-muted px-1.5 py-0.5 text-(length:--text-nano) font-medium text-muted-foreground"
           >
             ⌘K
           </kbd>
@@ -640,7 +640,7 @@ export function Search() {
             {isMobile ? (
               <div className="flex items-center gap-2">
                 <SearchFilterSheetTrigger activeCount={activeFilterCount} onClick={() => setSheetOpen(true)} />
-                <div className="ml-auto">
+                <div className="ms-auto">
                   <SearchSortMenu value={sort} onChange={handleSortChange} />
                 </div>
               </div>
@@ -784,7 +784,7 @@ function SearchTabContent({
                   <button
                     type="button"
                     onClick={() => onRecentClick(entry)}
-                    className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm hover:bg-accent/40"
+                    className="flex w-full items-center gap-2 px-3 py-2 text-start text-sm hover:bg-accent/40"
                   >
                     <SearchIcon className="h-3.5 w-3.5 text-muted-foreground" />
                     <span className="flex-1 truncate">{entry}</span>
@@ -877,7 +877,7 @@ function SearchTabContent({
             </Button>
           ) : null}
           <Button onClick={openNewIssue} size="sm" variant="default">
-            <Plus className="mr-1.5 h-4 w-4" />
+            <Plus className="me-1.5 h-4 w-4" />
             Create task from this query
           </Button>
           <Button onClick={navigateIssuesFallback} size="sm" variant="ghost">

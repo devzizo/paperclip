@@ -3,17 +3,19 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { nextCronFires, parseCronExpression } from "../lib/cron-fires";
+import { t as i18nT } from "@/i18n";
+import { enOnly } from "@/i18n";
 
 export type SchedulePreset = "every_minute" | "every_hour" | "every_day" | "weekdays" | "weekly" | "monthly" | "custom";
 
 const PRESETS: { value: SchedulePreset; label: string }[] = [
-  { value: "every_minute", label: "Every minute" },
-  { value: "every_hour", label: "Every hour" },
-  { value: "every_day", label: "Every day" },
-  { value: "weekdays", label: "Weekdays" },
-  { value: "weekly", label: "Weekly" },
-  { value: "monthly", label: "Monthly" },
-  { value: "custom", label: "Custom (cron)" },
+  { value: "every_minute", get label() { return i18nT("s.5005f7557c"); } },
+  { value: "every_hour", get label() { return i18nT("s.6a76cd5e94"); } },
+  { value: "every_day", get label() { return i18nT("s.3b2eb51310"); } },
+  { value: "weekdays", get label() { return i18nT("s.4ffc67b62a"); } },
+  { value: "weekly", get label() { return i18nT("s.158f3da592"); } },
+  { value: "monthly", get label() { return i18nT("s.d31edb7b8a"); } },
+  { value: "custom", get label() { return i18nT("s.95efbd1a85"); } },
 ];
 
 const HOURS = Array.from({ length: 24 }, (_, i) => ({
@@ -27,13 +29,13 @@ const MINUTES = Array.from({ length: 12 }, (_, i) => ({
 }));
 
 const DAYS_OF_WEEK = [
-  { value: "1", label: "Mon" },
-  { value: "2", label: "Tue" },
-  { value: "3", label: "Wed" },
-  { value: "4", label: "Thu" },
-  { value: "5", label: "Fri" },
-  { value: "6", label: "Sat" },
-  { value: "0", label: "Sun" },
+  { value: "1", get label() { return i18nT("s.24b2a0993d"); } },
+  { value: "2", get label() { return i18nT("s.529541bb39"); } },
+  { value: "3", get label() { return i18nT("s.23408b19b2"); } },
+  { value: "4", get label() { return i18nT("s.3593ccd96f"); } },
+  { value: "5", get label() { return i18nT("s.bbd6e32ee1"); } },
+  { value: "6", get label() { return i18nT("s.6b782d41b0"); } },
+  { value: "0", get label() { return i18nT("s.48c98cab78"); } },
 ];
 
 const DAYS_OF_MONTH = Array.from({ length: 31 }, (_, i) => ({
@@ -126,21 +128,21 @@ function describeSchedule(cron: string): string {
 
   switch (preset) {
     case "every_minute":
-      return "Every minute";
+      return i18nT("s.5005f7557c");
     case "every_hour":
-      return `Every hour at :${minute.padStart(2, "0")}`;
+      return i18nT("s.89e0776f5f", { v0: minute.padStart(2, "0") });
     case "every_day":
-      return `Every day at ${timeStr}`;
+      return i18nT("s.b6e1c024de", { timeStr: timeStr });
     case "weekdays":
-      return `Weekdays at ${timeStr}`;
+      return i18nT("s.38cb70bfd3", { timeStr: timeStr });
     case "weekly": {
       const day = DAYS_OF_WEEK.find((d) => d.value === dayOfWeek)?.label ?? dayOfWeek;
-      return `Every ${day} at ${timeStr}`;
+      return i18nT("s.1d62d1aef5", { day: day, timeStr: timeStr });
     }
     case "monthly":
-      return `Monthly on the ${dayOfMonth}${ordinalSuffix(Number(dayOfMonth))} at ${timeStr}`;
+      return i18nT("s.f042263759", { dayOfMonth: dayOfMonth, v1: enOnly(ordinalSuffix(Number(dayOfMonth))), timeStr: timeStr });
     case "custom":
-      return cron || "No schedule set";
+      return cron || i18nT("s.2358fb2fab");
   }
 }
 
@@ -253,8 +255,8 @@ export function ScheduleEditor({
   return (
     <div className={inline ? "flex flex-wrap items-center gap-2" : "space-y-3"}>
       <Select value={preset} onValueChange={(v) => handlePresetChange(v as SchedulePreset)}>
-        <SelectTrigger className={inline ? "w-36" : "w-full"} aria-label="Schedule frequency">
-          <SelectValue placeholder="Choose frequency..." />
+        <SelectTrigger className={inline ? "w-36" : "w-full"} aria-label={i18nT("s.5dd6bd0d6b")}>
+          <SelectValue placeholder={i18nT("s.e38071acf6")} />
         </SelectTrigger>
         <SelectContent>
           {PRESETS.map((p) => (
@@ -283,20 +285,18 @@ export function ScheduleEditor({
               }
             }}
             placeholder="0 10 * * *"
-            aria-label="Cron expression"
+            aria-label={i18nT("s.0a2e9455d0")}
             aria-invalid={!customValidation.valid}
             className="font-mono text-sm"
           />
-          <p className="text-xs text-muted-foreground">
-            Five fields: minute hour day-of-month month day-of-week
-          </p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.4bd2a02062")}</p>
           <p
             className={customValidation.valid ? "text-xs text-muted-foreground" : "text-xs text-destructive"}
             aria-live="polite"
           >
             {customValidation.message}
             {customValidation.valid && customValidation.nextFires.length > 0
-              ? ` Next: ${customValidation.nextFires.map((fire) => fire.toLocaleString()).join(", ")}.`
+              ? i18nT("s.2884495454", { v0: customValidation.nextFires.map((fire) => fire.toLocaleString()).join(", ") })
               : null}
           </p>
         </div>
@@ -304,7 +304,7 @@ export function ScheduleEditor({
         <div className={inline ? "contents" : "flex flex-wrap items-center gap-2"}>
           {preset !== "every_minute" && preset !== "every_hour" && (
             <>
-              <span className="text-sm text-muted-foreground">at</span>
+              <span className="text-sm text-muted-foreground">{i18nT("s.27e90dfa57")}</span>
               <Select
                 value={hour}
                 onValueChange={(h) => {
@@ -347,7 +347,7 @@ export function ScheduleEditor({
 
           {preset === "every_hour" && (
             <>
-              <span className="text-sm text-muted-foreground">at minute</span>
+              <span className="text-sm text-muted-foreground">{i18nT("s.3411f55c60")}</span>
               <Select
                 value={minute}
                 onValueChange={(m) => {
@@ -371,7 +371,7 @@ export function ScheduleEditor({
 
           {preset === "weekly" && (
             <>
-              <span className="text-sm text-muted-foreground">on</span>
+              <span className="text-sm text-muted-foreground">{i18nT("s.db3d405b10")}</span>
               <div className="flex gap-1">
                 {DAYS_OF_WEEK.map((d) => (
                   <Button
@@ -395,7 +395,7 @@ export function ScheduleEditor({
 
           {preset === "monthly" && (
             <>
-              <span className="text-sm text-muted-foreground">on day</span>
+              <span className="text-sm text-muted-foreground">{i18nT("s.3303557911")}</span>
               <Select
                 value={dayOfMonth}
                 onValueChange={(dom) => {

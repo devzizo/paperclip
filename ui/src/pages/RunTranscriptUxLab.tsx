@@ -127,7 +127,7 @@ function LiveWidgetPreview({
             <ExternalLink className="h-3 w-3" />
           </Badge>
         </div>
-        <div className="max-h-(--sz-460px) overflow-y-auto pr-1">
+        <div className="max-h-(--sz-460px) overflow-y-auto pe-1">
           <RunTranscriptView
             entries={previewEntries("live")}
             mode={mode}
@@ -206,7 +206,7 @@ export function RunTranscriptUxLab() {
     <div className="space-y-6">
       <div className="overflow-hidden rounded-2xl border border-border/70 bg-[linear-gradient(135deg,rgba(8,145,178,0.08),transparent_28%),linear-gradient(180deg,rgba(245,158,11,0.08),transparent_40%),var(--background)] shadow-[0_28px_70px_rgba(15,23,42,0.10)]">
         <div className="grid gap-6 lg:grid-cols-(--gtc-19)">
-          <aside className="border-b border-border/60 bg-background/75 p-5 lg:border-b-0 lg:border-r">
+          <aside className="border-b border-border/60 bg-background/75 p-5 lg:border-b-0 lg:border-e">
             <div className="mb-5">
               <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/25 bg-cyan-500/[0.08] px-3 py-1 text-(length:--text-nano) font-semibold uppercase tracking-(--tracking-caps) text-cyan-700 dark:text-cyan-300">
                 <FlaskConical className="h-3.5 w-3.5" />
@@ -227,7 +227,7 @@ export function RunTranscriptUxLab() {
                     type="button"
                     onClick={() => setSelectedSurface(option.id)}
                     className={cn(
-                      "w-full rounded-xl border px-4 py-3 text-left transition-all",
+                      "w-full rounded-xl border px-4 py-3 text-start transition-all",
                       selectedSurface === option.id
                         ? "border-cyan-500/35 bg-cyan-500/[0.10] shadow-[0_12px_24px_rgba(6,182,212,0.12)]"
                         : "border-border/70 bg-background/70 hover:border-cyan-500/20 hover:bg-cyan-500/[0.04]",

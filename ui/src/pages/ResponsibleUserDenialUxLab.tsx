@@ -62,7 +62,7 @@ function RunLedgerRow({
         <span className="rounded-md border border-border px-1.5 py-0.5 text-(length:--text-micro) capitalize text-muted-foreground">
           {denial ? "Failed" : "Succeeded"}
         </span>
-        <span className="ml-auto shrink-0">2m ago</span>
+        <span className="ms-auto shrink-0">2m ago</span>
       </div>
       <div className="grid gap-2 text-xs text-muted-foreground sm:grid-cols-3">
         <div className="min-w-0">
@@ -149,7 +149,7 @@ export function ResponsibleUserDenialUxLab() {
               <span className="text-red-600 dark:text-red-400">
                 Forbidden: action not permitted
               </span>
-              <span className="ml-1 text-muted-foreground">(RESPONSIBLE_USER_UNAUTHORIZED)</span>
+              <span className="ms-1 text-muted-foreground">(RESPONSIBLE_USER_UNAUTHORIZED)</span>
             </div>
           </BeforeAfter>
           <BeforeAfter label="After — actionable denial copy">
@@ -169,7 +169,7 @@ export function ResponsibleUserDenialUxLab() {
               <span className="text-red-600 dark:text-red-400">
                 Forbidden: agent is not permitted to perform this action
               </span>
-              <span className="ml-1 text-muted-foreground">(deny_missing_membership)</span>
+              <span className="ms-1 text-muted-foreground">(deny_missing_membership)</span>
             </div>
           </BeforeAfter>
           <BeforeAfter label="No responsible-user notice rendered">
@@ -188,7 +188,7 @@ export function ResponsibleUserDenialUxLab() {
               <span className="text-red-600 dark:text-red-400">
                 Forbidden: responsible user unavailable
               </span>
-              <span className="ml-1 text-muted-foreground">(RESPONSIBLE_USER_UNAVAILABLE)</span>
+              <span className="ms-1 text-muted-foreground">(RESPONSIBLE_USER_UNAVAILABLE)</span>
             </div>
           </BeforeAfter>
           <BeforeAfter label="After — actionable denial copy">

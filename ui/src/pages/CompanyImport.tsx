@@ -75,6 +75,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { describeError } from "@/api/errors";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 // ── Import-specific helpers ───────────────────────────────────────────
 
@@ -282,9 +283,7 @@ function ImportPreviewPane({
             <code>{textContent}</code>
           </pre>
         ) : (
-          <div className="rounded-lg border border-border bg-accent/10 px-4 py-3 text-sm text-muted-foreground">
-            Binary asset preview is not available for this file type.
-          </div>
+          <div className="rounded-lg border border-border bg-accent/10 px-4 py-3 text-sm text-muted-foreground">{i18nT("s.51bc18b95f")}</div>
         )}
       </div>
     </div>
@@ -461,9 +460,7 @@ function ConflictResolutionList({
     <div className="mx-5 mt-3">
       <div className="rounded-md border border-border">
         <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
-          <h3 className="text-sm font-medium">
-            Renames
-          </h3>
+          <h3 className="text-sm font-medium">{i18nT("s.df24cef8e9")}</h3>
           <span className="text-xs text-muted-foreground">
             {conflicts.length} item{conflicts.length === 1 ? "" : "s"}
           </span>
@@ -536,7 +533,7 @@ function ConflictResolutionList({
                   <button
                     type="button"
                     className={cn(
-                      "ml-auto shrink-0 rounded-md border px-2.5 py-1 text-xs transition-colors inline-flex items-center gap-1.5",
+                      "ms-auto shrink-0 rounded-md border px-2.5 py-1 text-xs transition-colors inline-flex items-center gap-1.5",
                       isConfirmed
                         ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-500"
                         : "border-border text-muted-foreground hover:bg-accent/50",
@@ -549,7 +546,7 @@ function ConflictResolutionList({
                         confirmed
                       </>
                     ) : (
-                      "confirm rename"
+                      i18nT("s.65da09c3db")
                     )}
                   </button>
                 )}
@@ -569,8 +566,8 @@ const IMPORT_ADAPTER_OPTIONS: { value: string; label: string }[] = [
     value: adapter.type,
     label: adapterLabels[adapter.type] ?? getAdapterLabel(adapter.type),
   })),
-  { value: "openai_dot", label: "OpenAI Dot (experimental)" },
-  { value: "muse", label: "Muse — Personal agent (experimental)" },
+  { value: "openai_dot", get label() { return i18nT("s.97654f54ac"); } },
+  { value: "muse", get label() { return i18nT("s.36091bce8b"); } },
 ];
 
 // Dot is a picker choice backed by the shared Runner API adapter.
@@ -673,7 +670,7 @@ function AdapterPickerList({
     <div className="mx-5 mt-3">
       <div className="rounded-md border border-border">
         <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
-          <h3 className="text-sm font-medium">Adapters</h3>
+          <h3 className="text-sm font-medium">{i18nT("s.e07a4acdd5")}</h3>
           <span className="text-xs text-muted-foreground">
             {agents.length} agent{agents.length === 1 ? "" : "s"}
           </span>
@@ -714,15 +711,15 @@ function AdapterPickerList({
                         {opt.label}
                       </option>
                     ))}
-                    {!allowed && <option value="" disabled>Choose an available harness</option>}
+                    {!allowed && <option value="" disabled>{i18nT("s.98e40977a2")}</option>}
                     {allowed && !adapterOptions.some((option) => option.value === selectedType) && (
-                      <option value={selectedType}>{agent.adapterChoice === "openai_dot" ? "OpenAI Dot (experimental)" : `${getAdapterLabel(selectedType)} (${agentHarnessType(agent.adapterType, agent.adapterConfig)})`}</option>
+                      <option value={selectedType}>{agent.adapterChoice === "openai_dot" ? i18nT("s.97654f54ac") : `${getAdapterLabel(selectedType)} (${agentHarnessType(agent.adapterType, agent.adapterConfig)})`}</option>
                     )}
                   </select>
                   <button
                     type="button"
                     className={cn(
-                      "ml-auto shrink-0 rounded-md border px-2.5 py-1 text-xs transition-colors inline-flex items-center gap-1.5",
+                      "ms-auto shrink-0 rounded-md border px-2.5 py-1 text-xs transition-colors inline-flex items-center gap-1.5",
                       isExpanded
                         ? "border-foreground bg-accent text-foreground"
                         : "border-border text-muted-foreground hover:bg-accent/50",
@@ -730,15 +727,11 @@ function AdapterPickerList({
                     onClick={() => onToggleExpand(agent.slug)}
                     disabled={!allowed}
                   >
-                    <ChevronRight className={cn("h-3 w-3 transition-transform", isExpanded && "rotate-90")} />
-                    configure adapter
-                  </button>
+                    <ChevronRight className={cn("h-3 w-3 transition-transform", isExpanded && "rotate-90")} />{i18nT("s.c04161478c")}</button>
                 </div>
                 {agent.fallbackAdapterType && (
                   <div className="mx-4 mb-2.5 rounded-md border border-amber-500/30 bg-amber-500/5 px-3 py-2">
-                    <p className="text-xs text-amber-500">
-                      source adapter {agent.adapterChoice === "openai_dot" ? "OpenAI Dot" : agent.adapterChoice === "muse" ? "Muse — Personal agent" : agent.adapterType} is not installed here — this agent
-                      will use {adapterLabels[selectedType] ?? getAdapterLabel(selectedType)}
+                    <p className="text-xs text-amber-500">{i18nT("s.3c2dfcda6a")}{" "}{agent.adapterChoice === "openai_dot" ? i18nT("s.39b1d097eb") : agent.adapterChoice === "muse" ? i18nT("s.9c8bd1972b") : agent.adapterType}{" "}{i18nT("s.ae9fe6ecb1")}{" "}{adapterLabels[selectedType] ?? getAdapterLabel(selectedType)}
                     </p>
                   </div>
                 )}
@@ -1133,8 +1126,8 @@ export function CompanyImport() {
   useEffect(() => {
     setBreadcrumbs([
       { label: selectedCompany?.name ?? "Company", href: "/dashboard" },
-      { label: "Settings", href: "/company/settings" },
-      { label: "Import" },
+      { get label() { return i18nT("s.c7f73bb54d"); }, href: "/company/settings" },
+      { get label() { return i18nT("s.d6fbc9d2bd"); } },
     ]);
   }, [selectedCompany?.name, setBreadcrumbs]);
 
@@ -1255,7 +1248,7 @@ export function CompanyImport() {
       if (generation !== previewGenerationRef.current) return;
       pushToast({
         tone: "error",
-        title: "Preview failed",
+        title: i18nT("s.d7f2768ca5"),
         body: describeError(err).body,
       });
     },
@@ -1374,8 +1367,8 @@ export function CompanyImport() {
         });
         pushToast({
           tone: "success",
-          title: "Import completed",
-          body: "Open the organization to view it.",
+          title: i18nT("s.0b6e52829d"),
+          body: i18nT("s.04a32eeecc"),
         });
         return;
       }
@@ -1409,7 +1402,7 @@ export function CompanyImport() {
       setResumedWatchJobId(null);
       pushToast({
         tone: "error",
-        title: "Import failed",
+        title: i18nT("s.fbae892997"),
         body: describeError(err).body,
       });
     },
@@ -1463,7 +1456,7 @@ export function CompanyImport() {
     } catch (err) {
       pushToast({
         tone: "error",
-        title: "Package read failed",
+        title: i18nT("s.c62bdd5544"),
         body: describeError(err).body,
       });
     }
@@ -1690,7 +1683,7 @@ export function CompanyImport() {
     if (failureCount > 0) {
       pushToast({
         tone: "error",
-        title: "Some items were not activated",
+        title: i18nT("s.887bab2fa3"),
         body: `${failureCount} item${failureCount === 1 ? "" : "s"} failed to activate; the rest were activated.`,
       });
     }
@@ -1854,16 +1847,14 @@ export function CompanyImport() {
     return (
       <div className="max-w-6xl space-y-4 px-5 py-5">
         <div>
-          <h2 className="text-base font-semibold">Import completed</h2>
+          <h2 className="text-base font-semibold">{i18nT("s.0b6e52829d")}</h2>
           <p className="text-xs text-muted-foreground mt-1">
             {importOutcome.companyName
-              ? <>The import finished and <span className="font-medium text-foreground">{importOutcome.companyName}</span> is ready. Its detailed summary is no longer available.</>
-              : "The import finished and your organization is ready. Its detailed summary is no longer available, but the organization has been added — select it from the organization switcher to view it."}
+              ? <>{i18nT("s.5d2585d2a7")}{" "}<span className="font-medium text-foreground">{importOutcome.companyName}</span>{" "}{i18nT("s.ab881d0fba")}</>
+              : i18nT("s.683261524d")}
           </p>
           {importOutcome.pausedAutomations ? (
-            <p className="text-xs text-muted-foreground mt-1">
-              Imported agents arrived paused — resume them from the company's Agents page so assigned tasks can start.
-            </p>
+            <p className="text-xs text-muted-foreground mt-1">{i18nT("s.b8b8bbd289")}</p>
           ) : null}
         </div>
         {importOutcome.dashboardPath ? (
@@ -1875,9 +1866,7 @@ export function CompanyImport() {
               // Force a fresh dashboard load so newly imported agents are
               // immediately visible (same reason as the full-outcome CTA).
               onClick={() => window.location.assign(importOutcome.dashboardPath!)}
-            >
-              Open organization dashboard
-            </Button>
+            >{i18nT("s.43d18d05ab")}</Button>
           </div>
         ) : null}
       </div>
@@ -1894,19 +1883,18 @@ export function CompanyImport() {
     return (
       <div className="max-w-6xl space-y-4 px-5 py-5">
         <div>
-          <h2 className="text-base font-semibold">Import complete</h2>
+          <h2 className="text-base font-semibold">{i18nT("s.133f501c0d")}</h2>
           <p className="text-xs text-muted-foreground mt-1">
             {result.company.name}: {result.agents.length} agent{result.agents.length === 1 ? "" : "s"},{" "}
             {skillResults.length} skill{skillResults.length === 1 ? "" : "s"},{" "}
-            {result.projects.length} project{result.projects.length === 1 ? "" : "s"}, and{" "}
-            {result.routines.length} routine{result.routines.length === 1 ? "" : "s"} processed.
-          </p>
+            {result.projects.length} project{result.projects.length === 1 ? "" : "s"}{i18nT("s.8278d2adba")}{" "}
+            {result.routines.length} routine{result.routines.length === 1 ? "" : "s"}{" "}{i18nT("s.ef41be010e")}</p>
         </div>
 
         {skillResults.length > 0 && (
           <div className="rounded-md border border-border">
             <div className="border-b border-border px-4 py-2.5">
-              <h3 className="text-sm font-medium">Skill import results</h3>
+              <h3 className="text-sm font-medium">{i18nT("s.57c9669fcd")}</h3>
             </div>
             <div className="divide-y divide-border">
               {skillResults.map((skill) => (
@@ -1933,8 +1921,8 @@ export function CompanyImport() {
         {activationItems.length > 0 && (
           <div className="rounded-md border border-border">
             <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
-              <h3 className="text-sm font-medium">Activate imported agents and routines</h3>
-              <span className="text-xs text-muted-foreground">imported paused</span>
+              <h3 className="text-sm font-medium">{i18nT("s.3369a84a69")}</h3>
+              <span className="text-xs text-muted-foreground">{i18nT("s.77b4d08ee0")}</span>
             </div>
             <div className="divide-y divide-border">
               {activationItems.map((item) => {
@@ -1961,7 +1949,7 @@ export function CompanyImport() {
                     {isActivated ? (
                       <span className="shrink-0 text-xs text-emerald-500">activated</span>
                     ) : failure ? (
-                      <span className="shrink-0 text-xs text-destructive">failed: {failure}</span>
+                      <span className="shrink-0 text-xs text-destructive">{i18nT("s.461f017df4")}{" "}{failure}</span>
                     ) : (
                       <span className="shrink-0 text-xs text-muted-foreground">paused</span>
                     )}
@@ -1975,16 +1963,14 @@ export function CompanyImport() {
                 onClick={() => void handleActivateSelected()}
                 disabled={isActivating || pendingCount === 0}
               >
-                {isActivating ? "Activating..." : `Activate selected (${pendingCount})`}
+                {isActivating ? i18nT("s.5e6f8ac751") : `Activate selected (${pendingCount})`}
               </Button>
             </div>
           </div>
         )}
 
         {importOutcome.pausedAutomations ? (
-          <p className="text-xs text-muted-foreground">
-            Anything left paused here stays visible on the company's Agents and Routines pages, which offer the same resume actions — nothing is lost if you leave this page.
-          </p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.c290f0f628")}</p>
         ) : null}
 
         {/* Force a fresh dashboard load so newly imported agents are immediately visible. */}
@@ -1993,9 +1979,7 @@ export function CompanyImport() {
             size="sm"
             variant="outline"
             onClick={() => window.location.assign(dashboardPath)}
-          >
-            Go to dashboard
-          </Button>
+          >{i18nT("s.e5fa87580e")}</Button>
         </div>
       </div>
     );
@@ -2008,16 +1992,12 @@ export function CompanyImport() {
     return (
       <div className="max-w-6xl space-y-4 px-5 py-5">
         <div>
-          <h2 className="text-base font-semibold">Resume watching import</h2>
-          <p className="text-xs text-muted-foreground mt-1">
-            An import you started earlier is still running on the server.
-          </p>
+          <h2 className="text-base font-semibold">{i18nT("s.21e993973f")}</h2>
+          <p className="text-xs text-muted-foreground mt-1">{i18nT("s.3b94e680f1")}</p>
         </div>
         <div className="flex items-start gap-2 rounded-md border border-border bg-muted/30 px-3 py-2.5">
           <Loader2 className="mt-0.5 h-3.5 w-3.5 shrink-0 animate-spin text-muted-foreground" />
-          <p className="text-xs text-muted-foreground">
-            Import running on the server — safe to keep waiting; reconnecting won&apos;t lose it.
-          </p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.7f6fe93ecf")}</p>
         </div>
       </div>
     );
@@ -2032,24 +2012,22 @@ export function CompanyImport() {
       {/* Source form section */}
       <div className="border-b border-border px-5 py-5 space-y-4">
         <div>
-          <h2 className="text-base font-semibold">Import source</h2>
-          <p className="text-xs text-muted-foreground mt-1">
-            Choose a GitHub repo or upload a local Paperclip zip package.
-          </p>
+          <h2 className="text-base font-semibold">{i18nT("s.472e28c98a")}</h2>
+          <p className="text-xs text-muted-foreground mt-1">{i18nT("s.35a661c0b3")}</p>
         </div>
 
         <div className="grid gap-2 md:grid-cols-2">
           {(
             [
-              { key: "github", icon: GithubIcon, label: "GitHub repo" },
-              { key: "local", icon: Upload, label: "Local zip" },
+              { key: "github", icon: GithubIcon, get label() { return i18nT("s.2900c26f61"); } },
+              { key: "local", icon: Upload, get label() { return i18nT("s.2612408022"); } },
             ] as const
           ).map(({ key, icon: Icon, label }) => (
             <button
               key={key}
               type="button"
               className={cn(
-                "rounded-md border px-3 py-2 text-left text-sm transition-colors",
+                "rounded-md border px-3 py-2 text-start text-sm transition-colors",
                 sourceMode === key
                   ? "border-foreground bg-accent"
                   : "border-border hover:bg-accent/50",
@@ -2084,9 +2062,7 @@ export function CompanyImport() {
                 variant="outline"
                 onClick={() => packageInputRef.current?.click()}
                 disabled={importMutation.isPending}
-              >
-                Choose zip
-              </Button>
+              >{i18nT("s.bbb9c82396")}</Button>
               {localPackage && (
                 <span className="text-xs text-muted-foreground">
                   {localPackage.name} with{" "}
@@ -2104,8 +2080,8 @@ export function CompanyImport() {
           </div>
         ) : (
           <Field
-            label="GitHub URL"
-            hint="Repo tree path or blob URL to COMPANY.md (e.g. github.com/owner/repo/tree/main/company)."
+            label={i18nT("s.7dc2b81a6b")}
+            hint={i18nT("s.d9e6a6ef4f")}
           >
             <input
               className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none"
@@ -2121,7 +2097,7 @@ export function CompanyImport() {
           </Field>
         )}
 
-        <Field label="Target" hint="Import into this organization or create a new one.">
+        <Field label={i18nT("s.61ad50a9b9")} hint={i18nT("s.e5aa21d950")}>
           <select
             className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none"
             value={targetMode}
@@ -2131,17 +2107,16 @@ export function CompanyImport() {
               resetImportFlowState();
             }}
           >
-            <option value="new">Create new organization</option>
-            <option value="existing">
-              Existing company: {selectedCompany?.name}
+            <option value="new">{i18nT("s.64f1481b88")}</option>
+            <option value="existing">{i18nT("s.443262857b")}{" "}{selectedCompany?.name}
             </option>
           </select>
         </Field>
 
         {targetMode === "new" && (
           <Field
-            label="New organization name"
-            hint="Optional override. Leave blank to use the package name."
+            label={i18nT("s.b56799b773")}
+            hint={i18nT("s.76132eddb3")}
           >
             <input
               className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none"
@@ -2151,14 +2126,14 @@ export function CompanyImport() {
                 setNewCompanyName(e.target.value);
                 resetMutationState();
               }}
-              placeholder="Imported Organization"
+              placeholder={i18nT("s.efedac3433")}
             />
           </Field>
         )}
 
         <Field
-          label="Collision strategy"
-          hint="Imports started by users can rename, skip, or replace matching organization content."
+          label={i18nT("s.68f53e3cdd")}
+          hint={i18nT("s.82ed024d72")}
         >
           <select
             className="w-full rounded-md border border-border bg-transparent px-2.5 py-1.5 text-sm outline-none"
@@ -2169,9 +2144,9 @@ export function CompanyImport() {
               resetImportFlowState();
             }}
           >
-            <option value="rename">Rename on conflict</option>
-            <option value="skip">Skip on conflict</option>
-            <option value="replace">Replace existing</option>
+            <option value="rename">{i18nT("s.277719c72f")}</option>
+            <option value="skip">{i18nT("s.960523e595")}</option>
+            <option value="replace">{i18nT("s.15a86f5b4d")}</option>
           </select>
         </Field>
 
@@ -2184,17 +2159,13 @@ export function CompanyImport() {
               previewMutation.isPending || importMutation.isPending || !hasSource
             }
           >
-            {previewMutation.isPending ? "Previewing..." : "Preview import"}
+            {previewMutation.isPending ? i18nT("s.fa2245c16f") : i18nT("s.d3f3ef51e5")}
           </Button>
           {!hasSource && !previewMutation.isPending && (
-            <span className="text-xs text-muted-foreground">
-              Choose a package above to enable the preview.
-            </span>
+            <span className="text-xs text-muted-foreground">{i18nT("s.361388abbc")}</span>
           )}
           {importMutation.isPending && (
-            <span className="text-xs text-muted-foreground">
-              Import in progress — the package and settings unlock when it finishes.
-            </span>
+            <span className="text-xs text-muted-foreground">{i18nT("s.0a63292f4b")}</span>
           )}
         </div>
         {previewMutation.isPending && (
@@ -2213,11 +2184,8 @@ export function CompanyImport() {
           !previewMutation.isPending &&
           previewMutation.variables === previewGenerationRef.current && (
           <div className="mt-3 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2.5">
-            <p className="text-xs text-destructive">
-              Preview failed:{" "}
-              {describeError(previewMutation.error).body}{" "}
-              Retry, or re-export the package without large attachments to shrink it.
-            </p>
+            <p className="text-xs text-destructive">{i18nT("s.4a25914e82")}{" "}
+              {describeError(previewMutation.error).body}{" "}{i18nT("s.1706ebb128")}</p>
           </div>
         )}
       </div>
@@ -2228,9 +2196,7 @@ export function CompanyImport() {
           {/* Sticky import action bar */}
           <div className="sticky top-0 z-10 border-b border-border bg-background px-5 py-3">
             <div className="flex flex-wrap items-center gap-4 text-sm">
-              <span className="font-medium">
-                Import preview
-              </span>
+              <span className="font-medium">{i18nT("s.fabb5cdfc8")}</span>
               <span className="text-muted-foreground">
                 {selectedCount} / {totalFiles} file{totalFiles === 1 ? "" : "s"} selected
               </span>
@@ -2281,17 +2247,15 @@ export function CompanyImport() {
                   resetMutationState();
                 }}
                 className="accent-foreground"
-              />
-              Start imported agents and routines paused
-            </label>
+              />{i18nT("s.f05040ea7f")}</label>
             <Button
               size="sm"
               onClick={() => importMutation.mutate({ previewForImport: importPreview, pauseAutomations })}
               disabled={importMutation.isPending || hasErrors || hasUnavailableCloudHarness || selectedCount === 0}
             >
-              <Download className="mr-1.5 h-3.5 w-3.5" />
+              <Download className="me-1.5 h-3.5 w-3.5" />
               {importMutation.isPending
-                ? "Importing..."
+                ? i18nT("s.b7353a71e0")
                 : `Import ${selectedCount} file${selectedCount === 1 ? "" : "s"}`}
             </Button>
           </div>
@@ -2301,18 +2265,14 @@ export function CompanyImport() {
               <p className="text-xs text-muted-foreground">
                 {transferProgress
                   ? `${formatTransferProgress(transferProgress)} An interrupted upload resumes from the finished parts.`
-                  : "Import running on the server — safe to keep waiting; reconnecting won't lose it. Large packages can take several minutes."}
+                  : i18nT("s.5f861a8a4e")}
               </p>
             </div>
           )}
           {importMutation.isError && !importMutation.isPending && ( // query-error-ok: mutation outcome for the import the user just started, not a read
             <div className="mx-5 mt-3 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2.5">
-              <p className="text-xs text-destructive">
-                Import failed:{" "}
-                {describeError(importMutation.error).body}{" "}
-                Nothing may have been created, or the import stopped partway — check the target company
-                before retrying.
-              </p>
+              <p className="text-xs text-destructive">{i18nT("s.3d4acf618b")}{" "}
+                {describeError(importMutation.error).body}{" "}{i18nT("s.5e0757e5ed")}</p>
             </div>
           )}
 
@@ -2336,9 +2296,9 @@ export function CompanyImport() {
 
           {/* Two-column layout */}
           <div className="grid gap-4 xl:h-(--sz-calc-31) xl:grid-cols-(--gtc-25) xl:gap-0">
-            <aside className="flex max-h-(--sz-24rem) flex-col overflow-hidden border-b border-border xl:max-h-none xl:border-b-0 xl:border-r">
+            <aside className="flex max-h-(--sz-24rem) flex-col overflow-hidden border-b border-border xl:max-h-none xl:border-b-0 xl:border-e">
               <div className="border-b border-border px-4 py-3 shrink-0">
-                <h2 className="text-base font-semibold">Package files</h2>
+                <h2 className="text-base font-semibold">{i18nT("s.20c64fec53")}</h2>
               </div>
               <div className="flex-1 overflow-y-auto">
                 <FileTree
@@ -2355,7 +2315,7 @@ export function CompanyImport() {
                 />
               </div>
             </aside>
-            <div className="min-w-0 overflow-y-auto xl:pl-6">
+            <div className="min-w-0 overflow-y-auto xl:ps-6">
               <ImportPreviewPane
                 selectedFile={selectedFile}
                 content={previewContent}

@@ -150,7 +150,7 @@ function WorkspaceFileBreadcrumbs({
             <button
               type="button"
               onClick={() => onOpenFolder(null)}
-              className="max-w-full truncate rounded px-1 py-0.5 text-left hover:bg-accent hover:text-foreground"
+              className="max-w-full truncate rounded px-1 py-0.5 text-start hover:bg-accent hover:text-foreground"
               title={rootLabel}
             >
               {rootLabel}
@@ -165,7 +165,7 @@ function WorkspaceFileBreadcrumbs({
               <button
                 type="button"
                 onClick={() => onOpenFolder(path)}
-                className="max-w-full truncate rounded px-1 py-0.5 text-left font-mono hover:bg-accent hover:text-foreground"
+                className="max-w-full truncate rounded px-1 py-0.5 text-start font-mono hover:bg-accent hover:text-foreground"
                 title={path}
               >
                 {segment}
@@ -200,7 +200,7 @@ function WorkspaceFileRow({ item, treeItemId, selected, highlighted, depth, onOp
       onMouseEnter={onHover}
       title={item.displayPath}
       className={cn(
-        "flex min-h-(--sz-36px) cursor-pointer items-center gap-2 rounded-md py-1.5 pr-2 sm:min-h-0",
+        "flex min-h-(--sz-36px) cursor-pointer items-center gap-2 rounded-md py-1.5 pe-2 sm:min-h-0",
         selected ? "bg-accent text-foreground" : highlighted ? "bg-accent/50" : "hover:bg-accent/60",
       )}
       style={{ paddingLeft: `${0.5 + depth * 0.875}rem` }}
@@ -214,7 +214,7 @@ function WorkspaceFileRow({ item, treeItemId, selected, highlighted, depth, onOp
           aria-label={`Download ${name}`}
           title={`Download ${name}`}
           onClick={(event) => event.stopPropagation()}
-          className="ml-auto inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-70 hover:bg-background/70 hover:text-foreground hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="ms-auto inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-muted-foreground opacity-70 hover:bg-background/70 hover:text-foreground hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Download aria-hidden="true" className="h-3.5 w-3.5" />
         </a>
@@ -399,7 +399,7 @@ function WorkspaceFileTree({
             aria-expanded={expanded}
             title={node.key}
             onClick={() => onToggleFolder(node.key)}
-            className="flex min-h-(--sz-32px) w-full items-center gap-1.5 rounded-md py-1 pr-2 text-left hover:bg-accent/60"
+            className="flex min-h-(--sz-32px) w-full items-center gap-1.5 rounded-md py-1 pe-2 text-start hover:bg-accent/60"
             style={{ paddingLeft: `${0.25 + node.depth * 0.875}rem` }}
           >
             {expanded ? (
@@ -415,7 +415,7 @@ function WorkspaceFileTree({
               {children.map(renderNode)}
               {loading ? (
                 <div
-                  className="flex min-h-(--sz-30px) items-center gap-2 py-1 pr-2 text-xs text-muted-foreground"
+                  className="flex min-h-(--sz-30px) items-center gap-2 py-1 pe-2 text-xs text-muted-foreground"
                   style={{ paddingLeft: `${1 + (node.depth + 1) * 0.875}rem` }}
                 >
                   <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin" />
@@ -426,7 +426,7 @@ function WorkspaceFileTree({
                 <button
                   type="button"
                   onClick={() => onLoadMoreFolder?.(node.key)}
-                  className="flex min-h-(--sz-30px) w-full items-center gap-2 rounded-md py-1 pr-2 text-left text-xs text-muted-foreground hover:bg-accent/60 hover:text-foreground"
+                  className="flex min-h-(--sz-30px) w-full items-center gap-2 rounded-md py-1 pe-2 text-start text-xs text-muted-foreground hover:bg-accent/60 hover:text-foreground"
                   style={{ paddingLeft: `${1 + (node.depth + 1) * 0.875}rem` }}
                 >
                   <span className="h-3.5 w-3.5 shrink-0" />
@@ -1059,7 +1059,7 @@ export function WorkspaceFileBrowser({
             disabled={!queriesEnabled}
             onClick={() => void listQuery.refetch()}
           >
-            <RefreshCcw aria-hidden="true" className="mr-1 h-3 w-3" /> Retry
+            <RefreshCcw aria-hidden="true" className="me-1 h-3 w-3" /> Retry
           </Button>
         ) : null}
       />
@@ -1103,7 +1103,7 @@ export function WorkspaceFileBrowser({
         <div className="relative min-w-0 flex-1">
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
           />
           <Input
             ref={inputRef}
@@ -1120,7 +1120,7 @@ export function WorkspaceFileBrowser({
             autoFocus={autoFocusSearch}
             autoComplete="off"
             spellCheck={false}
-            className="h-8 w-full max-w-full min-w-0 pl-8 font-mono text-xs"
+            className="h-8 w-full max-w-full min-w-0 ps-8 font-mono text-xs"
           />
         </div>
         <Button
@@ -1163,7 +1163,7 @@ export function WorkspaceFileBrowser({
             <button
               type="button"
               onClick={() => loadMoreFolder(currentFolderKey)}
-              className="rounded px-1 py-0.5 text-left hover:bg-accent hover:text-foreground"
+              className="rounded px-1 py-0.5 text-start hover:bg-accent hover:text-foreground"
             >
               Load more from this folder
             </button>

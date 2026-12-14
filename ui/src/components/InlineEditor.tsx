@@ -9,6 +9,7 @@ import { loadStructuredDraft, saveStructuredDraft } from "../lib/composer-draft"
 
 type StoredInlineDraft = { version: 1; draft: string; base: string };
 import { FoldCurtain } from "./FoldCurtain";
+import { t as i18nT } from "@/i18n";
 
 interface InlineEditorProps {
   value: string;
@@ -494,7 +495,7 @@ function OwnedInlineEditor({
             finalizeMultilineBlurOrSubmit();
           }}
         />
-        <div className="flex min-h-4 items-center justify-end pr-1">
+        <div className="flex min-h-4 items-center justify-end pe-1">
           <span
             className={cn(
               "text-(length:--text-micro) transition-opacity duration-150",
@@ -503,9 +504,9 @@ function OwnedInlineEditor({
             )}
             role={autosaveState === "error" ? "alert" : "status"}
           >
-            {autosave.label ?? "Idle"}
+            {autosave.label ?? i18nT("s.cc1ebdd04e")}
           </span>
-          {autosaveState === "stalled" ? <button type="button" className="ml-2 text-xs text-foreground underline" onClick={autosave.resendNow}>Retry saving</button> : null}
+          {autosaveState === "stalled" ? <button type="button" className="ms-2 text-xs text-foreground underline" onClick={autosave.resendNow}>{i18nT("s.71e1aa94f8")}</button> : null}
         </div>
       </div>
     );
@@ -560,7 +561,7 @@ function OwnedInlineEditor({
     >
       {value || placeholder}
     </DisplayTag>
-    {autosaveState === "stalled" ? <button type="button" className="text-xs text-foreground underline" onClick={autosave.resendNow}>Retry saving</button> : null}
+    {autosaveState === "stalled" ? <button type="button" className="text-xs text-foreground underline" onClick={autosave.resendNow}>{i18nT("s.71e1aa94f8")}</button> : null}
     </>
   );
 }

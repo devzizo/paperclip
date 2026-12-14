@@ -97,7 +97,7 @@ export function AgentTaskCard({ task }: { task: Issue }) {
           {task.title}
         </span>
       </div>
-      <div className="flex items-center gap-1.5 pl-6 text-xs text-muted-foreground">
+      <div className="flex items-center gap-1.5 ps-6 text-xs text-muted-foreground">
         <span className="font-mono">{task.identifier ?? task.id.slice(0, 8)}</span>
         <span aria-hidden>·</span>
         <time dateTime={new Date(task.updatedAt).toISOString()} title={new Date(task.updatedAt).toLocaleString()}>
@@ -159,13 +159,13 @@ export function AgentTasksPanel({
     <section className="flex flex-col gap-3" aria-label="Agent tasks">
       <div className="flex items-center gap-1">
         <div className="relative min-w-0 flex-1">
-          <Search className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute start-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search tasks"
             aria-label="Search tasks"
-            className="h-8 pl-7 text-sm"
+            className="h-8 ps-7 text-sm"
           />
         </div>
         <IssueFiltersPopover
@@ -274,7 +274,7 @@ export function AgentArtifactCard({ artifact }: { artifact: CompanyArtifact }) {
           {artifact.title}
         </span>
       </div>
-      <div className="flex items-center gap-1.5 pl-6 text-xs text-muted-foreground">
+      <div className="flex items-center gap-1.5 ps-6 text-xs text-muted-foreground">
         <span>Updated {formatDate(artifact.updatedAt)}</span>
         <span aria-hidden>·</span>
         <span className="font-mono">{artifact.issue.identifier}</span>

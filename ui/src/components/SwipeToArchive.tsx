@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Archive } from "lucide-react";
 import { cn } from "../lib/utils";
+import { t as i18nT } from "@/i18n";
 
 interface SwipeToArchiveProps {
   children: ReactNode;
@@ -199,9 +200,7 @@ export function SwipeToArchive({
         style={{ opacity: archiveReveal }}
       >
         <span className="inline-flex items-center gap-2 text-sm font-medium">
-          <Archive className="h-4 w-4" />
-          Archive
-        </span>
+          <Archive className="h-4 w-4" />{i18nT("s.2621c6fd51")}</span>
       </div>
       <div
         data-inbox-row-surface

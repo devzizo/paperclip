@@ -36,12 +36,12 @@ export function StateDot({ state, className }: { state: keyof typeof STATE; clas
  * quarter circle (--solid-joint).
  */
 export const CORNER_NOTCH = cn(
-  "absolute right-0 bottom-0 rounded-tl-md",
+  "absolute end-0 bottom-0 rounded-ss-md",
   SLAB_FILL,
   MOTION,
   // The joint above the bite, on the preview's right edge; and the one beside it, on the bottom edge.
-  "before:absolute before:right-0 before:bottom-full before:size-1.5 before:rounded-br-md before:shadow-(--solid-joint)",
-  "after:absolute after:right-full after:bottom-0 after:size-1.5 after:rounded-br-md after:shadow-(--solid-joint)",
+  "before:absolute before:end-0 before:bottom-full before:size-1.5 before:rounded-ee-md before:shadow-(--solid-joint)",
+  "after:absolute after:end-full after:bottom-0 after:size-1.5 after:rounded-ee-md after:shadow-(--solid-joint)",
   SLAB_JOINTS,
 );
 

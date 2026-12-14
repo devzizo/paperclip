@@ -8,6 +8,7 @@ import {
 } from "./model";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export function AiConnectionIdentity({
   connection,
@@ -31,8 +32,8 @@ export function AiConnectionIdentity({
         <span className="flex items-center gap-1 text-xs text-muted-foreground">
           <Icon aria-hidden className="size-3" />
           {connection.ownership === "shared"
-            ? "Company shared"
-            : `Personal · ${connection.ownerName ?? "Account owner"}`}
+            ? i18nT("s.62c7551116")
+            : i18nT("s.92b92d26b7", { v0: connection.ownerName ?? "Account owner" })}
         </span>
       </div>
     </div>

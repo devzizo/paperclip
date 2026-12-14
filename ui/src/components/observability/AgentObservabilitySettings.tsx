@@ -12,13 +12,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ToggleField } from "@/components/agent-config-primitives";
+import { t as i18nT } from "@/i18n";
 
 type HeaderDraft = { id: number; originalName: string | null; name: string; value: string };
 const captureLabels: Array<{ key: keyof AgentObservabilityCapture; label: string }> = [
-  { key: "userPrompts", label: "User prompts" },
-  { key: "assistantResponses", label: "Assistant responses" },
-  { key: "toolContent", label: "Tool output and content" },
-  { key: "toolDetails", label: "Additional tool details (Claude Code)" },
+  { key: "userPrompts", get label() { return i18nT("s.03362c02e0"); } },
+  { key: "assistantResponses", get label() { return i18nT("s.5c707a0019"); } },
+  { key: "toolContent", get label() { return i18nT("s.6bfc8f7d94"); } },
+  { key: "toolDetails", get label() { return i18nT("s.852af9503d"); } },
 ];
 export interface AgentObservabilitySettingsViewProps {
   companyId: string;
@@ -94,68 +95,68 @@ export function AgentObservabilitySettingsView(props: AgentObservabilitySettings
   const receipt = props.result?.revision === revision ? props.result : settings?.lastTest;
   return <section aria-labelledby="agent-observability-heading" className="max-w-2xl space-y-4">
     <div className="space-y-1">
-      <h2 id="agent-observability-heading" className="text-lg font-medium">Agent observability</h2>
-      <p className="text-sm text-muted-foreground">Send Codex, Claude Code and native OpenCode execution data to your observability service.</p>
+      <h2 id="agent-observability-heading" className="text-lg font-medium">{i18nT("s.d4cd0023d3")}</h2>
+      <p className="text-sm text-muted-foreground">{i18nT("s.8c62584f1f")}</p>
     </div>
-    {!canManage ? <p className="text-sm text-muted-foreground">Manage connections permission is required to configure agent observability.</p> : <>
+    {!canManage ? <p className="text-sm text-muted-foreground">{i18nT("s.6a093483bf")}</p> : <>
       <fieldset disabled={busy} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="agent-observability-provider">Destination</Label>
+          <Label htmlFor="agent-observability-provider">{i18nT("s.d42713493c")}</Label>
           <select id="agent-observability-provider" className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm" value={provider}
             onChange={event => { setProvider(event.target.value as "braintrust" | "otlp"); setApiKey(""); setReplaceKey(false); setValidation(null); }}>
-            <option value="braintrust">Braintrust</option><option value="otlp">Custom OTLP</option>
+            <option value="braintrust">{i18nT("s.dc0fa84bab")}</option><option value="otlp">{i18nT("s.aa0441ed4c")}</option>
           </select>
         </div>
         {provider === "braintrust" ? <>
-          <div className="space-y-2"><Label htmlFor="agent-observability-project">Project ID</Label>
-            <Input id="agent-observability-project" value={projectId} onChange={event => setProjectId(event.target.value)} placeholder="Braintrust project UUID" autoComplete="off" />
+          <div className="space-y-2"><Label htmlFor="agent-observability-project">{i18nT("s.1d30cd1b51")}</Label>
+            <Input id="agent-observability-project" value={projectId} onChange={event => setProjectId(event.target.value)} placeholder={i18nT("s.f917597633")} autoComplete="off" />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="agent-observability-key">API key</Label>
+            <Label htmlFor="agent-observability-key">{i18nT("s.cf678cab87")}</Label>
             {!providerChanged && original?.credentialsConfigured && !replaceKey ? <div className="flex items-center justify-between gap-3">
-              <span className="text-sm text-muted-foreground">API key configured</span><Button type="button" variant="outline" size="sm" onClick={() => setReplaceKey(true)}>Replace API key</Button>
+              <span className="text-sm text-muted-foreground">{i18nT("s.557ddb808e")}</span><Button type="button" variant="outline" size="sm" onClick={() => setReplaceKey(true)}>{i18nT("s.027a4b1e18")}</Button>
             </div> : <Input id="agent-observability-key" type="password" value={apiKey} onChange={event => setApiKey(event.target.value)} autoComplete="new-password" />}
           </div>
         </> : <>
-          <div className="space-y-2"><Label htmlFor="agent-observability-endpoint">OTLP base URL</Label>
+          <div className="space-y-2"><Label htmlFor="agent-observability-endpoint">{i18nT("s.d8c972b438")}</Label>
             <Input id="agent-observability-endpoint" value={endpoint} onChange={event => setEndpoint(event.target.value)} placeholder="https://collector.example.com" autoComplete="off" />
-            <p className="text-xs text-muted-foreground">Use the base URL without /v1/logs or /v1/traces. It must be reachable from each agent environment.</p>
+            <p className="text-xs text-muted-foreground">{i18nT("s.6584fed135")}</p>
           </div>
-          <div className="space-y-2"><div className="flex items-center justify-between gap-3"><Label>Headers</Label>
-            <Button type="button" variant="outline" size="sm" disabled={headers.length >= 16} onClick={() => setHeaders(rows => [...rows, { id: nextHeader.current++, originalName: null, name: "", value: "" }])}>Add header</Button></div>
-            {headers.length === 0 && <p className="text-sm text-muted-foreground">No authentication headers.</p>}
+          <div className="space-y-2"><div className="flex items-center justify-between gap-3"><Label>{i18nT("s.520de7443d")}</Label>
+            <Button type="button" variant="outline" size="sm" disabled={headers.length >= 16} onClick={() => setHeaders(rows => [...rows, { id: nextHeader.current++, originalName: null, name: "", value: "" }])}>{i18nT("s.d5a110d69b")}</Button></div>
+            {headers.length === 0 && <p className="text-sm text-muted-foreground">{i18nT("s.f1d4f04189")}</p>}
             {headers.map(row => <div key={row.id} className="flex flex-wrap items-center gap-2">
-              <Input className="min-w-0 flex-1" aria-label="Header name" value={row.name} onChange={event => setHeaders(rows => rows.map(item => item.id === row.id ? { ...item, name: event.target.value } : item))} autoComplete="off" />
-              <Input className="min-w-0 flex-1" aria-label={`Value for ${row.name || "header"}`} type="password" value={row.value} placeholder={row.originalName && !requireFreshHeaders ? "Keep saved value" : "Header value"}
+              <Input className="min-w-0 flex-1" aria-label={i18nT("s.b46f85a9b7")} value={row.name} onChange={event => setHeaders(rows => rows.map(item => item.id === row.id ? { ...item, name: event.target.value } : item))} autoComplete="off" />
+              <Input className="min-w-0 flex-1" aria-label={i18nT("s.c77e2db48a", { v0: row.name || "header" })} type="password" value={row.value} placeholder={row.originalName && !requireFreshHeaders ? i18nT("s.3056b1acc1") : i18nT("s.418adf04f2")}
                 onChange={event => setHeaders(rows => rows.map(item => item.id === row.id ? { ...item, value: event.target.value } : item))} autoComplete="new-password" />
-              <Button type="button" size="sm" variant="ghost" aria-label={`Remove ${row.name || "header"}`} onClick={() => setHeaders(rows => rows.filter(item => item.id !== row.id))}>Remove</Button>
+              <Button type="button" size="sm" variant="ghost" aria-label={`Remove ${row.name || "header"}`} onClick={() => setHeaders(rows => rows.filter(item => item.id !== row.id))}>{i18nT("s.e963907dac")}</Button>
             </div>)}
           </div>
         </>}
-        <p className="text-xs text-muted-foreground">The agent harness receives these credentials. Use a key limited to telemetry ingestion.</p>
-        <ToggleField label="Enable export" checked={enabled} onChange={setEnabled} hint="Applies to executions that start preparation after saving." />
-        <details><summary className="cursor-pointer text-sm font-medium">Content capture</summary>
+        <p className="text-xs text-muted-foreground">{i18nT("s.dccd3c8ccb")}</p>
+        <ToggleField label={i18nT("s.b525ceefac")} checked={enabled} onChange={setEnabled} hint={i18nT("s.8fd5ab2c19")} />
+        <details><summary className="cursor-pointer text-sm font-medium">{i18nT("s.609925db48")}</summary>
           <div className="space-y-3 pt-3">{captureLabels.map(row => <ToggleField key={row.key} label={row.label} checked={capture[row.key]} onChange={value => setCapture(current => ({ ...current, [row.key]: value }))} />)}
-            <p className="text-xs text-muted-foreground">Native limits apply. Exported records can contain task content, including prompts and tool output. A collector can forward records to multiple services.</p>
+            <p className="text-xs text-muted-foreground">{i18nT("s.4deb902e9a")}</p>
           </div>
         </details>
       </fieldset>
-      {(validation || error || hasConflict) && <p role="alert" className="text-sm text-destructive">{validation || error || "Another administrator changed these settings. Reload the saved settings to continue."}</p>}
-      {hasConflict && <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => { reset(); onReload?.(); }}>Reload saved settings</Button>}
+      {(validation || error || hasConflict) && <p role="alert" className="text-sm text-destructive">{validation || error || i18nT("s.49893c53f1")}</p>}
+      {hasConflict && <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => { reset(); onReload?.(); }}>{i18nT("s.c236499c5b")}</Button>}
       {!dirty && receipt && <div role="status" className="space-y-1 text-sm">
-        <p className="font-medium">{receipt.status === "accepted" ? "Test payload accepted" : receipt.status === "partial" ? "Some test records were rejected" : "Test payload failed"}</p>
-        <p className="text-xs text-muted-foreground">{new Date(receipt.finishedAt).toLocaleString()} · Sent from the Paperclip server.</p>
-        {(["logs", "traces"] as const).map(signal => receipt.signals[signal].message && <p key={signal}>{signal === "logs" ? "Logs" : "Traces"}: {receipt.signals[signal].message}</p>)}
+        <p className="font-medium">{receipt.status === "accepted" ? i18nT("s.28ae0f0554") : receipt.status === "partial" ? i18nT("s.ea590977bf") : i18nT("s.d4d993f102")}</p>
+        <p className="text-xs text-muted-foreground">{new Date(receipt.finishedAt).toLocaleString()}{" "}{i18nT("s.b59ed7533e")}</p>
+        {(["logs", "traces"] as const).map(signal => receipt.signals[signal].message && <p key={signal}>{signal === "logs" ? i18nT("s.126dd3b70a") : i18nT("s.194e807f77")}: {receipt.signals[signal].message}</p>)}
       </div>}
       <div className="flex items-center justify-between gap-3">
-        <Button type="button" variant="ghost" disabled={busy || !dirty} onClick={reset}>Cancel</Button>
-        <Button type="button" disabled={busy || !dirty || hasConflict} onClick={() => save()}>{saving ? "Saving…" : "Save changes"}</Button>
+        <Button type="button" variant="ghost" disabled={busy || !dirty} onClick={reset}>{i18nT("s.77dfd2135f")}</Button>
+        <Button type="button" disabled={busy || !dirty || hasConflict} onClick={() => save()}>{saving ? i18nT("s.56a2285c5b") : i18nT("s.179359b39e")}</Button>
       </div>
-      {dirty && settings && <p className="text-xs text-muted-foreground">Save changes before testing.</p>}
+      {dirty && settings && <p className="text-xs text-muted-foreground">{i18nT("s.041f387b4b")}</p>}
       {settings && <div className="flex flex-wrap items-center gap-2">
-        <Button type="button" variant="outline" disabled={busy || dirty || hasConflict} onClick={onTest}>{testing ? "Testing…" : "Test saved settings"}</Button>
-        {settings.enabled && <Button type="button" size="sm" variant="ghost" disabled={busy || dirty || hasConflict} onClick={() => save(false)}>Disable export</Button>}
-        <Button type="button" size="sm" variant="ghost" disabled={busy || dirty || hasConflict} onClick={onRemove}>{removing ? "Removing…" : "Remove configuration"}</Button>
+        <Button type="button" variant="outline" disabled={busy || dirty || hasConflict} onClick={onTest}>{testing ? i18nT("s.95c4564a94") : i18nT("s.acf8612f01")}</Button>
+        {settings.enabled && <Button type="button" size="sm" variant="ghost" disabled={busy || dirty || hasConflict} onClick={() => save(false)}>{i18nT("s.8932d852f2")}</Button>}
+        <Button type="button" size="sm" variant="ghost" disabled={busy || dirty || hasConflict} onClick={onRemove}>{removing ? i18nT("s.579d7e74c9") : i18nT("s.0ff0933895")}</Button>
       </div>}
     </>}
   </section>;
@@ -185,8 +186,8 @@ function AgentObservabilitySettingsContainer({ companyId }: { companyId: string 
       ? { ...current, settings: { ...current.settings, lastTest: receipt } } : current);
   }, onError: reject });
   useEffect(() => { setError(null); setConflict(false); save.reset(); test.reset(); remove.reset(); }, [companyId]);
-  if (["loading", "reconnecting"].includes(queryView.kind)) return <p className="text-sm text-muted-foreground">Loading agent observability…</p>;
-  if (!query.data) return <div role="alert" className="space-y-2 text-sm"><p>Agent observability settings could not be loaded.</p><Button variant="outline" size="sm" onClick={() => void query.refetch()}>Retry</Button></div>;
+  if (["loading", "reconnecting"].includes(queryView.kind)) return <p className="text-sm text-muted-foreground">{i18nT("s.b017561ce6")}</p>;
+  if (!query.data) return <div role="alert" className="space-y-2 text-sm"><p>{i18nT("s.c6d55ed81c")}</p><Button variant="outline" size="sm" onClick={() => void query.refetch()}>{i18nT("s.9f5cd8a2e8")}</Button></div>;
   return <AgentObservabilitySettingsView key={companyId} companyId={companyId} settings={query.data.settings} canManage={query.data.canManage}
     saving={save.isPending} removing={remove.isPending} testing={test.isPending} error={error ?? ((queryView.kind === "error") ? "Saved settings could not be refreshed. Your draft is unchanged." : null)} conflict={conflict} resetKey={resetKey}
     onSave={input => save.mutate(input)} onTest={() => { if (query.data.settings) test.mutate(query.data.settings.revision); }}

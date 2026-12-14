@@ -1,3 +1,4 @@
+import { t as i18nT } from "@/i18n";
 export type SecretPathRow =
   | { kind: "company"; secret: { name: string } }
   | { kind: "user"; definition: { name: string } };
@@ -106,7 +107,7 @@ export function buildSecretPathBreadcrumbs(path: string): SecretPathBreadcrumb[]
 }
 
 export function validateSecretFolderSegment(value: string): string | null {
-  if (!value.trim()) return "Folder name is required.";
-  if (value.includes("/")) return "Folder name cannot contain slashes.";
+  if (!value.trim()) return i18nT("s.b2d626c79b");
+  if (value.includes("/")) return i18nT("s.0a2a8c763b");
   return null;
 }

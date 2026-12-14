@@ -1,4 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { t as i18nT } from "@/i18n";
 
 interface PageSkeletonProps {
   collectionHeading?: "date" | "group" | null;
@@ -114,12 +115,12 @@ export function PageSkeleton({ variant = "list", collectionHeading }: PageSkelet
 
   if (variant === "issues-list" || variant === "inbox") {
     return (
-      <div role="status" aria-label="Loading tasks" className="-mx-2 sm:mx-0">
+      <div role="status" aria-label={i18nT("s.dc318bc6c1")} className="-mx-2 sm:mx-0">
         {collectionHeading ? (
           <div aria-hidden="true" className={collectionHeading === "date"
             ? "flex items-center justify-center py-1.5 text-(length:--text-nano)"
             : "flex items-center py-1.5 text-sm"}>
-            <span className="invisible">Loading</span>
+            <span className="invisible">{i18nT("s.8f26c6520d")}</span>
           </div>
         ) : null}
         {Array.from({ length: 8 }, (_, index) => (
@@ -127,7 +128,7 @@ export function PageSkeleton({ variant = "list", collectionHeading }: PageSkelet
             <Skeleton className="h-4 w-4 shrink-0" />
             <Skeleton className="h-4 w-4 shrink-0" />
             <Skeleton className="h-4 w-2/5" />
-            <Skeleton className="ml-auto hidden h-4 w-20 sm:block" />
+            <Skeleton className="ms-auto hidden h-4 w-20 sm:block" />
             <Skeleton className="hidden h-4 w-24 sm:block" />
           </div>
         ))}

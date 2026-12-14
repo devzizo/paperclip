@@ -7,6 +7,7 @@ import {
 } from "@/api/cases";
 import { ImageGalleryModal, type GalleryMediaItem } from "@/components/ImageGalleryModal";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 function humanBytes(size: number): string {
   if (size < 1024) return `${size} B`;
@@ -36,7 +37,7 @@ export function CaseAttachmentsGallery({ attachments }: { attachments: CaseAttac
   );
 
   if (attachments.length === 0) {
-    return <p className="text-xs text-muted-foreground">No attachments.</p>;
+    return <p className="text-xs text-muted-foreground">{i18nT("s.8d259617bd")}</p>;
   }
 
   return (
@@ -54,7 +55,7 @@ export function CaseAttachmentsGallery({ attachments }: { attachments: CaseAttac
               disabled={!isImage}
               title={filename}
               className={cn(
-                "group relative flex aspect-square flex-col overflow-hidden rounded-lg border border-border bg-muted/40 text-left",
+                "group relative flex aspect-square flex-col overflow-hidden rounded-lg border border-border bg-muted/40 text-start",
                 isImage && "cursor-pointer hover:border-primary/50",
               )}
             >

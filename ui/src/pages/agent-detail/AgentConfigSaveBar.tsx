@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { t as i18nT } from "@/i18n";
 
 /** Tracks the content viewport so sidebar resizing never covers navigation. */
 export function AgentConfigSaveBar({ dirty, saving, savedVersion = 0, onDiscard, onSave }: {
@@ -55,23 +56,21 @@ export function AgentConfigSaveBar({ dirty, saving, savedVersion = 0, onDiscard,
     return () => { observer?.disconnect(); window.removeEventListener("resize", measure); };
   }, []);
   return <div ref={anchor}>
-    <footer aria-label="Unsaved agent changes" aria-hidden={!visible} inert={!visible}
+    <footer aria-label={i18nT("s.939cd24108")} aria-hidden={!visible} inert={!visible}
       data-visible={visible} style={bounds ?? undefined}
       className="agent-config-save-bar flex flex-wrap items-center justify-between gap-3">
       <p role="status" className="agent-save-status text-xs text-muted-foreground">
         <span aria-hidden={showSuccess} className={showSuccess ? "agent-save-status-out flex items-center gap-2" : "flex items-center gap-2"}>
           <span aria-hidden className="size-2 shrink-0 rounded-full bg-(--agent-save-dot-unsaved)" />
-          {saving ? "Saving changes…" : "Unsaved changes"}
+          {saving ? i18nT("s.804053a9ee") : i18nT("s.29267269c0")}
         </span>
         {showSuccess && <span key={savedVersion} className="agent-save-status-in flex items-center gap-2"
           onAnimationEnd={(event) => { if (event.target === event.currentTarget) setSuccess("holding"); }}>
-          <span aria-hidden className="size-2 shrink-0 rounded-full bg-(--agent-detail-dot-saved)" />
-          Saved changes
-        </span>}
+          <span aria-hidden className="size-2 shrink-0 rounded-full bg-(--agent-detail-dot-saved)" />{i18nT("s.97f74ed14b")}</span>}
       </p>
       <div className="flex gap-2">
-        <Button variant="ghost" disabled={!dirty || saving} onClick={onDiscard}>Discard</Button>
-        <Button disabled={!dirty || saving} onClick={onSave}>{saving ? "Saving…" : "Save changes"}</Button>
+        <Button variant="ghost" disabled={!dirty || saving} onClick={onDiscard}>{i18nT("s.36fff63ccb")}</Button>
+        <Button disabled={!dirty || saving} onClick={onSave}>{saving ? i18nT("s.56a2285c5b") : i18nT("s.179359b39e")}</Button>
       </div>
     </footer>
   </div>;

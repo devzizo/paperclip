@@ -21,6 +21,7 @@ import {
   type AppGalleryDisplayEntry,
 } from "@/pages/apps/app-definition-display";
 import { SidebarNavItem } from "./SidebarNavItem.production";
+import { t as i18nT } from "@/i18n";
 
 type AppDetailSidebarProps =
   | { kind: "connection"; connectionId: string }
@@ -76,7 +77,7 @@ export function AppDetailSidebar(props: AppDetailSidebarProps) {
     ((reviewCountsQuery.data?.quarantinedCatalogEntryCount ?? 0) > 0 ? 1 : 0);
 
   return (
-    <aside className="flex h-full min-h-0 w-full flex-col border-r border-border bg-background">
+    <aside className="flex h-full min-h-0 w-full flex-col border-e border-border bg-background">
       <div className="flex shrink-0 flex-col gap-3 px-3 py-3">
         <Link
           to="/apps/connections"
@@ -86,7 +87,7 @@ export function AppDetailSidebar(props: AppDetailSidebarProps) {
           className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
         >
           <ChevronLeft className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate">All apps</span>
+          <span className="truncate">{i18nT("s.6f3347fb1c")}</span>
         </Link>
         <div className="flex min-w-0 items-center gap-2 px-2 py-1">
           <AppLogo name={appName} logoUrl={appDefinitionLogoUrl(logoEntry)} size={28} />

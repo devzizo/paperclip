@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { t as i18nT } from "@/i18n";
 
 export type DatePreset = "mtd" | "7d" | "30d" | "ytd" | "all" | "custom";
 
 export const PRESET_LABELS: Record<DatePreset, string> = {
-  mtd: "Month to Date",
-  "7d": "7 Days",
-  "30d": "30 Days",
-  ytd: "Year to Date",
-  all: "All Time",
-  custom: "Custom",
+  get mtd() { return i18nT("s.0acaf82b26"); },
+  get "7d"() { return i18nT("s.d16ceaa681"); },
+  get "30d"() { return i18nT("s.4f8cd7b101"); },
+  get ytd() { return i18nT("s.bc3e69fcf7"); },
+  get all() { return i18nT("s.4745c5dce5"); },
+  get custom() { return i18nT("s.081ae3fdc4"); },
 };
 
 export const PRESET_KEYS: DatePreset[] = ["mtd", "7d", "30d", "ytd", "all", "custom"];

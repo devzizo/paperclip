@@ -6,6 +6,8 @@ import type { Agent, AgentLifecycleState } from "@paperclipai/shared";
 import { Loader2, Pause } from "lucide-react";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
+import { t as i18nT } from "@/i18n";
+import { tx } from "@/i18n";
 
 const phases = {
   preparing: ["Preparing agent", "Required resources are being prepared. Work stays queued."],
@@ -63,14 +65,14 @@ export function AgentPausePill({ state }: { state?: PauseState }) {
 
   return (
     <span role="status" aria-live="polite" className="relative inline-flex shrink-0 items-center">
-      <span className="sr-only">{state === "paused" ? "Paused" : state && phases[state][0]}</span>
+      <span className="sr-only">{state === "paused" ? i18nT("s.c7dfb6f1d9") : state && tx(phases[state][0])}</span>
       <span ref={shell} aria-hidden="true" data-visible={Boolean(state)}
         className="agent-pause-status relative inline-flex h-6 min-w-6 items-center overflow-hidden rounded-full bg-secondary px-2 text-xs font-medium whitespace-nowrap text-secondary-foreground">
         {(["pausing", "paused", "resuming"] as const).map((phase) => {
-          const label = phase === "paused" ? "Paused" : phases[phase][0];
+          const label = phase === "paused" ? tx("Paused") : tx(phases[phase][0]);
           const Icon = phase === "paused" ? Pause : Loader2;
           return (
-            <span key={phase} data-active={phase === state} className="agent-pause-label absolute inset-y-0 left-2 flex w-max items-center gap-1">
+            <span key={phase} data-active={phase === state} className="agent-pause-label absolute inset-y-0 start-2 flex w-max items-center gap-1">
               <Icon className={phase !== "paused" && phase === state ? "size-3 motion-safe:animate-spin" : "size-3"} />
               {label}
             </span>
@@ -91,22 +93,22 @@ export function AgentLifecycleStatus({ agent, onRetry, retryPending, refreshErro
   const phase = inline ? undefined : pendingPhase(agent.lifecycleState);
   if (!phase && !refreshError) return null;
   return <div role="status" aria-live="polite" className="space-y-2 text-sm">
-    {refreshError && <p className="text-destructive">Could not refresh agent lifecycle status.</p>}
+    {refreshError && <p className="text-destructive">{i18nT("s.e0772ef570")}</p>}
     {phase && <div className="flex flex-wrap items-center gap-2">
       <Badge variant={agent.lifecycleError ? "destructive" : "secondary"}>
-        {!agent.lifecycleError && <Loader2 aria-hidden="true" className="mr-1 size-3 animate-spin motion-reduce:animate-none" />}
-        {agent.lifecycleError ? failedPhases[agent.lifecycleState as keyof typeof failedPhases] : phase[0]}
+        {!agent.lifecycleError && <Loader2 aria-hidden="true" className="me-1 size-3 animate-spin motion-reduce:animate-none" />}
+        {agent.lifecycleError ? tx(failedPhases[agent.lifecycleState as keyof typeof failedPhases]) : tx(phase[0])}
       </Badge>
-      {!agent.lifecycleError && phase[1] && <span className="text-muted-foreground">{phase[1]}</span>}
+      {!agent.lifecycleError && phase[1] && <span className="text-muted-foreground">{tx(phase[1])}</span>}
     </div>}
     {phase && agent.lifecycleError && <div className="flex flex-wrap items-center gap-2 text-destructive">
-      <span>{agent.lifecycleError}</span>
+      <span dir="auto">{agent.lifecycleError}</span>
       <Button variant="outline" size="sm" disabled={retryPending} onClick={onRetry}>
-        {retryPending ? "Retrying…" : "Retry now"}
+        {retryPending ? i18nT("s.2310131bb9") : i18nT("s.84ce86ee95")}
       </Button>
     </div>}
     {phase && agent.lifecycleError && <p className="text-muted-foreground">{agent.lifecycleState === "verifying" || agent.lifecycleState === "resuming"
-      ? "Retry now checks the saved configuration again immediately."
-      : "Paperclip retries automatically; Retry now checks again immediately."}</p>}
+      ? i18nT("s.0205179c84")
+      : i18nT("s.32dc18b1ef")}</p>}
   </div>;
 }

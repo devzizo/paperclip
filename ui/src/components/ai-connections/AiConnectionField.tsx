@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/dialog";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 function AccountDialogBody({ view, children }: { view: string; children: ReactNode }) {
   const body = useRef<HTMLDivElement>(null);
@@ -192,22 +193,17 @@ export function AiConnectionField({
   return (
     <div className="space-y-4">
       {value && value.mode !== "router" && !isAiConnectionCompatibleForSelection(value, adapterType, model) && (
-        <p role="alert" className="text-sm text-destructive">
-          This connection does not support the current harness and model. Choose
-          a compatible connection before saving.
-        </p>
+        <p role="alert" className="text-sm text-destructive">{i18nT("s.3500c98be1")}</p>
       )}
-      {(compatiblePools.length > 0 || value?.mode === "router") && <label className="block space-y-1 text-sm">
-        AI connection
-        <select className={cn("block w-full rounded-md border bg-background px-3 py-2", ANALYTICS_MASK_CLASS)} disabled={readOnly} value={value?.mode === "router" ? value.connectionId : ""} onChange={event => {
+      {(compatiblePools.length > 0 || value?.mode === "router") && <label className="block space-y-1 text-sm">{i18nT("s.6497f8e6ad")}<select className={cn("block w-full rounded-md border bg-background px-3 py-2", ANALYTICS_MASK_CLASS)} disabled={readOnly} value={value?.mode === "router" ? value.connectionId : ""} onChange={event => {
           if (event.target.value) changeBinding({ mode: "router", connectionId: event.target.value });
           else changeBinding({ mode: "responsible_user", provider, method });
         }}>
-          <option value="">Individual account</option>
-          {compatiblePools.map(pool => <option key={pool.id} value={pool.id}>{pool.name} · Experimental pool</option>)}
-          {value?.mode === "router" && !compatiblePools.some(pool => pool.id === value.connectionId) && <option value={value.connectionId}>Pool unavailable — enable routing and the pool</option>}
+          <option value="">{i18nT("s.3d77a8d964")}</option>
+          {compatiblePools.map(pool => <option key={pool.id} value={pool.id}>{pool.name}{" "}{i18nT("s.7ec92f2a74")}</option>)}
+          {value?.mode === "router" && !compatiblePools.some(pool => pool.id === value.connectionId) && <option value={value.connectionId}>{i18nT("s.7fa426fa1f")}</option>}
         </select>
-        {value?.mode === "router" && <span className="text-muted-foreground">New tasks rotate. Existing tasks keep their account.</span>}
+        {value?.mode === "router" && <span className="text-muted-foreground">{i18nT("s.94cbe2b443")}</span>}
       </label>}
       {value?.mode !== "router" && <AiConnectionSelect
         adapterType={adapterType}
@@ -237,34 +233,29 @@ export function AiConnectionField({
       >
         <DialogContent className={cn("max-h-(--sz-85vh) overflow-y-auto sm:max-w-2xl", ANALYTICS_MASK_CLASS)} onCloseAutoFocus={restoreFocus}>
           <DialogHeader>
-            <DialogTitle className={ANALYTICS_MASK_CLASS}>{pendingAdoption?.mode === "router" ? `Use ${accounts.data?.pools?.find(pool => pool.id === pendingAdoption.connectionId)?.name ?? "this pool"}?` : `Adopt Connections for ${agentName}`}</DialogTitle>
+            <DialogTitle className={ANALYTICS_MASK_CLASS}>{pendingAdoption?.mode === "router" ? i18nT("s.220c29f597", { v0: accounts.data?.pools?.find(pool => pool.id === pendingAdoption.connectionId)?.name ?? i18nT("s.18e18ec1ee") }) : i18nT("s.f9856a7212", { agentName: agentName })}</DialogTitle>
             <DialogDescription>
-              {pendingAdoption?.mode === "router" ? "Reset existing sessions that use an account outside this pool." : "Saving validates access to the selected connection. Existing sessions keep their account or require an explicit reset before adoption."}
+              {pendingAdoption?.mode === "router" ? i18nT("s.92e9bd3e04") : i18nT("s.afed23d70a")}
             </DialogDescription>
           </DialogHeader>
           {pendingAdoption?.mode !== "router" && <p className={cn("text-sm", ANALYTICS_MASK_CLASS)}>
             {pendingAdoption?.mode === "responsible_user"
-              ? `Responsible user’s default. For you: ${pendingAccount ? aiConnectionDisplayLabel(pendingAccount) : "Not connected"}. Other users use their own default.`
+              ? i18nT("s.e873ef58a5", { v0: pendingAccount ? aiConnectionDisplayLabel(pendingAccount) : i18nT("s.8b02f3de39") })
               : pendingAccount && aiConnectionDisplayLabel(pendingAccount)}
           </p>}
-          {pendingAdoption?.mode !== "router" && <p className="text-xs text-muted-foreground">
-            After adoption, missing credentials block execution. Previous
-            authentication will not be used as a fallback.
-          </p>}
+          {pendingAdoption?.mode !== "router" && <p className="text-xs text-muted-foreground">{i18nT("s.819b63a5b5")}</p>}
           <DialogFooter>
             <Button
               variant="ghost"
               onClick={() => setPendingAdoption(undefined)}
-            >
-              Cancel
-            </Button>
+            >{i18nT("s.77dfd2135f")}</Button>
             <Button
               onClick={() => {
                 if (pendingAdoption) onChange(pendingAdoption);
                 setPendingAdoption(undefined);
               }}
             >
-              {pendingAdoption?.mode === "router" ? "Use pool" : "Use this binding when saved"}
+              {pendingAdoption?.mode === "router" ? i18nT("s.1bff2b5d45") : i18nT("s.9f3e581935")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -272,9 +263,9 @@ export function AiConnectionField({
       <Dialog open={connecting} onOpenChange={(open) => { if (!open && !selectDefault.isPending) closeConnection(); }}>
         <DialogContent className={cn("max-h-(--sz-85vh) overflow-y-auto scrollbar-none connect-account-dialog gap-6 p-6 sm:max-w-2xl sm:p-10", ANALYTICS_MASK_CLASS)} onCloseAutoFocus={restoreFocus}>
           <DialogHeader className="items-center gap-1 text-center sm:text-center">
-            <DialogTitle className="text-2xl font-normal text-foreground">{reconnecting ? "Reconnect account" : "Connect account"}</DialogTitle>
+            <DialogTitle className="text-2xl font-normal text-foreground">{reconnecting ? i18nT("s.75e1bf00f4") : i18nT("s.8ff19dc857")}</DialogTitle>
             <DialogDescription className="text-base leading-relaxed">
-              {advancedSetup ? "Choose a provider connection for this agent." : reconnecting ? "Sign in again to repair your current default account. Its agent access stays the same." : <>This account will become your default for this provider.<br />Your tasks will use it. Other users keep their own default.</>}
+              {advancedSetup ? i18nT("s.d895079362") : reconnecting ? i18nT("s.165206c57c") : <>{i18nT("s.6baa2f535a")}<br />{i18nT("s.ed1d3178f8")}</>}
             </DialogDescription>
           </DialogHeader>
           <MotionConfig reducedMotion="user">
@@ -296,16 +287,14 @@ export function AiConnectionField({
           {savedAccount ? <div className="space-y-4">
             {selectDefault.error ? <>
               <p role="alert" className="text-sm text-destructive">{describeError(selectDefault.error).body}</p>
-              <Button onClick={() => selectDefault.mutate(savedAccount)}>Retry default selection</Button>
-            </> : <p role="status" className="text-sm text-muted-foreground">Selecting your default account…</p>}
+              <Button onClick={() => selectDefault.mutate(savedAccount)}>{i18nT("s.390b1373d7")}</Button>
+            </> : <p role="status" className="text-sm text-muted-foreground">{i18nT("s.7bc6972464")}</p>}
           </div> :
           <AiConnectionCredentialStep
             defaultAccountDialog
             onOtherModels={() => { setReconnecting(undefined); showSetup(true); }}
             defaults={!reconnecting && <label className="flex items-center gap-2 text-sm">
-            <Checkbox checked={allAgents} disabled={!accounts.data?.canManageConnections} onCheckedChange={(checked) => setAllAgents(checked === true)} />
-            Allow all agents in this company to use this account for my tasks
-          </label>}
+            <Checkbox checked={allAgents} disabled={!accounts.data?.canManageConnections} onCheckedChange={(checked) => setAllAgents(checked === true)} />{i18nT("s.79e82360ff")}</label>}
             companyId={companyId}
             provider={provider}
             initialMethod={reconnecting?.method ?? method}

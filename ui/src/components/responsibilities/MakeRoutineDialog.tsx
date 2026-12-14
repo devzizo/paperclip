@@ -30,6 +30,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { NativeSelect } from "@/components/ui/select";
 import { queryKeys } from "@/lib/queryKeys";
+import { t as i18nT } from "@/i18n";
 
 /** The task a routine would repeat, and what the form starts on. */
 export interface RoutineTaskTarget {
@@ -243,30 +244,30 @@ export function MakeRoutineDialog({
       >
         <form className="flex flex-col gap-5" onSubmit={submit} data-make-routine-dialog="">
           <DialogHeader>
-            <DialogTitle>{fresh ? "New routine" : "Make it a routine"}</DialogTitle>
+            <DialogTitle>{fresh ? i18nT("s.32809dc6de") : i18nT("s.d757bdfeb4")}</DialogTitle>
             <DialogDescription>
-              {fresh ? "An agent does this on a schedule." : "An agent repeats this on a schedule, so it no longer needs you to start it."}
+              {fresh ? i18nT("s.fb807c2dd1") : i18nT("s.66b017d341")}
             </DialogDescription>
           </DialogHeader>
 
           <label className="flex flex-col gap-2 text-sm">
-            <span className="font-medium text-foreground">What repeats</span>
+            <span className="font-medium text-foreground">{i18nT("s.35b4c7dc39")}</span>
             <Input
               ref={titleInput}
               value={title}
               maxLength={200}
               onChange={(event) => setTitle(event.target.value)}
               required
-              aria-label="What repeats"
-              placeholder={fresh ? "e.g. Review the investor pipeline" : undefined}
+              aria-label={i18nT("s.35b4c7dc39")}
+              placeholder={fresh ? i18nT("s.8e1d8ebe90") : undefined}
             />
           </label>
 
           <fieldset className="flex flex-col gap-2 text-sm">
-            <legend className="mb-2 font-medium text-foreground">How often</legend>
+            <legend className="mb-2 font-medium text-foreground">{i18nT("s.bd88489720")}</legend>
             <div className="flex flex-wrap items-center gap-2">
               <NativeSelect
-                aria-label="How often"
+                aria-label={i18nT("s.bd88489720")}
                 className="w-auto"
                 value={frequency}
                 onChange={(event) => setFrequency(event.target.value as RoutineSuggestionFrequency)}
@@ -277,9 +278,9 @@ export function MakeRoutineDialog({
               </NativeSelect>
               {frequency === "weekly" ? (
                 <>
-                  <span className="text-muted-foreground">on</span>
+                  <span className="text-muted-foreground">{i18nT("s.db3d405b10")}</span>
                   <NativeSelect
-                    aria-label="Day of the week"
+                    aria-label={i18nT("s.a2dfedeffd")}
                     className="w-auto"
                     value={dayOfWeek}
                     onChange={(event) => setDayOfWeek(event.target.value as RoutineSuggestionWeekday)}
@@ -292,9 +293,9 @@ export function MakeRoutineDialog({
               ) : null}
               {frequency === "monthly" ? (
                 <>
-                  <span className="text-muted-foreground">on day</span>
+                  <span className="text-muted-foreground">{i18nT("s.3303557911")}</span>
                   <NativeSelect
-                    aria-label="Day of the month"
+                    aria-label={i18nT("s.067497ecd9")}
                     className="w-auto"
                     value={String(dayOfMonth)}
                     onChange={(event) => setDayOfMonth(Number(event.target.value))}
@@ -305,10 +306,10 @@ export function MakeRoutineDialog({
                   </NativeSelect>
                 </>
               ) : null}
-              <span className="text-muted-foreground">at</span>
+              <span className="text-muted-foreground">{i18nT("s.27e90dfa57")}</span>
               <Input
                 type="time"
-                aria-label="Time"
+                aria-label={i18nT("s.6c82e6dd86")}
                 className="w-auto"
                 value={time}
                 step={300}
@@ -316,51 +317,47 @@ export function MakeRoutineDialog({
               />
             </div>
             <p className="text-xs text-muted-foreground" data-cadence-preview="">
-              {cadenceLabel}, your time ({zone}).{hint ? ` ${hint}` : ""}
+              {cadenceLabel}{i18nT("s.6b2c1f66aa")}{zone}).{hint ? ` ${hint}` : ""}
             </p>
           </fieldset>
 
           <label className="flex flex-col gap-2 text-sm">
-            <span className="font-medium text-foreground">Who runs it</span>
+            <span className="font-medium text-foreground">{i18nT("s.5eef32f959")}</span>
             <NativeSelect
-              aria-label="Who runs it"
+              aria-label={i18nT("s.5eef32f959")}
               value={effectiveAgentId}
               onChange={(event) => setAgentId(event.target.value)}
               disabled={available.length === 0}
             >
-              {available.length === 0 ? <option value="">No agents yet</option> : null}
+              {available.length === 0 ? <option value="">{i18nT("s.637a9987ec")}</option> : null}
               {available.map((agent) => (
                 <option key={agent.id} value={agent.id}>{agent.name}</option>
               ))}
             </NativeSelect>
             {available.length === 0 ? (
-              <span className="text-xs text-muted-foreground">Add an agent first: a routine needs one to run it.</span>
+              <span className="text-xs text-muted-foreground">{i18nT("s.f1940e04cd")}</span>
             ) : null}
           </label>
 
           <p className="text-xs text-muted-foreground" data-routine-filing-note="">
-            {fresh ? `Filed under ${newFor!.responsibilityTitle}.` : (
-              <>
-                The task itself stays as it is.{" "}
+            {fresh ? i18nT("s.cec77452bd", { responsibilityTitle: newFor!.responsibilityTitle }) : (
+              <>{i18nT("s.1921752c30")}{" "}
                 {filedUnder.length > 0
-                  ? `The routine is filed under ${joinTitles(filedUnder)}, like the task.`
-                  : "The routine is filed wherever the task is."}
+                  ? i18nT("s.a64eabf11d", { v0: joinTitles(filedUnder) })
+                  : i18nT("s.45f43d9ba1")}
               </>
             )}
           </p>
 
           {create.error ? (
-            <p role="alert" className="text-sm text-destructive">
-              Couldn’t make the routine. {describeError(create.error).body}
+            <p role="alert" className="text-sm text-destructive">{i18nT("s.7c2e967143")}{" "}{describeError(create.error).body}
             </p>
           ) : null}
 
           <DialogFooter className="sm:justify-between">
-            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
-            </Button>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{i18nT("s.77dfd2135f")}</Button>
             <Button type="submit" disabled={!canSubmit}>
-              {create.isPending ? "Making the routine…" : fresh ? "Make the routine" : "Make it a routine"}
+              {create.isPending ? i18nT("s.0192b2c79d") : fresh ? i18nT("s.59de0c6e4e") : i18nT("s.d757bdfeb4")}
             </Button>
           </DialogFooter>
         </form>

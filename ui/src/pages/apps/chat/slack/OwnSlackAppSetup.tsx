@@ -145,7 +145,7 @@ export function OwnSlackAppSetup({ endpoint, stage, disabled, saveDetails, onSav
           <a href="https://api.slack.com/apps" target="_blank" rel="noopener noreferrer">Get your App configuration access token <ExternalLink className="size-4" /></a>
         </Button>
         <div id="slack-configuration-token-help" className="space-y-3 pb-3 text-sm">
-          <ol className="list-decimal space-y-2 pl-5">
+          <ol className="list-decimal space-y-2 ps-5">
             <li>In Slack app settings, find <strong>Your App Configuration Tokens</strong> and choose <strong>Generate Token</strong>.</li>
             <li>Select the workspace where you want to install your bot.</li>
             <li>Copy the <strong>Access Token</strong> and paste it below.</li>

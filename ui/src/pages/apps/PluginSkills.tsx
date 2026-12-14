@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { describeError } from "@/api/errors";
 import { QueryErrorState } from "@/components/QueryView";
 import { queryKeys } from "@/lib/queryKeys";
+import { t as i18nT } from "@/i18n";
 
 /** Skills Paperclip applies on its own while an agent is assigned the connector (server/src/services/connector-runtime.ts). */
 const BUILT_IN_SKILLS: Record<string, { name: string; description: string }> = {
@@ -93,8 +94,7 @@ export function PluginSkills({
 
   return (
     <section aria-labelledby="plugin-skills-title" className="flex flex-col gap-2">
-      <h2 id="plugin-skills-title" className="flex items-baseline gap-2 px-4 text-sm text-muted-foreground">
-        Skills {count > 0 ? <span className="tabular-nums">{count}</span> : null}
+      <h2 id="plugin-skills-title" className="flex items-baseline gap-2 px-4 text-sm text-muted-foreground">{i18nT("s.e09212c7d3")}{" "}{count > 0 ? <span className="tabular-nums">{count}</span> : null}
       </h2>
       {failed.length > 0 ? (
         <QueryErrorState
@@ -104,22 +104,20 @@ export function PluginSkills({
           retrying={failed.some((query) => query.isFetching)}
         />
       ) : null}
-      {count > 0 ? <ul aria-label={`Skills that come with ${name}`} className="divide-y divide-border rounded-2xl bg-muted/50">
+      {count > 0 ? <ul aria-label={i18nT("s.17092e99b0", { name: name })} className="divide-y divide-border rounded-2xl bg-muted/50">
         {builtIn ? (
           <SkillRow name={builtIn.name} detail={builtIn.description}>
-            <span className="shrink-0 text-xs text-muted-foreground">Added for agents assigned {name}</span>
+            <span className="shrink-0 text-xs text-muted-foreground">{i18nT("s.4e9b92f928")}{" "}{name}</span>
           </SkillRow>
         ) : null}
         {published.map((skill) => (
           <SkillRow key={skill.id} name={skill.name} detail={skill.description}>
             {skill.status === "approved" ? (
               <span className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
-                <Check className="size-3.5" aria-hidden />
-                Approved
-              </span>
+                <Check className="size-3.5" aria-hidden />{i18nT("s.41b81eb8db")}</span>
             ) : (
               <Button type="button" variant="outline" size="sm" className="shrink-0" onClick={() => onNavigate("/skills")}>
-                {skill.status === "pending_review" ? "Review" : "Open in Skills"}
+                {skill.status === "pending_review" ? i18nT("s.e29a79fe0c") : i18nT("s.4b7c566e70")}
               </Button>
             )}
           </SkillRow>
@@ -131,14 +129,10 @@ export function PluginSkills({
             <SkillRow key={skill.id} name={skill.name} detail={skill.description}>
               {!installedKnown ? null : installed ? (
                 <Button type="button" variant="ghost" size="sm" className="shrink-0" onClick={() => onNavigate("/skills")}>
-                  <Check aria-hidden />
-                  Added · choose agents
-                </Button>
+                  <Check aria-hidden />{i18nT("s.e2048ce8bb")}</Button>
               ) : (
                 <Button type="button" variant="outline" size="sm" className="shrink-0" disabled={pending} aria-label={`Add ${skill.name}`} onClick={() => install.mutate(skill.id)}>
-                  {pending ? <Loader2 className="animate-spin" aria-hidden /> : null}
-                  Add skill
-                </Button>
+                  {pending ? <Loader2 className="animate-spin" aria-hidden /> : null}{i18nT("s.d61f09b792")}</Button>
               )}
             </SkillRow>
           );
@@ -149,7 +143,7 @@ export function PluginSkills({
           {describeError(install.error).body}
         </p>
       ) : null}
-      <p className="px-4 text-xs text-muted-foreground">Skills stay editable in Skills, where you choose which agents use them.</p>
+      <p className="px-4 text-xs text-muted-foreground">{i18nT("s.4e97c5773d")}</p>
     </section>
   );
 }

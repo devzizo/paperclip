@@ -180,7 +180,7 @@ export function ChatExecutionDefaults({ companyId, value, resource = false, allo
                 <span className="truncate text-muted-foreground">
                   {loadingSavedProject ? "Loading project…" : noneLabel}
                 </span>
-                <ChevronDown className="ml-auto size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <ChevronDown className="ms-auto size-4 shrink-0 text-muted-foreground" aria-hidden />
               </>
             );
           }
@@ -189,7 +189,7 @@ export function ChatExecutionDefaults({ companyId, value, resource = false, allo
               <>
                 <Folder className="size-4 shrink-0 text-muted-foreground" aria-hidden />
                 <span className="truncate">{option.label}</span>
-                <ChevronDown className="ml-auto size-4 shrink-0 text-muted-foreground" aria-hidden />
+                <ChevronDown className="ms-auto size-4 shrink-0 text-muted-foreground" aria-hidden />
               </>
             );
           }
@@ -205,7 +205,7 @@ export function ChatExecutionDefaults({ companyId, value, resource = false, allo
               {project?.visibility === "private" ? (
                 <Lock className="size-3.5 shrink-0 text-muted-foreground" aria-label="Private project" />
               ) : null}
-              <ChevronDown className="ml-auto size-4 shrink-0 text-muted-foreground" aria-hidden />
+              <ChevronDown className="ms-auto size-4 shrink-0 text-muted-foreground" aria-hidden />
             </>
           );
         }}

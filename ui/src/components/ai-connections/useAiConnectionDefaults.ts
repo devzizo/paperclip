@@ -9,6 +9,7 @@ import { useOptionalToastActions } from "@/context/ToastContext";
 import { retryTransientOnly } from "@/lib/query-client";
 import { queryKeys } from "@/lib/queryKeys";
 import { AI_PROVIDERS } from "./model";
+import { t as i18nT } from "@/i18n";
 
 export function isOwnAiAccount(account: Pick<AiManagedConnectionSummary, "ownership" | "ownerUserId" | "routing">, userId: string) {
   return account.ownership === "personal" && account.ownerUserId === userId && !account.routing;
@@ -87,7 +88,7 @@ export function useAiConnectionDefaults(companyId: string | null, identity: { us
     onError: (error, target) => {
       if (activeScope.current !== target.scope) return;
       toast?.pushToast({ tone: "error", title: `Couldn’t change your ${AI_PROVIDERS[target.account.provider].name} default`,
-        body: describeError(error).body, action: { label: "Retry", onClick: () => choose(target.account, true, target.scope) } });
+        body: describeError(error).body, action: { get label() { return i18nT("s.9f5cd8a2e8"); }, onClick: () => choose(target.account, true, target.scope) } });
     },
   });
   function choose(account: AiManagedConnectionSummary, retry = false, targetScope = scope) {

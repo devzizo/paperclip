@@ -61,7 +61,7 @@ function RadioRow({
         selected ? "border-primary bg-primary/5 ring-1 ring-primary" : "border-border hover:bg-accent/40",
       )}
     >
-      <button type="button" role="radio" aria-checked={selected} onClick={onSelect} className="flex w-full items-center gap-2 text-left">
+      <button type="button" role="radio" aria-checked={selected} onClick={onSelect} className="flex w-full items-center gap-2 text-start">
         <span
           className={cn(
             "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
@@ -73,7 +73,7 @@ function RadioRow({
         <span className="text-sm font-medium">{title}</span>
         {badge}
       </button>
-      {selected && children ? <div className="mt-2 pl-6">{children}</div> : null}
+      {selected && children ? <div className="mt-2 ps-6">{children}</div> : null}
     </div>
   );
 }
@@ -125,7 +125,7 @@ export function StatusCardSettingsForm({
             selected={policy.mode === "manual"}
             title="Manual only — updates when I press refresh"
             badge={
-              <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-(length:--text-nano) font-medium uppercase tracking-wide text-muted-foreground">
+              <span className="ms-auto rounded-full bg-muted px-2 py-0.5 text-(length:--text-nano) font-medium uppercase tracking-wide text-muted-foreground">
                 Default
               </span>
             }
@@ -229,7 +229,7 @@ export function StatusCardSettingsForm({
                 <span>Only auto-update during active hours</span>
               </label>
               {activeHours ? (
-                <div className="flex flex-wrap items-center gap-2 pl-6 text-sm">
+                <div className="flex flex-wrap items-center gap-2 ps-6 text-sm">
                   <Input
                     type="time"
                     value={activeHours.start}
@@ -284,7 +284,7 @@ export function StatusCardSettingsForm({
               {costEstimate.cost}
             </span>
           </TooltipTrigger>
-          <TooltipContent className="max-w-(--sz-18rem) text-left">
+          <TooltipContent className="max-w-(--sz-18rem) text-start">
             <p>{costEstimate.primary}</p>
             {costEstimate.note ? <p className="mt-1 opacity-80">{costEstimate.note}</p> : null}
             <p className="mt-1 opacity-80">Rough estimate from typical update sizes; actual cost is tracked per update.</p>

@@ -5,6 +5,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { cn } from "@/lib/utils";
 import type { SidePanelContentMode, SidePanelPresentation } from "./types";
 import { useScrollbarWhileScrolling } from "./use-scrollbar-while-scrolling";
+import { t as i18nT } from "@/i18n";
 
 export interface SidePanelFrameProps {
   children: ReactNode;
@@ -33,7 +34,7 @@ export function SidePanelFrame({
   open = true,
   maximized = false,
   resizing = false,
-  label = "Side panel",
+  label = i18nT("s.7907c33b34"),
   headerSize = "default",
   className,
   bodyClassName,
@@ -50,7 +51,7 @@ export function SidePanelFrame({
       data-resizing={resizing ? "true" : "false"}
       className={cn(
         "relative flex min-h-0 min-w-0 flex-col overflow-hidden bg-(--side-panel-bg) text-(--side-panel-fg)",
-        presentation === "docked" && "h-full border-l border-border",
+        presentation === "docked" && "h-full border-s border-border",
         presentation === "sheet" && "h-full w-full",
         presentation === "embedded" && "h-full rounded-xl border border-border",
         !open && "pointer-events-none opacity-0",
@@ -110,7 +111,7 @@ export function SidePanelToggleButton({
   className?: string;
   highlightWhenOpen?: boolean;
 }) {
-  const label = "Toggle side panel";
+  const label = i18nT("s.94e8a70649");
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -156,8 +157,8 @@ export function SidePanelWindowControls({
         size="icon-sm"
         className="h-(--side-panel-tab-height) w-(--side-panel-tab-height) text-muted-foreground hover:text-foreground focus-visible:text-foreground"
         onClick={() => onMaximizedChange(!maximized)}
-        aria-label={maximized ? "Restore side panel" : "Maximize side panel"}
-        title={maximized ? "Restore side panel" : "Maximize side panel"}
+        aria-label={maximized ? i18nT("s.ad3fd6c77b") : i18nT("s.829a7aaf2e")}
+        title={maximized ? i18nT("s.ad3fd6c77b") : i18nT("s.829a7aaf2e")}
       >
         {maximized ? <Minimize2 aria-hidden /> : <Maximize2 aria-hidden />}
       </Button>
@@ -168,8 +169,8 @@ export function SidePanelWindowControls({
           size="icon-sm"
           className="h-(--side-panel-tab-height) w-(--side-panel-tab-height) text-muted-foreground hover:text-foreground focus-visible:text-foreground"
           onClick={onToggle}
-          aria-label="Close side panel"
-          title="Close side panel"
+          aria-label={i18nT("s.60a3a71019")}
+          title={i18nT("s.60a3a71019")}
         >
           <X aria-hidden />
         </Button>

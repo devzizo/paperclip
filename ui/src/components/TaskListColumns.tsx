@@ -9,6 +9,9 @@ import { allTaskListColumns, defaultTaskListColumns, reorderTaskListColumns, tas
 import { CellMarquee } from "./CellMarquee";
 import { FlyoutAppearanceProvider, FlyoutHeader, FlyoutOptions } from "./ui/flyout";
 import { useHorizontalScrollEdges } from "@/hooks/useHorizontalScrollEdges";
+import { useTranslation } from "@/i18n";
+import { t as i18nT, tx } from "@/i18n";
+import { dndAccessibility } from "@/lib/dnd-accessibility";
 
 export { taskListColumns } from "../lib/task-list";
 export type { TaskListColumnId, TaskListSort } from "../lib/task-list";
@@ -43,8 +46,8 @@ export function TaskListViewport({ children, visibleColumns = defaultTaskListCol
 
   return (
     <ColumnContext.Provider value={{ columns: orderedColumns, order: columnOrder }}>
-      <div role="table" aria-label="Task list" data-slot="task-list-viewport" data-overflow-left={edges.left} data-overflow-right={edges.right} className="task-list-viewport" style={columnLayout(orderedColumns, Boolean(controls))}>
-        <div ref={scrollRef} role="region" aria-label="Task list columns" tabIndex={0} className="task-list-columns-scroll">
+      <div role="table" aria-label={i18nT("s.91c40abdae")} data-slot="task-list-viewport" data-overflow-left={edges.left} data-overflow-right={edges.right} className="task-list-viewport" style={columnLayout(orderedColumns, Boolean(controls))}>
+        <div ref={scrollRef} role="region" aria-label={i18nT("s.864c94ea32")} tabIndex={0} className="task-list-columns-scroll">
           <div ref={contentRef} className="task-list-columns-content">{children}</div>
         </div>
         {controls ? <div className="task-list-header-controls">{controls}</div> : null}
@@ -72,6 +75,8 @@ function SortableColumnHeader({ id, label, start, sort, onSortChange, onColumnOr
   onColumnOrderChange?: (columns: readonly TaskListColumnId[]) => void;
   helpId: string;
 }) {
+  const { t } = useTranslation();
+  label = t(`tasks.columns.${id}`, { defaultValue: label });
   const { columns, order } = useContext(ColumnContext);
   const sortable = useSortable({ id, disabled: !onColumnOrderChange, transition: null });
   const active = sort?.column === id;
@@ -96,7 +101,7 @@ function SortableColumnHeader({ id, label, start, sort, onSortChange, onColumnOr
           {...sortable.listeners}
           type="button" variant="ghost" size="sm" className="task-list-sort-button"
           data-active={active || undefined} data-reorderable={Boolean(onColumnOrderChange)}
-          aria-label={onSortChange ? `${label}: sort ${direction}` : label}
+          aria-label={onSortChange ? i18nT("s.9100a68532", { label: label, direction: tx(direction) }) : label}
           aria-describedby={onColumnOrderChange ? helpId : undefined}
           aria-keyshortcuts={onColumnOrderChange ? "Alt+ArrowLeft Alt+ArrowRight" : undefined}
           onClick={() => onSortChange?.({ column: id, direction })}
@@ -131,11 +136,11 @@ export function TaskListColumnHeader({ sort, onSortChange, onColumnOrderChange }
       return targets.length ? targets : closestCenter(args);
     }} onDragEnd={({ active, over }) => {
       if (over) onColumnOrderChange?.(reorderTaskListColumns(order, active.id as TaskListColumnId, over.id as TaskListColumnId));
-    }} accessibility={{ screenReaderInstructions: { draggable: "Click to sort. Drag horizontally to reorder, or use Alt plus Left or Right Arrow." } }}>
-      <span id={helpId} className="sr-only">Drag to reorder columns, or use Alt plus Left or Right Arrow. Click to sort.</span>
+    }} accessibility={{ ...dndAccessibility(), screenReaderInstructions: { draggable: i18nT("s.18039951a9") } }}>
+      <span id={helpId} className="sr-only">{i18nT("s.f8d0fcbd28")}</span>
       <SortableContext items={[...columns]} strategy={horizontalListSortingStrategy}>
         <div role="row" data-slot="task-list-column-header" className="task-list-column-header">
-          {!columns.includes("task") ? <span role="columnheader" aria-label="Task hierarchy" /> : null}
+          {!columns.includes("task") ? <span role="columnheader" aria-label={i18nT("s.30c3c07ef8")} /> : null}
           {columns.map(id => <SortableColumnHeader key={id} id={id} label={taskListColumns.find(column => column.id === id)!.label} start={taskListColumnStart(columns, id)} sort={sort} onSortChange={onSortChange} onColumnOrderChange={onColumnOrderChange} helpId={helpId} />)}
         </div>
       </SortableContext>
@@ -154,10 +159,10 @@ export function TaskListColumnSettings({ visibleColumns, onVisibleColumnsChange,
   return (
     <FlyoutAppearanceProvider><DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button type="button" variant="ghost" size="icon-xs" className="task-list-settings-trigger" aria-label="Columns"><Ellipsis aria-hidden /></Button>
+        <Button type="button" variant="ghost" size="icon-xs" className="task-list-settings-trigger" aria-label={i18nT("s.cf723c59b6")}><Ellipsis aria-hidden /></Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="task-list-options" aria-label="Columns">
-        <DropdownMenuLabel asChild><FlyoutHeader className="task-list-options-heading">Columns</FlyoutHeader></DropdownMenuLabel>
+      <DropdownMenuContent align="end" className="task-list-options" aria-label={i18nT("s.cf723c59b6")}>
+        <DropdownMenuLabel asChild><FlyoutHeader className="task-list-options-heading">{i18nT("s.cf723c59b6")}</FlyoutHeader></DropdownMenuLabel>
         <FlyoutOptions className="task-list-options-items">
           {order.map(id => (
             <DropdownMenuCheckboxItem
@@ -171,7 +176,7 @@ export function TaskListColumnSettings({ visibleColumns, onVisibleColumnsChange,
               {taskListColumns.find(column => column.id === id)!.label}
             </DropdownMenuCheckboxItem>
           ))}
-          <DropdownMenuItem className="task-list-options-reset" onSelect={event => { event.preventDefault(); onColumnOrderChange?.(allTaskListColumns); onVisibleColumnsChange(defaultTaskListColumns); onResetDefaults?.(); }}>Reset defaults</DropdownMenuItem>
+          <DropdownMenuItem className="task-list-options-reset" onSelect={event => { event.preventDefault(); onColumnOrderChange?.(allTaskListColumns); onVisibleColumnsChange(defaultTaskListColumns); onResetDefaults?.(); }}>{i18nT("s.7871b34dda")}</DropdownMenuItem>
         </FlyoutOptions>
       </DropdownMenuContent>
     </DropdownMenu></FlyoutAppearanceProvider>

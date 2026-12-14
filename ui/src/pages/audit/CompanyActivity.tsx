@@ -8,6 +8,7 @@ import { EmptyState } from "../../components/EmptyState";
 import { AuditFeed, type AuditFeedMode } from "./AuditFeed";
 import { AuditHub } from "./AuditHub";
 import { auditScopeFromSearchParams } from "./audit-navigation";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Canonical `/:company/activity` entrypoint for the Audit hub. It retains the
@@ -37,7 +38,7 @@ export function CompanyActivity() {
   ].includes(actionParam ?? "") ? actionParam! : "__all";
 
   useEffect(() => {
-    if (!streamlinedUiEnabled) setBreadcrumbs([{ label: "Activity" }]);
+    if (!streamlinedUiEnabled) setBreadcrumbs([{ get label() { return i18nT("s.81c0d915fa"); } }]);
   }, [setBreadcrumbs, streamlinedUiEnabled]);
 
   const handleModeChange = useCallback(
@@ -99,7 +100,7 @@ export function CompanyActivity() {
   if (streamlinedUiEnabled) return <AuditHub section="activity" />;
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={History} message="Select an organization to view activity." />;
+    return <EmptyState icon={History} message={i18nT("s.cf04efd27c")} />;
   }
 
   return (

@@ -64,7 +64,7 @@ function agentInitials(name: string): string {
  * the shared `[agent icon][agent name]` convention (PAP-105 / PAP-97).
  */
 function AgentBubbleHeader({ agent }: { agent: import("../components/AgentAvatar").AvatarAgent }) {
-  return <div className="mb-1 flex items-center gap-1.5 pl-1"><AgentAvatar agent={agent} size={24} /><span className="text-sm font-medium text-foreground">{agent.name}</span></div>;
+  return <div className="mb-1 flex items-center gap-1.5 ps-1"><AgentAvatar agent={agent} size={24} /><span className="text-sm font-medium text-foreground">{agent.name}</span></div>;
 }
 
 /** Agent-styled chat bubble containing the three-dot typing indicator. */
@@ -671,7 +671,7 @@ export function BoardChat() {
         >
           <div className="relative flex shrink-0 items-center justify-between gap-2 px-4 py-3">
             <div
-              className="pointer-events-none absolute bottom-0 left-0 right-0 h-px bg-border"
+              className="pointer-events-none absolute bottom-0 start-0 end-0 h-px bg-border"
               aria-hidden
             />
             <div className="min-w-0 flex-1">
@@ -774,7 +774,7 @@ export function BoardChat() {
                       </div>
                     </div>
                     {!userHasReplied && chipsRevealed && (
-                      <div className="flex flex-wrap gap-2 pl-1">
+                      <div className="flex flex-wrap gap-2 ps-1">
                         {chips.map((chip) => (
                           <button
                             key={chip.label}
@@ -891,7 +891,7 @@ export function BoardChat() {
 
               {/* Status bar — always visible while sending, independent from the chat bubble */}
               {sending && (
-                <div className="flex items-center gap-2 pl-1 text-xs text-muted-foreground">
+                <div className="flex items-center gap-2 ps-1 text-xs text-muted-foreground">
                   <img src="/paperclip-thinking.svg" alt="" className="inline-block shrink-0" style={{ width: 14, height: 14 }} />
                   <span>{statusText || "Thinking..."}</span>
                   {elapsedSec > 0 && (
@@ -974,7 +974,7 @@ export function BoardChat() {
           onMouseDown={handleSplitDragStart}
         >
           <div
-            className="pointer-events-none absolute top-0 bottom-0 left-0 w-px bg-border transition-colors group-hover:bg-foreground/20"
+            className="pointer-events-none absolute top-0 bottom-0 start-0 w-px bg-border transition-colors group-hover:bg-foreground/20"
             aria-hidden
           />
         </div>
@@ -993,7 +993,7 @@ export function BoardChat() {
               type="button"
               size="icon"
               variant="secondary"
-              className="fixed bottom-20 right-4 z-20 h-10 w-10 rounded-full shadow-lg"
+              className="fixed bottom-20 end-4 z-20 h-10 w-10 rounded-full shadow-lg"
               aria-label="Open agent feed"
             >
               <Activity className="h-4 w-4" />

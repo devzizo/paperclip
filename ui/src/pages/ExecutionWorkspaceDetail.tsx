@@ -354,7 +354,7 @@ function Field({
     <label className="block space-y-2">
       <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
         <span className="text-sm font-medium text-foreground">{label}</span>
-        {hint ? <span className="text-xs text-muted-foreground sm:text-right">{hint}</span> : null}
+        {hint ? <span className="text-xs text-muted-foreground sm:text-end">{hint}</span> : null}
       </div>
       {children}
     </label>
@@ -456,7 +456,7 @@ export function RuntimeProvisionStatusValue({
   if (status.kind === "provisioning") {
     return (
       <StatusPill className="border-border text-muted-foreground">
-        <Loader2 className="mr-1.5 h-3 w-3 animate-spin" />
+        <Loader2 className="me-1.5 h-3 w-3 animate-spin" />
         Provisioning…
       </StatusPill>
     );
@@ -629,7 +629,7 @@ function WorkspaceRoutineRow({
         disabled={isArchived || isRunning}
         onClick={() => onRunNow(routine)}
       >
-        {isRunning ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Play className="mr-2 h-4 w-4" />}
+        {isRunning ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : <Play className="me-2 h-4 w-4" />}
         {isRunning ? "Running..." : "Run now"}
       </Button>
     </div>
@@ -1413,7 +1413,7 @@ export function ExecutionWorkspaceDetail() {
 
               <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Button className="w-full sm:w-auto" disabled={!isDirty || updateWorkspace.isPending} onClick={saveChanges}>
-                  {updateWorkspace.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+                  {updateWorkspace.isPending ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : null}
                   Save changes
                 </Button>
                 <Button

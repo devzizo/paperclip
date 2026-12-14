@@ -161,6 +161,7 @@ function touchCenter(a: React.Touch, b: React.Touch, container: HTMLDivElement):
 // ── Status dot colors (raw hex for SVG) ─────────────────────────────────
 
 import { getAdapterLabel } from "../adapters/adapter-display-registry";
+import { t as i18nT } from "@/i18n";
 
 const statusDotColor: Record<string, string> = {
   running: "var(--hex-22d3ee)",
@@ -207,7 +208,7 @@ export function OrgChart() {
   }, [agents]);
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Org Chart" }]);
+    setBreadcrumbs([{ get label() { return i18nT("s.9890885ac5"); } }]);
   }, [setBreadcrumbs]);
 
   // Layout computation
@@ -442,7 +443,7 @@ export function OrgChart() {
   }, [pan, zoom]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Network} message="Select a company to view the org chart." />;
+    return <EmptyState icon={Network} message={i18nT("s.48fb318bfb")} />;
   }
 
   // Keep a loaded chart on screen through a failed refetch; only a real
@@ -464,7 +465,7 @@ export function OrgChart() {
   }
 
   if (orgTree && orgTree.length === 0) {
-    return <EmptyState icon={Network} message="No organizational hierarchy defined." />;
+    return <EmptyState icon={Network} message={i18nT("s.10490f65bf")} />;
   }
 
   return (
@@ -473,17 +474,13 @@ export function OrgChart() {
         {showImport && (
           <Link to="/company/import">
             <Button variant="outline" size="sm">
-              <Upload className="mr-1.5 h-3.5 w-3.5" />
-              Import company
-            </Button>
+              <Upload className="me-1.5 h-3.5 w-3.5" />{i18nT("s.a13779adab")}</Button>
           </Link>
         )}
         {showExport && (
           <Link to="/company/export">
             <Button variant="outline" size="sm">
-              <Download className="mr-1.5 h-3.5 w-3.5" />
-              Export company
-            </Button>
+              <Download className="me-1.5 h-3.5 w-3.5" />{i18nT("s.d6dfb7b8ab")}</Button>
           </Link>
         )}
       </div>
@@ -507,7 +504,7 @@ export function OrgChart() {
         onTouchCancel={handleTouchEnd}
       >
         {/* Zoom controls */}
-        <div className="absolute top-3 right-3 z-10 flex flex-col gap-1.5">
+        <div className="absolute top-3 end-3 z-10 flex flex-col gap-1.5">
           <button
             className="flex size-9 items-center justify-center rounded border border-border bg-background text-sm transition-colors hover:bg-accent sm:size-7"
             onClick={() => {
@@ -519,8 +516,8 @@ export function OrgChart() {
                 });
               }
             }}
-            title="Zoom in"
-            aria-label="Zoom in"
+            title={i18nT("s.4fc05f2763")}
+            aria-label={i18nT("s.4fc05f2763")}
           >
             <Plus className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
           </button>
@@ -535,16 +532,16 @@ export function OrgChart() {
                 });
               }
             }}
-            title="Zoom out"
-            aria-label="Zoom out"
+            title={i18nT("s.a4ae4b24a1")}
+            aria-label={i18nT("s.a4ae4b24a1")}
           >
             <Minus className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
           </button>
           <button
             className="flex size-9 items-center justify-center rounded border border-border bg-background text-(length:--text-nano) transition-colors hover:bg-accent sm:size-7"
             onClick={fitToScreen}
-            title="Fit to screen"
-            aria-label="Fit chart to screen"
+            title={i18nT("s.0b3d8edb3a")}
+            aria-label={i18nT("s.f859f2dc4f")}
           >
             <Maximize2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
           </button>
@@ -618,7 +615,7 @@ export function OrgChart() {
                       <AgentAvatar agent={agent} size={16} className="h-4.5 w-4.5 text-foreground/70"/>
                     </div>
                     <span
-                      className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-card"
+                      className="absolute -bottom-0.5 -end-0.5 h-3 w-3 rounded-full border-2 border-card"
                       style={{ backgroundColor: dotColor }}
                     />
                   </div>

@@ -6,6 +6,7 @@ import {
   type MentionOption,
 } from "@/components/MarkdownEditor";
 import { Button } from "@/components/ui/button";
+import { t as i18nT } from "@/i18n";
 
 interface TaskChatRichInputProps {
   value: string;
@@ -126,7 +127,7 @@ export function TaskChatRichInput({
             type="button"
             size="sm"
             variant="ghost"
-            className="-ml-2 h-7 px-2"
+            className="-ms-2 h-7 px-2"
             disabled={disabled || uploading}
             onClick={() => fileInputRef.current?.click()}
           >
@@ -134,10 +135,8 @@ export function TaskChatRichInput({
               <Loader2 aria-hidden className="h-3.5 w-3.5 animate-spin" />
             ) : (
               <ImagePlus aria-hidden className="h-3.5 w-3.5" />
-            )}
-            Attach image
-          </Button>
-          <span>or drop/paste an image into the note</span>
+            )}{i18nT("s.92c6d90169")}</Button>
+          <span>{i18nT("s.c9d85e1558")}</span>
         </div>
       ) : null}
       {uploadError ? (

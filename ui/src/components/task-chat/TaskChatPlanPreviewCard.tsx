@@ -8,6 +8,7 @@ import { buildDocumentAnnotationHash } from "@/lib/document-annotation-hash";
 import { useCoordinatorPresentation } from "@/components/coordinator/CoordinatorPresentation";
 import { useTaskChatShimmer } from "./TaskChatShimmer";
 import type { TaskChatProviderActivityItem } from "./task-chat-model";
+import { t as i18nT } from "@/i18n";
 
 const PLAN_PREVIEW_LINE_COUNT = 3;
 
@@ -19,7 +20,7 @@ export function planPreviewContent(markdown: string) {
   const headingIndex = lines.findIndex((line) => /^#\s+/.test(line));
   const title = headingIndex >= 0
     ? lines[headingIndex]!.replace(/^#\s+/, "").trim()
-    : "Plan";
+    : i18nT("s.ae2f98a099");
   const preview = lines
     // Section headings ("## Steps") are structure, not plan content.
     .filter((line, index) => index !== headingIndex && !/^#{1,6}\s+/.test(line) && !/^(```|~~~|---+$|\*\*\*+$|___+$)/.test(line))
@@ -66,7 +67,7 @@ function livePlanContent(activity: TaskChatProviderActivityItem) {
   }
   const title = activity.title.trim() && activity.title.trim().toLowerCase() !== "plan"
     ? activity.title.trim()
-    : "Plan";
+    : i18nT("s.ae2f98a099");
   const preview = activity.steps
     .map((step) => step.label.trim())
     .filter(Boolean)
@@ -123,15 +124,15 @@ export function TaskChatPlanPreviewCard({
     const targetHref = sidebarHref;
     const compactClassName = cn("inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-muted/25 px-3 py-2.5 text-sm text-muted-foreground",
       targetHref && "transition-colors hover:bg-muted/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", className);
-    const compactBody = <><FileText className="size-4 shrink-0" aria-hidden /><span className="shrink-0">{live ? "Writing" : "Open"}</span>{" "}
+    const compactBody = <><FileText className="size-4 shrink-0" aria-hidden /><span className="shrink-0">{live ? i18nT("s.2dabb8334b") : i18nT("s.cf9b77061f")}</span>{" "}
       <span className={cn("min-w-0 truncate text-foreground", targetHref && "underline underline-offset-4", live && shimmer && "shimmer-text shimmer-text-muted")}>{content.title}</span>
-      {targetHref ? <span className="hidden shrink-0 sm:inline">{" "}in the sidebar</span> : null}</>;
+      {targetHref ? <span className="hidden shrink-0 sm:inline">{" "}{i18nT("s.06a529489e")}</span> : null}</>;
     return targetHref ? <SidebarDocumentLink href={targetHref} testId={testId}
-      ariaLabel={ariaLabel ?? `Open ${content.title}${revision == null ? "" : ` revision ${revision}`} in task sidebar`} className={className}>
-      <span className="shrink-0">Open</span>{" "}<span className="min-w-0 truncate text-foreground underline underline-offset-4">{content.title}</span>
-      <span className="hidden shrink-0 sm:inline">{" "}in the sidebar</span>
+      ariaLabel={ariaLabel ?? i18nT("s.d27eba1d91", { title: content.title, v1: revision == null ? "" : ` revision ${revision}` })} className={className}>
+      <span className="shrink-0">{i18nT("s.cf9b77061f")}</span>{" "}<span className="min-w-0 truncate text-foreground underline underline-offset-4">{content.title}</span>
+      <span className="hidden shrink-0 sm:inline">{" "}{i18nT("s.06a529489e")}</span>
     </SidebarDocumentLink>
-      : <section data-testid={testId} aria-label={ariaLabel ?? "Writing plan"} className={compactClassName}>{compactBody}</section>;
+      : <section data-testid={testId} aria-label={ariaLabel ?? i18nT("s.48b0e1c71e")} className={compactClassName}>{compactBody}</section>;
   }
   const headerDetail = revision == null
     ? null
@@ -144,7 +145,7 @@ export function TaskChatPlanPreviewCard({
           className={cn("h-4 w-4 shrink-0", live && "text-(--status-agent-running)")}
         />
         <span className={cn("font-medium", live && shimmer && "shimmer-text shimmer-text-muted")} data-testid={live ? "task-chat-plan-streaming-status" : undefined}>
-          {live ? "Writing plan" : "Plan"}
+          {live ? i18nT("s.48b0e1c71e") : i18nT("s.ae2f98a099")}
         </span>
         {headerDetail ? (
           <span
@@ -156,7 +157,7 @@ export function TaskChatPlanPreviewCard({
         {href ? (
           <Maximize2
             aria-hidden
-            className="ml-auto h-4 w-4 transition-transform group-hover:scale-105 group-hover:text-foreground"
+            className="ms-auto h-4 w-4 transition-transform group-hover:scale-105 group-hover:text-foreground"
           />
         ) : null}
       </div>
@@ -173,7 +174,7 @@ export function TaskChatPlanPreviewCard({
           </ul>
         ) : (
           <p className="mt-1 text-sm text-muted-foreground">
-            {live ? "Waiting for the first plan step…" : "Open the synchronized plan to review it."}
+            {live ? i18nT("s.16019767cb") : i18nT("s.452f3b838e")}
           </p>
         )}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-linear-to-b from-transparent to-card/95" />
@@ -181,7 +182,7 @@ export function TaskChatPlanPreviewCard({
     </>
   );
   const sharedClassName = cn(
-    "group block w-full overflow-hidden rounded-md border border-border bg-muted/25 text-left",
+    "group block w-full overflow-hidden rounded-md border border-border bg-muted/25 text-start",
     href && "transition-colors hover:border-foreground/25 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
     className,
   );
@@ -192,7 +193,7 @@ export function TaskChatPlanPreviewCard({
         href={href}
         data-plan-expand
         data-testid={testId}
-        aria-label={ariaLabel ?? `Open Plan${revision == null ? "" : ` revision ${revision}`}`}
+        aria-label={ariaLabel ?? i18nT("s.e1e326b109", { v0: revision == null ? "" : ` revision ${revision}` })}
         className={sharedClassName}
       >
         {body}
@@ -202,7 +203,7 @@ export function TaskChatPlanPreviewCard({
 
   return (
     <section
-      aria-label={ariaLabel ?? "Streaming Plan preview"}
+      aria-label={ariaLabel ?? i18nT("s.74f24dc75b")}
       data-testid={testId}
       className={sharedClassName}
     >

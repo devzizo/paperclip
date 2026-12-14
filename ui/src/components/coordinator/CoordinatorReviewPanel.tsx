@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { useQueryView } from "@/components/QueryView";
 import { MarkdownBody } from "@/components/MarkdownBody";
 import { isImageFilename } from "@/components/task-chat/task-chat-attachments";
+import { t as i18nT } from "@/i18n";
 
 /** The document a card asks you to review, when it has one (a plan approval today). */
 export function attentionReviewDocumentKey(item: AttentionItem): string | null {
@@ -77,10 +78,10 @@ export function needsYouArtifactId(artifact: NeedsYouArtifact, item: AttentionIt
 
 /** "Plan", "Approval" or "Attachments": the artifact's name on its tab and button. */
 export function needsYouArtifactLabel(artifact: NeedsYouArtifact) {
-  if (artifact.kind === "approval") return "Approval";
-  if (artifact.kind === "images") return "Attachments";
-  if (artifact.kind === "attachment") return artifact.name ?? "Attachment";
-  return artifact.key === "plan" ? "Plan" : artifact.title ?? artifact.key;
+  if (artifact.kind === "approval") return i18nT("s.8cc047ac17");
+  if (artifact.kind === "images") return i18nT("s.6771ade6e8");
+  if (artifact.kind === "attachment") return artifact.name ?? i18nT("s.83a56249e5");
+  return artifact.key === "plan" ? i18nT("s.ae2f98a099") : artifact.title ?? artifact.key;
 }
 
 export interface CoordinatorReviewPanelProps {
@@ -111,12 +112,12 @@ export function CoordinatorReviewPanel(props: CoordinatorReviewPanelProps) {
   const requestView = useQueryView(request);
   if (!requestIssueId) return <CoordinatorReviewPanelContent {...props} />;
   if (requestView.kind === "loading" || requestView.kind === "reconnecting") {
-    return <p role="status" className="text-sm text-muted-foreground">Loading the requested document…</p>;
+    return <p role="status" className="text-sm text-muted-foreground">{i18nT("s.db4ca2414b")}</p>;
   }
   const interaction = request.data?.find(entry => entry.id === item.subject.id);
   const target = interaction?.kind === "request_confirmation" ? interaction.payload.target : null;
   if (requestView.kind === "error" || !target || target.type !== "issue_document") {
-    return <div role="alert" className="space-y-2 text-sm"><p>The requested document could not be loaded.</p><Button variant="outline" onClick={() => void request.refetch()}>Retry</Button></div>;
+    return <div role="alert" className="space-y-2 text-sm"><p>{i18nT("s.6d4b1b710d")}</p><Button variant="outline" onClick={() => void request.refetch()}>{i18nT("s.9f5cd8a2e8")}</Button></div>;
   }
   const resolved: NeedsYouArtifact = { kind: "document", key: target.key, issueId: target.issueId ?? requestIssueId, requestIssueId,
     documentTarget: { documentKey: target.key, revisionId: target.revisionId, interactionId: interaction!.id,
@@ -150,10 +151,10 @@ function CoordinatorReviewPanelContent({ companyId, item, artifact, agentMap, cu
           : artifact.kind === "attachment" ? <AttachmentArtifact key={artifact.assetId} assetId={artifact.assetId} name={label} />
             : <ImagesArtifact item={item} />}
     </div>
-    {exactHref ? artifact.kind === "attachment" ? <a href={exactHref} target="_blank" rel="noreferrer" className="flex max-w-full items-center gap-2 text-left text-sm text-muted-foreground hover:text-foreground">
-      <span className="shrink-0">Open file</span><ArrowUpRight className="size-4 shrink-0" />
-    </a> : <button type="button" onClick={() => onOpenTask(exactHref)} className="flex max-w-full items-center gap-2 text-left text-sm text-muted-foreground hover:text-foreground">
-      <span className="shrink-0">{`Open in ${artifact.kind === "approval" && !task ? "approvals" : artifact.kind === "document" && !ownDocument ? artifact.issueId : task?.identifier ?? "task"}`}</span><ArrowUpRight className="size-4 shrink-0" />
+    {exactHref ? artifact.kind === "attachment" ? <a href={exactHref} target="_blank" rel="noreferrer" className="flex max-w-full items-center gap-2 text-start text-sm text-muted-foreground hover:text-foreground">
+      <span className="shrink-0">{i18nT("s.f11b878130")}</span><ArrowUpRight className="size-4 shrink-0" />
+    </a> : <button type="button" onClick={() => onOpenTask(exactHref)} className="flex max-w-full items-center gap-2 text-start text-sm text-muted-foreground hover:text-foreground">
+      <span className="shrink-0">{i18nT("s.10cc4ed0de", { v0: artifact.kind === "approval" && !task ? "approvals" : artifact.kind === "document" && !ownDocument ? artifact.issueId : task?.identifier ?? "task" })}</span><ArrowUpRight className="size-4 shrink-0" />
     </button> : null}
     {/* The card's own actions, pinned to the bottom of the artifact. */}
     {/* Only the buttons the card itself offers (UX1). */}
@@ -164,7 +165,7 @@ function CoordinatorReviewPanelContent({ companyId, item, artifact, agentMap, cu
         onResolved={resolved => { if (resolved && resolved.status !== "pending") onResolved(); }} />
         : <ApprovalResolver item={item} companyId={companyId} toggle={null} presentation="panel" shareDraft onResolved={onResolved} />}
       </AttentionForOtherGate>
-    </div> : interactionIssueId ? <p className="text-sm text-muted-foreground">Answer on the inbox card while reviewing this artifact.</p> : null}
+    </div> : interactionIssueId ? <p className="text-sm text-muted-foreground">{i18nT("s.9daa13b70b")}</p> : null}
   </div>;
 }
 
@@ -176,8 +177,8 @@ function DocumentArtifact({ issueId, documentKey, label, revisionId }: { issueId
   return <>
     {/* Say the title once (IA4): a body that opens with it already shows it. */}
     {doc.data?.body.trimStart().toLocaleLowerCase().startsWith(`# ${(doc.data.title ?? label).toLocaleLowerCase()}`) ? null : <h2 className="mb-4 text-lg font-medium">{doc.data?.title ?? label}</h2>}
-    {doc.isPending ? <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />Loading {label.toLocaleLowerCase()}…</p>
-      : doc.isError || !doc.data ? <p className="text-sm text-muted-foreground">This document couldn't be loaded. Open it in the task instead.</p>
+    {doc.isPending ? <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />{i18nT("s.8f26c6520d")}{" "}{label.toLocaleLowerCase()}…</p>
+      : doc.isError || !doc.data ? <p className="text-sm text-muted-foreground">{i18nT("s.50e19bc61b")}</p>
       : <MarkdownBody>{doc.data.body}</MarkdownBody>}
   </>;
 }
@@ -185,9 +186,9 @@ function DocumentArtifact({ issueId, documentKey, label, revisionId }: { issueId
 function ApprovalArtifact({ approvalId, title }: { approvalId: string; title: string | null }) {
   const approval = useQuery({ queryKey: queryKeys.approvals.detail(approvalId), queryFn: () => approvalsApi.get(approvalId) });
   return <>
-    <h2 className="mb-4 text-lg font-medium">{title ?? "Approval"}</h2>
-    {approval.isPending ? <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />Loading approval…</p>
-      : approval.isError || !approval.data ? <p className="text-sm text-muted-foreground">This approval couldn't be loaded. Open it instead.</p>
+    <h2 className="mb-4 text-lg font-medium">{title ?? i18nT("s.8cc047ac17")}</h2>
+    {approval.isPending ? <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />{i18nT("s.65ca0a3196")}</p>
+      : approval.isError || !approval.data ? <p className="text-sm text-muted-foreground">{i18nT("s.46c7e5f77e")}</p>
       : <ApprovalPayloadRenderer type={approval.data.type} payload={approval.data.payload} hidePrimaryTitle />}
   </>;
 }
@@ -198,7 +199,7 @@ function AttachmentArtifact({ assetId, name }: { assetId: string; name: string }
   const [previewFailed, setPreviewFailed] = useState(false);
   return <>
     <h2 className="mb-4 text-lg font-medium">{name}</h2>
-    {previewFailed ? <p className="text-sm text-muted-foreground">This file cannot be previewed. Open the original file below.</p>
+    {previewFailed ? <p className="text-sm text-muted-foreground">{i18nT("s.d103742b30")}</p>
       : <img src={attachmentUrl(assetId)} alt={name} onError={() => setPreviewFailed(true)} className="w-full rounded-md border border-border bg-muted object-contain" />}
   </>;
 }
@@ -206,7 +207,7 @@ function AttachmentArtifact({ assetId, name }: { assetId: string; name: string }
 function ImagesArtifact({ item }: { item: AttentionItem }) {
   const images = attentionDetailImages(item);
   return <>
-    <h2 className="mb-4 text-lg font-medium">Attachments</h2>
+    <h2 className="mb-4 text-lg font-medium">{i18nT("s.6771ade6e8")}</h2>
     <div className="space-y-3">
       {images.map((image, index) => <img key={`${image.assetId}-${index}`} src={attentionImageUrl(image.assetId)} alt={image.alt ?? ""} loading="lazy"
         className="w-full rounded-md border border-border bg-muted object-contain" />)}

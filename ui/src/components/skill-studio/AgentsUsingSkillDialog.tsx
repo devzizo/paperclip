@@ -29,6 +29,7 @@ import {
   type SearchableSelectOption,
 } from "@/components/SearchableSelect";
 import { cn } from "@/lib/utils";
+import { t as i18nT, enOnly } from "@/i18n";
 
 const LATEST_VALUE = "__latest__";
 
@@ -56,7 +57,7 @@ export function AgentsUsingSkillBadge({
 }) {
   const [open, setOpen] = useState(false);
   const count = skill.usedByAgents.length;
-  const label = `${count} ${count === 1 ? "agent uses" : "agents use"} this skill`;
+  const label = i18nT("s.a22fd6c679", { count: count, v1: enOnly(count === 1 ? i18nT("s.d610b3e342") : i18nT("s.66ee6f110a")) });
 
   return (
     <>
@@ -72,7 +73,7 @@ export function AgentsUsingSkillBadge({
         )}
       >
         <Users className="h-3.5 w-3.5" aria-hidden="true" />
-        {count} {count === 1 ? "agent" : "agents"}
+        {count} {count === 1 ? i18nT("s.0608c40546") : i18nT("s.e7052aeb5d")}
       </button>
       <AgentsUsingSkillDialog
         open={open}
@@ -201,7 +202,7 @@ export function AgentsUsingSkillDialog({
       ]);
     },
     onError: (error) => {
-      const message = error instanceof Error ? error.message : "Failed to update agent skills.";
+      const message = error instanceof Error ? error.message : i18nT("s.3ba2634762");
       toast?.pushToast({
         tone: "error",
         title: "Update failed",
@@ -232,11 +233,11 @@ export function AgentsUsingSkillDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
         <DialogHeader>
-          <DialogTitle>Agents using {skill.name}</DialogTitle>
+          <DialogTitle>{i18nT("s.468c31de32")}{" "}{skill.name}</DialogTitle>
           <DialogDescription>
             {count === 0
-              ? "No agents have this skill assigned yet."
-              : `${count} ${count === 1 ? "agent has" : "agents have"} this skill in their desired set.`}
+              ? i18nT("s.147301f466")
+              : i18nT("s.d08414a028", { count: count, v1: count === 1 ? i18nT("s.24ad4f775c") : i18nT("s.6dd0c2c87b") })}
           </DialogDescription>
         </DialogHeader>
 
@@ -244,8 +245,8 @@ export function AgentsUsingSkillDialog({
           {count === 0 ? (
             <div className="rounded-md border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
               {canManage
-                ? "Add an agent below to assign this skill."
-                : "This skill isn't assigned to any agents."}
+                ? i18nT("s.7b66e8f9fd")
+                : i18nT("s.dd2c244f60")}
             </div>
           ) : (
             <ul className="divide-y divide-border">
@@ -345,7 +346,7 @@ function AgentRow({
           </span>
         ) : canManage ? (
           <select
-            aria-label={`${agent.name} skill version`}
+            aria-label={i18nT("s.30988189e9", { name: agent.name })}
             value={agent.versionId ?? LATEST_VALUE}
             disabled={busy}
             onChange={(event) =>
@@ -353,8 +354,7 @@ function AgentRow({
             }
             className="h-8 rounded-md border border-border bg-background px-2 text-xs text-foreground disabled:opacity-60"
           >
-            <option value={LATEST_VALUE}>
-              Latest{latestRevision !== null ? ` (v${latestRevision})` : ""}
+            <option value={LATEST_VALUE}>{i18nT("s.decd7ca800")}{latestRevision !== null ? ` (v${latestRevision})` : ""}
             </option>
             {versions.map((version) => (
               <option key={version.id} value={version.id}>
@@ -372,8 +372,7 @@ function AgentRow({
         )}
         {behindLatest > 0 ? (
           <span className="text-(length:--text-nano) text-amber-500">
-            {behindLatest} version{behindLatest === 1 ? "" : "s"} behind latest
-          </span>
+            {behindLatest}{" "}{i18nT("s.c692273deb")}{enOnly(behindLatest === 1 ? "" : "s")}{" "}{i18nT("s.52a688d0e1")}</span>
         ) : null}
       </div>
 
@@ -385,13 +384,11 @@ function AgentRow({
               size="sm"
               onClick={onRemove}
               disabled={busy}
-              aria-label={`Confirm removing this skill from ${agent.name}`}
+              aria-label={i18nT("s.61a1746a50", { name: agent.name })}
             >
-              {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Remove"}
+              {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : i18nT("s.e963907dac")}
             </Button>
-            <Button variant="ghost" size="sm" onClick={onCancelRemove} disabled={busy}>
-              Cancel
-            </Button>
+            <Button variant="ghost" size="sm" onClick={onCancelRemove} disabled={busy}>{i18nT("s.77dfd2135f")}</Button>
           </div>
         ) : (
           <Button
@@ -400,7 +397,7 @@ function AgentRow({
             onClick={onRequestRemove}
             disabled={busy}
             className="shrink-0 text-muted-foreground hover:text-destructive"
-            aria-label={`Remove this skill from ${agent.name}`}
+            aria-label={i18nT("s.4c0346ca81", { name: agent.name })}
           >
             <Trash2 className="h-4 w-4" />
           </Button>
@@ -440,9 +437,9 @@ function AddAgentPicker({
       groups={groups}
       loading={loading}
       loadingMessage="Loading agents..."
-      placeholder="Add agent…"
-      searchPlaceholder="Search agents..."
-      emptyMessage="All eligible agents already have this skill."
+      placeholder={i18nT("s.a4c3a2f5f2")}
+      searchPlaceholder={i18nT("s.52c3f9b01e")}
+      emptyMessage={i18nT("s.4d0d1dc768")}
       disabled={disabled}
       onValueChange={(_value, option) => {
         onSelect(option.agent);
@@ -452,9 +449,7 @@ function AddAgentPicker({
       contentClassName="w-72"
       renderValue={() => (
         <span className="flex items-center gap-1.5 text-muted-foreground">
-          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-          Add agent…
-        </span>
+          <Plus className="h-3.5 w-3.5" aria-hidden="true" />{i18nT("s.a4c3a2f5f2")}</span>
       )}
       renderOption={(option) => (
         <span className="flex min-w-0 flex-col">

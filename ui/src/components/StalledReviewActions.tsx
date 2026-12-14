@@ -11,6 +11,7 @@ import { DecisionCardFooter } from "./DecisionCardFooter";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Textarea } from "./ui/textarea";
+import { t as i18nT } from "@/i18n";
 
 interface StalledReviewActionsProps {
   issueId: string;
@@ -81,7 +82,7 @@ export function StalledReviewActions({
     },
     onError: (error) => {
       pushToast({
-        title: "Could not record the review decision",
+        title: i18nT("s.4c812b54b1"),
         body: error instanceof Error ? error.message : "Please try again.",
         tone: "error",
       });
@@ -108,9 +109,7 @@ export function StalledReviewActions({
         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
       ) : card ? null : (
         <Undo2 className="h-3.5 w-3.5" aria-hidden />
-      )}
-      Send back to work
-    </Button>
+      )}{i18nT("s.16b5693a3a")}</Button>
   );
   const requestChanges = (
     <Button
@@ -119,7 +118,7 @@ export function StalledReviewActions({
       size="sm"
       className={card ? undefined : "w-full border-amber-400/70 text-amber-900 hover:bg-amber-100 dark:border-amber-500/50 dark:text-amber-100 dark:hover:bg-amber-500/15 sm:w-auto sm:flex-1 @xl:flex-none"}
       disabled={pending || noteEmpty}
-      title={noteEmpty ? "Add a note to request changes" : undefined}
+      title={noteEmpty ? i18nT("s.a586f1f33e") : undefined}
       onClick={() => decide.mutate("request_changes")}
       data-testid="stalled-review-request-changes"
     >
@@ -127,9 +126,7 @@ export function StalledReviewActions({
         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
       ) : card ? null : (
         <RotateCcw className="h-3.5 w-3.5" aria-hidden />
-      )}
-      Request changes
-    </Button>
+      )}{i18nT("s.bbd0717f18")}</Button>
   );
   const approve = (
     <Button
@@ -169,7 +166,7 @@ export function StalledReviewActions({
       <Textarea
         value={note}
         onChange={(event) => setNote(event.target.value)}
-        placeholder="Add a note — required to request changes, optional otherwise…"
+        placeholder={i18nT("s.6a168e3bc3")}
         className="min-h-16 text-sm"
         data-testid="stalled-review-note"
         disabled={pending}

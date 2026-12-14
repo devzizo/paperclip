@@ -64,6 +64,7 @@ import type {
   ExternalObjectLivenessState,
   ExternalObjectStatusCategory,
 } from "@paperclipai/shared";
+import { t as i18nT } from "@/i18n";
 
 function MarkdownAgentMention({ agentId, children, style }: {
   agentId: string;
@@ -195,7 +196,7 @@ function MarkdownIssueLink({
     const suffix = href.match(/[?#].*$/)?.[0] ?? "";
     return <Link to={`${chatReference.href}${suffix}`} disableIssueQuicklook
       className="font-normal underline" data-mention-kind="chat" aria-label={chatReference.label}>
-      <MessageCircle aria-hidden className="relative -top-px mr-1 inline-block size-4 align-middle" />{chatReference.label}
+      <MessageCircle aria-hidden className="relative -top-px me-1 inline-block size-4 align-middle" />{chatReference.label}
     </Link>;
   }
   // Mention of an issue this viewer can't read → existence-only locked chip
@@ -216,7 +217,7 @@ function MarkdownIssueLink({
   // Same presentation inputs as every task view, so a covered blocked task is
   // the blue in-queue glyph here too, not the red blocked one (BUG-07).
   const statusIconProps = data && status ? taskStatusIconProps({ ...data, status }) : null;
-  const issueLabel = title !== identifier ? `Issue ${identifier}: ${title}` : `Issue ${identifier}`;
+  const issueLabel = title !== identifier ? i18nT("s.f53be242b5", { identifier: identifier, title: title }) : `Issue ${identifier}`;
 
   // Until the fetch settles we don't yet know whether this viewer can read the
   // issue. Keep the mention a plain link (clickable, styled as today) but hold
@@ -246,7 +247,7 @@ function MarkdownIssueLink({
       aria-label={issueLabel}
     >
       {statusIconProps ? (
-        <StatusIcon {...statusIconProps} size="md" className="relative -top-px mr-1 inline-block h-4 w-4 align-middle" />
+        <StatusIcon {...statusIconProps} size="md" className="relative -top-px me-1 inline-block h-4 w-4 align-middle" />
       ) : null}
       {children}
     </Link>
@@ -710,8 +711,8 @@ function CodeBlock({
     }, 1500);
   }, [children, patchText]);
 
-  const copyLabel = failed ? "Copy failed" : copied ? "Copied!" : "Copy";
-  const wrapLabel = wrapLines ? "Unwrap lines" : "Wrap lines";
+  const copyLabel = failed ? i18nT("s.bd5acbff63") : copied ? i18nT("s.b7c3ca0ee3") : i18nT("s.af74f7c536");
+  const wrapLabel = wrapLines ? i18nT("s.637bffa2e5") : i18nT("s.a7392043b1");
 
   return (
     <div className="paperclip-markdown-codeblock" data-wrap-lines={wrapLines || undefined}>
@@ -758,7 +759,7 @@ function CodeBlock({
         <button
           type="button"
           onClick={handleCopy}
-          aria-label="Copy code"
+          aria-label={i18nT("s.6c10692719")}
           title={copyLabel}
           className="paperclip-markdown-codeblock-action paperclip-markdown-codeblock-copy"
           style={codeBlockActionStyle}
@@ -805,7 +806,7 @@ function MermaidDiagramBlock({ source, darkMode }: { source: string; darkMode: b
         const message =
           err instanceof Error && err.message
             ? err.message
-            : "Failed to render Mermaid diagram.";
+            : i18nT("s.24152ec0fc");
         setError(message);
       });
 
@@ -821,7 +822,7 @@ function MermaidDiagramBlock({ source, darkMode }: { source: string; darkMode: b
       ) : (
         <>
           <p className={cn("paperclip-mermaid-status", error && "paperclip-mermaid-status-error")}>
-            {error ? `Unable to render Mermaid diagram: ${error}` : "Rendering Mermaid diagram..."}
+            {error ? i18nT("s.a6967eac9e", { error: error }) : i18nT("s.777aeef89f")}
           </p>
           <pre className="paperclip-mermaid-source">
             <code className="language-mermaid">{source}</code>
@@ -933,7 +934,7 @@ function MarkdownBodyImpl({
       <div
         className="paperclip-markdown-table-scroll max-w-full overflow-x-auto"
         role="region"
-        aria-label="Scrollable table"
+        aria-label={i18nT("s.909d8bafa9")}
         tabIndex={0}
       >
         <table {...tableProps} style={tableStyle as React.CSSProperties | undefined}>
@@ -1079,8 +1080,7 @@ function MarkdownBodyImpl({
       map.img = () => null;
     } else if (mediaMode === "reference") {
       map.img = ({ src, alt, title }) => (
-        <span data-markdown-image-reference title={title}>
-          Image: {alt || "Untitled image"}{src ? ` (${src})` : ""}
+        <span data-markdown-image-reference title={title}>{i18nT("s.de5f1d96d7")}{" "}{alt || i18nT("s.14c436a8a0")}{src ? ` (${src})` : ""}
         </span>
       );
     } else if (resolveImageSrc || onImageClick) {
@@ -1095,7 +1095,7 @@ function MarkdownBodyImpl({
             alt={alt ?? ""}
             role={clickSrc ? "button" : undefined}
             tabIndex={clickSrc ? 0 : undefined}
-            aria-label={clickSrc ? `Open image: ${alt || "Untitled image"}` : undefined}
+            aria-label={clickSrc ? i18nT("s.5d15404d4e", { v0: alt || "Untitled image" }) : undefined}
             onClick={onImageClick && clickSrc ? (e) => {
               e.preventDefault();
               e.stopPropagation();

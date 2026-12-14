@@ -100,7 +100,7 @@ function Named({ artifact, depth, className }: { artifact: LabArtifact; depth: P
   );
 }
 
-const DURATION = "absolute bottom-2 right-2 rounded-(--rad-4) bg-(--tint-scrim) px-1.5 py-1 font-mono text-(length:--text-micro) leading-none text-(--tint-on-kind)";
+const DURATION = "absolute bottom-2 end-2 rounded-(--rad-4) bg-(--tint-scrim) px-1.5 py-1 font-mono text-(length:--text-micro) leading-none text-(--tint-on-kind)";
 
 export function GalleryPreview({
   artifact,

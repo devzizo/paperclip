@@ -11,6 +11,7 @@ import type {
 } from "./task-chat-model";
 import { TaskChatStatusPill } from "./TaskChatStatusPill";
 import { TaskChatRunnerHeader, TaskChatRunnerReply } from "./TaskChatRunnerTurn";
+import { t as i18nT } from "@/i18n";
 
 interface TaskChatTurnProps {
   item: TaskChatTurnItem;
@@ -97,12 +98,12 @@ export function TaskChatTurn({
             status={item.summary.failed ? "failed" : "succeeded"}
             startedAtMs={null}
             statusContent={!item.historical && <span className="min-w-0 truncate text-sm text-muted-foreground">
-              {item.continuedAfterSteering && (completed ? "Continued after steering" : "Continued after steering · ")}
+              {item.continuedAfterSteering && (completed ? i18nT("s.4838f1b608") : i18nT("s.108951a1a5"))}
               {completed ? null : item.summary.durationLabel
                 ? `${item.summary.failed ? "Stopped" : "Worked"} for ${item.summary.durationLabel}`
                 : item.summary.failed
-                  ? "Stopped"
-                  : "Worked"}
+                  ? i18nT("s.51e9111b87")
+                  : i18nT("s.55bd39660c")}
             </span>}
           />
         </div> : null}
@@ -178,11 +179,11 @@ export function TaskChatTurn({
         <SummaryIcon className="h-3.5 w-3.5 shrink-0" />
       ) : null}
       <span>
-        {item.historical ? "Activity" : item.standaloneHeader && item.summary.durationLabel
+        {item.historical ? i18nT("s.81c0d915fa") : item.standaloneHeader && item.summary.durationLabel
           ? `${item.summary.failed ? "Stopped" : "Worked"} for ${item.summary.durationLabel}`
           : item.summary.failed
-            ? "Stopped"
-            : "Worked"}
+            ? i18nT("s.51e9111b87")
+            : i18nT("s.55bd39660c")}
       </span>
       {!item.standaloneHeader && turnSummaryMetrics(item.summary) ? (
         // Time/tools/tokens is demoted, not deleted (PAP-502): it stays in the
@@ -201,7 +202,7 @@ export function TaskChatTurn({
       <ChevronRight
         className={cn(
           "h-3 w-3 shrink-0 transition-transform",
-          item.standaloneHeader && "ml-auto",
+          item.standaloneHeader && "ms-auto",
           open ? "rotate-90" : null,
         )}
         aria-hidden

@@ -18,6 +18,7 @@ import type { AiConnectionPickerProps } from "./AiConnectionPicker";
 import type { AiConnectionSummary } from "./model";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 function ConnectionLabel({ connection, label, wrap = false }: { connection: AiConnectionSummary; label?: string; wrap?: boolean }) {
   return (
@@ -108,9 +109,7 @@ export function AiConnectionSelect({
   };
   return (
     <div className="space-y-2">
-      <label className="text-xs text-muted-foreground" htmlFor={selectId}>
-        Connection
-      </label>
+      <label className="text-xs text-muted-foreground" htmlFor={selectId}>{i18nT("s.6512ee1541")}</label>
       <Select
         value={
           value?.mode === "responsible_user"
@@ -120,24 +119,24 @@ export function AiConnectionSelect({
         onValueChange={change}
         disabled={readOnly || loading || Boolean(error)}
       >
-        <SelectTrigger id={selectId} aria-label="Connection" title={selected ? aiConnectionDisplayLabel(selected) : undefined} className={cn("w-full", ANALYTICS_MASK_CLASS)}>
+        <SelectTrigger id={selectId} aria-label={i18nT("s.6512ee1541")} title={selected ? aiConnectionDisplayLabel(selected) : undefined} className={cn("w-full", ANALYTICS_MASK_CLASS)}>
           <SelectValue
             placeholder={
-              loading ? "Loading connections…" : "Choose a connection"
+              loading ? i18nT("s.e2e03ef5c3") : i18nT("s.42823949fb")
             }
           >
             {selected
-              ? <ConnectionLabel connection={selected} label={value?.mode === "responsible_user" ? "Responsible user’s default" : undefined} />
+              ? <ConnectionLabel connection={selected} label={value?.mode === "responsible_user" ? i18nT("s.3d46de2631") : undefined} />
               : value?.mode === "responsible_user"
-                ? "Responsible user’s default"
-                : value ? "Unavailable connection" : onUseHarnessAuth ? "Use harness sign-in" : undefined}
+                ? i18nT("s.3d46de2631")
+                : value ? i18nT("s.dfd2913464") : onUseHarnessAuth ? i18nT("s.345b449894") : undefined}
           </SelectValue>
         </SelectTrigger>
         <SelectContent className={ANALYTICS_MASK_CLASS}>
-          {onUseHarnessAuth && <SelectItem value="harness_auth">Use harness sign-in</SelectItem>}
+          {onUseHarnessAuth && <SelectItem value="harness_auth">{i18nT("s.345b449894")}</SelectItem>}
           {incompatible && selected && (
             <SelectItem value={selected.id} disabled>
-              <ConnectionLabel connection={selected} label={`${aiConnectionDisplayLabel(selected)} · Incompatible with this harness and model`} wrap />
+              <ConnectionLabel connection={selected} label={i18nT("s.217247f473", { v0: aiConnectionDisplayLabel(selected) })} wrap />
             </SelectItem>
           )}
           {compatible.map((c) => (
@@ -151,45 +150,33 @@ export function AiConnectionSelect({
           ))}
           {(canUseDefault || value?.mode === "responsible_user") && (
             <SelectItem value="responsible_user" disabled={!canUseDefault}>
-              <span className="flex size-5 shrink-0 items-center justify-center"><UserRound className="size-4" /></span>
-              Responsible user’s default
-              {!canUseDefault && " · Incompatible with this harness and model"}
+              <span className="flex size-5 shrink-0 items-center justify-center"><UserRound className="size-4" /></span>{i18nT("s.3d46de2631")}{!canUseDefault && i18nT("s.8355a434d4")}
             </SelectItem>
           )}
           <SelectItem value="connect">
-            <span className="flex size-5 shrink-0 items-center justify-center"><Plus className="size-4" /></span>
-            Connect an account…
-          </SelectItem>
+            <span className="flex size-5 shrink-0 items-center justify-center"><Plus className="size-4" /></span>{i18nT("s.9a8ab70c8a")}</SelectItem>
         </SelectContent>
       </Select>
       {!readOnly && onReconnect && !loading && !error && (
-        <Button type="button" variant="outline" onClick={onReconnect}>Reconnect account</Button>
+        <Button type="button" variant="outline" onClick={onReconnect}>{i18nT("s.75e1bf00f4")}</Button>
       )}
       {error && (
         <div className="space-y-2">
           <p role="alert" className="text-sm text-destructive">
             {error}
           </p>
-          <Button type="button" variant="outline" onClick={onRetry}>
-            Retry connections
-          </Button>
+          <Button type="button" variant="outline" onClick={onRetry}>{i18nT("s.02779b0833")}</Button>
         </div>
       )}
       {value?.mode === "responsible_user" && !personal && !loading && !error ? (
-        <p role="alert" className="text-sm text-destructive">
-          You have no default account for this provider.{" "}
-          {!readOnly && <Button type="button" variant="link" className="h-auto p-0 text-sm" onClick={onConnect}>Connect an account</Button>}
-          {readOnly ? " Connect an account or choose another connection." : " or choose another connection."}
+        <p role="alert" className="text-sm text-destructive">{i18nT("s.bce56fc577")}{" "}
+          {!readOnly && <Button type="button" variant="link" className="h-auto p-0 text-sm" onClick={onConnect}>{i18nT("s.befd02d79c")}</Button>}
+          {readOnly ? i18nT("s.0df4c054ce") : i18nT("s.61c63927ae")}
         </p>
       ) : unavailable ? (
-        <p role="alert" className="text-sm text-destructive">
-          This connection is unavailable. Choose another connection.
-        </p>
+        <p role="alert" className="text-sm text-destructive">{i18nT("s.038a13312c")}</p>
       ) : incompatible ? (
-        <p role="alert" className="text-sm text-destructive">
-          This connection does not support the selected harness. Choose a
-          compatible connection.
-        </p>
+        <p role="alert" className="text-sm text-destructive">{i18nT("s.5e9f47af91")}</p>
       ) : selected && aiConnectionProblem(selected) ? (
         <p role="alert" className="text-sm text-destructive">
           {aiConnectionProblem(selected)}

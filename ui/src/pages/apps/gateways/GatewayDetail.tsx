@@ -186,11 +186,11 @@ export function GatewayDetail() {
         </div>
         <div className="flex items-center gap-2">
           <Button variant="outline" onClick={() => setEditing(true)}>
-            <Pencil className="mr-1.5 h-4 w-4" />
+            <Pencil className="me-1.5 h-4 w-4" />
             Edit
           </Button>
           <Button onClick={() => setSnippetOpen(true)}>
-            <Send className="mr-1.5 h-4 w-4" />
+            <Send className="me-1.5 h-4 w-4" />
             Client snippets
           </Button>
         </div>

@@ -136,6 +136,7 @@ import {
 } from "./connection-owner";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export type ConnectorRowModel = {
   key: string;
@@ -274,26 +275,26 @@ function additionalConnectionHref(
 
 function connectionState(connection: ToolConnection): ConnectionState {
   if (isRetiredComposioConnection(connection)) {
-    return { kind: "attention", label: "Retired", message: RETIRED_COMPOSIO_MESSAGE };
+    return { kind: "attention", get label() { return i18nT("s.37d1213e53"); }, message: RETIRED_COMPOSIO_MESSAGE };
   }
   if (connection.status === "draft") {
     return {
       kind: "draft",
-      label: "Setup incomplete",
+      get label() { return i18nT("s.7eeb2573b1"); },
       message: "Finish setup before agents can use this account.",
     };
   }
   if (connection.enabled === false || connection.status === "disabled") {
     return {
       kind: "paused",
-      label: "Paused",
+      get label() { return i18nT("s.c7dfb6f1d9"); },
       message: "Agents can’t use this account right now.",
     };
   }
   if ((connection.connectionPurpose === "ai" && (connection.healthStatus !== "ok" || aiSubscriptionNeedsIsolatedLogin(connection.config))) || isToolConnectionAttentionHealth(connection.healthStatus)) {
     return {
       kind: "attention",
-      label: "Needs attention",
+      get label() { return i18nT("s.a126722ec0"); },
       message:
         connection.healthMessage ??
         connection.lastError ??
@@ -302,7 +303,7 @@ function connectionState(connection: ToolConnection): ConnectionState {
           : "Replace the credential to restore access."),
     };
   }
-  return { kind: "connected", label: "Connected", message: null };
+  return { kind: "connected", get label() { return i18nT("s.c2f9b7b489"); }, message: null };
 }
 
 type UpstreamAppSnapshot = NonNullable<ConnectorRowModel["upstreamApps"]>[number];
@@ -316,11 +317,11 @@ function upstreamAccountState(connection: ToolConnection, snapshot: UpstreamAppS
   const gatewayState = connectionState(connection);
   return gatewayState.kind !== "connected" ? gatewayState
     : snapshot.freshness === "stale" || snapshot.errorAt || Date.now() - new Date(snapshot.checkedAt).getTime() > 5 * 60_000
-      ? { kind: "attention", label: "Not verified", message: "Last known account · Refresh to verify" }
-    : account.status === "UNVERIFIED" ? { kind: "attention", label: "Not verified", message: "Account found upstream · Authorization not verified" }
-    : account.status === "ACTIVE" ? { kind: "connected", label: "Connected", message: null }
-    : account.status === "INITIATED" ? { kind: "draft", label: "Waiting for sign-in", message: "Finish connecting this account." }
-    : { kind: "attention", label: "Needs sign-in", message: "Sign in again to restore access." };
+      ? { kind: "attention", get label() { return i18nT("s.fbc0fa8650"); }, message: "Last known account · Refresh to verify" }
+    : account.status === "UNVERIFIED" ? { kind: "attention", get label() { return i18nT("s.fbc0fa8650"); }, message: "Account found upstream · Authorization not verified" }
+    : account.status === "ACTIVE" ? { kind: "connected", get label() { return i18nT("s.c2f9b7b489"); }, message: null }
+    : account.status === "INITIATED" ? { kind: "draft", get label() { return i18nT("s.8e02d8c418"); }, message: "Finish connecting this account." }
+    : { kind: "attention", get label() { return i18nT("s.660cb8155d"); }, message: "Sign in again to restore access." };
 }
 
 export function pendingFirstSignInOnlyApplicationIds(
@@ -372,9 +373,9 @@ export function pluginTileState(row: ConnectorRowModel, connectionById?: Readonl
 
 /** Why a chat connection is asking for the user, or null when it is fine. */
 export function chatEndpointAttention(endpoint: Pick<ChatEndpoint, "status" | "setup">): string | null {
-  if (endpoint.status === "revoked") return "Access revoked";
-  if (endpoint.status === "attention") return "Needs attention";
-  return chatEndpointNeedsSetup(endpoint as ChatEndpoint) ? "Setup not finished" : null;
+  if (endpoint.status === "revoked") return i18nT("s.7d420ec72f");
+  if (endpoint.status === "attention") return i18nT("s.a126722ec0");
+  return chatEndpointNeedsSetup(endpoint as ChatEndpoint) ? i18nT("s.6398f10b13") : null;
 }
 
 function connectorAction(
@@ -386,36 +387,36 @@ function connectorAction(
   href: string | null;
   title?: string;
 } {
-  if (row.entry?.aiConnectionRouter) return { label: "Add connection pool", href: row.entry.availability?.available === false ? null : connectHrefFor(row.entry), title: row.entry.availability?.reason };
-  if (row.aggregatorApp && isInstalled(row)) return { label: "Manage", href: null };
+  if (row.entry?.aiConnectionRouter) return { get label() { return i18nT("s.58a5528217"); }, href: row.entry.availability?.available === false ? null : connectHrefFor(row.entry), title: row.entry.availability?.reason };
+  if (row.aggregatorApp && isInstalled(row)) return { get label() { return i18nT("s.bf58d17e56"); }, href: null };
   const applicationId = row.applications[0]?.id ?? null;
   const chatHref = (row.slug === "agentmail" || chatConnectorsEnabled)
     ? chatConnectHref(row.slug, agentId)
     : null;
   if (row.connections.length > 0 || row.chatEndpoints.length > 0) {
-    if (chatHref) return { label: "Add connection", href: chatHref };
+    if (chatHref) return { get label() { return i18nT("s.a9c25389d2"); }, href: chatHref };
     if (row.entry && applicationId) {
       return {
-        label: "Add account",
+        get label() { return i18nT("s.98b0ed858a"); },
         href: additionalConnectionHref(row.entry, applicationId),
       };
     }
     return {
-      label: "Add account",
+      get label() { return i18nT("s.98b0ed858a"); },
       href: applicationId ? `/apps/app/${applicationId}/permissions` : null,
     };
   }
 
   if (row.entry?.availability?.available === false) {
     return {
-      label: "Unavailable",
+      get label() { return i18nT("s.2c9c1f7914"); },
       href: null,
       title:
         row.entry.availability.reason ??
         "This connector is unavailable on this instance.",
     };
   }
-  if (chatHref) return { label: "Connect", href: chatHref };
+  if (chatHref) return { get label() { return i18nT("s.b65463cb6a"); }, href: chatHref };
   // AI accounts share the Connect action across subscription and key methods.
   // Tool connectors retain their capability-specific setup verbs.
   if (row.entry) {
@@ -425,7 +426,7 @@ function connectorAction(
     };
   }
   return {
-    label: "Connect",
+    get label() { return i18nT("s.b65463cb6a"); },
     href: applicationId ? `/apps/app/${applicationId}/permissions` : null,
   };
 }
@@ -632,7 +633,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
           target.pool ? "The connections in the pool are kept." : target.kind === "chat"
             ? `${target.providerName} is disconnected. Existing Paperclip tasks remain available.`
             : target.remainingConnectionCount > 0
-            ? `${target.providerName} still has ${target.remainingConnectionCount} active ${target.remainingConnectionCount === 1 ? "connection" : "connections"} available to agents.`
+            ? `${target.providerName} still has ${target.remainingConnectionCount} active ${target.remainingConnectionCount === 1 ? i18nT("s.814605c64a") : i18nT("s.c0e3cefcb0")} available to agents.`
             : `${target.providerName} is no longer available to agents through this connection. Its saved credentials were deleted.`;
       pushToast(connectionRemovalToast({
         title: (deleteStoredContent || target.googleWorkspace) && !target.pool && target.kind !== "chat" ? "Connection removed. Deleting its saved data." : "Connection removed",
@@ -643,7 +644,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't remove the connection",
+        title: i18nT("s.e04a4aea88"),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -659,7 +660,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
       // it at submission time: concurrent edits must invalidate this consent.
       setConnectionToRemove({ ...target, accountName: pool.name, poolRevision: pool.revision });
     } catch (error) {
-      pushToast({ title: "Couldn't open the connection pool", body: describeError(error).body, tone: "error" });
+      pushToast({ title: i18nT("s.c02a81788d"), body: describeError(error).body, tone: "error" });
     }
   }
 
@@ -899,7 +900,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
       ![app.name, app.slug, ...app.aliases].some((alias) => nativeIdentities.has(aggregatorAppIdentity(alias))))
       .map((app) => ({
         key: `aggregator:${app.slug}`, slug: app.slug, name: app.name,
-        description: `Connect through ${app.routes.map((route) => AGGREGATOR_NAMES[route.provider]).join(" or ")}.`,
+        description: i18nT("s.8620af0c68", { providers: app.routes.map((route) => AGGREGATOR_NAMES[route.provider]).join(i18nT("s.439ac6327d")) }),
         brandKey: app.slug, logoUrl: app.routes[0]?.logoUrl, entry: null,
         applications: [], connections: [], chatEndpoints: [], aggregatorApp: app,
         upstreamApps: upstreamAppsBySlug.get(app.slug) ?? [], upstreamCatalogApp: app,
@@ -952,9 +953,9 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
     : null;
   const openRowName = openRow?.name ?? null;
   useEffect(() => {
-    setBreadcrumbs(pluginKey ? [{ label: "Plugins", href: "/apps" }, { label: openRowName ?? "Plugin" }]
-      : categoryId ? [{ label: "Plugins", href: "/apps" }, { label: PLUGIN_CATEGORIES[categoryId].label }]
-      : [{ label: "Plugins" }]);
+    setBreadcrumbs(pluginKey ? [{ get label() { return i18nT("s.ab2e26dd8b"); }, href: "/apps" }, { label: openRowName ?? "Plugin" }]
+      : categoryId ? [{ get label() { return i18nT("s.ab2e26dd8b"); }, href: "/apps" }, { label: PLUGIN_CATEGORIES[categoryId].label }]
+      : [{ get label() { return i18nT("s.ab2e26dd8b"); } }]);
     return () => setBreadcrumbs([]);
   }, [setBreadcrumbs, pluginKey, openRowName, categoryId]);
   useEffect(() => { setQuery(""); setPage(1); }, [categoryId]);
@@ -1101,7 +1102,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
         logoUrl={row.logoUrl}
         darkLogoUrl={row.darkLogoUrl}
         state={state}
-        statusLabel={state === "attention" ? "Needs attention" : "Connected"}
+        statusLabel={state === "attention" ? i18nT("s.a126722ec0") : i18nT("s.c2f9b7b489")}
         onOpen={() => navigate(row.networkConnections ? "/apps/tailscale" : appPluginHref(row.key))}
         action={tileAction(connectActionFor(row))}
       />
@@ -1110,9 +1111,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
 
   if (!selectedCompanyId) {
     return (
-      <div className="p-6 text-sm text-muted-foreground">
-        Select an organization to manage connectors.
-      </div>
+      <div className="p-6 text-sm text-muted-foreground">{i18nT("s.345f4d0580")}</div>
     );
   }
 
@@ -1132,10 +1131,8 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
     <div ref={catalogTop} className="mx-auto w-full max-w-6xl space-y-8 pb-12">
       {pluginKey ? null : categoryId ? (
         <div className="flex flex-col gap-2">
-          <Button type="button" variant="ghost" size="sm" className="-ml-3 h-8 self-start text-muted-foreground" onClick={() => navigate("/apps")}>
-            <ArrowLeft aria-hidden />
-            Plugins
-          </Button>
+          <Button type="button" variant="ghost" size="sm" className="-ms-3 h-8 self-start text-muted-foreground" onClick={() => navigate("/apps")}>
+            <ArrowLeft aria-hidden />{i18nT("s.ab2e26dd8b")}</Button>
           <p className="text-2xl leading-8 font-semibold tracking-tight text-foreground">
             {PLUGIN_CATEGORIES[categoryId].label}
             {loading ? null : <span className="font-normal text-muted-foreground tabular-nums"> ({visibleRows.length.toLocaleString()})</span>}
@@ -1160,23 +1157,23 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
         />
       ) : null}
 
-      {refreshAggregator.error ? <p role="alert" className="text-sm text-destructive">Couldn’t refresh the gateway. Last known accounts are shown.</p> : null}
+      {refreshAggregator.error ? <p role="alert" className="text-sm text-destructive">{i18nT("s.7d52c09748")}</p> : null}
       {aiDefaultsView.kind === "error" && <QueryErrorState size="inline" error={aiDefaultsView.error} action="load AI account defaults"
         onRetry={aiDefaultsView.retry} retrying={aiDefaultsView.isFetching} />}
       {aiDefaults.error && aiDefaults.failedProvider && <AiDefaultError provider={AI_PROVIDERS[aiDefaults.failedProvider].name}
         pending={aiDefaults.pending(aiDefaults.failedProvider)} onRetry={aiDefaults.retry} />}
 
       {loading ? (
-        <div className="space-y-3" aria-label="Loading connectors">
+        <div className="space-y-3" aria-label={i18nT("s.3077fcf629")}>
           {Array.from({ length: 6 }).map((_, index) => (
             <Skeleton key={index} className="h-24 w-full rounded-xl" />
           ))}
         </div>
       ) : nothingMatches && !pluginKey ? (
         <div className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-border bg-card px-4 py-6 text-sm text-muted-foreground">
-          <p className="flex items-center gap-2"><Link2 className="h-4 w-4" />No connectors match “{query.trim()}”.</p>
+          <p className="flex items-center gap-2"><Link2 className="h-4 w-4" />{i18nT("s.09d3e55991")}{query.trim()}”.</p>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={() => changeQuery("")}>Clear search</Button>
+            <Button variant="outline" size="sm" onClick={() => changeQuery("")}>{i18nT("s.67300d0fed")}</Button>
             <RequestPluginDialog searchedName={query} />
           </div>
         </div>
@@ -1184,10 +1181,8 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
         openRow ? (
           <div className={cn("mx-auto flex w-full max-w-3xl flex-col gap-8", ANALYTICS_MASK_CLASS)}>
             <div className="flex flex-col gap-4">
-              <Button type="button" variant="ghost" size="sm" className="-ml-3 h-8 self-start text-muted-foreground" onClick={() => navigate("/apps")}>
-                <ArrowLeft aria-hidden />
-                Plugins
-              </Button>
+              <Button type="button" variant="ghost" size="sm" className="-ms-3 h-8 self-start text-muted-foreground" onClick={() => navigate("/apps")}>
+                <ArrowLeft aria-hidden />{i18nT("s.ab2e26dd8b")}</Button>
               <PluginPageHeader
                 name={openRow.name}
                 kind={`Connector · ${PLUGIN_CATEGORIES[rowCategory(openRow)].label}`}
@@ -1201,13 +1196,12 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
               />
             </div>
             {openRow.networkConnections ? (
-              <div role="list" aria-label="Connector list"><TailscaleConnectorCard onNavigate={navigate} /></div>
+              <div role="list" aria-label={i18nT("s.d2f31361e0")}><TailscaleConnectorCard onNavigate={navigate} /></div>
             ) : isInstalled(openRow) ? (
               <section aria-labelledby="plugin-accounts-title" className="flex flex-col gap-2">
-                <h2 id="plugin-accounts-title" className="flex items-baseline gap-2 px-4 text-sm text-muted-foreground">
-                  Accounts <span className="tabular-nums">{openRow.connections.length + openRow.chatEndpoints.length || null}</span>
+                <h2 id="plugin-accounts-title" className="flex items-baseline gap-2 px-4 text-sm text-muted-foreground">{i18nT("s.36bae31694")}{" "}<span className="tabular-nums">{openRow.connections.length + openRow.chatEndpoints.length || null}</span>
                 </h2>
-                <div role="list" aria-label="Connector list">{renderConnectorCard(openRow, "page")}</div>
+                <div role="list" aria-label={i18nT("s.d2f31361e0")}>{renderConnectorCard(openRow, "page")}</div>
               </section>
             ) : null}
             {openRow.networkConnections ? null : <PluginConnector name={openRow.name} host={pluginHost(openRow.entry?.methods)} signIn={pluginSignIn(openRow.entry?.methods)} />}
@@ -1227,13 +1221,13 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
           </div>
         ) : pluginKey ? (
           <div className="flex flex-col items-start gap-3 rounded-2xl bg-muted/50 px-4 py-6 text-sm text-muted-foreground">
-            <p>This plugin isn’t in the catalog anymore.</p>
-            <Button variant="outline" size="sm" onClick={() => navigate("/apps")}>Back to Plugins</Button>
+            <p>{i18nT("s.02606ee9ff")}</p>
+            <Button variant="outline" size="sm" onClick={() => navigate("/apps")}>{i18nT("s.4936d42813")}</Button>
           </div>
         ) : marketplace ? (
-          <div className={cn("flex flex-col gap-10", ANALYTICS_MASK_CLASS)} role="list" aria-label="Connector list">
-            {featuredRows.length > 0 ? <PluginShelf id="plugins-most-used" title="Most used">{featuredRows.map(renderTile)}</PluginShelf> : null}
-            {noteworthyRows.length > 0 ? <PluginShelf id="plugins-noteworthy" title="New and noteworthy">{noteworthyRows.map(renderTile)}</PluginShelf> : null}
+          <div className={cn("flex flex-col gap-10", ANALYTICS_MASK_CLASS)} role="list" aria-label={i18nT("s.d2f31361e0")}>
+            {featuredRows.length > 0 ? <PluginShelf id="plugins-most-used" title={i18nT("s.3884cc43c4")}>{featuredRows.map(renderTile)}</PluginShelf> : null}
+            {noteworthyRows.length > 0 ? <PluginShelf id="plugins-noteworthy" title={i18nT("s.e3bb4e1e3d")}>{noteworthyRows.map(renderTile)}</PluginShelf> : null}
             {categoryGroups.map((group) => (
               group.rows.length > 0 ? <PluginShelf key={group.id} id={pluginCategorySectionId(group.id)} title={PLUGIN_CATEGORIES[group.id].label} count={group.total}
                 onSeeAll={group.total > group.rows.length ? () => openCategory(group.id) : undefined}>{group.rows.map(renderTile)}</PluginShelf> : null
@@ -1241,7 +1235,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
             <PluginCategories categories={categoryGroups.map((group) => group.id)} onOpen={openCategory} />
           </div>
         ) : (
-          <div className={cn("flex flex-col gap-3", ANALYTICS_MASK_CLASS)} role="list" aria-label="Connector list">
+          <div className={cn("flex flex-col gap-3", ANALYTICS_MASK_CLASS)} role="list" aria-label={i18nT("s.d2f31361e0")}>
             <div className={PLUGIN_GRID}>
               {showAssistantConnection && !categoryId ? <AssistantConnectionTile onNavigate={navigate} /> : null}
               {paginatedRows.map(renderTile)}
@@ -1250,14 +1244,14 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
         )
       )}
 
-      {accountLoadErrors.length ? <p role="alert" className="text-sm text-destructive">Couldn’t load {Array.from(new Set(accountLoadErrors)).join(" or ")} accounts. Use Refresh in the connection’s menu to try again.</p> : null}
+      {accountLoadErrors.length ? <p role="alert" className="text-sm text-destructive">{i18nT("s.7d9d4ab221")}{" "}{Array.from(new Set(accountLoadErrors)).join(" or ")}{" "}{i18nT("s.2b79b98c97")}</p> : null}
 
-      {!loading && !pluginKey && !marketplace && catalogRows.length > 0 ? <nav aria-label="Connector catalog pages" className="flex flex-wrap items-center justify-between gap-3 text-sm">
-        <p className="text-muted-foreground" role="status">{pageStart + 1}–{Math.min(pageStart + CATALOG_PAGE_SIZE, catalogRows.length)} of {catalogRows.length.toLocaleString()} connectors</p>
+      {!loading && !pluginKey && !marketplace && catalogRows.length > 0 ? <nav aria-label={i18nT("s.66687ad7e8")} className="flex flex-wrap items-center justify-between gap-3 text-sm">
+        <p className="text-muted-foreground" role="status">{pageStart + 1}–{Math.min(pageStart + CATALOG_PAGE_SIZE, catalogRows.length)}{" "}{i18nT("s.de04fa0e29")}{" "}{catalogRows.length.toLocaleString()}{" "}{i18nT("s.d8428953fd")}</p>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" disabled={currentPage === 1} onClick={() => { setPage(currentPage - 1); catalogTop.current?.scrollIntoView?.({ block: "start" }); }}>Previous</Button>
-          <span className="text-xs text-muted-foreground">Page {currentPage} of {pageCount}</span>
-          <Button variant="outline" size="sm" disabled={currentPage === pageCount} onClick={() => { setPage(currentPage + 1); catalogTop.current?.scrollIntoView?.({ block: "start" }); }}>Next</Button>
+          <Button variant="outline" size="sm" disabled={currentPage === 1} onClick={() => { setPage(currentPage - 1); catalogTop.current?.scrollIntoView?.({ block: "start" }); }}>{i18nT("s.50f94286ba")}</Button>
+          <span className="text-xs text-muted-foreground">{i18nT("s.fb06270f7c")}{" "}{currentPage}{" "}{i18nT("s.de04fa0e29")}{" "}{pageCount}</span>
+          <Button variant="outline" size="sm" disabled={currentPage === pageCount} onClick={() => { setPage(currentPage + 1); catalogTop.current?.scrollIntoView?.({ block: "start" }); }}>{i18nT("s.bc981983e7")}</Button>
         </div>
       </nav> : null}
 
@@ -1278,18 +1272,16 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
       >
         <AlertDialogContent className={ANALYTICS_MASK_CLASS}>
           <AlertDialogHeader>
-            <AlertDialogTitle className={ANALYTICS_MASK_CLASS}>
-              Remove {connectionToRemove?.accountName ?? "this"} connection?
-            </AlertDialogTitle>
+            <AlertDialogTitle className={ANALYTICS_MASK_CLASS}>{i18nT("s.e963907dac")}{" "}{connectionToRemove?.accountName ?? "this"}{" "}{i18nT("s.1aad811ac9")}</AlertDialogTitle>
             <AlertDialogDescription>
-              {connectionToRemove?.pool ? "The connections in this pool are kept." : connectionToRemove && Object.values(AGGREGATOR_NAMES).includes(connectionToRemove.providerName as "Composio")
-                ? `This removes the saved ${connectionToRemove.providerName} connection from Paperclip and agents lose access through it. Your apps and accounts remain connected in ${connectionToRemove.providerName}.`
+              {connectionToRemove?.pool ? i18nT("s.044b77eca1") : connectionToRemove && Object.values(AGGREGATOR_NAMES).includes(connectionToRemove.providerName as "Composio")
+                ? i18nT("s.56afc5c16a", { providerName: connectionToRemove.providerName, providerName1: connectionToRemove.providerName })
                 : connectionToRemove?.kind === "chat"
-                ? `This connection will stop receiving new work from ${connectionToRemove.providerName}. Existing Paperclip tasks and conversation history remain available. This does not delete the app, bot, or account in ${connectionToRemove.providerName}.`
+                ? i18nT("s.7d634c5bc7", { providerName: connectionToRemove.providerName, providerName1: connectionToRemove.providerName })
                 : connectionToRemove &&
                     connectionToRemove.remainingConnectionCount > 0
-                  ? `This connection's saved credentials are deleted and agents lose access through it immediately. They can still use ${connectionToRemove.providerName} through ${connectionToRemove.remainingConnectionCount} other active ${connectionToRemove.remainingConnectionCount === 1 ? "connection" : "connections"}.`
-                  : "The saved credentials are deleted and agents lose access immediately. Connecting it again later requires a new sign-in or key."}
+                  ? i18nT("s.81882a3a5f", { providerName: connectionToRemove.providerName, remainingConnectionCount: connectionToRemove.remainingConnectionCount, v2: connectionToRemove.remainingConnectionCount === 1 ? i18nT("s.814605c64a") : i18nT("s.c0e3cefcb0") })
+                  : i18nT("s.7ba09b3b49")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           {connectionToRemove?.googleWorkspace ? (
@@ -1302,11 +1294,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
                 disabled={removeConnection.isPending}
                 onCheckedChange={(checked) => setDeleteStoredContent(checked === true)}
               />
-              <span>
-                Also delete data read through this connection
-                <span className="block text-xs text-muted-foreground">
-                  Permanently removes saved tool results and the transcripts of runs that used it. This cannot be undone.
-                </span>
+              <span>{i18nT("s.a8813e4804")}<span className="block text-xs text-muted-foreground">{i18nT("s.d996576692")}</span>
               </span>
             </label>
           ) : null}
@@ -1314,9 +1302,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
             {describeError(removeConnection.error).body}
           </p> : null}
           <AlertDialogFooter className="sm:justify-between">
-            <AlertDialogCancel disabled={removeConnection.isPending}>
-              Cancel
-            </AlertDialogCancel>
+            <AlertDialogCancel disabled={removeConnection.isPending}>{i18nT("s.77dfd2135f")}</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               disabled={!connectionToRemove || removeConnection.isPending}
@@ -1331,7 +1317,7 @@ export function Browse({ renderAccountDetails = (connection) => connection.conne
               ) : (
                 <Trash2 />
               )}
-              {removeConnection.isPending ? "Removing…" : "Remove connection"}
+              {removeConnection.isPending ? i18nT("s.579d7e74c9") : i18nT("s.7312a31a2c")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -1447,7 +1433,7 @@ export function ConnectorCard({
               const providerName = AGGREGATOR_NAMES[route.provider];
               const managedSnapshot = row.upstreamApps?.find(app => (app.provider ?? "composio") === route.provider && app.accounts.length > 0);
               const managed = Boolean(managedSnapshot);
-              const label = `${managed ? "Manage" : "Connect"} ${row.name} through ${providerName}, a third-party service`;
+              const label = i18nT("s.132ed802e7", { v0: managed ? "Manage" : "Connect", name: row.name, providerName: providerName });
               return <Tooltip key={route.provider}><TooltipTrigger asChild>
                 <button type="button" aria-label={label} onClick={() => managed ? onManageAggregator?.(row.aggregatorApp!, managedSnapshot?.connectionId) : onConnectAggregator?.(row.aggregatorApp!)} className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                   <AppLogo name={providerName} brandKey={route.provider} size={16} compact />
@@ -1455,8 +1441,8 @@ export function ConnectorCard({
               </TooltipTrigger><TooltipContent className={ANALYTICS_MASK_CLASS}>{label}</TooltipContent></Tooltip>;
             })}
           </div>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {row.aggregatorApp && row.upstreamApps?.some(app => app.accounts.length > 0) ? `Accounts managed in ${[...new Set(row.upstreamApps?.map(app => AGGREGATOR_NAMES[app.provider ?? "composio"]))].join(" and ")}.` : row.description}
+          <p dir="auto" className="mt-0.5 rtl:text-right text-xs text-muted-foreground">
+            {row.aggregatorApp && row.upstreamApps?.some(app => app.accounts.length > 0) ? i18nT("s.ecb7127ecc", { v0: [...new Set(row.upstreamApps?.map(app => AGGREGATOR_NAMES[app.provider ?? "composio"]))].join(" and ") }) : row.description}
           </p>
         </div>
         {setupEnabled && <Button
@@ -1474,10 +1460,10 @@ export function ConnectorCard({
 
       <Collapsible open={expanded} onOpenChange={open => setExpandedOverride({ open, defaultExpanded })}>
         {collapsible ? (
-          <CollapsibleTrigger className="flex w-full items-center gap-2 border-t border-border px-4 py-3 text-left text-sm text-muted-foreground hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
+          <CollapsibleTrigger className="flex w-full items-center gap-2 border-t border-border px-4 py-3 text-start text-sm text-muted-foreground hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
             <ChevronRight className={`h-4 w-4 shrink-0 transition-transform${expanded ? " rotate-90" : ""}`} aria-hidden="true" />
-            <span className="font-medium text-foreground">{connectionCount} connections</span>
-            {attentionCount > 0 ? <span className="text-destructive">· {attentionCount} {attentionCount === 1 ? "needs" : "need"} attention</span> : null}
+            <span className="font-medium text-foreground">{connectionCount}{" "}{i18nT("s.c0e3cefcb0")}</span>
+            {attentionCount > 0 ? <span className="text-destructive">· {attentionCount} {attentionCount === 1 ? i18nT("s.edb0489b23") : i18nT("s.efe30e3106")}{" "}{i18nT("s.d0278de5f6")}</span> : null}
           </CollapsibleTrigger>
         ) : null}
         <CollapsibleContent className={variant === "page" ? "divide-y divide-border" : undefined}>
@@ -1531,12 +1517,12 @@ export function ConnectorCard({
               const managementUrl = aggregatorManagementUrl(provider, account.managementUrl ?? (typeof connection.config?.managementUrl === "string" ? connection.config?.managementUrl : null));
               const manage = () => onManageAggregator?.(row.upstreamCatalogApp!, connection.id);
               return <ConnectionAccountRowLayout key={`${connection.id}:${snapshot.toolkit}:${account.id}`} state={state} accountName={name}
-                source={<><AppLogo name={providerName} brandKey={provider} size={16} compact /><span>Managed by {providerName} ·</span><button type="button" className={cn("max-w-full truncate hover:underline", ANALYTICS_MASK_CLASS)} onClick={() => onNavigate(`/apps/${connection.id}/permissions`)}>“{connection.name}”</button></>}
+                source={<><AppLogo name={providerName} brandKey={provider} size={16} compact /><span>{i18nT("s.8babd56798")}{" "}{providerName} ·</span><button type="button" className={cn("max-w-full truncate hover:underline", ANALYTICS_MASK_CLASS)} onClick={() => onNavigate(`/apps/${connection.id}/permissions`)}>“{connection.name}”</button></>}
                 onOpen={manage} openLabel={`Manage ${name}`}>
-                <DropdownMenu><DropdownMenuTrigger asChild><Button type="button" variant="ghost" size="icon-sm" aria-label={`Manage ${name} connection`}><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger>
+                <DropdownMenu><DropdownMenuTrigger asChild><Button type="button" variant="ghost" size="icon-sm" aria-label={i18nT("s.f8a8a42529", { name: name })}><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger>
                   <DropdownMenuContent className={ANALYTICS_MASK_CLASS} align="end">
-                    {managementUrl ? <DropdownMenuItem asChild><a href={managementUrl} target="_blank" rel="noopener noreferrer">Open in {providerName}<ExternalLink className="size-4" /></a></DropdownMenuItem>
-                      : <DropdownMenuItem disabled title="Set the management URL on this gateway to open its console">Open in {providerName}<ExternalLink className="size-4" /></DropdownMenuItem>}
+                    {managementUrl ? <DropdownMenuItem asChild><a href={managementUrl} target="_blank" rel="noopener noreferrer">{i18nT("s.f03b6f674b")}{" "}{providerName}<ExternalLink className="size-4" /></a></DropdownMenuItem>
+                      : <DropdownMenuItem disabled title={i18nT("s.6b9eea74fb")}>{i18nT("s.f03b6f674b")}{" "}{providerName}<ExternalLink className="size-4" /></DropdownMenuItem>}
                   </DropdownMenuContent>
                 </DropdownMenu>
               </ConnectionAccountRowLayout>;
@@ -1551,17 +1537,17 @@ export function ConnectorCard({
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-3">
                     <AgentAvatar agent={chatAgentById?.get(endpoint.assignedAgentId) ?? { id: endpoint.assignedAgentId, name: endpoint.assignedAgentName }}
-                      size={40} label={`${endpoint.assignedAgentName} avatar`} />
+                      size={40} label={i18nT("s.dd5b9bd835", { name: endpoint.assignedAgentName })} />
                     <div className="min-w-0">
                       <div className="flex min-w-0 items-center gap-1.5">
                         <button
                           type="button"
-                          className="block min-w-0 truncate text-left text-sm font-medium hover:underline"
+                          className="block min-w-0 truncate text-start text-sm font-medium hover:underline"
                           onClick={() =>
                             onNavigate(`/apps/chat/${endpoint.id}/settings`)
                           }
                         >
-                          {endpoint.assignedAgentName} · {endpoint.provider === "agentmail" ? "Email" : endpoint.provider === "github" ? "Code review bot" : "Chat"}
+                          {endpoint.assignedAgentName} · {endpoint.provider === "agentmail" ? i18nT("s.84add5b295") : endpoint.provider === "github" ? i18nT("s.5530183dcb") : i18nT("s.2ced57f125")}
                         </button>
                         {chatEndpointAttention(endpoint) ? (
                           <span className="shrink-0 text-(--status-task-icon-todo)" title={chatEndpointAttention(endpoint) ?? undefined} data-testid="account-attention">
@@ -1573,7 +1559,7 @@ export function ConnectorCard({
                       <p className="truncate text-xs text-muted-foreground">
                         {endpoint.providerAccountLabel ??
                           endpoint.botLabel ??
-                          "Provider identity"}
+                          i18nT("s.f7d8e5dc73")}
                       </p>
                     </div>
                   </div>
@@ -1582,16 +1568,14 @@ export function ConnectorCard({
                       { createdByUserId: (endpoint.connectionId ? connectionById?.get(endpoint.connectionId)?.createdByUserId : null) ?? endpoint.sponsorUserId ?? null }, userProfileById,
                     )} />
                     {["paused", "attention", "revoked"].includes(endpoint.status) && <span className="text-xs text-muted-foreground">
-                      {endpoint.status === "attention" ? "Needs attention" : endpoint.status === "revoked" ? "Access revoked" : "Paused"}
+                      {endpoint.status === "attention" ? i18nT("s.a126722ec0") : endpoint.status === "revoked" ? i18nT("s.7d420ec72f") : i18nT("s.c7dfb6f1d9")}
                     </span>}
                     {chatEndpointNeedsSetup(endpoint) ? (
                       <Button
                         size="sm"
                         variant="outline"
                         onClick={() => onNavigate(`/apps/chat/connect?provider=${endpoint.provider}&purpose=chat&resume=${endpoint.id}`)}
-                      >
-                        Finish setup
-                      </Button>
+                      >{i18nT("s.c516d2dfc8")}</Button>
                     ) : null}
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
@@ -1599,15 +1583,13 @@ export function ConnectorCard({
                           type="button"
                           variant="ghost"
                           size="icon-sm"
-                          aria-label={`Manage ${endpoint.assignedAgentName} ${row.name} connection`}
+                          aria-label={i18nT("s.4874486d67", { assignedAgentName: endpoint.assignedAgentName, name: row.name })}
                         >
                           <MoreHorizontal className="h-4 w-4" />
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent className={ANALYTICS_MASK_CLASS} align="end">
-                        <DropdownMenuItem onSelect={() => onNavigate(`/apps/chat/${endpoint.id}/settings`)}>
-                          Manage
-                        </DropdownMenuItem>
+                        <DropdownMenuItem onSelect={() => onNavigate(`/apps/chat/${endpoint.id}/settings`)}>{i18nT("s.bf58d17e56")}</DropdownMenuItem>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
                           variant="destructive"
@@ -1620,9 +1602,7 @@ export function ConnectorCard({
                             remainingConnectionCount: 0,
                           })}
                         >
-                          <Trash2 />
-                          Remove connection
-                        </DropdownMenuItem>
+                          <Trash2 />{i18nT("s.7312a31a2c")}</DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </div>
@@ -1685,8 +1665,8 @@ function ConnectionAccountRow({
   return (
     <ConnectionAccountRowLayout state={state} accountName={accountName} owner={owner}
       afterName={account?.isDefault ? <AiDefaultCrown account={account} /> : undefined}
-      details={<>{details}{account?.isDefault && account.status !== "connected" && <p className="text-xs text-destructive">Default unavailable</p>}{discovery?.discovery.message || discovery?.sync.status === "error" ? <p className="text-xs text-muted-foreground" role="status">{discovery.discovery.message ?? discovery.sync.error}</p> : null}</>}
-      openLabel={`Open ${accountName} permissions`} onOpen={() => onNavigate(`/apps/${connection.id}/permissions`)}>
+      details={<>{details}{account?.isDefault && account.status !== "connected" && <p className="text-xs text-destructive">{i18nT("s.fd8a931ab1")}</p>}{discovery?.discovery.message || discovery?.sync.status === "error" ? <p className="text-xs text-muted-foreground" role="status">{discovery.discovery.message ?? discovery.sync.error}</p> : null}</>}
+      openLabel={i18nT("s.ee14f66561", { accountName: accountName })} onOpen={() => onNavigate(`/apps/${connection.id}/permissions`)}>
         {setupEnabled && (state.kind === "attention" || state.kind === "draft") ? (
           <Button
             type="button"
@@ -1696,14 +1676,12 @@ function ConnectionAccountRow({
           >
             {state.kind === "attention"
               ? connection.requiresReauthorization === false
-                ? "Retry access"
-                : "Reconnect"
-              : "Finish setup"}
+                ? i18nT("s.d2b13dc5ca")
+                : i18nT("s.6988b16a8f")
+              : i18nT("s.c516d2dfc8")}
           </Button>
         ) : state.kind === "draft" ? null : (
-          <Button type="button" size="sm" variant="ghost" className="text-muted-foreground" aria-label={`${accountName} settings`} onClick={() => onNavigate(`/apps/${connection.id}/permissions`)}>
-            Settings
-            <ChevronRight aria-hidden />
+          <Button type="button" size="sm" variant="ghost" className="text-muted-foreground" aria-label={`${accountName} settings`} onClick={() => onNavigate(`/apps/${connection.id}/permissions`)}>{i18nT("s.c7f73bb54d")}<ChevronRight aria-hidden />
           </Button>
         )}
         <DropdownMenu>
@@ -1712,7 +1690,7 @@ function ConnectionAccountRow({
               type="button"
               variant="ghost"
               size="icon-sm"
-              aria-label={`Manage ${accountName} connection`}
+              aria-label={i18nT("s.4b0e611d96", { accountName: accountName })}
             >
               <MoreHorizontal className="h-4 w-4" />
             </Button>
@@ -1722,20 +1700,15 @@ function ConnectionAccountRow({
               pending={aiDefaults.pending(account.provider)} onSelect={() => aiDefaults.choose(account)} />}
             <DropdownMenuItem
               onSelect={() => onNavigate(`/apps/${connection.id}/permissions`)}
-            >
-              Permissions
-            </DropdownMenuItem>
+            >{i18nT("s.d06d555709")}</DropdownMenuItem>
             {onRefreshComposio ? <DropdownMenuItem disabled={refreshingComposio} onSelect={onRefreshComposio}>
-              {refreshingComposio ? <Loader2 className="animate-spin" /> : null}
-              Refresh {isAppAggregator(row.slug) ? AGGREGATOR_NAMES[row.slug] : "Composio"}
+              {refreshingComposio ? <Loader2 className="animate-spin" /> : null}{i18nT("s.56e3badc4e")}{" "}{isAppAggregator(row.slug) ? AGGREGATOR_NAMES[row.slug] : i18nT("s.e4a478ba6f")}
             </DropdownMenuItem> : null}
-            {row.slug === "arcade" && onConfigureArcade ? <DropdownMenuItem onSelect={onConfigureArcade}>{discovery?.discovery.availability === "setup_required" ? "Set up account sync" : "Account sync settings"}</DropdownMenuItem> : null}
-            {row.slug === "executor" && onConfigureExecutor ? <DropdownMenuItem onSelect={onConfigureExecutor}>Console URL</DropdownMenuItem> : null}
+            {row.slug === "arcade" && onConfigureArcade ? <DropdownMenuItem onSelect={onConfigureArcade}>{discovery?.discovery.availability === "setup_required" ? i18nT("s.194a26c9f5") : i18nT("s.3ab862e259")}</DropdownMenuItem> : null}
+            {row.slug === "executor" && onConfigureExecutor ? <DropdownMenuItem onSelect={onConfigureExecutor}>{i18nT("s.7a87219618")}</DropdownMenuItem> : null}
             <DropdownMenuSeparator />
             <DropdownMenuItem variant="destructive" onSelect={onRemove}>
-              <Trash2 />
-              Remove connection
-            </DropdownMenuItem>
+              <Trash2 />{i18nT("s.7312a31a2c")}</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
     </ConnectionAccountRowLayout>
@@ -1755,7 +1728,7 @@ function ConnectionAccountRowLayout({ state, accountName, afterName, owner, sour
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-2"><button
             type="button"
-            className={cn("block max-w-full cursor-pointer truncate text-left text-sm font-medium text-foreground hover:underline focus-visible:underline", ANALYTICS_MASK_CLASS)}
+            className={cn("block max-w-full cursor-pointer truncate text-start text-sm font-medium text-foreground hover:underline focus-visible:underline", ANALYTICS_MASK_CLASS)}
             aria-label={openLabel}
             onClick={onOpen}
           >

@@ -187,7 +187,7 @@ describe("EnvironmentVariablesEditor", () => {
     const versionTag = container.querySelector<HTMLButtonElement>('button[aria-label="Version"]')!;
 
     expect(versionTag.textContent).toBe("latest");
-    expect(combobox.className).toContain("has-[>svg]:!pr-24");
+    expect(combobox.className).toContain("has-[>svg]:!pe-24");
     expect(selectedLabel?.textContent).toBe(longSecret.name);
     expect(selectedLabel?.className).toContain("flex-1");
   });

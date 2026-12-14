@@ -102,7 +102,7 @@ function ActivityRow({
       <div className="flex items-center gap-1.5">
         <Identity name={actorName} size="sm" />
         <span>{verb}</span>
-        <span className="ml-auto shrink-0">2m ago</span>
+        <span className="ms-auto shrink-0">2m ago</span>
       </div>
       {children}
     </div>

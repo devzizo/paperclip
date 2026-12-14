@@ -29,6 +29,7 @@ import {
   relativeTime,
 } from "../lib/utils";
 import { taskStatusIconProps } from "@/lib/task-status-presentation";
+import { t as i18nT, tx } from "@/i18n";
 
 const NO_COMPANY = "__none__";
 const PROFILE_SETTINGS_PATH = "/company/settings/instance/profile";
@@ -62,28 +63,28 @@ function HeroStat({ label, value, hint }: { label: string; value: string; hint?:
 function WindowColumn({ stats }: { stats: UserProfileWindowStats }) {
   const tokens = totalTokens(stats);
   return (
-    <div className="flex min-w-0 flex-col gap-4 border-l border-border pl-5 first:border-l-0 first:pl-0">
+    <div className="flex min-w-0 flex-col gap-4 border-s border-border ps-5 first:border-s-0 first:ps-0">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">{stats.label}</h2>
-        <span className="text-(length:--text-micro) text-muted-foreground tabular-nums">{completionRate(stats)} done</span>
+        <h2 className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">{tx(stats.label)}</h2>
+        <span className="text-(length:--text-micro) text-muted-foreground tabular-nums">{completionRate(stats)}{" "}{i18nT("s.e5fd9cfe0e")}</span>
       </div>
 
       <div className="grid grid-cols-2 gap-x-5 gap-y-3">
-        <Metric value={formatNumber(stats.touchedIssues)} label="Touched" />
-        <Metric value={formatNumber(stats.completedIssues)} label="Completed" />
-        <Metric value={formatNumber(stats.commentCount)} label="Comments" />
-        <Metric value={formatNumber(stats.activityCount)} label="Actions" />
+        <Metric value={formatNumber(stats.touchedIssues)} label={i18nT("s.9b7a71511a")} />
+        <Metric value={formatNumber(stats.completedIssues)} label={i18nT("s.1798b3ba42")} />
+        <Metric value={formatNumber(stats.commentCount)} label={i18nT("s.fce06e20e5")} />
+        <Metric value={formatNumber(stats.activityCount)} label={i18nT("s.c3cd636a58")} />
       </div>
 
       <div className="grid grid-cols-2 gap-x-5 gap-y-1.5 pt-3 text-xs tabular-nums text-muted-foreground">
-        <span>Tokens</span>
-        <span className="text-right text-foreground">{formatTokens(tokens)}</span>
-        <span>Spend</span>
-        <span className="text-right text-foreground">{formatCents(stats.costCents)}</span>
-        <span>Created</span>
-        <span className="text-right text-foreground">{formatNumber(stats.createdIssues)}</span>
-        <span>Open</span>
-        <span className="text-right text-foreground">{formatNumber(stats.assignedOpenIssues)}</span>
+        <span>{i18nT("s.c38c6c1f3a")}</span>
+        <span className="text-end text-foreground">{formatTokens(tokens)}</span>
+        <span>{i18nT("s.14eeee8d40")}</span>
+        <span className="text-end text-foreground">{formatCents(stats.costCents)}</span>
+        <span>{i18nT("s.accf40c89b")}</span>
+        <span className="text-end text-foreground">{formatNumber(stats.createdIssues)}</span>
+        <span>{i18nT("s.cf9b77061f")}</span>
+        <span className="text-end text-foreground">{formatNumber(stats.assignedOpenIssues)}</span>
       </div>
     </div>
   );
@@ -107,10 +108,10 @@ function UsageChart({ points }: { points: UserProfileDailyPoint[] }) {
   return (
     <section>
       <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-3">
-        <h2 className="text-sm font-semibold">Last 14 days</h2>
+        <h2 className="text-sm font-semibold">{i18nT("s.73fccbac0d")}</h2>
         <div className="flex items-baseline gap-4 text-xs text-muted-foreground">
           <span className="tabular-nums text-foreground">{formatTokens(totalTokensSum)}</span>
-          <span>tokens total</span>
+          <span>{i18nT("s.c2ef0b0fc7")}</span>
         </div>
       </div>
       <div className="mt-6 grid grid-cols-(--gtc-57) items-end gap-1.5 sm:gap-2">
@@ -125,7 +126,7 @@ function UsageChart({ points }: { points: UserProfileDailyPoint[] }) {
               <div
                 className="w-full bg-foreground/80 transition-opacity group-hover:bg-foreground"
                 style={{ height: `${heightPct}%`, minHeight: tokens === 0 ? 1 : undefined }}
-                title={`${formatShortDate(point.date)}: ${formatTokens(tokens)} tokens, ${point.completedIssues} completed`}
+                title={i18nT("s.83e2dfc10e", { v0: formatShortDate(point.date), v1: formatTokens(tokens), completedIssues: point.completedIssues })}
               />
               {completedPct > 0 ? (
                 <div
@@ -146,11 +147,9 @@ function UsageChart({ points }: { points: UserProfileDailyPoint[] }) {
       </div>
       <div className="mt-4 flex flex-wrap items-center gap-4 text-(length:--text-nano) uppercase tracking-wide text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 bg-foreground/80" /> tokens / day
-        </span>
+          <span className="h-2 w-2 bg-foreground/80" />{" "}{i18nT("s.78bda7fc07")}</span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-(--sz-3px) w-4 rounded-full bg-emerald-500/80" /> completions
-        </span>
+          <span className="h-(--sz-3px) w-4 rounded-full bg-emerald-500/80" />{" "}{i18nT("s.e7b4840a9d")}</span>
       </div>
     </section>
   );
@@ -227,7 +226,7 @@ export function UserProfile() {
     !hidesInstancePage(hiddenSettings, "instance.profile");
 
   useEffect(() => {
-    setBreadcrumbs([{ label: "Users" }, { label: data?.user.name ?? userSlug }]);
+    setBreadcrumbs([{ get label() { return i18nT("s.57f2b181d0"); } }, { label: data?.user.name ?? userSlug }]);
   }, [data?.user.name, setBreadcrumbs, userSlug]);
 
   const allTime = data?.stats.find((entry) => entry.key === "all");
@@ -238,8 +237,8 @@ export function UserProfile() {
     () =>
       (data?.topAgents ?? []).map((row) => ({
         key: row.agentId ?? "unknown",
-        label: row.agentName ?? (row.agentId ? row.agentId.slice(0, 8) : "Paperclip services"),
-        sublabel: "Task-linked usage",
+        label: row.agentName ?? (row.agentId ? row.agentId.slice(0, 8) : i18nT("s.f8fc3bb036")),
+        sublabel: i18nT("s.c0e08f3dd1"),
         costCents: row.costCents,
         inputTokens: row.inputTokens,
         cachedInputTokens: row.cachedInputTokens,
@@ -263,7 +262,7 @@ export function UserProfile() {
   );
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={UserRound} message="Select an organization to view user profiles." />;
+    return <EmptyState icon={UserRound} message={i18nT("s.73fcc63e93")} />;
   }
 
   if (isLoading) {
@@ -271,14 +270,14 @@ export function UserProfile() {
   }
 
   if (error || !data) {
-    return <EmptyState icon={AlertCircle} message="User profile not found for this organization." />;
+    return <EmptyState icon={AlertCircle} message={i18nT("s.ffd838ba08")} />;
   }
 
   const allTimeTokens = allTime ? totalTokens(allTime) : 0;
   const metaParts = [
-    data.user.membershipRole ?? "member",
-    data.user.membershipStatus,
-    `joined ${formatDate(data.user.joinedAt)}`,
+    tx(data.user.membershipRole ?? "member"),
+    data.user.membershipStatus ? tx(data.user.membershipStatus) : data.user.membershipStatus,
+    i18nT("s.02dcc99a16", { date: formatDate(data.user.joinedAt) }),
   ];
 
   return (
@@ -303,18 +302,16 @@ export function UserProfile() {
           {canEditProfile ? (
             <Button asChild variant="outline" size="sm">
               <Link to={PROFILE_SETTINGS_PATH}>
-                <UserRoundPen />
-                Edit profile
-              </Link>
+                <UserRoundPen />{i18nT("s.15141eab3a")}</Link>
             </Button>
           ) : null}
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <HeroStat label="All-time tokens" value={formatTokens(allTimeTokens)} hint={formatCents(allTime?.costCents ?? 0) + " spent"} />
-          <HeroStat label="Completed" value={formatNumber(allTime?.completedIssues ?? 0)} hint={allTime ? `${completionRate(allTime)} rate` : undefined} />
-          <HeroStat label="Open assigned" value={formatNumber(allTime?.assignedOpenIssues ?? 0)} hint={`${formatNumber(allTime?.createdIssues ?? 0)} created`} />
-          <HeroStat label="7-day actions" value={formatNumber(last7?.activityCount ?? 0)} hint={`${formatNumber(last7?.commentCount ?? 0)} comments`} />
+          <HeroStat label={i18nT("s.c614ad4bef")} value={formatTokens(allTimeTokens)} hint={i18nT("s.d0b50b4c57", { amount: formatCents(allTime?.costCents ?? 0) })} />
+          <HeroStat label={i18nT("s.1798b3ba42")} value={formatNumber(allTime?.completedIssues ?? 0)} hint={allTime ? i18nT("s.714a759f38", { rate: completionRate(allTime) }) : undefined} />
+          <HeroStat label={i18nT("s.30647a73c1")} value={formatNumber(allTime?.assignedOpenIssues ?? 0)} hint={i18nT("s.ea56d59df2", { num: formatNumber(allTime?.createdIssues ?? 0) })} />
+          <HeroStat label={i18nT("s.3eaa7f924f")} value={formatNumber(last7?.activityCount ?? 0)} hint={i18nT("s.945471c17d", { num: formatNumber(last7?.commentCount ?? 0) })} />
         </div>
       </section>
 
@@ -327,11 +324,11 @@ export function UserProfile() {
       <div className="grid gap-10 pt-2 xl:grid-cols-2">
         <section>
           <div className="flex items-baseline justify-between gap-3 border-b border-border pb-3">
-            <h2 className="text-sm font-semibold">Recent tasks</h2>
+            <h2 className="text-sm font-semibold">{i18nT("s.21bcad1428")}</h2>
             <span className="text-xs text-muted-foreground tabular-nums">{data.recentIssues.length}</span>
           </div>
           {data.recentIssues.length === 0 ? (
-            <div className="pt-4 text-sm text-muted-foreground">No touched tasks yet.</div>
+            <div className="pt-4 text-sm text-muted-foreground">{i18nT("s.e3ac9f9ac4")}</div>
           ) : (
             <ul className="divide-y divide-border">
               {data.recentIssues.map((issue) => (
@@ -355,11 +352,11 @@ export function UserProfile() {
 
         <section>
           <div className="flex items-baseline justify-between gap-3 border-b border-border pb-3">
-            <h2 className="text-sm font-semibold">Recent activity</h2>
+            <h2 className="text-sm font-semibold">{i18nT("s.72d5617f3f")}</h2>
             <span className="text-xs text-muted-foreground tabular-nums">{data.recentActivity.length}</span>
           </div>
           {data.recentActivity.length === 0 ? (
-            <div className="pt-4 text-sm text-muted-foreground">No direct user actions recorded yet.</div>
+            <div className="pt-4 text-sm text-muted-foreground">{i18nT("s.9bbd4169da")}</div>
           ) : (
             <ul className="divide-y divide-border">
               {data.recentActivity.map((event) => (
@@ -379,8 +376,8 @@ export function UserProfile() {
       </div>
 
       <div className="grid gap-10 xl:grid-cols-2">
-        <UsageList title="Agent attribution" empty="No issue-linked token usage yet." rows={agentUsageRows} />
-        <UsageList title="Provider mix" empty="No provider usage attributed yet." rows={providerUsageRows} />
+        <UsageList title={i18nT("s.c279ab5d2d")} empty={i18nT("s.97be1cf126")} rows={agentUsageRows} />
+        <UsageList title={i18nT("s.d28e5b387a")} empty={i18nT("s.3b5f13bdd0")} rows={providerUsageRows} />
       </div>
     </div>
   );

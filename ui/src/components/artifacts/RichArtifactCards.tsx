@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/dialog";
 import { ANALYTICS_MASK_CLASS, ANALYTICS_WORK_CONTENT_CLASS, cutKeepsRedaction } from "@/lib/analytics/privacy";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 // Renderers contain UI labels only. All artifact-specific content is passed in.
 // Example values live exclusively in the individual stories' args.
@@ -125,7 +126,7 @@ function Viewer({
       </DialogTrigger>
       <DialogContent className="max-h-dvh overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle className="pr-6">{title}</DialogTitle>
+          <DialogTitle className="pe-6">{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         {children}
@@ -154,7 +155,7 @@ function Diff({ additions, deletions, filesChanged }: DiffProps) {
       )}
       {filesChanged != null && (
         <span className="text-muted-foreground">
-          {filesChanged} {filesChanged === 1 ? "file" : "files"}
+          {filesChanged} {filesChanged === 1 ? i18nT("s.971c419dd6") : i18nT("s.a1f13b3bc2")}
         </span>
       )}
     </div>
@@ -216,7 +217,7 @@ export function PullRequestCard(props: PullRequestCardProps) {
       <div className="flex flex-col gap-4 p-5">
         <div className="flex items-center justify-between gap-2">
           <span className="flex items-center gap-2 text-xs text-muted-foreground">
-            <GitPullRequest className="size-4" /> Pull request{" "}
+            <GitPullRequest className="size-4" />{" "}{i18nT("s.881e7431f9")}{" "}
             {number != null && <span className="font-mono">#{number}</span>}
           </span>
           <Badge
@@ -260,14 +261,13 @@ export function PullRequestCard(props: PullRequestCardProps) {
           <p className="text-xs leading-relaxed">{reviewSummary}</p>
         )}
         {evidenceSource && (
-          <p className="text-xs text-muted-foreground">
-            Source: {evidenceSource}
+          <p className="text-xs text-muted-foreground">{i18nT("s.922acd282c")}{" "}{evidenceSource}
           </p>
         )}
       </div>
       <Footer
         {...props}
-        action={<SourceLink url={url}>Open pull request</SourceLink>}
+        action={<SourceLink url={url}>{i18nT("s.ec89bb5a10")}</SourceLink>}
       />
     </Card>
   );
@@ -284,7 +284,7 @@ export function CommitCard(props: CommitCardProps) {
     <Card>
       <div className="flex flex-col gap-4 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <GitCommitHorizontal className="size-4" /> Commit{" "}
+          <GitCommitHorizontal className="size-4" />{" "}{i18nT("s.1a1873ab51")}{" "}
           <code title={props.sha}>{props.sha.slice(0, 8)}</code>
         </span>
         <Identity {...props} />
@@ -301,7 +301,7 @@ export function CommitCard(props: CommitCardProps) {
       </div>
       <Footer
         {...props}
-        action={<SourceLink url={props.url}>View commit</SourceLink>}
+        action={<SourceLink url={props.url}>{i18nT("s.7824368b8f")}</SourceLink>}
       />
     </Card>
   );
@@ -327,10 +327,10 @@ function Markdown({ body, preview = false, replayMask = false }: { body: string;
             <h4 className="text-sm font-semibold">{children}</h4>
           ),
           ul: ({ children }) => (
-            <ul className="list-disc space-y-1 pl-5">{children}</ul>
+            <ul className="list-disc space-y-1 ps-5">{children}</ul>
           ),
           ol: ({ children }) => (
-            <ol className="list-decimal space-y-1 pl-5">{children}</ol>
+            <ol className="list-decimal space-y-1 ps-5">{children}</ol>
           ),
           img: ({ src, alt }) => {
             const localPreview = artifactPreviewUrl(
@@ -353,7 +353,7 @@ function Markdown({ body, preview = false, replayMask = false }: { body: string;
                 rel="noreferrer"
                 className="underline underline-offset-4"
               >
-                {alt || "Open image"}
+                {alt || i18nT("s.395a833785")}
               </a>
             ) : (
               <span>{alt}</span>
@@ -412,7 +412,7 @@ export function DocumentCard(props: DocumentCardProps) {
       )}
       <div className="flex flex-col gap-3 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <FileText className="size-4" /> {patch ? "Patch" : "Markdown"}
+          <FileText className="size-4" /> {patch ? i18nT("s.190aa84247") : i18nT("s.23e67fceae")}
           {props.revision != null && ` · revision ${props.revision}`}
         </span>
         <Identity {...props} />
@@ -432,7 +432,7 @@ export function DocumentCard(props: DocumentCardProps) {
                 aria-expanded={props.expanded}
                 onClick={props.onOpen}
               >
-                {props.expanded ? "Close document" : "Read document"}
+                {props.expanded ? i18nT("s.7866c7c236") : i18nT("s.bef097d646")}
               </Button>
             ) : (
               <Viewer
@@ -461,7 +461,7 @@ export interface DataCardProps extends ArtifactIdentity {
 function DataTable({ columns, rows }: Pick<DataCardProps, "columns" | "rows">) {
   return (
     <div className="overflow-x-auto">
-      <table className={cn("w-full text-left text-xs", ANALYTICS_WORK_CONTENT_CLASS)}>
+      <table className={cn("w-full text-start text-xs", ANALYTICS_WORK_CONTENT_CLASS)}>
         <thead>
           <tr>
             {columns.map((column, i) => (
@@ -487,7 +487,7 @@ function DataTable({ columns, rows }: Pick<DataCardProps, "columns" | "rows">) {
         </tbody>
       </table>
       {rows.length === 0 && (
-        <p className="p-4 text-xs text-muted-foreground">No rows</p>
+        <p className="p-4 text-xs text-muted-foreground">{i18nT("s.475978640b")}</p>
       )}
     </div>
   );
@@ -505,10 +505,10 @@ export function DataCard(props: DataCardProps) {
       </div>
       <div className="flex flex-col gap-3 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Table2 className="size-4" /> CSV · {props.truncated ? "First " : ""}
-          {props.rows.length} {props.rows.length === 1 ? "row" : "rows"} ·{" "}
+          <Table2 className="size-4" />{" "}{i18nT("s.0347c739e8")}{" "}{props.truncated ? i18nT("s.df65146c33") : ""}
+          {props.rows.length} {props.rows.length === 1 ? i18nT("s.e8cdc05b34") : i18nT("s.6c30d26153")} ·{" "}
           {props.columns.length}{" "}
-          {props.columns.length === 1 ? "column" : "columns"}
+          {props.columns.length === 1 ? i18nT("s.aa60230ab0") : i18nT("s.4f1b1dbede")}
         </span>
         <Identity {...props} />
         <span className="break-all font-mono text-xs text-muted-foreground">
@@ -533,9 +533,7 @@ export function DataCard(props: DataCardProps) {
                     artifactUrl(props.downloadUrl) ||
                     `data:text/csv;charset=utf-8,${encodeURIComponent(csv)}`
                   }
-                >
-                  Download CSV
-                </a>
+                >{i18nT("s.eaa216ad40")}</a>
               </Button>
             </Viewer>
           </div>
@@ -558,7 +556,7 @@ function ImageContent({ src, alt }: { src: string; alt: string }) {
   ) : (
     <div className="flex aspect-video flex-col items-center justify-center gap-3 text-muted-foreground">
       <ImageIcon className="size-8" />
-      <span className="text-xs">No preview available</span>
+      <span className="text-xs">{i18nT("s.3a5aa5b9e5")}</span>
     </div>
   );
 }
@@ -579,8 +577,7 @@ export function ImageCard(props: ImageCardProps) {
       </div>
       <div className="flex flex-col gap-3 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <ImageIcon className="size-4" /> Image
-          {props.width && props.height
+          <ImageIcon className="size-4" />{" "}{i18nT("s.50e19fda0d")}{props.width && props.height
             ? ` · ${props.width} × ${props.height}`
             : ""}
         </span>
@@ -596,11 +593,9 @@ export function ImageCard(props: ImageCardProps) {
             <Button
               size="sm"
               variant="outline"
-              aria-label={`View image: ${props.title}`}
+              aria-label={i18nT("s.d859841fca", { title: props.title })}
               onClick={props.onOpen}
-            >
-              View image
-            </Button>
+            >{i18nT("s.d1773222fa")}</Button>
           ) : (
             <Viewer
               title={props.title}
@@ -637,8 +632,7 @@ export function VideoCard(props: VideoCardProps) {
       />
       <div className="flex flex-col gap-3 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Film className="size-4" /> Video
-          {props.duration && ` · ${props.duration}`}
+          <Film className="size-4" />{" "}{i18nT("s.bc17c1f017")}{props.duration && ` · ${props.duration}`}
         </span>
         <Identity {...props} />
         <span className="break-all font-mono text-xs text-muted-foreground">
@@ -652,13 +646,11 @@ export function VideoCard(props: VideoCardProps) {
             <Button
               size="sm"
               variant="outline"
-              aria-label={`Open video: ${props.title}`}
+              aria-label={i18nT("s.2974078a8b", { title: props.title })}
               onClick={props.onOpen}
-            >
-              Open video
-            </Button>
+            >{i18nT("s.ce7781b434")}</Button>
           ) : (
-            <SourceLink url={props.videoUrl}>Open video</SourceLink>
+            <SourceLink url={props.videoUrl}>{i18nT("s.ce7781b434")}</SourceLink>
           )
         }
       />
@@ -681,8 +673,7 @@ export function LinkPreviewCard(props: LinkPreviewCardProps) {
       )}
       <div className="flex flex-col gap-4 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Globe className="size-4" /> Link preview
-        </span>
+          <Globe className="size-4" />{" "}{i18nT("s.2b95008bb8")}</span>
         <Identity {...props} />
         <span className="break-all font-mono text-xs text-muted-foreground">
           {props.url}
@@ -690,7 +681,7 @@ export function LinkPreviewCard(props: LinkPreviewCardProps) {
       </div>
       <Footer
         {...props}
-        action={<SourceLink url={props.url}>Open link</SourceLink>}
+        action={<SourceLink url={props.url}>{i18nT("s.d2de1a2831")}</SourceLink>}
       />
     </Card>
   );
@@ -710,8 +701,7 @@ export function FileCard(props: FileCardProps) {
     <Card>
       <div className="flex flex-col gap-4 p-5">
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          <File className="size-4" /> File
-          {props.fileSize && ` · ${props.fileSize}`}
+          <File className="size-4" />{" "}{i18nT("s.2c3cafa4db")}{props.fileSize && ` · ${props.fileSize}`}
         </span>
         <Identity {...props} />
         <div className="flex flex-col gap-1">
@@ -740,18 +730,14 @@ export function FileCard(props: FileCardProps) {
           <div className="flex flex-wrap items-center gap-2">
             {props.actions}
             {props.openUrl && (
-              <SourceLink url={props.openUrl}>Open file</SourceLink>
+              <SourceLink url={props.openUrl}>{i18nT("s.f11b878130")}</SourceLink>
             )}
             {artifactUrl(props.downloadUrl) ? (
               <Button asChild size="sm" variant="outline">
-                <a href={artifactUrl(props.downloadUrl)} download={props.filename}>
-                  Download file
-                </a>
+                <a href={artifactUrl(props.downloadUrl)} download={props.filename}>{i18nT("s.774025da27")}</a>
               </Button>
             ) : (
-              <Button size="sm" variant="outline" disabled>
-                Download unavailable
-              </Button>
+              <Button size="sm" variant="outline" disabled>{i18nT("s.1b7ff998dc")}</Button>
             )}
           </div>
         }

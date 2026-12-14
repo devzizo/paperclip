@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 const DEFAULT_SIDEBAR_WIDTH = 240;
 const MIN_SIDEBAR_WIDTH = 208;
@@ -139,21 +140,21 @@ export function SidebarShell({
   return (
     <div className={cn("relative h-full shrink-0", className)} style={sidebarStyle}>
       <div
-        className="absolute inset-y-0 left-0 flex flex-col overflow-hidden z-0"
+        className="absolute inset-y-0 start-0 flex flex-col overflow-hidden z-0"
         style={sidebarStyle}
       >
         {children}
         {canResize ? (
           <div
             role="separator"
-            aria-label="Resize sidebar"
+            aria-label={i18nT("s.1b96244f63")}
             aria-orientation="vertical"
             aria-valuemin={MIN_SIDEBAR_WIDTH}
             aria-valuemax={MAX_SIDEBAR_WIDTH}
             aria-valuenow={width}
             tabIndex={0}
             className={cn(
-              "absolute inset-y-0 right-0 z-20 w-3 cursor-col-resize touch-none outline-none",
+              "absolute inset-y-0 end-0 z-20 w-3 cursor-col-resize touch-none outline-none",
               "before:absolute before:inset-y-0 before:left-1/2 before:w-px before:-translate-x-1/2 before:bg-transparent before:transition-colors",
               "hover:before:bg-border focus-visible:before:bg-ring",
               isResizing && "before:bg-ring",

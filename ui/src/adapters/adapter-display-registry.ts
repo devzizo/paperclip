@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { OpenCodeLogoIcon } from "@/components/OpenCodeLogoIcon";
 import { pendingAgentSetupDisplayAdapter } from "@/lib/agent-setup-choice";
+import { tx } from "@/i18n";
 
 // ---------------------------------------------------------------------------
 // Type suffix parsing
@@ -194,7 +195,7 @@ export function getAdapterLabel(type: string): string {
   // suffix, so labels like "OpenClaw Gateway" don't become
   // "OpenClaw Gateway (gateway)".
   const known = adapterDisplayMap[type];
-  if (known) return known.label;
+  if (known) return tx(known.label);
   return withSuffix(humanizeType(type), getTypeSuffix(type));
 }
 

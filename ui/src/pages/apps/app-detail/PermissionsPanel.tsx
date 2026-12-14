@@ -24,6 +24,7 @@ function NoIcon() {
 }
 import type { AccessDraft, AppDetailSectionProps } from "./types";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 const NOTE = "rounded-2xl bg-muted/50 px-4 py-3 text-sm text-muted-foreground";
 
@@ -143,8 +144,8 @@ function AgentAccessSection({
   return (
     <section className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3 px-4">
-        <h2 className="text-sm text-muted-foreground">Which agents can use this connection?</h2>
-        {disabled ? <span className="text-xs text-muted-foreground">Saving…</span> : null}
+        <h2 className="text-sm text-muted-foreground">{i18nT("s.158d1a3b62")}</h2>
+        {disabled ? <span className="text-xs text-muted-foreground">{i18nT("s.56a2285c5b")}</span> : null}
       </div>
 
       {canManage ? (
@@ -184,11 +185,11 @@ function AgentAccessSection({
               selectedAgentIds={access.agentIds}
               disabled={disabled}
               triggerLabel={access.agentIds.size === 0
-                ? "Choose agents"
-                : `${access.agentIds.size} ${access.agentIds.size === 1 ? "agent" : "agents"} selected`}
-              emptyMessage="You cannot edit any agents yet."
+                ? i18nT("s.59f2ee20ef")
+                : `${access.agentIds.size} ${access.agentIds.size === 1 ? i18nT("s.0608c40546") : i18nT("s.e7052aeb5d")} selected`}
+              emptyMessage={i18nT("s.bdf6ada9a7")}
               isAgentDisabled={(agent) => requiredAgentIds.has(agent.id)}
-              getDescription={(agent) => requiredAgentIds.has(agent.id) ? "Required by this connection's install setting" : agent.title}
+              getDescription={(agent) => requiredAgentIds.has(agent.id) ? i18nT("s.eb2a5a914a") : agent.title}
               onChange={(agentIds) => onSave({
                 mode: "specific",
                 agentIds: new Set([...agentIds, ...requiredAgentIds]),
@@ -197,9 +198,9 @@ function AgentAccessSection({
           ) : null}
         </div>
       ) : access.mode === "all" ? (
-        <p className={NOTE}>Any agent can use this connection.</p>
+        <p className={NOTE}>{i18nT("s.008159b1b7")}</p>
       ) : selectedAgents.length === 0 ? (
-        <p className={NOTE}>No agents can use this connection.</p>
+        <p className={NOTE}>{i18nT("s.a3389667be")}</p>
       ) : (
         <div className="flex flex-col divide-y divide-border overflow-hidden rounded-2xl bg-muted/50">
           {selectedAgents.map((agent) => (
@@ -267,20 +268,18 @@ export function ActionsSection({
     <TooltipProvider>
     <section className="flex flex-col gap-3">
       <div className="flex min-h-8 flex-wrap items-center justify-between gap-2 px-4">
-        <h2 className="text-sm text-muted-foreground">Actions</h2>
+        <h2 className="text-sm text-muted-foreground">{i18nT("s.c3cd636a58")}</h2>
         {canConfigure ? (
           <div className="flex items-center gap-2">
-            {disabled ? <span className="text-xs text-muted-foreground">Saving…</span> : null}
+            {disabled ? <span className="text-xs text-muted-foreground">{i18nT("s.56a2285c5b")}</span> : null}
             <Button
               variant="ghost"
               size="sm"
-              className="-mr-2 h-8 text-muted-foreground"
+              className="-me-2 h-8 text-muted-foreground"
               onClick={onRefreshActions}
               disabled={refreshPending || disabled}
             >
-              {refreshPending ? <Loader2 className="animate-spin" aria-hidden /> : <RefreshCw aria-hidden />}
-              Refresh actions
-            </Button>
+              {refreshPending ? <Loader2 className="animate-spin" aria-hidden /> : <RefreshCw aria-hidden />}{i18nT("s.cd65183e94")}</Button>
           </div>
         ) : null}
       </div>
@@ -302,11 +301,11 @@ export function ActionsSection({
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative min-w-(--sz-12rem) flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              aria-label="Find an action"
-              placeholder="Find an action…"
-              className="pl-9"
+              aria-label={i18nT("s.7f56d2133f")}
+              placeholder={i18nT("s.7c227d03c2")}
+              className="ps-9"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
             />
@@ -315,20 +314,18 @@ export function ActionsSection({
           <FilterChip label={`Read ${readOnly.length}`} active={kindFilter === "read"} onClick={() => setKindFilter("read")} />
           <FilterChip label={`Write ${canChange.length}`} active={kindFilter === "write"} onClick={() => setKindFilter("write")} />
         </div>
-        <p className="px-4 text-xs text-muted-foreground tabular-nums">{visibleCount} {visibleCount === 1 ? "match" : "matches"}, sorted A–Z</p>
+        <p className="px-4 text-xs text-muted-foreground tabular-nums">{visibleCount} {visibleCount === 1 ? i18nT("s.ef5c844eab") : i18nT("s.9f3e9242c6")}{i18nT("s.0983e277fa")}</p>
       </div>
 
       {visibleCount === 0 ? (
-        <div className={NOTE}>
-          No actions match “{query}”. Clear the search to see them all.
-        </div>
+        <div className={NOTE}>{i18nT("s.0b602674dd")}{query}{i18nT("s.eac2833a92")}</div>
       ) : (
         <div className="flex flex-col gap-2">
           <ActionGroup
             key={`read:${needle}:${kindFilter}`}
             kind="read"
-            label="Read"
-            title={`Read (${visibleRead.length})`}
+            label={i18nT("s.852b438f91")}
+            title={i18nT("s.ca73107a81", { length: visibleRead.length })}
             actions={visibleRead}
             connectionId={connectionId}
             appName={appName}
@@ -343,8 +340,8 @@ export function ActionsSection({
           <ActionGroup
             key={`write:${needle}:${kindFilter}`}
             kind="write"
-            label="Write"
-            title={`Write (${visibleWrite.length})`}
+            label={i18nT("s.4a48932789")}
+            title={i18nT("s.de26c4b384", { length: visibleWrite.length })}
             actions={visibleWrite}
             connectionId={connectionId}
             appName={appName}
@@ -442,9 +439,9 @@ function ActionGroup({
           // connection's writes is one choice rather than one per action;
           // per-row overrides stay underneath.
           <label className="flex items-center gap-2 text-xs text-muted-foreground">
-            <span className="sr-only">{`Set every action in ${title}`}</span>
+            <span className="sr-only">{i18nT("s.c08b24ed33", { title: title })}</span>
             <select
-              aria-label={`Set every action in ${title}`}
+              aria-label={i18nT("s.c08b24ed33", { title: title })}
               value={groupValue}
               disabled={disabled}
               onChange={(event) => {
@@ -455,9 +452,9 @@ function ActionGroup({
               }}
               className="h-8 rounded-lg bg-transparent px-2 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {groupValue === "" ? <option value="">Mixed</option> : null}
+              {groupValue === "" ? <option value="">{i18nT("s.c0dcb865ad")}</option> : null}
               {PERMISSION_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>{`Set all: ${option.label}`}</option>
+                <option key={option.value} value={option.value}>{i18nT("s.c08bfbfe58", { label: option.label })}</option>
               ))}
             </select>
           </label>
@@ -481,9 +478,7 @@ function ActionGroup({
       </div>
       {visibleLimit < actions.length ? (
         <div className="border-t border-border px-2 py-2">
-          <Button type="button" variant="ghost" size="sm" className="text-muted-foreground" onClick={() => setVisibleLimit(limit => limit + ACTION_PAGE_SIZE)}>
-            Show more {kind} actions
-          </Button>
+          <Button type="button" variant="ghost" size="sm" className="text-muted-foreground" onClick={() => setVisibleLimit(limit => limit + ACTION_PAGE_SIZE)}>{i18nT("s.25911d48e0")}{" "}{kind}{" "}{i18nT("s.326b426f9a")}</Button>
         </div>
       ) : null}
     </div>
@@ -496,9 +491,9 @@ const PERMISSION_OPTIONS: Array<{
   description: string;
   icon: typeof Ban;
 }> = [
-  { value: "off", label: "Off", description: "Agents cannot run this action.", icon: Ban },
-  { value: "ask", label: "Ask first", description: "A human must approve each call.", icon: ShieldQuestion },
-  { value: "allowed", label: "Allowed", description: "Runs without approval.", icon: Check },
+  { value: "off", get label() { return i18nT("s.e3de5ab0ca"); }, description: "Agents cannot run this action.", icon: Ban },
+  { value: "ask", get label() { return i18nT("s.1aeb84dfd6"); }, description: "A human must approve each call.", icon: ShieldQuestion },
+  { value: "allowed", get label() { return i18nT("s.77c7b4909d"); }, description: "Runs without approval.", icon: Check },
 ];
 
 const ActionRow = memo(function ActionRow({
@@ -551,7 +546,7 @@ const ActionRow = memo(function ActionRow({
                 glance to spot and one click to move. */}
             <span
               className="rounded-md bg-foreground/5 px-1.5 py-px text-xs text-muted-foreground"
-              title={`Paperclip classified this action as ${action.riskLevel}`}
+              title={i18nT("s.24f17cea8b", { riskLevel: action.riskLevel })}
             >
               {action.riskLevel}
             </span>
@@ -619,9 +614,7 @@ const ActionRow = memo(function ActionRow({
             </span>
           )}
           <Button type="button" size="sm" variant="ghost" className="text-muted-foreground" onClick={() => setTestOpen(true)}>
-            <FlaskConical aria-hidden />
-            Test
-          </Button>
+            <FlaskConical aria-hidden />{i18nT("s.640ab2bae0")}</Button>
         </div>
       </div>
       {testOpen ? <ActionTestDialog

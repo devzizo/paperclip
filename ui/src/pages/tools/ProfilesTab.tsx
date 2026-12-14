@@ -501,7 +501,7 @@ export function EffectiveAgentPanel({ companyId, agentOptions }: { companyId: st
           retrying={effectiveView.isFetching}
         />
       ) : (
-        <div className="min-h-0 space-y-5 overflow-y-auto pr-1">
+        <div className="min-h-0 space-y-5 overflow-y-auto pe-1">
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-foreground">Can use</h3>
@@ -590,7 +590,7 @@ function AllowList({ rows, catalogLoading }: { rows: AllowListRow[]; catalogLoad
             <div className="max-w-full overflow-x-auto">
               <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-border text-left text-xs text-muted-foreground">
+                <tr className="border-b border-border text-start text-xs text-muted-foreground">
                   <th className="px-3 py-2.5 font-medium">Tool</th>
                   <th className="px-3 py-2.5 font-medium">Application</th>
                   <th className="px-3 py-2.5 font-medium">Capabilities</th>
@@ -931,7 +931,7 @@ export function ProfilesTab({ companyId }: { companyId: string }) {
         description="Reusable bundles of allowed applications, connections, and tools, assignable to agents, projects, routines, or issues."
         actions={
           <Button size="sm" onClick={() => setCreateOpen(true)}>
-            <Plus className="mr-1 h-4 w-4" />
+            <Plus className="me-1 h-4 w-4" />
             New profile
           </Button>
         }
@@ -967,7 +967,7 @@ export function ProfilesTab({ companyId }: { companyId: string }) {
                         type="button"
                         onClick={() => setSelectedId(profile.id)}
                         className={cn(
-                          "flex w-full flex-col gap-1 px-3 py-2.5 text-left transition-colors hover:bg-accent/50",
+                          "flex w-full flex-col gap-1 px-3 py-2.5 text-start transition-colors hover:bg-accent/50",
                           isActive && "bg-accent/70",
                         )}
                       >
@@ -1298,15 +1298,15 @@ function ProfileDetail({
           </div>
           <div className="flex shrink-0 flex-wrap gap-1.5">
             <Button size="sm" variant="outline" onClick={onEdit}>
-              <Pencil className="mr-1 h-3.5 w-3.5" />
+              <Pencil className="me-1 h-3.5 w-3.5" />
               Edit
             </Button>
             <Button size="sm" variant="outline" onClick={onAddEntry}>
-              <Plus className="mr-1 h-3.5 w-3.5" />
+              <Plus className="me-1 h-3.5 w-3.5" />
               Entry
             </Button>
             <Button size="sm" variant="outline" onClick={onBind}>
-              <Link2 className="mr-1 h-3.5 w-3.5" />
+              <Link2 className="me-1 h-3.5 w-3.5" />
               Bind
             </Button>
           </div>

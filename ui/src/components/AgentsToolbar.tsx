@@ -3,6 +3,7 @@ import { List, Network, Plus } from "lucide-react";
 import { ToolbarSearch } from "./ToolbarSearch";
 import { Button } from "./ui/button";
 import { OrgChartControls, type OrgChartActions } from "./OrgChartControls";
+import { t as i18nT } from "@/i18n";
 
 export interface AgentsToolbarProps {
   query: string;
@@ -18,12 +19,12 @@ export interface AgentsToolbarProps {
 
 /** Shared roster search, view controls and actions for the page and stories. */
 export function AgentsToolbar({ query, onQueryChange, view, onViewChange, hideViewToggle, onNewAgent, filters, orgControlsRef, orgActions }: AgentsToolbarProps) {
-  return <div data-canonical-toolbar="agents" role="toolbar" aria-label="Agents controls" className="flex flex-wrap items-center gap-3">
+  return <div data-canonical-toolbar="agents" role="toolbar" aria-label={i18nT("s.bd794ec1bc")} className="flex flex-wrap items-center gap-3">
     <div className="design-toolbar-controls flex w-full flex-wrap items-center gap-4">
-      <ToolbarSearch query={query} onQueryChange={onQueryChange} label="Search agents" placeholder="Search agents…" />
-      {!hideViewToggle && <div className="design-view-toggle" role="group" aria-label="Agent view">
-          <Button type="button" size="icon-sm" variant={view === "list" ? "secondary" : "ghost"} className="design-toolbar-icon" onClick={() => onViewChange("list")} title="List view" aria-label="List view" aria-pressed={view === "list"}><List aria-hidden /></Button>
-          <Button type="button" size="icon-sm" variant={view === "org" ? "secondary" : "ghost"} className="design-toolbar-icon" onClick={() => onViewChange("org")} title="Org chart view" aria-label="Org chart view" aria-pressed={view === "org"}><Network aria-hidden /></Button>
+      <ToolbarSearch query={query} onQueryChange={onQueryChange} label={i18nT("s.f1ff5406a6")} placeholder={i18nT("s.97ce8aa50f")} />
+      {!hideViewToggle && <div className="design-view-toggle" role="group" aria-label={i18nT("s.16b2f47a32")}>
+          <Button type="button" size="icon-sm" variant={view === "list" ? "secondary" : "ghost"} className="design-toolbar-icon" onClick={() => onViewChange("list")} title={i18nT("s.694bbd757a")} aria-label={i18nT("s.694bbd757a")} aria-pressed={view === "list"}><List aria-hidden /></Button>
+          <Button type="button" size="icon-sm" variant={view === "org" ? "secondary" : "ghost"} className="design-toolbar-icon" onClick={() => onViewChange("org")} title={i18nT("s.dfd2b1af7d")} aria-label={i18nT("s.dfd2b1af7d")} aria-pressed={view === "org"}><Network aria-hidden /></Button>
       </div>}
       {filters}
       <div className="design-toolbar-actions">
@@ -33,7 +34,7 @@ export function AgentsToolbar({ query, onQueryChange, view, onViewChange, hideVi
             <div className="min-w-0 overflow-hidden"><OrgChartControls {...orgActions} /></div>
           </div>
         )}
-        <Button size="sm" variant="outline" data-toolbar-primary onClick={onNewAgent}><Plus aria-hidden />New Agent</Button>
+        <Button size="sm" variant="outline" data-toolbar-primary onClick={onNewAgent}><Plus aria-hidden />{i18nT("s.94c537d8d4")}</Button>
       </div>
     </div>
   </div>;

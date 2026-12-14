@@ -9,6 +9,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { normalizeSearchText } from "@/lib/searchable-select";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 interface SecretOption extends SearchableSelectOption {
   kind?: "secret" | "folder" | "back";
@@ -24,7 +25,7 @@ const FOLDER_VALUE_PREFIX = "__secret_folder__:";
 function statusBadge(status: SecretStatus | undefined) {
   if (!status || status === "active") return null;
   return (
-    <Badge variant="outline" className="ml-auto text-(length:--text-nano) font-normal text-muted-foreground">
+    <Badge variant="outline" className="ms-auto text-(length:--text-nano) font-normal text-muted-foreground">
       {status}
     </Badge>
   );
@@ -107,7 +108,7 @@ function buildFolderGroup(
     options.push({
       key: `folder-up-${pathKey(currentPath)}`,
       value: folderValue(parentPath),
-      label: "Up one folder",
+      get label() { return i18nT("s.88011487af"); },
       title: pathLabel(parentPath),
       searchText: pathLabel(parentPath),
       kind: "back",
@@ -171,7 +172,7 @@ export function SecretPicker({
     if (boundMissing) {
       result.push({
         id: "current-missing",
-        label: "Current",
+        get label() { return i18nT("s.4fc0e2bc80"); },
         options: [
           {
             key: `missing-${secretId}`,
@@ -191,7 +192,7 @@ export function SecretPicker({
     if (recent.length > 0) {
       result.push({
         id: "recently-used",
-        label: "Recently used",
+        get label() { return i18nT("s.cc5bc923e8"); },
         options: recent.map((secret) => ({
           key: `recent-${secret.id}`,
           value: secret.id,
@@ -253,9 +254,9 @@ export function SecretPicker({
       deriveGroups={deriveGroups}
       disabled={disabled}
       disablePortal={disablePortal}
-      placeholder="Select secret…"
-      searchPlaceholder="Search secrets…"
-      emptyMessage="No matching secrets"
+      placeholder={i18nT("s.2e11066878")}
+      searchPlaceholder={i18nT("s.5fa6814206")}
+      emptyMessage={i18nT("s.b4e12e2542")}
       triggerClassName={cn(
         "h-(--sz-34px) min-h-(--sz-34px) font-mono text-sm",
         boundMissing && "border-destructive text-destructive",
@@ -264,7 +265,7 @@ export function SecretPicker({
       )}
       renderValue={(option) => {
         if (!option) {
-          return <span className="text-muted-foreground">Select secret…</span>;
+          return <span className="text-muted-foreground">{i18nT("s.2e11066878")}</span>;
         }
         if (option.missing) {
           return (
@@ -323,11 +324,10 @@ export function SecretPicker({
               <span className="flex items-center gap-1.5 text-sm">
                 <Plus className="size-3.5 shrink-0" />
                 {query.trim() ? (
-                  <span>
-                    Create secret <span className="font-mono">&ldquo;{query.trim()}&rdquo;</span>…
+                  <span>{i18nT("s.f13847385d")}{" "}<span className="font-mono">&ldquo;{query.trim()}&rdquo;</span>…
                   </span>
                 ) : (
-                  <span>Create new secret…</span>
+                  <span>{i18nT("s.3817a7eb76")}</span>
                 )}
               </span>
             ),

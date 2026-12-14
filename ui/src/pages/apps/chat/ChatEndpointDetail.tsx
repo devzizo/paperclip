@@ -797,7 +797,7 @@ function Access({
               <DialogDescription>Share these instructions with someone in your Slack workspace.</DialogDescription>
             </DialogHeader>
             <div className="space-y-4 text-sm">
-              <ol className="list-decimal space-y-3 pl-5">
+              <ol className="list-decimal space-y-3 ps-5">
                 <li>Send <code className="font-mono">{joinCommand}</code> in Slack.</li>
                 <li>Open the bot’s private link and sign in to Paperclip to confirm your Slack account.</li>
                 <li>If you’re new to this organization, request access and wait for an admin to approve.</li>

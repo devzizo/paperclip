@@ -1,6 +1,7 @@
 import type { Agent, ToolCatalogEntry, ToolPolicy, ToolProfileConfiguration, ToolRiskLevel } from "@paperclipai/shared";
 import type { InstallState } from "@/lib/tool-installs";
 import type { AccessDraft } from "./types";
+import { t as i18nT } from "@/i18n";
 
 export interface ActionExtraApprovalSummary {
   grantAgentIds: string[];
@@ -520,10 +521,10 @@ function describePolicyList(names: readonly string[], conditional: boolean, targ
   const whenSuffix = conditional ? " when its conditions match" : "";
   const forTarget = target ? ` for ${target}` : " before running this action";
   if (names.length === 1) {
-    return `Policy "${names[0]}" requires approval${forTarget}${whenSuffix}.`;
+    return i18nT("s.f901ab3182", { v0: names[0], forTarget: forTarget, whenSuffix: whenSuffix });
   }
   const pluralWhen = conditional ? " when their conditions match" : "";
-  return `${names.length} approval policies (${names.join(", ")}) require approval${forTarget}${pluralWhen}.`;
+  return i18nT("s.8d9817e075", { length: names.length, v1: names.join(", "), forTarget: forTarget, pluralWhen: pluralWhen });
 }
 
 export function formatActionExtraApproval(
@@ -531,18 +532,18 @@ export function formatActionExtraApproval(
   agentsById: ReadonlyMap<string, Pick<Agent, "id" | "name">>,
 ): FormattedActionExtraApproval {
   const allAgentIds = [...new Set([...summary.grantAgentIds, ...summary.policyAgentIds])];
-  const agentNames = allAgentIds.map((id) => agentsById.get(id)?.name ?? "Agent");
+  const agentNames = allAgentIds.map((id) => agentsById.get(id)?.name ?? i18nT("s.5ce2e6f402"));
   const hasKnownAgents = agentsById.size > 0;
 
   if (summary.policyNames.length > 0) {
-    const label = summary.allConditional ? "Ask first (conditional)" : "Ask first by policy";
+    const label = summary.allConditional ? i18nT("s.e89dc0d8b6") : i18nT("s.a9e5e04281");
     const policyDetail = describePolicyList(summary.policyNames, summary.allConditional);
     if (allAgentIds.length === 0) {
       return { label, detail: policyDetail };
     }
     const agentPart = hasKnownAgents
       ? ` Additional agent approval rules also apply for ${agentNames.join(", ")}.`
-      : ` Additional agent approval rules also apply for ${allAgentIds.length} ${allAgentIds.length === 1 ? "agent" : "agents"}.`;
+      : ` Additional agent approval rules also apply for ${allAgentIds.length} ${allAgentIds.length === 1 ? i18nT("s.0608c40546") : i18nT("s.e7052aeb5d")}.`;
     return { label, detail: `${policyDetail}${agentPart}` };
   }
 
@@ -569,20 +570,20 @@ export function formatActionExtraApproval(
 
   const prefix = summary.allConditional ? "Ask first (conditional)" : "Ask first";
   const label = !hasKnownAgents
-    ? `${prefix} for ${allAgentIds.length} ${allAgentIds.length === 1 ? "agent" : "agents"}`
+    ? `${prefix} for ${allAgentIds.length} ${allAgentIds.length === 1 ? i18nT("s.0608c40546") : i18nT("s.e7052aeb5d")}`
     : allAgentIds.length === 1
       ? `${prefix}: ${agentNames[0]!}`
-      : `${prefix}: ${allAgentIds.length} agents`;
+      : i18nT("s.c0fdaf5a7c", { prefix: prefix, length: allAgentIds.length });
 
   const policyTarget = hasKnownAgents
-    ? summary.policyAgentIds.map((id) => agentsById.get(id)?.name ?? "Agent").join(", ")
-    : `${summary.policyAgentIds.length} ${summary.policyAgentIds.length === 1 ? "agent" : "agents"}`;
+    ? summary.policyAgentIds.map((id) => agentsById.get(id)?.name ?? i18nT("s.5ce2e6f402")).join(", ")
+    : `${summary.policyAgentIds.length} ${summary.policyAgentIds.length === 1 ? i18nT("s.0608c40546") : i18nT("s.e7052aeb5d")}`;
   const policySentence = describePolicyList(summary.agentPolicyNames, summary.allConditional, policyTarget);
 
   if (summary.grantAgentIds.length > 0) {
     const grantTarget = hasKnownAgents
-      ? summary.grantAgentIds.map((id) => agentsById.get(id)?.name ?? "Agent").join(", ")
-      : `${summary.grantAgentIds.length} ${summary.grantAgentIds.length === 1 ? "agent" : "agents"}`;
+      ? summary.grantAgentIds.map((id) => agentsById.get(id)?.name ?? i18nT("s.5ce2e6f402")).join(", ")
+      : `${summary.grantAgentIds.length} ${summary.grantAgentIds.length === 1 ? i18nT("s.0608c40546") : i18nT("s.e7052aeb5d")}`;
     return {
       label,
       detail: `Active Ask first grants below apply for ${grantTarget}, and ${policySentence[0]!.toLowerCase()}${policySentence.slice(1)}`,

@@ -19,6 +19,7 @@ import {
 import { queryKeys } from "@/lib/queryKeys";
 import { Link, useSearchParams } from "@/lib/router";
 import { relativeTime } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 const ALL = "__all";
 const RUN_LIMIT = 200;
@@ -44,7 +45,7 @@ function readableSource(source: string) {
 }
 
 function routineRunTitle(run: RoutineRunSummary) {
-  return run.linkedIssue?.title ?? run.trigger?.label ?? "Routine run";
+  return run.linkedIssue?.title ?? run.trigger?.label ?? i18nT("s.0a7aae7ed3");
 }
 
 function RoutineScopedRuns({
@@ -58,9 +59,7 @@ function RoutineScopedRuns({
   // the first load reads as loading, and only a real failure shows copy.
   if (view.kind === "loading" || view.kind === "reconnecting") {
     return (
-      <div className="border-y border-border py-14 text-center text-sm text-muted-foreground">
-        Loading routine runs…
-      </div>
+      <div className="border-y border-border py-14 text-center text-sm text-muted-foreground">{i18nT("s.b07faf4862")}</div>
     );
   }
 
@@ -76,18 +75,16 @@ function RoutineScopedRuns({
   }
 
   if (runs.length === 0) {
-    return <EmptyState icon={Activity} message="No routine runs yet." />;
+    return <EmptyState icon={Activity} message={i18nT("s.1a24787ace")} />;
   }
 
   return (
     <div className="space-y-4">
       <div>
-        <h2 className="text-lg font-semibold text-foreground">Routine runs</h2>
-        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-          Executions created by this routine, newest first.
-        </p>
+        <h2 className="text-lg font-semibold text-foreground">{i18nT("s.ed9eb4050a")}</h2>
+        <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{i18nT("s.298eba9e4d")}</p>
       </div>
-      <ul className="divide-y divide-border border-y border-border" aria-label="Routine runs">
+      <ul className="divide-y divide-border border-y border-border" aria-label={i18nT("s.ed9eb4050a")}>
         {runs.map((run) => {
           const content = (
             <>
@@ -122,7 +119,7 @@ function RoutineScopedRuns({
           );
         })}
       </ul>
-      <p className="text-xs text-muted-foreground">Showing the {RUN_LIMIT} most recent routine runs.</p>
+      <p className="text-xs text-muted-foreground">{i18nT("s.b432143377")}{" "}{RUN_LIMIT}{" "}{i18nT("s.b57ced6f58")}</p>
     </div>
   );
 }
@@ -214,23 +211,20 @@ export function AuditRuns({
     <div className="space-y-4">
       {hideHeader ? null : (
         <div>
-          <h2 className="text-lg font-semibold text-foreground">Runs</h2>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            Recent agent executions across the organization. Open a run to inspect its transcript,
-            output, and task context.
-          </p>
+          <h2 className="text-lg font-semibold text-foreground">{i18nT("s.fcde5c325d")}</h2>
+          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{i18nT("s.b3bd903fd0")}</p>
         </div>
       )}
 
-      <div data-canonical-toolbar="audit-runs" role="toolbar" aria-label="Audit filters" className="flex flex-wrap items-end gap-3 border-y border-border py-3">
+      <div data-canonical-toolbar="audit-runs" role="toolbar" aria-label={i18nT("s.e673ef9f30")} className="flex flex-wrap items-end gap-3 border-y border-border py-3">
         {lockedAgentId ? null : <label className="grid gap-1 text-(length:--text-micro) font-medium text-muted-foreground">
-          <span>Agent</span>
+          <span>{i18nT("s.5ce2e6f402")}</span>
           <Select value={agentId} onValueChange={(value) => updateFilter("agentId", value)}>
             <SelectTrigger className="w-48">
-              <SelectValue placeholder="All agents" />
+              <SelectValue placeholder={i18nT("s.b94d6ccc42")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ALL}>All agents</SelectItem>
+              <SelectItem value={ALL}>{i18nT("s.b94d6ccc42")}</SelectItem>
               {(agents.data ?? []).map((agent) => (
                 <SelectItem key={agent.id} value={agent.id}>
                   {agent.name}
@@ -240,13 +234,13 @@ export function AuditRuns({
           </Select>
         </label>}
         <label className="grid gap-1 text-(length:--text-micro) font-medium text-muted-foreground">
-          <span>Status</span>
+          <span>{i18nT("s.bae7d5be70")}</span>
           <Select value={status} onValueChange={(value) => updateFilter("runStatus", value)}>
             <SelectTrigger className="w-40">
-              <SelectValue placeholder="All statuses" />
+              <SelectValue placeholder={i18nT("s.6405179d24")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ALL}>All statuses</SelectItem>
+              <SelectItem value={ALL}>{i18nT("s.6405179d24")}</SelectItem>
               {statuses.map((value) => (
                 <SelectItem key={value} value={value}>
                   {readableSource(value)}
@@ -256,16 +250,12 @@ export function AuditRuns({
           </Select>
         </label>
         {(!lockedAgentId && agentId !== ALL) || status !== ALL ? (
-          <Button variant="ghost" size="sm" onClick={clearFilters}>
-            Clear filters
-          </Button>
+          <Button variant="ghost" size="sm" onClick={clearFilters}>{i18nT("s.412226715c")}</Button>
         ) : null}
       </div>
 
       {runsView.kind === "loading" || runsView.kind === "reconnecting" ? (
-        <div className="border-y border-border py-14 text-center text-sm text-muted-foreground">
-          Loading runs…
-        </div>
+        <div className="border-y border-border py-14 text-center text-sm text-muted-foreground">{i18nT("s.9dd9a826cc")}</div>
       ) : runsView.kind === "error" ? (
         <QueryErrorState
           error={runsView.error}
@@ -276,10 +266,10 @@ export function AuditRuns({
       ) : visibleRuns.length === 0 ? (
         <EmptyState
           icon={agentId !== ALL || status !== ALL ? CircleDotDashed : Activity}
-          message={agentId !== ALL || status !== ALL ? "No runs match these filters." : "No runs yet."}
+          message={agentId !== ALL || status !== ALL ? i18nT("s.c8ddb8b4eb") : i18nT("s.7a8b1c283d")}
         />
       ) : (
-        <ul className="divide-y divide-border border-y border-border" aria-label="Recent runs">
+        <ul className="divide-y divide-border border-y border-border" aria-label={i18nT("s.af7051dbe1")}>
           {visibleRuns.map((run) => {
             const agent = agentById.get(run.agentId);
             const summary = runSummary(run);
@@ -293,7 +283,7 @@ export function AuditRuns({
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-medium text-foreground">
-                        {agent?.name ?? "Unknown agent"}
+                        {agent?.name ?? i18nT("s.4c29434972")}
                       </span>
                       <span className="font-mono text-(length:--text-micro) text-muted-foreground">
                         {run.id.slice(0, 8)}
@@ -318,7 +308,7 @@ export function AuditRuns({
         </ul>
       )}
 
-      <p className="text-xs text-muted-foreground">Showing the {RUN_LIMIT} most recent runs.</p>
+      <p className="text-xs text-muted-foreground">{i18nT("s.b432143377")}{" "}{RUN_LIMIT}{" "}{i18nT("s.a5f8790bd3")}</p>
     </div>
   );
 }

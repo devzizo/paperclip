@@ -49,16 +49,17 @@ import { NeedsYouAudience, NeedsYouReceiptCard, NeedsYouRequester, NeedsYouTaskL
 import { CoordinatorNeedsYouSidePanel, needsYouReviewTab, needsYouReviewTabId, needsYouTabArtifact, type NeedsYouReviewPayload } from "./CoordinatorNeedsYouSidePanel";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 const inboxFolders: ReadonlyArray<{ value: "needs" | "waiting" | "history"; label: string; description?: string }> = [
-  { value: "needs", label: "Needs you" },
-  { value: "waiting", label: "Waiting", description: "See what you’ve snoozed and which tasks are waiting for an automatic retry." },
-  { value: "history", label: "History", description: "Look back at past decisions and see what happened to failed runs." },
+  { value: "needs", get label() { return i18nT("s.0d9d0df110"); } },
+  { value: "waiting", get label() { return i18nT("s.33d3063284"); }, description: "See what you’ve snoozed and which tasks are waiting for an automatic retry." },
+  { value: "history", get label() { return i18nT("s.90ccd64974"); }, description: "Look back at past decisions and see what happened to failed runs." },
 ];
 
 /** Rule 7: a card that cannot answer inline links to the exact control, named by its verb. */
 function openLabel(item: AttentionItem) {
-  return (item.decisionVerbs ?? []).find((verb) => verb.id === "open_recovery" || verb.id === "inspect")?.label ?? "Open to review";
+  return (item.decisionVerbs ?? []).find((verb) => verb.id === "open_recovery" || verb.id === "inspect")?.label ?? i18nT("s.7a60981833");
 }
 
 /** Say each thing once (IA4): a quoted excerpt of the title is not a second line. */
@@ -76,11 +77,11 @@ function documentKeyLabel(key: string) {
 }
 
 const EMPTY_VIEW_TEXT: Record<AttentionPersonalView, string> = {
-  mine: "You're caught up.",
-  unassigned: "No cards need an owner.",
-  company: "No company alerts right now.",
-  archived: "Nothing archived. Cards you archive or snooze for yourself show here.",
-  all: "No open cards for anyone.",
+  get mine() { return i18nT("s.708e8b163b"); },
+  get unassigned() { return i18nT("s.fc13c129d0"); },
+  get company() { return i18nT("s.21b8e7d885"); },
+  get archived() { return i18nT("s.a7fe517c53"); },
+  get all() { return i18nT("s.5b5f1c4960"); },
 };
 
 export function CoordinatorNeedsYou() {
@@ -227,8 +228,8 @@ export function CoordinatorNeedsYou() {
   const groups = useMemo(() => {
     const result = new Map<string, AttentionItem[]>();
     for (const item of currentItems.slice(0, renderLimit)) {
-      const label = groupBy === "type" ? needsYouSection(item) : groupBy === "task" ? item.relatedIssue?.identifier ?? item.relatedIssue?.title ?? "Other decisions"
-        : groupBy === "agent" ? item.originAgentName ?? "Other agents" : groupBy === "project" ? item.project?.name ?? "No project" : "";
+      const label = groupBy === "type" ? needsYouSection(item) : groupBy === "task" ? item.relatedIssue?.identifier ?? item.relatedIssue?.title ?? i18nT("s.a061b09e38")
+        : groupBy === "agent" ? item.originAgentName ?? i18nT("s.6f441b7142") : groupBy === "project" ? item.project?.name ?? i18nT("s.c326b75775") : "";
       result.set(label, [...(result.get(label) ?? []), item]);
     }
     // By type, decisions come before problems (Paper "A · Compact cards").
@@ -272,10 +273,10 @@ export function CoordinatorNeedsYou() {
   const assigneeOptions = useMemo(() => {
     const people = [...userLabelMap].filter(([id]) => id !== userId).sort(([, a], [, b]) => a.localeCompare(b));
     return [
-      { value: "me" as CoordinatorAssignee, label: "Assigned to you" },
-      ...(mayOpenEveryone ? [{ value: "all" as CoordinatorAssignee, label: "All assignees" }, ...people.map(([id, name]) => ({ value: `user:${id}` as CoordinatorAssignee, label: name }))] : []),
-      { value: "unassigned" as CoordinatorAssignee, label: "No owner yet" },
-      { value: "company" as CoordinatorAssignee, label: "Company alerts" },
+      { value: "me" as CoordinatorAssignee, get label() { return i18nT("s.cac5d747c8"); } },
+      ...(mayOpenEveryone ? [{ value: "all" as CoordinatorAssignee, get label() { return i18nT("s.7f26422fe2"); } }, ...people.map(([id, name]) => ({ value: `user:${id}` as CoordinatorAssignee, label: name }))] : []),
+      { value: "unassigned" as CoordinatorAssignee, get label() { return i18nT("s.afcebb997b"); } },
+      { value: "company" as CoordinatorAssignee, get label() { return i18nT("s.e3adce9421"); } },
     ];
   }, [userLabelMap, userId, mayOpenEveryone]);
   const chooseAssignee = (value: CoordinatorAssignee) => {
@@ -302,7 +303,7 @@ export function CoordinatorNeedsYou() {
   useEffect(() => {
     if (isMobile && reviewPanelOpen && reviewTabs.tabs.length === 0) setReviewPanelOpen(false);
   }, [isMobile, reviewPanelOpen, reviewTabs.tabs.length]);
-  useEffect(() => { setBreadcrumbs([{ label: "Inbox" }]); }, [setBreadcrumbs]);
+  useEffect(() => { setBreadcrumbs([{ get label() { return i18nT("s.44caf74675"); } }]); }, [setBreadcrumbs]);
   useEffect(() => {
     setSettling([]); setReviewPanelOpen(false); resetReviewTabs({ tabs: [], activeTabId: null }); setNow(Date.now()); closePanel();
     return closePanel;
@@ -357,9 +358,9 @@ export function CoordinatorNeedsYou() {
     // The artifact opens beside the card from the first row of its context panel (IA5).
     const artifactRow = artifact && artifact.kind !== "approval" ? <NeedsYouPanelRow
       icon={artifact.kind === "images" ? <ImageIcon /> : <FileText />}
-      title={artifact.kind === "document" && !artifact.title ? (artifact.key === "plan" ? "Plan" : documentKeyLabel(artifact.key)) : needsYouArtifactLabel(artifact)}
+      title={artifact.kind === "document" && !artifact.title ? (artifact.key === "plan" ? i18nT("s.ae2f98a099") : documentKeyLabel(artifact.key)) : needsYouArtifactLabel(artifact)}
       meta={isMobile ? (reviewingOwn ? "Showing details" : "View details") : (reviewingOwn ? "Open in sidebar · Showing" : "Open in sidebar")}
-      label={isMobile ? `${reviewingOwn ? "Close" : "Open"} ${needsYouArtifactLabel(artifact)}` : `${reviewingOwn ? "Close" : "Open"} ${needsYouArtifactLabel(artifact)} in the sidebar`}
+      label={isMobile ? `${reviewingOwn ? "Close" : "Open"} ${needsYouArtifactLabel(artifact)}` : i18nT("s.651ad86472", { v0: reviewingOwn ? "Close" : "Open", v1: needsYouArtifactLabel(artifact) })}
       onOpen={() => reviewingOwn ? closeReviewTab(needsYouReviewTabId(item)) : showReview(item)} /> : null;
     // A plan, document, approval or attachment the card links to opens as a
     // side-panel tab beside the card, not a page change (PAP-775, IA5).
@@ -387,7 +388,7 @@ export function CoordinatorNeedsYou() {
       {/* What to do (with whose card it is) on the left; who asked, when, and ⋯ on the right (Paper "A · Compact cards"). */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
-          {item.providerLimit ? <span className="text-sm font-medium">Provider usage limit</span> : <NeedsYouTypeLabel item={item} currentUserId={userId} userLabelMap={userLabelMap} />}
+          {item.providerLimit ? <span className="text-sm font-medium">{i18nT("s.60196c8328")}</span> : <NeedsYouTypeLabel item={item} currentUserId={userId} userLabelMap={userLabelMap} />}
           <AttentionHiddenChip item={item} />
           <AttentionStaleChip item={item} />
         </div>
@@ -411,7 +412,7 @@ export function CoordinatorNeedsYou() {
         onResolved(item);
       }} />
         : decision ? <DecisionResolver companyId={selectedCompanyId!} decisionId={item.subject.id} originIssue={item.relatedIssue} agentMap={agentMap} leading={taskLink} onResolved={() => onResolved(item)} />
-        : stalledReview ? <><div className="space-y-1.5"><h2>Choose how this task continues</h2><p className="text-sm text-muted-foreground">This task is still in review with no active reviewer or continuation. Return it to work, request changes, or mark the task done.</p></div><BlockedTaskCardBody item={item} companyId={selectedCompanyId!} agentMap={agentMap} userLabelMap={userLabelMap} leading={taskLink} footerContext={footerContext} onOpen={navigate} onResolved={refetchAll} /></>
+        : stalledReview ? <><div className="space-y-1.5"><h2>{i18nT("s.6ca863c043")}</h2><p className="text-sm text-muted-foreground">{i18nT("s.2002b2ffa1")}</p></div><BlockedTaskCardBody item={item} companyId={selectedCompanyId!} agentMap={agentMap} userLabelMap={userLabelMap} leading={taskLink} footerContext={footerContext} onOpen={navigate} onResolved={refetchAll} /></>
         : failedRun ? <>{heading}<FailedRunActions item={item} companyId={selectedCompanyId!} leading={taskLink} footerContext={footerContext} presentation="card" onResolved={refetchAll} /></>
         : budget ? <>{heading}<BudgetAlertActions item={item} companyId={selectedCompanyId!} leading={taskLink} footerContext={footerContext} presentation="card" onResolved={refetchAll} /></>
         : approval ? <>{heading}<ApprovalResolver item={item} companyId={selectedCompanyId!} toggle={taskLink} footerContext={footerContext} presentation="card" onViewDetails={() => showReview(item)} shareDraft onResolved={() => onResolved(item)} /></>
@@ -425,13 +426,13 @@ export function CoordinatorNeedsYou() {
     </CoordinatorTaskMotion>
     </motion.div>;
   };
-  if (!selectedCompanyId) return <p className="text-sm text-muted-foreground">Choose a company to see its decisions.</p>;
+  if (!selectedCompanyId) return <p className="text-sm text-muted-foreground">{i18nT("s.3e9590614b")}</p>;
   // Decision history is a view of the main pane (PAP-770), not a side panel
   // that repeats Recent Decisions beside them.
   const activeFolder = inboxFolders.find(({ value }) =>
     value === "needs" ? !waitingOpen && !historyOpen && !archivedView : value === folder);
   const folders = <div className="space-y-2" data-inbox-folders>
-    <nav className="flex gap-1" aria-label="Inbox views">{inboxFolders.map(({ value, label }) => {
+    <nav className="flex gap-1" aria-label={i18nT("s.a0b1366f78")}>{inboxFolders.map(({ value, label }) => {
       const selected = value === activeFolder?.value;
       const waitingCount = feed.data?.waitingCount;
       return <Button key={value} size="sm" variant={selected ? "secondary" : "ghost"} aria-current={selected ? "page" : undefined}
@@ -440,12 +441,12 @@ export function CoordinatorNeedsYou() {
     {activeFolder?.description && <p className="text-sm text-muted-foreground">{activeFolder.description}</p>}
   </div>;
   const receipts = feed.data?.receipts ?? [];
-  if (historyOpen) return <section className="coordinator-needs-you w-full space-y-6" aria-label="Decision history" data-coordinator-decision-history>
+  if (historyOpen) return <section className="coordinator-needs-you w-full space-y-6" aria-label={i18nT("s.628652bc2c")} data-coordinator-decision-history>
     <DecisionHistoryPanel companyId={selectedCompanyId} agents={agentQuery.data ?? []} userLabelMap={userLabelMap} afterControls={<>
       {folders}
-      {receipts.length > 0 && <section className="space-y-3"><h2>Updates</h2>{receipts.map(entry => <NeedsYouReceiptCard key={entry.id} receipt={entry} userLabelMap={userLabelMap} onOpen={navigate}
+      {receipts.length > 0 && <section className="space-y-3"><h2>{i18nT("s.c76d18079a")}</h2>{receipts.map(entry => <NeedsYouReceiptCard key={entry.id} receipt={entry} userLabelMap={userLabelMap} onOpen={navigate}
           onDismiss={receiptActions.dismiss} dismissing={receiptActions.dismissingId === entry.id} />)}</section>}
-      <h1 className="text-2xl font-medium">Decision history</h1>
+      <h1 className="text-2xl font-medium">{i18nT("s.628652bc2c")}</h1>
     </>} />
     <InboxRunHistory companyId={selectedCompanyId} userId={userId} />
   </section>;
@@ -466,30 +467,30 @@ export function CoordinatorNeedsYou() {
     ? needsYouTabArtifact(mobileActiveItem, mobileActiveTab.payload)
     : null;
 
-  return <LayoutGroup id="coordinator-decisions"><section className="coordinator-needs-you w-full space-y-6" aria-label="Inbox">
-    {archivedView ? <div className="flex items-center gap-2"><Button variant="ghost" size="icon-sm" aria-label="Back to Needs You" onClick={() => setView(null)}><ArrowLeft className="size-4" /></Button><h1 className="text-2xl font-medium">Archived</h1></div> : null}
-    <div data-canonical-toolbar="inbox" className="design-page-toolbar" role="toolbar" aria-label="Decisions controls">
-      <ToolbarSearch query={query} onQueryChange={setQuery} label="Search decisions" placeholder="Search…" />
+  return <LayoutGroup id="coordinator-decisions"><section className="coordinator-needs-you w-full space-y-6" aria-label={i18nT("s.44caf74675")}>
+    {archivedView ? <div className="flex items-center gap-2"><Button variant="ghost" size="icon-sm" aria-label={i18nT("s.134705c6ef")} onClick={() => setView(null)}><ArrowLeft className="size-4" /></Button><h1 className="text-2xl font-medium">{i18nT("s.eddc813f35")}</h1></div> : null}
+    <div data-canonical-toolbar="inbox" className="design-page-toolbar" role="toolbar" aria-label={i18nT("s.250096ad6a")}>
+      <ToolbarSearch query={query} onQueryChange={setQuery} label={i18nT("s.b5f1fd2e94")} placeholder={i18nT("s.f54fbca187")} />
       <div className="design-toolbar-actions">
-        <InboxFilter label="Filter decisions by agent" heading="Agents" value={agentFilter} onChange={chooseAgent}
-          defaultLabel={agentFilter ? undefined : "By agents"}
-          options={[{ value: "", label: "All agents" }, ...(agentQuery.data ?? []).map(agent => ({ value: agent.id, label: agent.name }))]} />
-        <InboxFilter label="Filter decisions by project" heading="Projects" value={projectFilter} onChange={chooseProject}
-          defaultLabel={projectFilter ? undefined : "By projects"}
-          options={[{ value: "", label: "All projects" }, ...projects.map(([value, label]) => ({ value, label }))]} />
-        {!waitingOpen && assignee && <InboxFilter label="Filter decisions by assignee" heading="Assigned to" value={assignee} onChange={chooseAssignee}
+        <InboxFilter label={i18nT("s.92f85f6b1e")} heading={i18nT("s.64acf7e2a7")} value={agentFilter} onChange={chooseAgent}
+          defaultLabel={agentFilter ? undefined : i18nT("s.969953188a")}
+          options={[{ value: "", get label() { return i18nT("s.b94d6ccc42"); } }, ...(agentQuery.data ?? []).map(agent => ({ value: agent.id, label: agent.name }))]} />
+        <InboxFilter label={i18nT("s.692c7f7d1a")} heading={i18nT("s.53e890d5f0")} value={projectFilter} onChange={chooseProject}
+          defaultLabel={projectFilter ? undefined : i18nT("s.7eb143905f")}
+          options={[{ value: "", get label() { return i18nT("s.403b21693e"); } }, ...projects.map(([value, label]) => ({ value, label }))]} />
+        {!waitingOpen && assignee && <InboxFilter label={i18nT("s.574916d63d")} heading={i18nT("s.bb2279f04d")} value={assignee} onChange={chooseAssignee}
           disabled={awaitingEveryone}
           options={assignee.startsWith("user:") && !assigneeOptions.some(option => option.value === assignee)
-            ? [...assigneeOptions, { value: assignee, label: "Someone else" }] : assigneeOptions} />}
-        <InboxFilter<NeedsYouGroup> label="Group decisions" heading="Group by" value={groupBy} onChange={next => keepToolbar({ groupBy: next })}
-          options={[{ value: "type", label: "By type" }, { value: "task", label: "By task" }, { value: "agent", label: "By agent" },
-            { value: "project", label: "By project" }, { value: "none", label: "No grouping" }]} />
+            ? [...assigneeOptions, { value: assignee, get label() { return i18nT("s.27c6e18b2d"); } }] : assigneeOptions} />}
+        <InboxFilter<NeedsYouGroup> label={i18nT("s.78d3f6c45d")} heading={i18nT("s.8f0d8d8348")} value={groupBy} onChange={next => keepToolbar({ groupBy: next })}
+          options={[{ value: "type", get label() { return i18nT("s.b9212eda96"); } }, { value: "task", get label() { return i18nT("s.f00aeca27b"); } }, { value: "agent", get label() { return i18nT("s.465814ada4"); } },
+            { value: "project", get label() { return i18nT("s.41c4236248"); } }, { value: "none", get label() { return i18nT("s.a0d021ffbc"); } }]} />
         <DropdownMenu>
-          <DropdownMenuTrigger asChild><Button variant="ghost" size="sm" data-attention-view-menu>View<ChevronDown className="size-4" /></Button></DropdownMenuTrigger>
+          <DropdownMenuTrigger asChild><Button variant="ghost" size="sm" data-attention-view-menu>{i18nT("s.69bd4ef9fb")}<ChevronDown className="size-4" /></Button></DropdownMenuTrigger>
           <DropdownMenuContent align="end" collisionPadding={8} className="w-(--sz-260px)">
-            <DropdownMenuLabel>View</DropdownMenuLabel>
-            <DropdownMenuItem onSelect={() => setView("archived")}>Archived{viewCounts.archived ? ` · ${viewCounts.archived}` : ""}</DropdownMenuItem>
-            <DropdownMenuItem onSelect={showHistory}>Decision history</DropdownMenuItem>
+            <DropdownMenuLabel>{i18nT("s.69bd4ef9fb")}</DropdownMenuLabel>
+            <DropdownMenuItem onSelect={() => setView("archived")}>{i18nT("s.eddc813f35")}{viewCounts.archived ? ` · ${viewCounts.archived}` : ""}</DropdownMenuItem>
+            <DropdownMenuItem onSelect={showHistory}>{i18nT("s.628652bc2c")}</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
@@ -501,18 +502,18 @@ export function CoordinatorNeedsYou() {
         return <span key={section}>{index ? " · " : ""}{counts[section]} {counts[section] === 1 ? label.slice(0, -1) : label}</span>;
       })}
     </p> : null}
-    {feedWaiting ? <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />Loading decisions…</p> : null}
+    {feedWaiting ? <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="size-4 animate-spin" />{i18nT("s.2eb515b0d2")}</p> : null}
     {feedView.kind === "error" ? <QueryErrorState error={feedView.error} onRetry={feedView.retry} /> : null}
     {!feedWaiting && feedView.kind !== "error" && currentItems.length === 0 && (
       staleItems.length || snoozedItems.length
-        ? <p className="py-8 text-center text-sm text-muted-foreground">{staleItems.length ? "No current cards. Stale cards are below." : "No archived cards. Snoozed cards are below."}</p>
-        : <EmptyState placement="upper" message={pendingItems.length ? "No open decisions match these filters." : waitingOpen ? "Nothing is waiting." : view === "mine" && feed.data?.waitingCount ? `You’re caught up. ${feed.data.waitingCount} ${feed.data.waitingCount === 1 ? "item is" : "items are"} waiting.` : EMPTY_VIEW_TEXT[view]} />
+        ? <p className="py-8 text-center text-sm text-muted-foreground">{staleItems.length ? i18nT("s.d1969ade46") : i18nT("s.e270f5ec6f")}</p>
+        : <EmptyState placement="upper" message={pendingItems.length ? i18nT("s.ef23832ae1") : waitingOpen ? i18nT("s.95091c78f4") : view === "mine" && feed.data?.waitingCount ? i18nT("s.a09bfee3b7", { waitingCount: feed.data.waitingCount, v1: feed.data.waitingCount === 1 ? i18nT("s.5ff63cfce5") : i18nT("s.394e5ce041") }) : EMPTY_VIEW_TEXT[view]} />
     )}
     {groups.map(([label, items], index) => <div key={label} className="space-y-3" role={groupBy === "type" ? "group" : undefined} aria-label={groupBy === "type" ? NEEDS_YOU_SECTIONS[label as NeedsYouSection].title : undefined}>
       {groupBy === "type" ? index > 0 ? sectionHeading(label as NeedsYouSection) : null : label ? <h2 className="text-sm font-medium text-muted-foreground">{label}</h2> : null}
       <InboxLimitCards items={items} renderCard={renderCard} />
     </div>)}
-    {currentItems.length > renderLimit ? <Button variant="outline" onClick={() => setRenderLimit((value) => value + 40)}>Show more decisions</Button> : null}
+    {currentItems.length > renderLimit ? <Button variant="outline" onClick={() => setRenderLimit((value) => value + 40)}>{i18nT("s.cfc300b36b")}</Button> : null}
     <AttentionStaleGroup items={staleItems} open={staleOpen} onToggle={() => setStaleOpen(open => !open)} onWithdrawAll={closeActions.withdrawAll}
       busy={closeActions.bulkPending} currentUserId={userId} userLabelMap={userLabelMap} titleOf={coordinatorCardTitle}>
       <InboxLimitCards items={staleItems} renderCard={renderCard} />
@@ -527,11 +528,11 @@ export function CoordinatorNeedsYou() {
         className="max-h-(--sz-85dvh) gap-0 overflow-hidden p-0 pb-(--sz-safe-bottom)"
         data-testid="mobile-coordinator-review-sheet"
       >
-        <SheetHeader className="border-b border-border px-4 py-3 pr-10">
-          <SheetTitle className="truncate text-sm">{mobileActiveTab?.label ?? "Review"}</SheetTitle>
+        <SheetHeader className="border-b border-border px-4 py-3 pe-10">
+          <SheetTitle className="truncate text-sm">{mobileActiveTab?.label ?? i18nT("s.e29a79fe0c")}</SheetTitle>
         </SheetHeader>
         {reviewTabs.tabs.length > 1 ? (
-          <div className="flex items-center gap-1 overflow-x-auto border-b border-border px-4 py-2" role="tablist" aria-label="Open review artifacts">
+          <div className="flex items-center gap-1 overflow-x-auto border-b border-border px-4 py-2" role="tablist" aria-label={i18nT("s.0108035adf")}>
             {reviewTabs.tabs.map((tab) => {
               const selected = tab.id === mobileActiveTab?.id;
               return (
@@ -581,7 +582,7 @@ export function CoordinatorNeedsYou() {
               }}
             />
           ) : (
-            <p className="text-sm text-muted-foreground">This is no longer waiting on you.</p>
+            <p className="text-sm text-muted-foreground">{i18nT("s.4325cab5ff")}</p>
           )}
         </div>
       </SheetContent>

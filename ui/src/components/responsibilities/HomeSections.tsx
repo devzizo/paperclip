@@ -26,6 +26,7 @@ import { AgentsWorkingLabel } from "./AgentsWorking";
 import { GiveToAgentMenu } from "./GiveToAgent";
 import { healthStatusStyle } from "./ResponsibilityHealthBadge";
 import { WorkSignalList } from "./WorkSignalList";
+import { t as i18nT } from "@/i18n";
 
 type AreaRef = Pick<ResponsibilityArea, "id" | "title" | "status">;
 
@@ -50,31 +51,29 @@ export function AreaHeading({
   return (
     <div className="flex items-center justify-between gap-2">
       <h3 id={headingId} className="flex min-w-0 items-baseline gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-        <span className="truncate">{area ? area.title : "Not in an area"}</span>
+        <span className="truncate">{area ? area.title : i18nT("s.694c84912c")}</span>
         <span className="font-normal normal-case tabular-nums tracking-normal">{count}</span>
         {area?.status === "archived" ? (
-          <span className="font-normal normal-case tracking-normal">· Archived</span>
+          <span className="font-normal normal-case tracking-normal">{i18nT("s.25c25add4e")}</span>
         ) : null}
       </h3>
       {area ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button size="icon-xs" variant="ghost" aria-label={`More for the ${area.title} area`}>
+            <Button size="icon-xs" variant="ghost" aria-label={i18nT("s.ed8c30e73e", { title: area.title })}>
               <MoreHorizontal aria-hidden="true" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
             {area.status === "archived" ? (
-              <DropdownMenuItem onSelect={() => actions.onRestore(area)}>Restore area</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => actions.onRestore(area)}>{i18nT("s.376f0f5aab")}</DropdownMenuItem>
             ) : (
               <>
                 <DropdownMenuItem onSelect={() => actions.onAddHere(area.id)}>
-                  <Plus aria-hidden="true" />
-                  Add a responsibility here
-                </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => actions.onRename(area)}>Rename area</DropdownMenuItem>
+                  <Plus aria-hidden="true" />{i18nT("s.97217c2875")}</DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => actions.onRename(area)}>{i18nT("s.961b75ddbc")}</DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={() => actions.onArchive(area)}>Archive area…</DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => actions.onArchive(area)}>{i18nT("s.75c004cd65")}</DropdownMenuItem>
               </>
             )}
           </DropdownMenuContent>
@@ -101,29 +100,27 @@ export function OtherAreas({ areas, actions }: { areas: readonly AreaRef[]; acti
         onClick={() => setOpen((value) => !value)}
       >
         <ChevronDown aria-hidden="true" className={cn("transition-transform", !open && "-rotate-90")} />
-        {areas.length === 1 ? "1 more area in the company" : `${areas.length} more areas in the company`}
+        {areas.length === 1 ? i18nT("s.f65cad5395") : i18nT("s.5718f1f686", { length: areas.length })}
       </Button>
       {open ? (
-        <div className="flex flex-col gap-1 pl-2">
-          <p className="text-xs text-muted-foreground">Areas the company cares about where you own nothing yet.</p>
+        <div className="flex flex-col gap-1 ps-2">
+          <p className="text-xs text-muted-foreground">{i18nT("s.f26df0cfbf")}</p>
           <ul className="flex flex-col">
             {areas.map((area) => (
               <li key={area.id} className="flex items-center justify-between gap-2 py-1">
                 <span className="min-w-0 truncate text-sm text-foreground">{area.title}</span>
                 <span className="flex shrink-0 items-center gap-1">
                   <Button size="xs" variant="ghost" onClick={() => actions.onAddHere(area.id)}>
-                    <Plus aria-hidden="true" />
-                    Add a responsibility here
-                  </Button>
+                    <Plus aria-hidden="true" />{i18nT("s.97217c2875")}</Button>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button size="icon-xs" variant="ghost" aria-label={`More for the ${area.title} area`}>
+                      <Button size="icon-xs" variant="ghost" aria-label={i18nT("s.ed8c30e73e", { title: area.title })}>
                         <MoreHorizontal aria-hidden="true" />
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem onSelect={() => actions.onRename(area)}>Rename area</DropdownMenuItem>
-                      <DropdownMenuItem onSelect={() => actions.onArchive(area)}>Archive area…</DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => actions.onRename(area)}>{i18nT("s.961b75ddbc")}</DropdownMenuItem>
+                      <DropdownMenuItem onSelect={() => actions.onArchive(area)}>{i18nT("s.75c004cd65")}</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </span>
@@ -139,10 +136,8 @@ export function OtherAreas({ areas, actions }: { areas: readonly AreaRef[]; acti
 /** "New task for an agent", prefilled with the reason: for a line that names no single item. */
 function NewTaskButton({ text, onClick }: { text: string; onClick: () => void }) {
   return (
-    <Button size="xs" variant="outline" className="shrink-0" onClick={onClick} aria-label={`New task for an agent: ${text}`}>
-      <SquarePen aria-hidden="true" />
-      New task for an agent
-    </Button>
+    <Button size="xs" variant="outline" className="shrink-0" onClick={onClick} aria-label={i18nT("s.f96f08a283", { text: text })}>
+      <SquarePen aria-hidden="true" />{i18nT("s.726d5dc572")}</Button>
   );
 }
 
@@ -176,8 +171,8 @@ export function NeedsYouSection({
       <section aria-labelledby="responsibilities-needs-you-heading" className="flex items-center gap-2 text-sm text-muted-foreground">
         <CircleCheck aria-hidden="true" className="size-4 shrink-0 text-(--status-task-icon-done)" />
         {/* Sits inside "What you own", between where things stand and the area groups. */}
-        <h3 id="responsibilities-needs-you-heading" className="sr-only">Needs you</h3>
-        <p>Nothing needs you right now. Everything you own is on track or quiet.</p>
+        <h3 id="responsibilities-needs-you-heading" className="sr-only">{i18nT("s.0d9d0df110")}</h3>
+        <p>{i18nT("s.e4444b2462")}</p>
       </section>
     );
   }
@@ -189,13 +184,13 @@ export function NeedsYouSection({
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-(--status-task-todo)/30 px-5 py-3">
         <div className="flex items-center gap-2">
           <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-(--status-task-icon-todo)" />
-          <h3 id="responsibilities-needs-you-heading" className="text-base font-semibold text-foreground">Needs you</h3>
+          <h3 id="responsibilities-needs-you-heading" className="text-base font-semibold text-foreground">{i18nT("s.0d9d0df110")}</h3>
           <span className="text-sm tabular-nums text-muted-foreground">
             {rows.length}
-            <span className="sr-only">{rows.length === 1 ? " item" : " items"}</span>
+            <span className="sr-only">{rows.length === 1 ? i18nT("s.af78e663f6") : i18nT("s.956d8da732")}</span>
           </span>
         </div>
-        <p className="text-sm text-muted-foreground">What is holding your responsibilities back. Give any of it to an agent.</p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.3670363c54")}</p>
       </div>
       <ul className="flex flex-col">
         {rows.map(({ responsibility, item }) => {
@@ -262,13 +257,11 @@ export function RunningWithoutYouSection({
   return (
     <section aria-labelledby="responsibilities-running-heading" className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <h2 id="responsibilities-running-heading" className="text-base font-semibold text-foreground">
-          Running without you
-        </h2>
+        <h2 id="responsibilities-running-heading" className="text-base font-semibold text-foreground">{i18nT("s.8b11453c7a")}</h2>
         <p className="text-sm text-muted-foreground">
           {running.length > 0
-            ? "What agents and routines are doing under your responsibilities."
-            : "Nothing is running without you yet. Give a task, a routine or a project to an agent to start."}
+            ? i18nT("s.7dd3a0aa4b")
+            : i18nT("s.3c242e0a82")}
         </p>
       </div>
       {summary}

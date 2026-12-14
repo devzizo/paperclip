@@ -50,7 +50,7 @@ const iconLabel = (artifact: LabArtifact) => (artifact.kind === "document" ? "DO
 function DocIcon({ artifact }: { artifact: LabArtifact }) {
   return (
     <span className="relative block shrink-0" style={{ width: 40.002, height: 40 }}>
-      <img src={panelDoc} alt="" width={40.002} height={40} className="absolute left-0 top-0 block max-w-none" />
+      <img src={panelDoc} alt="" width={40.002} height={40} className="absolute start-0 top-0 block max-w-none" />
       <img src={panelDocCorner} alt="" width={9.195} height={9.195} className="absolute block max-w-none" style={{ left: 30.41, top: 0.41 }} />
       <IconGlyph artifact={artifact} />
       <span className="absolute whitespace-nowrap font-bold" style={ICON_LABEL}>
@@ -88,7 +88,7 @@ export function ArtifactRow({ artifact, className, style }: { artifact: LabArtif
     <button
       type="button"
       aria-label={`Open ${name}`}
-      className={`flex w-full items-center gap-2 rounded-(--v1-row-radius) bg-(--v1-row) py-2 pl-2 pr-3 text-left outline-none transition-colors hover:bg-(--v1-row-hover) focus-visible:ring-2 focus-visible:ring-ring${className ? ` ${className}` : ""}`}
+      className={`flex w-full items-center gap-2 rounded-(--v1-row-radius) bg-(--v1-row) py-2 ps-2 pe-3 text-start outline-none transition-colors hover:bg-(--v1-row-hover) focus-visible:ring-2 focus-visible:ring-ring${className ? ` ${className}` : ""}`}
       style={style}
     >
       {treatmentOf(artifact) === "media" ? <Thumbnail artifact={artifact} /> : <DocIcon artifact={artifact} />}
@@ -100,7 +100,7 @@ export function ArtifactRow({ artifact, className, style }: { artifact: LabArtif
         <span className="flex items-center gap-1 text-xs leading-4 text-muted-foreground">
           {facts.map((fact, i) => (
             <span key={fact} className="whitespace-nowrap">
-              {i > 0 ? <span className="mr-1">·</span> : null}
+              {i > 0 ? <span className="me-1">·</span> : null}
               {fact}
             </span>
           ))}

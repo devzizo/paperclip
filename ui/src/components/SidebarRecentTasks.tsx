@@ -34,6 +34,7 @@ import { SidebarSection } from "./SidebarSection";
 import { RecentTaskNavItem } from "./RecentTaskNavItem";
 import { useLocation } from "@/lib/router";
 import { taskStatusIconProps } from "@/lib/task-status-presentation";
+import { t as i18nT } from "@/i18n";
 
 const RECENT_TASK_MENU_ITEM_CLASS =
   "h-(--profile-popover-row-height) gap-(--profile-popover-row-gap) rounded-lg px-2.5 py-0 text-(length:--text-compact) font-medium leading-(--profile-popover-label-line-height) focus:bg-accent/50 focus:text-foreground";
@@ -251,8 +252,8 @@ function RecentTasksList({
       label={entry.title}
       iconNode={entry.displayStatus === "monitoring" && !liveIssueIds.has(entry.id) ? <StatusIcon {...taskStatusIconProps(entry)} /> : undefined}
       trailing={entry.status === "in_review" && entry.externalConversationState === "waiting"
-        ? <span className="text-xs text-muted-foreground">Idle</span> : undefined}
-      className="sidebar-action-link pointer-coarse:pr-8"
+        ? <span className="text-xs text-muted-foreground">{i18nT("s.cc1ebdd04e")}</span> : undefined}
+      className="sidebar-action-link pointer-coarse:pe-8"
       liveCount={liveIssueIds.has(entry.id) ? 1 : undefined}
     />
     <DropdownMenu>
@@ -261,8 +262,8 @@ function RecentTasksList({
           type="button"
           variant="ghost"
           size="icon-xs"
-          aria-label={`More actions for ${entry.title}`}
-          className="sidebar-action-menu absolute right-2 top-(--pct-50) z-10 -translate-y-(--pct-50) text-muted-foreground pointer-events-none opacity-0 transition-opacity hover:bg-sidebar-accent dark:hover:bg-sidebar-accent hover:text-foreground focus-visible:pointer-events-auto focus-visible:opacity-100 pointer-coarse:pointer-events-auto pointer-coarse:opacity-100 pointer-coarse:before:hidden group-hover/recent-task:pointer-events-auto group-hover/recent-task:opacity-100 group-focus-within/recent-task:pointer-events-auto group-focus-within/recent-task:opacity-100 data-[state=open]:pointer-events-auto data-[state=open]:bg-sidebar-accent data-[state=open]:text-foreground data-[state=open]:opacity-100"
+          aria-label={i18nT("s.445fd0030a", { title: entry.title })}
+          className="sidebar-action-menu absolute end-2 top-(--pct-50) z-10 -translate-y-(--pct-50) text-muted-foreground pointer-events-none opacity-0 transition-opacity hover:bg-sidebar-accent dark:hover:bg-sidebar-accent hover:text-foreground focus-visible:pointer-events-auto focus-visible:opacity-100 pointer-coarse:pointer-events-auto pointer-coarse:opacity-100 pointer-coarse:before:hidden group-hover/recent-task:pointer-events-auto group-hover/recent-task:opacity-100 group-focus-within/recent-task:pointer-events-auto group-focus-within/recent-task:opacity-100 data-[state=open]:pointer-events-auto data-[state=open]:bg-sidebar-accent data-[state=open]:text-foreground data-[state=open]:opacity-100"
         >
           <MoreHorizontal aria-hidden="true" />
         </Button>
@@ -276,25 +277,19 @@ function RecentTasksList({
           className={RECENT_TASK_MENU_ITEM_CLASS}
           onSelect={() => beginRename(entry)}
         >
-          <Pencil aria-hidden="true" />
-          Rename
-        </DropdownMenuItem>
+          <Pencil aria-hidden="true" />{i18nT("s.d3f4cb898f")}</DropdownMenuItem>
         <DropdownMenuItem
           className={RECENT_TASK_MENU_ITEM_CLASS}
           disabled={pendingAction !== null}
           onSelect={() => void archiveTask(entry)}
         >
-          <Archive aria-hidden="true" />
-          Archive
-        </DropdownMenuItem>
+          <Archive aria-hidden="true" />{i18nT("s.2621c6fd51")}</DropdownMenuItem>
         <DropdownMenuItem
           className={RECENT_TASK_MENU_ITEM_CLASS}
           disabled={pendingAction !== null}
           onSelect={() => void toggleTaskPause(entry)}
         >
-          <RefreshCw aria-hidden="true" />
-          Pause/Restart
-        </DropdownMenuItem>
+          <RefreshCw aria-hidden="true" />{i18nT("s.083bf1b96f")}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   </div>
@@ -302,7 +297,7 @@ function RecentTasksList({
 
   return (
     <>
-      <SidebarSection label="Recent Tasks">
+      <SidebarSection label={i18nT("s.b91b9398f9")}>
         {entries.map(renderTaskRow)}
       </SidebarSection>
 
@@ -315,12 +310,12 @@ function RecentTasksList({
         <DialogContent className="sm:max-w-md">
           <form className="grid gap-4" onSubmit={(event) => void submitRename(event)}>
             <DialogHeader>
-              <DialogTitle>Rename task</DialogTitle>
-              <DialogDescription>Choose a short, clear name for this task.</DialogDescription>
+              <DialogTitle>{i18nT("s.e827be1baf")}</DialogTitle>
+              <DialogDescription>{i18nT("s.dc8e68d05c")}</DialogDescription>
             </DialogHeader>
             <Input
               autoFocus
-              aria-label="Task name"
+              aria-label={i18nT("s.c78d2fc3a6")}
               value={renameValue}
               disabled={pendingAction === "rename"}
               onChange={(event) => setRenameValue(event.target.value)}
@@ -331,14 +326,12 @@ function RecentTasksList({
                 variant="outline"
                 disabled={pendingAction === "rename"}
                 onClick={() => setRenameEntry(null)}
-              >
-                Cancel
-              </Button>
+              >{i18nT("s.77dfd2135f")}</Button>
               <Button
                 type="submit"
                 disabled={pendingAction === "rename" || !renameValue.trim()}
               >
-                {pendingAction === "rename" ? "Saving..." : "Save"}
+                {pendingAction === "rename" ? i18nT("s.ae7e887517") : i18nT("s.efc007a393")}
               </Button>
             </DialogFooter>
           </form>

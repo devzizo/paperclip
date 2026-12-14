@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { NativeSelect } from "@/components/ui/select";
+import { t as i18nT } from "@/i18n";
 
 const emptyAgents: Agent[] = [];
 const labels: Record<AgentRosterFilterField, string> = { model: "Model", status: "Status", harness: "Harness", connection: "Connection" };
@@ -40,32 +41,32 @@ export function AgentRosterFilters({ filters, options, onChange, activeCount, co
   connectionError?: unknown;
   retryConnections: () => void;
 }) {
-  return <div data-canonical-toolbar="agent-filters" role="toolbar" aria-label="Agent filters" className={cn("flex flex-wrap items-center gap-3", !compact && "justify-between")}>
+  return <div data-canonical-toolbar="agent-filters" role="toolbar" aria-label={i18nT("s.e6daec49c9")} className={cn("flex flex-wrap items-center gap-3", !compact && "justify-between")}>
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant={compact ? "outline" : "ghost"} size="icon" aria-label="Filter agents" title={activeCount ? `Filters: ${activeCount}` : "Filter agents"}
+        <Button variant={compact ? "outline" : "ghost"} size="icon" aria-label={i18nT("s.9b26f6cb75")} title={activeCount ? `Filters: ${activeCount}` : i18nT("s.9b26f6cb75")}
           className={cn("relative shrink-0", compact && "design-toolbar-icon", activeCount > 0 && "text-blue-600 dark:text-blue-400")}>
           <Filter className="size-3.5" aria-hidden />
-          {activeCount > 0 && <span aria-hidden className="absolute -right-1 -top-1 flex size-3.5 items-center justify-center rounded-full bg-blue-600 text-(length:--text-nano) font-bold text-white">{activeCount}</span>}
+          {activeCount > 0 && <span aria-hidden className="absolute -end-1 -top-1 flex size-3.5 items-center justify-center rounded-full bg-blue-600 text-(length:--text-nano) font-bold text-white">{activeCount}</span>}
         </Button>
       </PopoverTrigger>
-      <PopoverContent aria-label="Agent filter choices" align="start" className="max-h-96 w-72 space-y-3 overflow-y-auto p-3">
+      <PopoverContent aria-label={i18nT("s.8b231e0fca")} align="start" className="max-h-96 w-72 space-y-3 overflow-y-auto p-3">
         <div className="flex items-center justify-between">
-          <span className="text-sm font-medium">Filters</span>
-          {activeCount > 0 && <Button variant="ghost" size="sm" onClick={() => onChange(emptyAgentRosterFilters)}>Clear filters</Button>}
+          <span className="text-sm font-medium">{i18nT("s.96e578211a")}</span>
+          {activeCount > 0 && <Button variant="ghost" size="sm" onClick={() => onChange(emptyAgentRosterFilters)}>{i18nT("s.412226715c")}</Button>}
         </div>
         {agentRosterFilterFields.map(field => <label key={field} className="block space-y-1 text-xs font-medium text-muted-foreground">
           <span>{labels[field]}</span>
           <NativeSelect aria-label={labels[field]} value={filters[field]} onChange={event => onChange({ ...filters, [field]: event.target.value })}
             className="h-11 text-base md:text-sm">
             <option value="">{allLabels[field]}</option>
-            {filters[field] && !options[field].some(option => option.value === filters[field]) && <option value={filters[field]}>Previously selected {labels[field].toLowerCase()}</option>}
+            {filters[field] && !options[field].some(option => option.value === filters[field]) && <option value={filters[field]}>{i18nT("s.68e94a8f85")}{" "}{labels[field].toLowerCase()}</option>}
             {options[field].map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
           </NativeSelect>
         </label>)}
       </PopoverContent>
     </Popover>
-    {!compact && <span className="text-xs text-muted-foreground">{count} {count === 1 ? "agent" : "agents"}</span>}
-    {!!connectionError && <p role="alert" className="basis-full text-xs text-destructive">Connection names couldn’t be loaded. <Button variant="link" size="sm" onClick={retryConnections}>Retry</Button></p>}
+    {!compact && <span className="text-xs text-muted-foreground">{count} {count === 1 ? i18nT("s.0608c40546") : i18nT("s.e7052aeb5d")}</span>}
+    {!!connectionError && <p role="alert" className="basis-full text-xs text-destructive">{i18nT("s.0a22b6e82b")}{" "}<Button variant="link" size="sm" onClick={retryConnections}>{i18nT("s.9f5cd8a2e8")}</Button></p>}
   </div>;
 }

@@ -29,11 +29,12 @@ import {
   type EnvRow,
 } from "./model";
 import type { EnvironmentVariableDirtyFields } from "./Row";
+import { t as i18nT, enOnly } from "@/i18n";
 
 const DEFAULT_RESERVED_PREFIXES = ["PAPERCLIP_"];
 
 const DEFAULT_HINT =
-  "Set the KEY to the env var name the process expects, for example GH_TOKEN. Choose a secret to resolve a stored value at run start. PAPERCLIP_* variables are injected automatically.";
+  i18nT("s.72bbf5c85f");
 
 // Canonical entries for dirty comparison. Must mirror the emit semantics of
 // valueFromRows (trimmed names, incomplete refs dropped, last-writer-wins on
@@ -85,7 +86,7 @@ function formatChangedNames(names: readonly string[]): string {
   const safeNames = names.map((name) => (looksLikeCredentialToken(name) ? "[redacted]" : name));
   const shown = safeNames.slice(0, CHANGE_SUMMARY_MAX_NAMES).join(", ");
   return safeNames.length > CHANGE_SUMMARY_MAX_NAMES
-    ? `${shown} +${safeNames.length - CHANGE_SUMMARY_MAX_NAMES} more`
+    ? i18nT("s.96bbf33d53", { shown: shown, v1: safeNames.length - CHANGE_SUMMARY_MAX_NAMES })
     : shown;
 }
 
@@ -175,7 +176,7 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
   onDirtyChange,
   hideDraftActions = false,
   startWithEmptyRow = false,
-  addLabel = "Add variable",
+  addLabel = i18nT("s.2969ff566e"),
 }: EnvironmentVariablesEditorProps, ref) {
   const toast = useOptionalToastActions();
   const editorRootRef = useRef<HTMLDivElement | null>(null);
@@ -408,7 +409,7 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
       }
     }
     updateDraft(working);
-    toast?.pushToast({ title: `Imported ${pairs.length} variable${pairs.length === 1 ? "" : "s"}`, tone: "success" });
+    toast?.pushToast({ title: `Imported ${pairs.length} variable${enOnly(pairs.length === 1 ? "" : "s")}`, tone: "success" });
     return true;
   }
 
@@ -476,16 +477,15 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
       {attentionCount > 1 ? (
         <p className="inline-flex items-center gap-1.5 text-(length:--text-micro) font-medium text-amber-700 dark:text-amber-400">
           <AlertCircle className="size-3.5" />
-          {attentionCount} bindings need attention
-        </p>
+          {attentionCount}{" "}{i18nT("s.99c28eaf2b")}</p>
       ) : null}
 
       {hasRows ? (
         <>
           {/* Header (desktop only) */}
           <div className="hidden gap-x-1.5 @[40rem]/env:grid @[40rem]/env:grid-cols-(--gtc-14)">
-            <span className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">Name</span>
-            <span className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">Value</span>
+            <span className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">{i18nT("s.709a23220f")}</span>
+            <span className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">{i18nT("s.8dce170de2")}</span>
             <span />
           </div>
 
@@ -520,7 +520,7 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
           })}
         </>
       ) : (
-        <p className="text-sm text-muted-foreground">No environment variables</p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.8122ef0818")}</p>
       )}
 
       {/* Footer bar */}
@@ -538,9 +538,7 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
         {quickBind.length > 0 && !disabled ? (
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1 text-(length:--text-micro) text-muted-foreground/70">
-              <KeyRound className="size-3" />
-              Recently used:
-            </span>
+              <KeyRound className="size-3" />{i18nT("s.f824a0e2e7")}</span>
             {quickBind.map((secret) => (
               <button
                 key={secret.id}
@@ -565,10 +563,10 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
           <div className="flex min-w-0 flex-col gap-0.5">
             <div className="flex items-center gap-2 text-sm font-medium">
               <span className="size-2 rounded-full bg-amber-500 shadow-(--shadow-extract-13)" />
-              <span>Unsaved changes</span>
+              <span>{i18nT("s.29267269c0")}</span>
             </div>
             {changeSummaryText ? (
-              <p className="min-w-0 truncate pl-4 text-xs text-amber-950/80 dark:text-amber-100/80" title={changeSummaryText}>
+              <p className="min-w-0 truncate ps-4 text-xs text-amber-950/80 dark:text-amber-100/80" title={changeSummaryText}>
                 {changeSummaryText}
               </p>
             ) : null}
@@ -579,18 +577,14 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
               onClick={revertDraft}
               className="inline-flex h-9 items-center gap-1.5 rounded-md border border-amber-500/30 bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-amber-500/10 dark:bg-background/80"
             >
-              <RotateCcw className="size-4" />
-              Revert
-            </button>
+              <RotateCcw className="size-4" />{i18nT("s.272607a7bd")}</button>
             <button
               type="button"
               onClick={saveDraft}
               disabled={hasSecretShapedName}
               className="inline-flex h-9 items-center gap-1.5 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:pointer-events-none disabled:opacity-50"
             >
-              <Save className="size-4" />
-              Save
-            </button>
+              <Save className="size-4" />{i18nT("s.efc007a393")}</button>
           </div>
         </div>
       ) : null}
@@ -599,10 +593,7 @@ export const EnvironmentVariablesEditor = forwardRef<EnvironmentVariablesEditorH
       {rows.some((row) => row.source === "user_secret" && row.userSecretKey) ? (
         <p className="inline-flex items-start gap-1 text-(length:--text-micro) text-muted-foreground/70">
           <UserRound className="mt-0.5 size-3 shrink-0" />
-          <span>
-            User secrets resolve from the user responsible for the run. Required bindings fail until that user
-            sets their value under Secrets → My secrets.
-          </span>
+          <span>{i18nT("s.373c3c60e6")}</span>
         </p>
       ) : null}
       </div>

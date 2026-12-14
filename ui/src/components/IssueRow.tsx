@@ -27,6 +27,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { TaskRowColumnCells, useTaskListColumns, type TaskRowColumnValues } from "./TaskListColumns";
 import { CellMarquee, HoveredCellContext, useCellMarqueeHover } from "./CellMarquee";
 import { taskStatusIconProps } from "@/lib/task-status-presentation";
+import { t as i18nT } from "@/i18n";
 
 export type IssueRowUnreadState = "hidden" | "visible" | "fading";
 export type IssueRowPresentation = "legacy" | "task";
@@ -115,7 +116,7 @@ export function InboxArchiveButton({
   archived?: boolean;
   iconOnly?: boolean;
 }) {
-  const label = archived ? "Restore from archive" : "Archive";
+  const label = archived ? i18nT("s.738f65ccc4") : i18nT("s.2621c6fd51");
   const Icon = archived ? ArchiveRestore : Archive;
   return (
     <button
@@ -216,7 +217,7 @@ export function IssueRow({
         "inline-flex h-4 w-4 items-center justify-center rounded-full transition-colors",
         selected ? "hover:bg-muted/80" : "hover:bg-blue-500/20",
       )}
-      aria-label="Mark as read"
+      aria-label={i18nT("s.c1ee860bc3")}
     >
       <span
         className={cn(
@@ -246,12 +247,10 @@ export function IssueRow({
   const parkedBlockerIndicator = hasAssignedBacklogBlocker(issue.blockedBy) ? (
     <Badge variant="outline"
       data-testid="issue-row-parked-blocker"
-      className="[&>svg]:size-2.5 ml-1.5 gap-0.5 border-amber-500/60 bg-amber-500/15 text-(length:--text-nano) text-amber-700 dark:text-amber-300"
-      title="Blocked by parked work — at least one assigned blocker is in backlog and will not wake its assignee."
+      className="[&>svg]:size-2.5 ms-1.5 gap-0.5 border-amber-500/60 bg-amber-500/15 text-(length:--text-nano) text-amber-700 dark:text-amber-300"
+      title={i18nT("s.1230f76aa8")}
     >
-      <Flag className="h-2.5 w-2.5" aria-hidden />
-      Blocked by parked work
-    </Badge>
+      <Flag className="h-2.5 w-2.5" aria-hidden />{i18nT("s.2da68c9a24")}</Badge>
   ) : null;
 
   const personalArchiveControl = archiveAction ? (
@@ -276,7 +275,7 @@ export function IssueRow({
             disableIssueQuicklook
             issuePrefetch={issue}
             onClickCapture={() => rememberIssueDetailLocationState(issuePathId, detailState)}
-            aria-label={`Open task ${identifier} (${statusLabel})`}
+            aria-label={i18nT("s.6caad4c201", { identifier: identifier, statusLabel: statusLabel })}
             className="task-row-status-link"
             data-slot="task-row-status"
           >
@@ -309,7 +308,7 @@ export function IssueRow({
           refreshed && "task-row-link",
         )}
       >
-        <span className="sr-only">Open {identifier}: {issue.title}</span>
+        <span className="sr-only">{i18nT("s.13250d531d", { identifier, title: issue.title })}</span>
       </Link>
     );
     return (
@@ -332,8 +331,8 @@ export function IssueRow({
           data-selected={selected ? "true" : undefined}
           data-current-step={checklistCurrentStep ? "true" : undefined}
           className={cn(
-            "group relative flex min-w-0 items-start gap-2 rounded-lg py-2.5 pr-2 text-sm no-underline text-inherit sm:items-center sm:py-2",
-            !refreshed && (showUnreadSlot ? "pl-4" : "pl-2 sm:pl-4"),
+            "group relative flex min-w-0 items-start gap-2 rounded-lg py-2.5 pe-2 text-sm no-underline text-inherit sm:items-center sm:py-2",
+            !refreshed && (showUnreadSlot ? "ps-4" : "ps-2 sm:ps-4"),
             "[&_button]:relative [&_button]:z-10",
             selected ? "bg-accent/50 hover:bg-accent/50" : "hover:bg-accent/50",
             checklistCurrentStep && "bg-primary/5",
@@ -347,7 +346,7 @@ export function IssueRow({
           {showUnreadSlot ? (
             <span
               data-testid="issue-row-unread-slot"
-              className="absolute left-0 top-3 inline-flex h-4 w-4 items-center justify-center sm:top-1/2 sm:-translate-y-1/2"
+              className="absolute start-0 top-3 inline-flex h-4 w-4 items-center justify-center sm:top-1/2 sm:-translate-y-1/2"
             >
               {showUnreadDot ? unreadDotButton : null}
             </span>
@@ -367,7 +366,7 @@ export function IssueRow({
                   >
                     <span
                       data-slot="task-row-tree-connector"
-                      className="absolute -inset-y-3 left-7 w-px bg-background"
+                      className="absolute -inset-y-3 start-7 w-px bg-background"
                     >
                       {gapForChevron ? (
                         <span className="absolute inset-0 flex flex-col">
@@ -412,7 +411,7 @@ export function IssueRow({
                   {recoveryIndicator ? (
                     <Tooltip>
                       <TooltipTrigger asChild>
-                        <span tabIndex={0} aria-label="Task recovery status" className="relative z-10 inline-flex text-muted-foreground sm:hidden">
+                        <span tabIndex={0} aria-label={i18nT("s.15714bb9ec")} className="relative z-10 inline-flex text-muted-foreground sm:hidden">
                           <CircleAlert className="h-4 w-4" />
                         </span>
                       </TooltipTrigger>
@@ -422,7 +421,7 @@ export function IssueRow({
                 </span>
               ) : recoveryIndicator}
               {mobileTitleMeta ? (
-                <span className="ml-auto shrink-0 whitespace-nowrap text-right text-xs text-muted-foreground sm:hidden">
+                <span className="ms-auto shrink-0 whitespace-nowrap text-end text-xs text-muted-foreground sm:hidden">
                   {mobileTitleMeta}
                 </span>
               ) : null}
@@ -437,7 +436,7 @@ export function IssueRow({
 
           <span
             data-slot="task-row-trailing"
-            className="ml-auto hidden min-w-0 shrink-0 items-center gap-2 sm:flex"
+            className="ms-auto hidden min-w-0 shrink-0 items-center gap-2 sm:flex"
           >
             {refreshed && columnValues ? (
               <>
@@ -457,12 +456,12 @@ export function IssueRow({
                 {actions ? <span data-slot="task-row-actions" className="flex shrink-0 items-center gap-1">{actions}</span> : null}
                 {onArchive ? <InboxArchiveButton onArchive={onArchive} disabled={archiveDisabled} compact /> : null}
                 {showIdentifier ? (
-                  <span data-slot="task-row-identifier" data-marquee-cell={refreshed ? "identifier" : undefined} className="w-20 shrink-0 text-right font-mono text-xs text-muted-foreground">
+                  <span data-slot="task-row-identifier" data-marquee-cell={refreshed ? "identifier" : undefined} className="w-20 shrink-0 text-end font-mono text-xs text-muted-foreground">
                     {refreshed ? <CellMarquee cell="identifier">{identifier}</CellMarquee> : identifier}
                   </span>
                 ) : null}
                 {trailingMeta ? (
-                  <span data-slot="task-row-timestamp" data-marquee-cell={refreshed ? "timestamp" : undefined} className="w-24 shrink-0 truncate text-right text-xs text-muted-foreground">
+                  <span data-slot="task-row-timestamp" data-marquee-cell={refreshed ? "timestamp" : undefined} className="w-24 shrink-0 truncate text-end text-xs text-muted-foreground">
                     {refreshed ? <CellMarquee cell="timestamp">{trailingMeta}</CellMarquee> : trailingMeta}
                   </span>
                 ) : null}
@@ -490,8 +489,8 @@ export function IssueRow({
         // No color transition on the row band: hover/selection must snap
         // instantly. A fade (transition-colors) leaves a trail of fading bands
         // when scrubbing the mouse fast across the list.
-        "group relative flex items-start gap-2 rounded-lg py-2.5 pr-3 text-sm no-underline text-inherit sm:items-center sm:py-2 sm:pl-1",
-        showUnreadSlot ? "pl-4" : "pl-2",
+        "group relative flex items-start gap-2 rounded-lg py-2.5 pe-3 text-sm no-underline text-inherit sm:items-center sm:py-2 sm:ps-1",
+        showUnreadSlot ? "ps-4" : "ps-2",
         "[&_button]:relative [&_button]:z-10",
         // Divider + hover/selected/checklist wash live on the ROOT row band so
         // the tint paints BEHIND the content and `last:border-b-0` matches the
@@ -518,7 +517,7 @@ export function IssueRow({
           "absolute inset-0 rounded-lg no-underline text-inherit focus-visible:z-10 focus-visible:outline-none focus-visible:ring-(length:--rad-3) focus-visible:ring-ring",
         )}
       >
-        <span className="sr-only">Open {identifier}: {issue.title}</span>
+        <span className="sr-only">{i18nT("s.13250d531d", { identifier, title: issue.title })}</span>
       </Link>
       <span className="flex shrink-0 items-center gap-1 pt-px sm:hidden">
         {mobileLeading ?? <StatusIcon {...taskStatusIconProps(issue)} size="md" className={selectedStatusClass} />}
@@ -535,7 +534,7 @@ export function IssueRow({
           {recoveryIndicator}
         </span>
         {checklistDependencyChips ? (
-          <span className="flex flex-wrap gap-1 sm:order-3 sm:ml-(--sz-calc-13)">
+          <span className="flex flex-wrap gap-1 sm:order-3 sm:ms-(--sz-calc-13)">
             {checklistDependencyChips}
           </span>
         ) : null}
@@ -571,7 +570,7 @@ export function IssueRow({
                     bg-background underlay: dark-mode --border is translucent,
                     so overlapping row segments would stack brighter without
                     an opaque base. */}
-                <span className="absolute -inset-y-3 left-8 w-px bg-background">
+                <span className="absolute -inset-y-3 start-8 w-px bg-background">
                   {gapForChevron ? (
                     // Two border segments centering a 14px (h-3.5) transparent
                     // gap for the row's own chevron.
@@ -614,7 +613,7 @@ export function IssueRow({
         </span>
       </span>
       {(onArchive || desktopTrailing || trailingMeta || externalObjectSummary) ? (
-        <span className="ml-auto hidden shrink-0 items-center gap-2 sm:order-3 sm:flex sm:gap-3">
+        <span className="ms-auto hidden shrink-0 items-center gap-2 sm:order-3 sm:flex sm:gap-3">
           {onArchive ? (
             <InboxArchiveButton onArchive={onArchive} disabled={archiveDisabled} />
           ) : null}
@@ -632,7 +631,7 @@ export function IssueRow({
         // Inbox rows reserve a mobile gutter on both read and unread rows. The
         // full control stays inside overflow-clipping row containers while its
         // absolute position avoids shifting or covering the leading control.
-        <span className="absolute left-0 top-1/2 inline-flex h-4 w-4 -translate-y-1/2 items-center justify-center sm:hidden">
+        <span className="absolute start-0 top-1/2 inline-flex h-4 w-4 -translate-y-1/2 items-center justify-center sm:hidden">
           {unreadDotButton}
         </span>
       ) : null}
@@ -666,8 +665,8 @@ function renderRecoveryChip(
         selected ? "!border-muted-foreground !text-muted-foreground" : null,
       )}
       title={detail
-        ? `${label} — ${detail}. Open the source task to act.`
-        : `${label} — open the source task to act.`}
+        ? i18nT("s.a581675505", { label: label, detail: detail })
+        : i18nT("s.cfef0dbc91", { label: label })}
     >
       <Icon className="h-2.5 w-2.5" aria-hidden />
       {label}

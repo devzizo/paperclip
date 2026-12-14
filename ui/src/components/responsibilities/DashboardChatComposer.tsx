@@ -14,6 +14,7 @@ import { agentIdFromChatValue, chatAgentOptions, defaultChatAgent } from "@/lib/
 import { queryKeys } from "@/lib/queryKeys";
 import { getRecentAssigneeIds, trackRecentAssignee } from "@/lib/recent-assignees";
 import { Link } from "@/lib/router";
+import { t as i18nT } from "@/i18n";
 
 /** Below the app's mobile breakpoint the composer uses its mobile sizing (16px text, so iOS does not zoom). */
 const MOBILE_QUERY = "(max-width: 767px)";
@@ -97,8 +98,7 @@ export function DashboardChatComposer({
   if (options.length === 0) {
     return (
       <p className="mx-auto w-full max-w-(--tc-shell-max-w) text-sm text-muted-foreground" data-dashboard-chat="no-agents">
-        <Link to="/agents/new" className="underline underline-offset-4 hover:text-foreground">Add an agent</Link> to start a chat from here.
-      </p>
+        <Link to="/agents/new" className="underline underline-offset-4 hover:text-foreground">{i18nT("s.5642921e1d")}</Link>{" "}{i18nT("s.8e11eed4cb")}</p>
     );
   }
 

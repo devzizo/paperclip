@@ -18,6 +18,7 @@ import {
   type LowTrustBoundaryTarget,
 } from "../lib/trust-policy-ui";
 import { cn } from "../lib/utils";
+import { t as i18nT, enOnly } from "@/i18n";
 
 const inputClass =
   "w-full rounded-md border border-border px-2.5 py-1.5 bg-transparent outline-none text-sm font-mono placeholder:text-muted-foreground/40";
@@ -32,7 +33,7 @@ function PolicyRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-start justify-between gap-3 py-1.5 text-sm">
       <span className="shrink-0 text-xs text-muted-foreground">{label}</span>
-      <span className={cn("min-w-0 text-right", value === "-" && "text-muted-foreground")}>{value}</span>
+      <span className={cn("min-w-0 text-end", value === "-" && "text-muted-foreground")}>{value}</span>
     </div>
   );
 }
@@ -139,27 +140,27 @@ export function TrustPresetSection({
             <div className="min-w-0 flex-1 space-y-2">
               <div>
                 <p className="font-medium">
-                  {hasScope ? "Containment active" : "Containment not configured"}
+                  {hasScope ? i18nT("s.363419ef10") : i18nT("s.f12feb9055")}
                 </p>
                 <p className="mt-1 text-xs leading-5">
                   {hasScope
-                    ? "This agent can only read and mutate work inside its assigned review boundary. Raw output is quarantined from higher-trust agents until a trusted reviewer promotes it."
-                    : "This agent is set to low-trust review, but no project, root issue, or issue scope is set in the core policy. Add a scope before this agent can run without denial."}
+                    ? i18nT("s.829fc1f35e")
+                    : i18nT("s.123ec6e584")}
                 </p>
               </div>
               {projectAccessEditor && (boundary?.projectIds?.length ?? 0) > 1 ? null : boundaryEditable ? (
                 <div className="rounded-md border border-border/70 bg-background/70 p-3 text-foreground space-y-3">
                   <div className="grid gap-3 sm:grid-cols-(--gtc-12)">
-                    <Field label="Boundary type">
+                    <Field label={i18nT("s.493a07d41e")}>
                       <select
                         className={inputClass}
                         value={targetType}
                         onChange={(event) => setTargetType(event.target.value as LowTrustBoundaryTargetType)}
                         disabled={disabled}
                       >
-                        <option value="project">Project</option>
-                        <option value="root_issue">Root issue</option>
-                        {allowSingleIssue && <option value="issue">Issue</option>}
+                        <option value="project">{i18nT("s.f6f4da8d93")}</option>
+                        <option value="root_issue">{i18nT("s.aa4650ffaa")}</option>
+                        {allowSingleIssue && <option value="issue">{i18nT("s.73781a127e")}</option>}
                       </select>
                     </Field>
                     <Field label={BOUNDARY_TARGET_LABELS[targetType]}>
@@ -171,10 +172,10 @@ export function TrustPresetSection({
                       >
                         <option value="">
                           {candidatesLoading
-                            ? "Loading…"
+                            ? i18nT("s.33ce417454")
                             : targetCandidates.length === 0
-                              ? `No ${targetType === "project" ? "projects" : "issues"} available`
-                              : "Select boundary"}
+                              ? i18nT("s.33b1ab9087", { v0: enOnly(targetType === "project" ? "projects" : "issues") })
+                              : i18nT("s.4f8eb03fd9")}
                         </option>
                         {targetCandidates.map((candidate) => (
                           <option key={candidate.id} value={candidate.id}>
@@ -185,9 +186,7 @@ export function TrustPresetSection({
                     </Field>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs text-muted-foreground">
-                      CE saves one containment boundary at a time. Saved policies include this organization id.
-                    </p>
+                    <p className="text-xs text-muted-foreground">{i18nT("s.f45d6dcab4")}</p>
                     {boundaryTarget ? (
                       <Button
                         type="button"
@@ -196,48 +195,41 @@ export function TrustPresetSection({
                         className="h-7 px-2.5 text-xs"
                         onClick={handleClearBoundary}
                         disabled={disabled}
-                      >
-                        Clear boundary
-                      </Button>
+                      >{i18nT("s.d680614c63")}</Button>
                     ) : null}
                   </div>
                 </div>
               ) : (
                 <div className="rounded-md border border-border/70 bg-background/70 p-3 text-foreground">
-                  <p className="text-sm font-medium">Managed by EE/API</p>
-                  <p className="mt-1 text-xs leading-5 text-muted-foreground">
-                    This policy has {summarizeLowTrustBoundaryTarget(boundary).toLowerCase()} and cannot be edited by the CE single-boundary editor.
-                  </p>
+                  <p className="text-sm font-medium">{i18nT("s.094ef82ad0")}</p>
+                  <p className="mt-1 text-xs leading-5 text-muted-foreground">{i18nT("s.fea11b0c9e")}{" "}{summarizeLowTrustBoundaryTarget(boundary).toLowerCase()}{" "}{i18nT("s.30231729dc")}</p>
                 </div>
               )}
-              {!projectAccessEditor && <p className="text-xs text-muted-foreground">
-                Want to set more than one containment boundary?{" "}
+              {!projectAccessEditor && <p className="text-xs text-muted-foreground">{i18nT("s.2aaea8301a")}{" "}
                 <a
                   className="underline underline-offset-2 hover:text-foreground"
                   href="https://paperclip.ing/ee"
                   target="_blank"
                   rel="noreferrer"
-                >
-                  Get Paperclip EE.
-                </a>
+                >{i18nT("s.43ce8c67d7")}</a>
               </p>}
               <CollapsibleSection
-                title="View policy"
+                title={i18nT("s.7a567455f6")}
                 open={policyOpen}
                 onToggle={() => setPolicyOpen((open) => !open)}
               >
                 <div className="divide-y divide-border/60 text-foreground">
-                  <PolicyRow label="Preset" value="Low-trust review v1" />
-                  <PolicyRow label="Raw output" value="Quarantined from higher-trust agents" />
-                  <PolicyRow label="Projects" value={formatCount(boundary?.projectIds, "project", "projects")} />
-                  <PolicyRow label="Root issue" value={boundary?.rootIssueId ? boundary.rootIssueId.slice(0, 8) : "-"} />
-                  <PolicyRow label="Explicit issues" value={formatCount(boundary?.issueIds, "issue", "issues")} />
-                  <PolicyRow label="Allowed agents" value={formatCount(boundary?.allowedAgentIds, "agent", "agents")} />
-                  <PolicyRow label="Allowed tools" value={boundary?.allowedToolClasses?.join(" · ") || "-"} />
-                  <PolicyRow label="Allowed secrets" value={formatCount(boundary?.allowedSecretBindingIds, "binding", "bindings")} />
-                  <PolicyRow label="Promotion target" value={boundary?.outputPromotionTarget?.issueId?.slice(0, 8) ?? "-"} />
+                  <PolicyRow label={i18nT("s.bca788763d")} value="Low-trust review v1" />
+                  <PolicyRow label={i18nT("s.4eb7eed754")} value="Quarantined from higher-trust agents" />
+                  <PolicyRow label={i18nT("s.53e890d5f0")} value={formatCount(boundary?.projectIds, "project", "projects")} />
+                  <PolicyRow label={i18nT("s.aa4650ffaa")} value={boundary?.rootIssueId ? boundary.rootIssueId.slice(0, 8) : "-"} />
+                  <PolicyRow label={i18nT("s.1dc6aa3a66")} value={formatCount(boundary?.issueIds, "issue", "issues")} />
+                  <PolicyRow label={i18nT("s.955d29acc7")} value={formatCount(boundary?.allowedAgentIds, "agent", "agents")} />
+                  <PolicyRow label={i18nT("s.36b4663d00")} value={boundary?.allowedToolClasses?.join(" · ") || "-"} />
+                  <PolicyRow label={i18nT("s.dc6340920b")} value={formatCount(boundary?.allowedSecretBindingIds, "binding", "bindings")} />
+                  <PolicyRow label={i18nT("s.06f407ad9d")} value={boundary?.outputPromotionTarget?.issueId?.slice(0, 8) ?? "-"} />
                   <PolicyRow
-                    label="EE fields"
+                    label={i18nT("s.a00cccb900")}
                     value={Object.keys(policy ?? {}).some((key) => !["trustPreset", "reviewPreset", "trustBoundary"].includes(key))
                       ? "Custom advanced policy fields preserved"
                       : "-"}
@@ -252,7 +244,7 @@ export function TrustPresetSection({
     return (
       <div className="flex flex-col gap-(--agent-detail-module-gap)">
         <div className="agent-trust-cards grid gap-(--agent-detail-module-gap) sm:grid-cols-3">
-          <div role="radiogroup" aria-label="Trust preset" className="contents">
+          <div role="radiogroup" aria-label={i18nT("s.65905bf945")} className="contents">
             {(["low_trust_review", "standard"] as const).map((value) => {
               const selected = preset === value;
               return (
@@ -265,7 +257,7 @@ export function TrustPresetSection({
                   disabled={disabled}
                   onClick={() => (selected ? undefined : handlePresetChange(value))}
                   className={cn(
-                    "flex min-h-(--agent-detail-tile-min-h) flex-col gap-2 rounded-lg border bg-(--agent-detail-tile) p-(--agent-detail-module-inset) text-left transition-colors outline-none hover:bg-(--agent-detail-tile-hover) focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60",
+                    "flex min-h-(--agent-detail-tile-min-h) flex-col gap-2 rounded-lg border bg-(--agent-detail-tile) p-(--agent-detail-module-inset) text-start transition-colors outline-none hover:bg-(--agent-detail-tile-hover) focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60",
                     selected ? "border-foreground" : "border-transparent",
                   )}
                 >
@@ -283,9 +275,7 @@ export function TrustPresetSection({
         {containment}
         {lowTrust ? projectAccessEditor : null}
         {managedPermissions.authorizationPolicy?.reviewPreset ? null : (
-          <p className="text-xs text-muted-foreground">
-            Advanced permissions remain editable through the EE permissions extension when installed.
-          </p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.77c3740637")}</p>
         )}
       </div>
     );
@@ -293,9 +283,9 @@ export function TrustPresetSection({
 
   return (
     <div>
-      <h3 className="mb-3 text-sm font-medium">Trust</h3>
+      <h3 className="mb-3 text-sm font-medium">{i18nT("s.33a579ffc0")}</h3>
       <div className="rounded-lg border border-border p-4 space-y-3">
-        <Field label="Trust preset" hint="Choose how broadly this agent can read and act on Paperclip work objects.">
+        <Field label={i18nT("s.65905bf945")} hint={i18nT("s.ee3fc788fd")}>
           <select
             className={inputClass}
             value={preset}
@@ -313,9 +303,7 @@ export function TrustPresetSection({
         {lowTrust && projectAccessEditor}
 
         {managedPermissions.authorizationPolicy?.reviewPreset ? null : (
-          <p className="text-xs text-muted-foreground">
-            Advanced permissions remain editable through the EE permissions extension when installed.
-          </p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.77c3740637")}</p>
         )}
       </div>
     </div>

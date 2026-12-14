@@ -29,6 +29,7 @@ import {
 } from "@/lib/responsibilities";
 import { cn } from "@/lib/utils";
 import { ResponsibilityBarFields } from "./ResponsibilityBarFields";
+import { t as i18nT } from "@/i18n";
 
 export interface ProposedResponsibilitiesReviewResult {
   /** Responsibilities the person confirmed in this action (now `active`), as the server saved them. */
@@ -172,7 +173,7 @@ function AdjustForm({
   return (
     <form className="flex flex-col gap-4" onSubmit={onSubmit} noValidate aria-label={`Adjust ${proposal.title}`}>
       <label className="flex flex-col gap-1.5 text-sm">
-        <span className="font-medium text-foreground">What you own</span>
+        <span className="font-medium text-foreground">{i18nT("s.95d71ca3a6")}</span>
         <Input
           autoFocus
           value={editing.title}
@@ -180,7 +181,7 @@ function AdjustForm({
           aria-invalid={titleMissing || undefined}
           onChange={(event) => onChange({ ...editing, title: event.target.value })}
         />
-        {titleMissing ? <span className="text-xs text-destructive">Name what you own</span> : null}
+        {titleMissing ? <span className="text-xs text-destructive">{i18nT("s.098b48bd31")}</span> : null}
       </label>
       <ResponsibilityBarFields
         draft={editing.draft}
@@ -190,15 +191,11 @@ function AdjustForm({
         problems={showProblems && !checked.ok ? checked.problems : undefined}
       />
       {blankMetric && editing.serverMissing.length === 0 ? (
-        <p className="text-xs text-muted-foreground">You can leave what you measure blank and set it up later.</p>
+        <p className="text-xs text-muted-foreground">{i18nT("s.2043c3d663")}</p>
       ) : null}
       <div className="flex items-center justify-between gap-2">
-        <Button type="button" variant="ghost" size="sm" onClick={onCancel}>
-          Cancel
-        </Button>
-        <Button type="submit" size="sm">
-          Save and confirm
-        </Button>
+        <Button type="button" variant="ghost" size="sm" onClick={onCancel}>{i18nT("s.77dfd2135f")}</Button>
+        <Button type="submit" size="sm">{i18nT("s.27e53f8dd4")}</Button>
       </div>
     </form>
   );
@@ -216,11 +213,11 @@ function ProposalSummary({ proposal }: { proposal: ResponsibilityWithRollup }) {
         <p className="text-sm tabular-nums text-muted-foreground">{describeMetricReading(metric).summary}</p>
       ) : null}
       {missing.length > 0 ? (
-        <p className="text-xs text-muted-foreground">Needs {joinFieldLabels(missing)} before you can confirm it.</p>
+        <p className="text-xs text-muted-foreground">{i18nT("s.e3a74d5329")}{" "}{joinFieldLabels(missing)}{" "}{i18nT("s.e98b1b8764")}</p>
       ) : null}
       {proposal.evidence ? (
         <p className="text-xs text-muted-foreground">
-          <span className="font-medium">Why: </span>
+          <span className="font-medium">{i18nT("s.01bb3cc187")}{" "}</span>
           {proposal.evidence}
         </p>
       ) : null}
@@ -397,7 +394,7 @@ export function ProposedResponsibilitiesReview({
         {complete.length > 1 ? (
           <Button size="sm" onClick={() => void confirmAll()} disabled={confirmingAll}>
             <Check aria-hidden="true" />
-            {confirmingAll ? "Confirming…" : `Confirm all ${complete.length}`}
+            {confirmingAll ? i18nT("s.0c2708b8be") : i18nT("s.90f80cafa7", { length: complete.length })}
           </Button>
         ) : null}
       </div>
@@ -405,7 +402,7 @@ export function ProposedResponsibilitiesReview({
         {groups.map((group) => (
           <div key={group.area?.id ?? "__no_area__"} className="flex flex-col gap-2" data-area-group={group.area?.id ?? "none"}>
             <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              {group.area ? group.area.title : "No area"}
+              {group.area ? group.area.title : i18nT("s.59c9753199")}
             </h3>
             <Card elevation="low" className="gap-0 py-1">
               <ul className="flex flex-col">
@@ -433,17 +430,11 @@ export function ProposedResponsibilitiesReview({
                           <ProposalSummary proposal={item} />
                           <div className="flex flex-wrap items-center gap-2">
                             <Button size="sm" onClick={() => confirm(item)} disabled={!!rowBusy || confirmingAll}>
-                              <Check aria-hidden="true" />
-                              Confirm
-                            </Button>
+                              <Check aria-hidden="true" />{i18nT("s.04a212215e")}</Button>
                             <Button size="sm" variant="ghost" onClick={() => startEditing(item)} disabled={!!rowBusy || confirmingAll}>
-                              <Pencil aria-hidden="true" />
-                              Adjust
-                            </Button>
+                              <Pencil aria-hidden="true" />{i18nT("s.ab166bd5e8")}</Button>
                             <Button size="sm" variant="ghost" onClick={() => void dismiss(item)} disabled={!!rowBusy || confirmingAll}>
-                              <X aria-hidden="true" />
-                              Dismiss
-                            </Button>
+                              <X aria-hidden="true" />{i18nT("s.70afe9eff3")}</Button>
                           </div>
                         </>
                       )}

@@ -23,11 +23,11 @@ export function StateFlag({ review, count, className }: { review: Review; /** On
     <span className={cn("inline-block rotate-(--tac-tilt-flag)", className)} style={SHADOW} data-tac-flag={review}>
       <span className="block bg-(--tac-flag-key) p-px" style={KEY_FLAG}>
         <span
-          className="relative flex h-(--tac-flag-h) items-center whitespace-nowrap bg-(--tac-flag) pl-3 pr-3.5 text-(length:--text-nano) font-semibold leading-none text-(--tac-flag-ink)"
+          className="relative flex h-(--tac-flag-h) items-center whitespace-nowrap bg-(--tac-flag) ps-3 pe-3.5 text-(length:--text-nano) font-semibold leading-none text-(--tac-flag-ink)"
           style={flag(review, "var(--tac-clip-flag)")}
         >
           {/* The gummed end. */}
-          <span aria-hidden className="absolute inset-y-0 left-0 block w-1.5 bg-(--tac-flag-glue)" />
+          <span aria-hidden className="absolute inset-y-0 start-0 block w-1.5 bg-(--tac-flag-glue)" />
           {REVIEW_LABEL[review]}
           {count != null ? (
             <>

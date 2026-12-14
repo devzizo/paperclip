@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 export function ExecutorManagementSetup({ connection, onClose }: { connection: ToolConnection; onClose: () => void }) {
   const [url, setUrl] = useState(typeof connection.config?.managementUrl === "string" ? connection.config?.managementUrl : "");
@@ -25,11 +26,11 @@ export function ExecutorManagementSetup({ connection, onClose }: { connection: T
     queries.setQueryData(queryKeys.tools.aggregatorApps(connection.id, userId), result);
   }, onSuccess: async () => { await queries.invalidateQueries({ queryKey: queryKeys.tools.connections(connection.companyId) }); onClose(); } });
   return <Dialog open onOpenChange={open => { if (!open && !save.isPending) onClose(); }}><DialogContent className={ANALYTICS_MASK_CLASS}>
-    <DialogHeader><DialogTitle>Executor console</DialogTitle><DialogDescription>Choose where to manage accounts for <span className={ANALYTICS_MASK_CLASS}>“{connection.name}”</span>. Include your workspace path.</DialogDescription></DialogHeader>
+    <DialogHeader><DialogTitle>{i18nT("s.44d467d766")}</DialogTitle><DialogDescription>{i18nT("s.68fa068d27")}{" "}<span className={ANALYTICS_MASK_CLASS}>“{connection.name}”</span>{i18nT("s.2f04cce4c5")}</DialogDescription></DialogHeader>
     <form className="space-y-4" onSubmit={event => { event.preventDefault(); save.mutate(); }}>
-      <div className="space-y-2"><Label htmlFor="executor-console-url">Console URL</Label><Input id="executor-console-url" type="url" required value={url} onChange={event => setUrl(event.target.value)} /></div>
+      <div className="space-y-2"><Label htmlFor="executor-console-url">{i18nT("s.7a87219618")}</Label><Input id="executor-console-url" type="url" required value={url} onChange={event => setUrl(event.target.value)} /></div>
       {save.error ? <p role="alert" className="text-sm text-destructive">{describeError(save.error).body}</p> : null}
-      <DialogFooter className="sm:justify-between"><Button type="button" variant="ghost" onClick={onClose} disabled={save.isPending}>Cancel</Button><Button type="submit" disabled={!settled || save.isPending || !url.trim()}>{save.isPending ? "Saving…" : "Save"}</Button></DialogFooter>
+      <DialogFooter className="sm:justify-between"><Button type="button" variant="ghost" onClick={onClose} disabled={save.isPending}>{i18nT("s.77dfd2135f")}</Button><Button type="submit" disabled={!settled || save.isPending || !url.trim()}>{save.isPending ? i18nT("s.56a2285c5b") : i18nT("s.efc007a393")}</Button></DialogFooter>
     </form>
   </DialogContent></Dialog>;
 }

@@ -27,6 +27,7 @@ import {
   WorkKind,
 } from "./ResponsibilityViewParts";
 import type { ResponsibilityViewProps } from "./view-props";
+import { t as i18nT } from "@/i18n";
 
 const CAP: Record<WorkItemKind, number> = { project: 3, task: 4, routine: 3 };
 const TITLE: Record<WorkItemKind, string> = { project: "Projects", task: "Tasks", routine: "Routines" };
@@ -83,7 +84,7 @@ function BearingRow({ entry, automate }: { entry: BearingItem; automate?: Automa
         to={item.href}
         className={cn(
           "flex min-w-0 items-start gap-3 px-4 py-2 text-sm transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-          onMakeRoutine && "pr-18",
+          onMakeRoutine && "pe-18",
         )}
       >
         <span className="mt-0.5">
@@ -108,7 +109,7 @@ function BearingRow({ entry, automate }: { entry: BearingItem; automate?: Automa
         </span>
       </Link>
       {automate ? (
-        <span className="absolute right-3 top-2 flex items-center gap-0.5">
+        <span className="absolute end-3 top-2 flex items-center gap-0.5">
           <Button
             type="button"
             size="icon-xs"
@@ -127,8 +128,8 @@ function BearingRow({ entry, automate }: { entry: BearingItem; automate?: Automa
             size="icon-xs"
             variant="ghost"
             className="text-muted-foreground"
-            aria-label={`Set up “${item.title}” by hand`}
-            title="Set it up by hand"
+            aria-label={i18nT("s.ebf71c25a9", { title: item.title })}
+            title={i18nT("s.bbf48a3373")}
             onClick={automate.onByHand}
             data-make-routine=""
           >
@@ -171,7 +172,7 @@ function CappedList({
         ) : (
           <p className="px-4 py-2 text-sm text-muted-foreground">{EMPTY[kind]}</p>
         )}
-        {more > 0 ? <p className="border-t border-border px-4 py-1.5 text-xs text-muted-foreground">and {more} more</p> : null}
+        {more > 0 ? <p className="border-t border-border px-4 py-1.5 text-xs text-muted-foreground">{i18nT("s.cffa50a32c")}{" "}{more}{" "}{i18nT("s.e7c95b4c28")}</p> : null}
       </Card>
     </section>
   );
@@ -182,13 +183,9 @@ function BearingKey() {
   return (
     <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground" data-bearing-key="">
       <span className={cn("flex items-center gap-1", BEARING_TEXT.holding)}>
-        <BearingIcon bearing="holding" />
-        Holding the number back
-      </span>
+        <BearingIcon bearing="holding" />{i18nT("s.d6309ab82d")}</span>
       <span className={cn("flex items-center gap-1", BEARING_TEXT.moving)}>
-        <BearingIcon bearing="moving" />
-        Moving it
-      </span>
+        <BearingIcon bearing="moving" />{i18nT("s.46211d1173")}</span>
     </p>
   );
 }
@@ -278,16 +275,14 @@ export function ResponsibilityOneScreen({
         <Card id="responsibility-bar-summary" elevation="low" className="h-fit gap-5 px-5 py-5 lg:col-span-2" aria-labelledby="one-screen-bar-heading">
           <div className="flex flex-col gap-1">
             <div className="flex items-center justify-between gap-2">
-              <h2 id="one-screen-bar-heading" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">The bar</h2>
+              <h2 id="one-screen-bar-heading" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{i18nT("s.490975fc6b")}</h2>
               {canEditBar ? (
                 <Button size="xs" variant="ghost" onClick={onEditBar}>
-                  <Pencil aria-hidden="true" />
-                  Edit the bar
-                </Button>
+                  <Pencil aria-hidden="true" />{i18nT("s.4421cf9fc1")}</Button>
               ) : null}
             </div>
             <p className="text-sm text-foreground">
-              {standard || <span className="text-muted-foreground">No bar yet.</span>}
+              {standard || <span className="text-muted-foreground">{i18nT("s.8e4636186d")}</span>}
             </p>
           </div>
           <div className="flex flex-col gap-1.5">
@@ -313,9 +308,7 @@ export function ResponsibilityOneScreen({
           </div>
           {narrative.summary?.text.trim() ? (
             <section aria-labelledby="one-screen-affecting-heading" className="flex flex-col gap-1.5 border-t border-border pt-4" data-affecting-summary="">
-              <h3 id="one-screen-affecting-heading" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                What is affecting the number
-              </h3>
+              <h3 id="one-screen-affecting-heading" className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{i18nT("s.4ae1e7b17c")}</h3>
               <NarrativeParagraph summary={narrative.summary} stillWaiting={narrative.stillWaiting} />
             </section>
           ) : null}
@@ -333,7 +326,7 @@ export function ResponsibilityOneScreen({
             automateFor={automateFor}
           />
           {conversation.error ? (
-            <p role="alert" className="text-xs text-destructive">Couldn’t open the conversation. {describeError(conversation.error).body}</p>
+            <p role="alert" className="text-xs text-destructive">{i18nT("s.8c865edb35")}{" "}{describeError(conversation.error).body}</p>
           ) : null}
           <ArtifactCards artifacts={responsibility.artifacts} total={responsibility.artifactsTotal} />
         </div>

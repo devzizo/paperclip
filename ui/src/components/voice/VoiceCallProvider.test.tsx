@@ -58,7 +58,7 @@ describe("VoiceCallProvider", () => {
       expect(classes).toContain("max-h-(--mobile-nav-overlay-max-h)");
       expect(classes).toContain("md:bottom-4");
       expect(classes).toContain("md:max-h-(--sz-calc-18)");
-      expect(classes).toContain("sm:left-auto");
+      expect(classes).toContain("sm:start-auto");
       expect(classes).toContain("sm:w-96");
     } finally {
       act(() => root.unmount());

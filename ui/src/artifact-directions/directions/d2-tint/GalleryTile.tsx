@@ -57,7 +57,7 @@ export function GalleryTile({ artifact, dated = false }: { artifact: LabArtifact
             </time>
           </p>
           {secondary.length > 0 ? (
-            <div className="-mr-1.5 flex shrink-0 items-center">
+            <div className="-me-1.5 flex shrink-0 items-center">
               {secondary.map((action, index) => (
                 <SecondaryAction key={`${action.intent}-${index}`} action={action} />
               ))}

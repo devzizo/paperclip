@@ -1,5 +1,6 @@
 /** Redacted presentation contracts shared with the production API. */
 import { isAiConnectionCompatible, type AiConnectionMetadata, type AiProvider, type AiAuthMethod, type AiManagedConnectionSummary, type AiConnectionBinding } from "@paperclipai/shared";
+import { t as i18nT } from "@/i18n";
 export type { AiProvider, AiAuthMethod, AiConnectionBinding } from "@paperclipai/shared";
 export type AiConnectionStatus = AiManagedConnectionSummary["status"];
 
@@ -45,10 +46,10 @@ export interface AiConnectionRequirement {
 }
 
 export const AI_CONNECTION_STATUS: Record<AiConnectionStatus, string> = {
-  connected: "Connected",
-  needs_attention: "Needs attention",
-  expired: "Expired",
-  revoked: "Revoked",
+  get connected() { return i18nT("s.c2f9b7b489"); },
+  get needs_attention() { return i18nT("s.a126722ec0"); },
+  get expired() { return i18nT("s.a689a999a5"); },
+  get revoked() { return i18nT("s.85f17ac049"); },
 };
 
 export function defaultAiConnectionName(ownerName: string | undefined, provider: AiProvider, method: AiAuthMethod) {
@@ -62,8 +63,8 @@ export function defaultAiConnectionName(ownerName: string | undefined, provider:
 
 export function aiMethodLabel(provider: AiProvider, method: AiAuthMethod) {
   return method === "subscription"
-    ? (AI_PROVIDERS[provider].subscriptionName ?? "Subscription unavailable")
-    : provider === "github" ? "Personal access token" : "API key";
+    ? (AI_PROVIDERS[provider].subscriptionName ?? i18nT("s.681ca1644e"))
+    : provider === "github" ? i18nT("s.318e3c8e9c") : i18nT("s.cf678cab87");
 }
 
 export function aiConnectionDisplayLabel(connection: AiConnectionSummary) {
@@ -104,12 +105,12 @@ export function personalAiDefault(
 
 export function aiConnectionProblem(connection?: AiConnectionSummary) {
   if (!connection)
-    return "No connection selected. Connect an account to continue.";
+    return i18nT("s.09146fd103");
   return (
     connection.unavailableReason ??
     (connection.status === "connected"
       ? null
-      : `${AI_CONNECTION_STATUS[connection.status]}. Reconnect this account to continue.`)
+      : i18nT("s.a7b1afab9b", { v0: AI_CONNECTION_STATUS[connection.status] }))
   );
 }
 
@@ -124,7 +125,7 @@ export function bindingProblem(
     binding.provider !== requirement.provider ||
     (binding.mode !== "responsible_user" && requirement.method !== undefined && binding.method !== requirement.method)
   )
-    return "Choose a connection compatible with this provider and sign-in method.";
+    return i18nT("s.30d137fe01");
   if (binding.mode === "responsible_user")
     return aiConnectionProblem(
       personalAiDefault(connections, requirement, userId),
@@ -137,14 +138,14 @@ export function bindingProblem(
       matchesAiRequirement(item, requirement),
   );
   if (!connection)
-    return "This connection is no longer available for this agent. Choose another connection.";
+    return i18nT("s.fa5e058551");
   if (binding.mode === "shared" && connection.ownership !== "shared")
-    return "Choose a company-shared connection.";
+    return i18nT("s.8ac55a44ed");
   if (
     binding.mode === "delegated" &&
     (connection.ownership !== "personal" ||
       connection.ownerUserId !== userId)
   )
-    return "This credential is not shared with you. Choose a connection you can use.";
+    return i18nT("s.87c0aaf36b");
   return aiConnectionProblem(connection);
 }

@@ -1,9 +1,10 @@
+import { t as i18nT } from "@/i18n";
 export type TaskDateGroup = "today" | "yesterday" | "earlier";
 
 export const taskDateGroupLabels: Record<TaskDateGroup, string> = {
-  today: "Today",
-  yesterday: "Yesterday",
-  earlier: "Earlier",
+  get today() { return i18nT("s.24345a1437"); },
+  get yesterday() { return i18nT("s.da24830f1f"); },
+  get earlier() { return i18nT("s.13f7aee778"); },
 };
 
 function localCalendarOrdinal(date: Date): number {

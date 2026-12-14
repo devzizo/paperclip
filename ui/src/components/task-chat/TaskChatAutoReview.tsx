@@ -1,5 +1,6 @@
 import { ShieldCheck } from "lucide-react";
 import type { TaskChatAutoReview } from "./task-chat-model";
+import { t as i18nT } from "@/i18n";
 
 function riskText(review: TaskChatAutoReview): string | undefined {
   return review.riskLevel ? `${review.riskLevel} risk` : undefined;
@@ -28,8 +29,7 @@ export function AutoReviewDetail({ review }: { review: TaskChatAutoReview }) {
   return (
     <div className="flex min-w-0 flex-col gap-0.5" data-testid="task-chat-auto-review-detail">
       <p className="flex items-center gap-1.5 font-medium text-foreground">
-        <ShieldCheck className="size-3.5" aria-hidden="true" />
-        Auto-review approved{facts ? <span className="font-normal text-muted-foreground">· {facts}</span> : null}
+        <ShieldCheck className="size-3.5" aria-hidden="true" />{i18nT("s.57b0d444e1")}{facts ? <span className="font-normal text-muted-foreground">· {facts}</span> : null}
       </p>
       {review.rationale ? <p className="whitespace-pre-wrap break-words">{review.rationale}</p> : null}
     </div>

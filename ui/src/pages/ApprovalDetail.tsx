@@ -191,7 +191,7 @@ export function ApprovalDetail() {
             <div className="flex items-start gap-2">
               <div className="relative mt-0.5">
                 <CheckCircle2 className="h-4 w-4 text-green-600 dark:text-green-300" />
-                <Sparkles className="h-3 w-3 text-green-500 dark:text-green-200 absolute -right-2 -top-1 animate-pulse" />
+                <Sparkles className="h-3 w-3 text-green-500 dark:text-green-200 absolute -end-2 -top-1 animate-pulse" />
               </div>
               <div>
                 <p className="text-sm text-green-800 dark:text-green-100 font-medium">Approval confirmed</p>
@@ -261,7 +261,7 @@ export function ApprovalDetail() {
                   to={`/issues/${issue.identifier ?? issue.id}`}
                   className="block text-xs rounded border border-border/70 px-2 py-1.5 hover:bg-accent/20"
                 >
-                  <span className="font-mono text-muted-foreground mr-2">
+                  <span className="font-mono text-muted-foreground me-2">
                     {issue.identifier ?? issue.id.slice(0, 8)}
                   </span>
                   <span>{issue.title}</span>

@@ -5,6 +5,7 @@ import { useCaseHref } from "@/lib/router";
 import { CaseStatus } from "./CaseStatus";
 import { DEFAULT_CASE_COLUMNS, type CaseColumn } from "@/lib/case-list-view";
 import { formatDateTime, relativeTime } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export function CaseListRow({
   caseData,
@@ -26,8 +27,8 @@ export function CaseListRow({
     : null;
   const work = task ? <>
     {show.has("phase") && caseData.phase ? <span className="text-xs text-muted-foreground">{caseData.phase}</span> : null}
-    {show.has("assignee") && (assignee ? <AgentIdentity agent={assignee} size="xs" /> : <span className="text-xs text-muted-foreground">Unassigned</span>)}
-  </> : <span className="text-xs text-muted-foreground">{caseData.workIssueId ? "Task unavailable" : "No task linked"}</span>;
+    {show.has("assignee") && (assignee ? <AgentIdentity agent={assignee} size="xs" /> : <span className="text-xs text-muted-foreground">{i18nT("s.e57016edce")}</span>)}
+  </> : <span className="text-xs text-muted-foreground">{caseData.workIssueId ? i18nT("s.cfd1def910") : i18nT("s.1feec7c54a")}</span>;
   const subtitle = [show.has("identifier") ? caseData.identifier : null, show.has("type") ? caseData.caseType : null,
     show.has("project") ? projectName : null].filter(Boolean);
 
@@ -44,7 +45,7 @@ export function CaseListRow({
         {show.has("updated") && <time dateTime={caseData.updatedAt} title={formatDateTime(caseData.updatedAt)} className="hidden font-mono text-xs text-muted-foreground sm:block">{relativeTime(caseData.updatedAt)}</time>}
       </> : undefined}
       secondaryRow={showWork ? <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">{work}</div> : undefined}
-      secondaryRowClassName="pl-0 lg:hidden"
+      secondaryRowClassName="ps-0 lg:hidden"
     />
   );
 }

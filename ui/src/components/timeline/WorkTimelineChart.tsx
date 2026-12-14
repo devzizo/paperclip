@@ -27,6 +27,8 @@ import {
   type LayoutOptions,
   type PositionedBar,
 } from "@/lib/timeline/layout";
+import { t as i18nT } from "@/i18n";
+import { enOnly } from "@/i18n";
 
 export type ZoomLevel = "hour" | "day" | "week";
 
@@ -141,23 +143,23 @@ export function formatVisibleDurationMinutes(minutes: number): string {
   const rounded = Math.max(1, Math.round(minutes));
   if (rounded >= 7 * 24 * 60 && rounded % (7 * 24 * 60) === 0) {
     const weeks = rounded / (7 * 24 * 60);
-    return `${weeks} week${weeks === 1 ? "" : "s"} visible`;
+    return i18nT("s.7f9710d813", { weeks: weeks, v1: enOnly(weeks === 1 ? "" : "s") });
   }
   if (rounded >= 24 * 60 && rounded % (24 * 60) === 0) {
     const days = rounded / (24 * 60);
-    return `${days} day${days === 1 ? "" : "s"} visible`;
+    return i18nT("s.d64e59c276", { days: days, v1: enOnly(days === 1 ? "" : "s") });
   }
   if (rounded >= 24 * 60) {
     const days = Math.floor(rounded / (24 * 60));
     const hours = Math.round((rounded % (24 * 60)) / 60);
-    return `${days}d${hours > 0 ? ` ${hours}h` : ""} visible`;
+    return i18nT("s.7a2314a62c", { days: days, v1: hours > 0 ? ` ${hours}${enOnly("h") || " س"}` : "" });
   }
   if (rounded >= 60 && rounded % 60 === 0) {
     const hours = rounded / 60;
-    return `${hours} hour${hours === 1 ? "" : "s"} visible`;
+    return i18nT("s.166a1af568", { hours: hours, v1: enOnly(hours === 1 ? "" : "s") });
   }
-  if (rounded >= 60) return `${Math.floor(rounded / 60)}h ${rounded % 60}m visible`;
-  return `${rounded} minutes visible`;
+  if (rounded >= 60) return i18nT("s.161d023081", { v0: Math.floor(rounded / 60), v1: rounded % 60 });
+  return i18nT("s.36ab3395ff", { rounded: rounded });
 }
 
 function truncate(text: string, n = 42): string {
@@ -696,7 +698,7 @@ function ActorGutter({ rows, height }: { rows: ReturnType<typeof computeLayout>[
       width={GEOM.gutter}
       height={height}
       viewBox={`0 0 ${GEOM.gutter} ${height}`}
-      className="sticky left-0 z-20 block bg-card"
+      className="sticky start-0 z-20 block bg-card"
     >
       <rect x={0} y={0} width={GEOM.gutter} height={height} fill="var(--color-card)" />
       {rows.map((row, i) => {
@@ -740,7 +742,7 @@ function TimeAxisOverlay({
     <div
       aria-hidden="true"
       data-testid="work-timeline-time-axis"
-      className="pointer-events-none absolute left-0 right-0 top-0 z-30 overflow-hidden bg-card"
+      className="pointer-events-none absolute start-0 end-0 top-0 z-30 overflow-hidden bg-card"
       style={{ height: AXIS_H }}
     >
       <svg
@@ -768,7 +770,7 @@ function TimeAxisOverlay({
         width={layout.gutter}
         height={AXIS_H}
         viewBox={`0 0 ${layout.gutter} ${AXIS_H}`}
-        className="absolute left-0 top-0 block bg-card"
+        className="absolute start-0 top-0 block bg-card"
       >
         <rect x={0} y={0} width={layout.gutter} height={AXIS_H} fill="var(--color-card)" />
         <line x1={layout.gutter} y1={0} x2={layout.gutter} y2={AXIS_H} stroke="var(--color-foreground)" strokeWidth={1.5} />
@@ -796,9 +798,8 @@ function Tooltip({ tooltip, now }: { tooltip: TooltipState; now: number }) {
         <span className="font-medium text-foreground">{bar.span.status}</span>
       </div>
       {bar.kickoff && (
-        <div className="text-muted-foreground">
-          kicked off by: {(bar.kickoff as WorkTimelineActor).name}
-          {bar.span.retryOfRunId ? " · retry" : ""}
+        <div className="text-muted-foreground">{i18nT("s.5ca96c7809")}{" "}{(bar.kickoff as WorkTimelineActor).name}
+          {bar.span.retryOfRunId ? i18nT("s.042a0e7546") : ""}
         </div>
       )}
       {tooltip.connectorHint && (
@@ -946,7 +947,7 @@ function MiniMap({
           height={H - 2}
           width={handleW}
           testId="timeline-minimap-left-handle"
-          label="Drag left edge to resize visible range"
+          label={i18nT("s.d235cbce97")}
           onMouseDown={(e) => startRangeDrag("left", e)}
         />
         <MiniMapHandle
@@ -955,7 +956,7 @@ function MiniMap({
           height={H - 2}
           width={handleW}
           testId="timeline-minimap-right-handle"
-          label="Drag right edge to resize visible range"
+          label={i18nT("s.0172be24b4")}
           onMouseDown={(e) => startRangeDrag("right", e)}
         />
       </svg>

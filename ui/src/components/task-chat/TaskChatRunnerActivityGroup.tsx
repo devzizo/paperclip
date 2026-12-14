@@ -36,6 +36,7 @@ import { useTaskChatShimmer } from "./TaskChatShimmer";
 import { TaskChatDiffCounts, TaskChatDiffView } from "./TaskChatDiffView";
 import { useTaskReferenceLabel, withTaskReference } from "./task-reference";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 type Activity = TaskChatActivityPhaseItem["items"][number];
 type ToolActivity = Extract<Activity, { kind: "tool" }>;
@@ -137,7 +138,7 @@ function presentation(item: Activity, active: boolean, taskLabel?: string): Acti
     if (item.blockedReason) {
       return {
         icon: ShieldX,
-        label: "Blocked",
+        get label() { return i18nT("s.99613c74ce"); },
         target: subject ? (terminal ? `$ ${subject}` : subject) : undefined,
         mono: true,
         running: false,
@@ -428,13 +429,13 @@ function ActivityDetailsBody({ item }: { item: Activity }) {
       {item.target ? (
         <p className="break-all font-mono">{item.target}</p>
       ) : null}
-      {item.blockedReason ? <p className="text-destructive">Blocked: {item.blockedReason}</p> : null}
+      {item.blockedReason ? <p className="text-destructive">{i18nT("s.3111b3db9e")}{" "}{item.blockedReason}</p> : null}
       {item.detail ? (
         <pre className={cn("whitespace-pre-wrap break-words font-mono", ANALYTICS_MASK_CLASS)}>
           {item.detail}
         </pre>
       ) : null}
-      {item.decision ? <p>Permission {item.decision}</p> : null}
+      {item.decision ? <p>{i18nT("s.1785713451")}{" "}{item.decision}</p> : null}
       {item.diff ? (
         <p className="break-all font-mono">
           {item.diff.path} · +{item.diff.added} −{item.diff.removed}
@@ -485,7 +486,7 @@ export function ExpandedActivity({
       {expandable && !showDetails ? (
         <button
           type="button"
-          className="group/activity-row flex h-8 w-full min-w-0 items-center gap-2 rounded-sm text-left text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group/activity-row flex h-8 w-full min-w-0 items-center gap-2 rounded-sm text-start text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-controls={open ? detailId : undefined}
@@ -508,7 +509,7 @@ export function ExpandedActivity({
       )}
       {note ? (
         <p
-          className="-mt-1 mb-1 min-w-0 whitespace-pre-wrap break-words pl-7 text-xs text-muted-foreground"
+          className="-mt-1 mb-1 min-w-0 whitespace-pre-wrap break-words ps-7 text-xs text-muted-foreground"
           data-testid="task-chat-governance-note"
         >
           {note}
@@ -562,7 +563,7 @@ function ReadRunActivity({ items }: { items: ToolActivity[] }) {
     <li className="min-w-0" data-activity-read-run={items.length}>
       <button
         type="button"
-        className="group/read-run flex h-8 w-full min-w-0 items-center gap-2 rounded-sm text-left text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group/read-run flex h-8 w-full min-w-0 items-center gap-2 rounded-sm text-start text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
@@ -572,7 +573,7 @@ function ReadRunActivity({ items }: { items: ToolActivity[] }) {
             <BookOpen className="size-3.5" aria-hidden="true" />
           </span>
           <span className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden whitespace-nowrap">
-            <span className="shrink-0 text-xs">Read {items.length} files</span>
+            <span className="shrink-0 text-xs">{i18nT("s.852b438f91")}{" "}{items.length} files</span>
             <span className="truncate font-mono text-xs text-muted-foreground">{readRunPreview(items)}</span>
           </span>
         </span>
@@ -587,7 +588,7 @@ function ReadRunActivity({ items }: { items: ToolActivity[] }) {
         />
       </button>
       {open ? (
-        <ol id={listId} className="ml-2.5 flex min-w-0 flex-col border-l border-border pl-2" aria-label="Files read">
+        <ol id={listId} className="ms-2.5 flex min-w-0 flex-col border-s border-border ps-2" aria-label={i18nT("s.1da178c540")}>
           {items.map((item) => (
             <ExpandedActivity key={item.id} item={item} active={false} />
           ))}
@@ -608,7 +609,7 @@ export function ActivityDisclosureButton({ expanded, onToggle, controls, label, 
   return (
     <button
       type="button"
-      className="group/activity-phase flex min-h-8 w-full min-w-0 items-center gap-2 rounded-sm text-left text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="group/activity-phase flex min-h-8 w-full min-w-0 items-center gap-2 rounded-sm text-start text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       data-testid={testId}
       onClick={onToggle}
       aria-expanded={expanded}
@@ -712,7 +713,7 @@ export function TaskChatRunnerActivityGroup({
                 <TaskChatDiffCounts
                   added={editTotals.added}
                   removed={editTotals.removed}
-                  className="mr-1"
+                  className="me-1"
                 />
               ) : null}
               {expanded ? countLabel : item.active ? activities.length : null}
@@ -722,7 +723,7 @@ export function TaskChatRunnerActivityGroup({
             <ol
               id={historyId}
               className="flex min-w-0 flex-col gap-1"
-              aria-label="Activity history"
+              aria-label={i18nT("s.bc3552b78a")}
               data-testid="task-chat-runner-activity-list"
             >
               {foldReadRuns(activities).map((row) =>

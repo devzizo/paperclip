@@ -224,7 +224,7 @@ export function GitHubVerifyStatus({ view }: { view: GitHubVerifyView }) {
             </div>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pl-6">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 ps-6">
           {view.links.map((link) => {
             const linkClassName = link.primary
               ? "text-sm font-medium underline underline-offset-4"

@@ -45,7 +45,7 @@ export function IssueFieldChangeReceipt({
   return (
     <div
       data-testid="issue-field-change-receipt"
-      className={cn("space-y-1 border-l-2 border-border/70 pl-2", className)}
+      className={cn("space-y-1 border-s-2 border-border/70 ps-2", className)}
     >
       {rows.length > 0 ? (
         <dl className="space-y-0.5">
@@ -80,7 +80,7 @@ export function IssueFieldChangeReceipt({
         // glued to the first word.
         <p className="min-w-0 text-(length:--text-micro) leading-4 text-muted-foreground">
           <ShieldCheck
-            className="mr-1 inline size-3 align-(--va-0_125em)"
+            className="me-1 inline size-3 align-(--va-0_125em)"
             aria-hidden="true"
           />
           {responsibleUserName ? (

@@ -52,7 +52,9 @@ import { cn } from "../lib/utils";
 import { PluginSlotOutlet } from "@/plugins/slots";
 import { PluginLauncherOutlet } from "@/plugins/launchers";
 import { SidebarCompanyMenu } from "./SidebarCompanyMenu";
+import { BrandHomeLink } from "./BrandHomeLink";
 import { primarySidebarStyles } from "./primary-sidebar-styles";
+import { t as i18nT } from "@/i18n";
 
 export function Sidebar({ children }: { children?: ReactNode }) {
   const { enabled } = useCoordinatorWorkspaceEnabled();
@@ -128,13 +130,13 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
 
   const tasksPrefetchHandlers = useInboxMinePrefetchHandlers(selectedCompanyId, { target: "issues" });
   const inboxPrefetchHandlers = useInboxMinePrefetchHandlers(selectedCompanyId, { target: "inbox" });
-  const chatItem = <SidebarNavItem to="/chats" label="Chat" icon={MessageCircle} badge={unreadChatCount} badgeLabel="unread chats" />;
+  const chatItem = <SidebarNavItem to="/chats" label={i18nT("s.2ced57f125")} icon={MessageCircle} badge={unreadChatCount} badgeLabel="unread chats" />;
   // Combined Inbox + Task List: Inbox is a view inside Tasks, so the
   // unread/failed-run badge rides on Tasks.
   const tasksItem = combinedInboxTasks ? (
     <SidebarNavItem
       to="/issues"
-      label="Tasks"
+      label={i18nT("s.090ec5f560")}
       icon={CircleCheck}
       badge={inboxBadge.inbox}
       badgeLabel="unread"
@@ -143,12 +145,12 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
       linkHandlers={tasksPrefetchHandlers}
     />
   ) : (
-    <SidebarNavItem to="/issues" label="Tasks" icon={CircleCheck} />
+    <SidebarNavItem to="/issues" label={i18nT("s.090ec5f560")} icon={CircleCheck} />
   );
   const inboxItem = !combinedInboxTasks ? (
     <SidebarNavItem
       to="/inbox"
-      label="Inbox"
+      label={i18nT("s.44caf74675")}
       icon={Inbox}
       badge={inboxBadge.inbox}
       badgeLabel="unread"
@@ -158,7 +160,7 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
     />
   ) : null;
   // The classic dashboard. With Responsibilities as home that page takes the "Dashboard" name and this row is not shown.
-  const dashboardItem = <SidebarNavItem to="/dashboard" label="Dashboard" icon={LayoutDashboard} liveCount={liveRunCount} />;
+  const dashboardItem = <SidebarNavItem to="/dashboard" label={i18nT("s.d87f47b47e")} icon={LayoutDashboard} liveCount={liveRunCount} />;
 
   const pluginContext = {
     companyId: selectedCompanyId,
@@ -171,7 +173,7 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
         "w-full h-full min-h-0 flex flex-col",
         streamlinedUiEnabled
           ? primarySidebarStyles.surface
-          : "border-r border-border bg-background",
+          : "border-e border-border bg-background",
       )}
     >
       {/* Top bar: company name, aligned with top sections and borderless.
@@ -180,6 +182,8 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
           which is the user's orientation anchor and truncates otherwise.
           Search is the first nav item below instead. */}
       <div className="flex h-(--sz-60px) shrink-0 items-center gap-1 px-3">
+        {/* The product mark (logo only; the wordmark is intentionally not shown). */}
+        <BrandHomeLink markClassName="size-6 text-primary" />
         <SidebarCompanyMenu />
       </div>
 
@@ -192,12 +196,12 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
             className="flex items-center gap-2.5 mx-2 rounded-lg px-2 py-1.5 pointer-coarse:py-1 text-(length:--text-compact) font-medium text-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
           >
             <SquarePen className="h-4 w-4 shrink-0" />
-            <span className="truncate">New Task</span>
+            <span className="truncate">{i18nT("s.cc3dbd47e1")}</span>
           </button>
-          <SidebarNavItem to="/search" label="Search" icon={Search} />
+          <SidebarNavItem to="/search" label={i18nT("s.bce0641417")} icon={Search} />
           {responsibilitiesHome ? (
             <>
-              <SidebarNavItem to="/responsibilities" label="Dashboard" icon={Compass} />
+              <SidebarNavItem to="/responsibilities" label={i18nT("s.d87f47b47e")} icon={Compass} />
               {agentChatEnabled ? chatItem : null}
               {tasksItem}
               {inboxItem}
@@ -212,21 +216,21 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
           {showDecisions ? (
             <SidebarNavItem
               to="/decisions"
-              label="Decisions"
+              label={i18nT("s.af2f32cc92")}
               icon={ListChecks}
               badge={attentionCount}
               badgeLabel="decisions"
             />
           ) : null}
           {showStatusCards ? (
-            <SidebarNavItem to="/status" label="Status" icon={LayoutGrid} textBadge="beta" />
+            <SidebarNavItem to="/status" label={i18nT("s.bae7d5be70")} icon={LayoutGrid} textBadge="beta" />
           ) : null}
           {conferenceRoomChatEnabled ? (
-            <SidebarNavItem to="/board-chat" label="Conference Room" icon={MessagesSquare} />
+            <SidebarNavItem to="/board-chat" label={i18nT("s.5cf12c5d24")} icon={MessagesSquare} />
           ) : null}
         </div>
 
-        <SidebarSection label="Work" collapsible={{ open: workOpen, onOpenChange: setWorkOpen }}>
+        <SidebarSection label={i18nT("s.00040bab8a")} collapsible={{ open: workOpen, onOpenChange: setWorkOpen }}>
           {/* Agent Chat: Chat leads the Work group as a single row — the
               agents you talk to live in the Chat surface's own secondary rail
               (ChatContextualSidebar), not in the primary nav. */}
@@ -238,17 +242,17 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
           )}
           {streamlinedUiEnabled ? (
             <>
-              <SidebarNavItem to="/projects" label="Projects" icon={FolderOpen} />
+              <SidebarNavItem to="/projects" label={i18nT("s.53e890d5f0")} icon={FolderOpen} />
               <SidebarStarredProjects />
             </>
           ) : null}
-          <SidebarNavItem to="/routines" label="Routines" icon={Repeat} />
-          <SidebarNavItem to="/artifacts" label="Artifacts" icon={Package} />
+          <SidebarNavItem to="/routines" label={i18nT("s.a445e5ad1f")} icon={Repeat} />
+          <SidebarNavItem to="/artifacts" label={i18nT("s.a5b79f5961")} icon={Package} />
           {showCases ? (
-            <SidebarNavItem to="/cases" label="Cases" icon={Layers} textBadge="beta" />
+            <SidebarNavItem to="/cases" label={i18nT("s.eccd8c22c7")} icon={Layers} textBadge="beta" />
           ) : null}
           {showGoalsLink ? (
-            <SidebarNavItem to="/goals" label="Goals" icon={Target} />
+            <SidebarNavItem to="/goals" label={i18nT("s.48d8c627be")} icon={Target} />
           ) : goalsLinkPending ? (
             <div
               data-testid="sidebar-goals-placeholder"
@@ -257,7 +261,7 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
             />
           ) : null}
           {showWorkspacesLink ? (
-            <SidebarNavItem to="/workspaces" label="Workspaces" icon={GitBranch} />
+            <SidebarNavItem to="/workspaces" label={i18nT("s.205b4561ed")} icon={GitBranch} />
           ) : null}
           <PluginSlotOutlet
             slotTypes={["sidebar"]}
@@ -276,13 +280,13 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
 
         {streamlinedUiEnabled ? (
           <SidebarSection
-            label="Org"
+            label={i18nT("s.972f71cfcc")}
             collapsible={{ open: organizationOpen, onOpenChange: setOrganizationOpen }}
           >
-            <SidebarNavItem to="/agents" label="Agents" icon={Users} />
-            <SidebarNavItem to="/skills" label="Skills" icon={Boxes} />
-            <SidebarNavItem to="/apps" label="Plugins" icon={Unplug} />
-            <SidebarNavItem to="/activity" label="Audit" icon={History} />
+            <SidebarNavItem to="/agents" label={i18nT("s.64acf7e2a7")} icon={Users} />
+            <SidebarNavItem to="/skills" label={i18nT("s.e09212c7d3")} icon={Boxes} />
+            <SidebarNavItem to="/apps" label={i18nT("s.ab2e26dd8b")} icon={Unplug} />
+            <SidebarNavItem to="/activity" label={i18nT("s.fa1703dd78")} icon={History} />
           </SidebarSection>
         ) : null}
 
@@ -295,16 +299,16 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
             <SidebarProjects />
             <SidebarAgents />
             <SidebarSection
-              label="Organization"
+              label={i18nT("s.519255ae1f")}
               collapsible={{ open: organizationOpen, onOpenChange: setOrganizationOpen }}
             >
-              <SidebarNavItem to="/org" label="Org" icon={Network} />
-              <SidebarNavItem to="/apps" label="Plugins" icon={Unplug} />
-              <SidebarNavItem to="/timeline" label="Timeline" icon={GanttChartSquare} />
-              <SidebarNavItem to="/costs" label="Costs" icon={DollarSign} />
-              <SidebarNavItem to="/activity" label="Activity" icon={History} />
-              <SidebarNavItem to="/activity/commentary" label="Commentary" icon={History} />
-              <SidebarNavItem to="/company/settings" label="Settings" icon={Settings} />
+              <SidebarNavItem to="/org" label={i18nT("s.972f71cfcc")} icon={Network} />
+              <SidebarNavItem to="/apps" label={i18nT("s.ab2e26dd8b")} icon={Unplug} />
+              <SidebarNavItem to="/timeline" label={i18nT("s.018514a3d5")} icon={GanttChartSquare} />
+              <SidebarNavItem to="/costs" label={i18nT("s.799b3e5c23")} icon={DollarSign} />
+              <SidebarNavItem to="/activity" label={i18nT("s.81c0d915fa")} icon={History} />
+              <SidebarNavItem to="/activity/commentary" label={i18nT("s.49214ebc61")} icon={History} />
+              <SidebarNavItem to="/company/settings" label={i18nT("s.c7f73bb54d")} icon={Settings} />
             </SidebarSection>
           </>
         )}

@@ -83,17 +83,17 @@ export function Folder({
       <span className={cn("absolute inset-x-0 bottom-0 flex flex-col", open && "origin-bottom transform-(--tac-fol-open)")}>
         {/* Over the body's top highlight by a pixel, so tab and body are one piece of board. */}
         <span className="relative z-10 -mb-px flex h-(--tac-fol-tab-h)">
-          <span className="flex w-(--tac-fol-tab-w) min-w-0 items-center rounded-tl-(--tac-fol-r) bg-(--tac-folder) shadow-(--tac-folder-tab-edge)">{tab}</span>
+          <span className="flex w-(--tac-fol-tab-w) min-w-0 items-center rounded-ss-(--tac-fol-r) bg-(--tac-folder) shadow-(--tac-folder-tab-edge)">{tab}</span>
           <svg aria-hidden viewBox="0 0 28 24" preserveAspectRatio="none" className="h-full w-(--tac-fol-shoulder) shrink-0">
             <path d="M0 0C14 0 14 24 28 24H0z" className="fill-(--tac-folder)" />
             <path d="M0 0.5C14 0.5 14 24 28 24" fill="none" strokeWidth={1} vectorEffect="non-scaling-stroke" className="stroke-(--tac-folder-lip)" />
           </svg>
         </span>
-        <span className="relative flex h-(--tac-fol-pocket) flex-col rounded-b-(--tac-fol-r) rounded-tr-(--tac-fol-r) bg-(--tac-folder) bg-(image:--tac-folder-face) shadow-(--tac-folder-edge)">
+        <span className="relative flex h-(--tac-fol-pocket) flex-col rounded-b-(--tac-fol-r) rounded-se-(--tac-fol-r) bg-(--tac-folder) bg-(image:--tac-folder-face) shadow-(--tac-folder-edge)">
           {children}
         </span>
         {/* Stuck to the pocket's top edge by its foot; it leans with the front when the folder is open. */}
-        {flag ? <span className="absolute bottom-(--tac-fol-pocket) right-(--tac-fol-flag-x) z-10 -mb-(--tac-flag-tuck) flex">{flag}</span> : null}
+        {flag ? <span className="absolute bottom-(--tac-fol-pocket) end-(--tac-fol-flag-x) z-10 -mb-(--tac-flag-tuck) flex">{flag}</span> : null}
       </span>
     </span>
   );

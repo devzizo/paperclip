@@ -56,7 +56,7 @@ export function TaskSkillPanel({ companyId, skillId }: { companyId: string; skil
             size="sm"
             onClick={() => navigate(`/skills/studio/${encodeURIComponent(skill.id)}`)}
           >
-            <ExternalLink className="mr-1.5 size-3.5" aria-hidden />
+            <ExternalLink className="me-1.5 size-3.5" aria-hidden />
             Open in Skill Studio
           </Button>
         </div>

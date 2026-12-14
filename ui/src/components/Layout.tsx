@@ -69,6 +69,7 @@ import {
 import { cn } from "../lib/utils";
 import { NotFoundPage } from "../pages/NotFound";
 import { PluginSlotMount, resolveRouteSidebarSlot, usePluginSlots } from "../plugins/slots";
+import { t as i18nT } from "@/i18n";
 
 function getCompanyRouteSegment(pathname: string, companyPrefix: string | undefined): string | null {
   return getCompanyPathSegments(pathname, companyPrefix)[0]?.toLowerCase() ?? null;
@@ -263,16 +264,16 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
     <AppsMobileNav />
   ) : null;
   const mobileDrawerContextualLabel = isAgentChatRoute
-    ? "Chats"
+    ? i18nT("s.6c9e84c6c1")
     : shellRoute.builtInContextualSurface === "agent"
-      ? "Agent"
+      ? i18nT("s.5ce2e6f402")
       : isCompanySettingsRoute
-        ? "Settings"
+        ? i18nT("s.c7f73bb54d")
         : appDetailApplicationId || isAppsRoute || isToolsRoute
-          ? "Apps"
+          ? i18nT("s.d9a36850b7")
           : shellRoute.builtInContextualSurface === "skills"
-            ? "Skills"
-            : routeSidebarSlot?.displayName ?? "Section";
+            ? i18nT("s.e09212c7d3")
+            : routeSidebarSlot?.displayName ?? i18nT("s.f2c6b564bd");
   const defaultMobileDrawerPane: "workspace" | "contextual" =
     hasSecondarySidebar && mobileContextualNav == null ? "contextual" : "workspace";
   const [mobileDrawerPane, setMobileDrawerPane] = useState<"workspace" | "contextual">(defaultMobileDrawerPane);
@@ -556,10 +557,8 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
       >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-(--z-200) focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        Skip to Main Content
-      </a>
+        className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-(--z-200) focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >{i18nT("s.f1666c44df")}</a>
       <WorktreeBanner />
       <DevRestartBanner devServer={health?.devServer} />
       <div className={cn("app-main-row min-h-0 flex-1", isMobile ? "w-full" : "flex overflow-clip")}>
@@ -696,7 +695,7 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
           data-slot="mobile-drawer-backdrop"
           className="fixed inset-0 z-40 bg-black/50"
           onClick={() => setSidebarOpen(false)}
-          aria-label="Close sidebar"
+          aria-label={i18nT("s.1a0823d0dd")}
         />
       )}
       {isMobile ? (
@@ -705,14 +704,14 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
           data-mobile-drawer="true"
           inert={!sidebarOpen}
           className={cn(
-            "fixed inset-y-0 left-0 z-50 flex flex-col overflow-hidden bg-background pt-(--sz-safe-top) transition-transform duration-100 ease-out",
+            "fixed inset-y-0 start-0 z-50 flex flex-col overflow-hidden bg-background pt-(--sz-safe-top) transition-transform duration-100 ease-out",
             sidebarOpen ? "translate-x-0" : "-translate-x-full",
           )}
         >
           {hasSecondarySidebar ? (
             <div
               data-slot="mobile-drawer-switcher"
-              className="flex w-60 shrink-0 items-center gap-1 border-b border-r border-border bg-muted p-2"
+              className="flex w-60 shrink-0 items-center gap-1 border-b border-e border-border bg-muted p-2"
             >
               <button
                 type="button"
@@ -728,7 +727,7 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
                 {mobileDrawerPane === "contextual" ? (
                   <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 ) : null}
-                <span className="truncate">Workspace</span>
+                <span className="truncate">{i18nT("s.4ca0a75c2b")}</span>
               </button>
               <button
                 type="button"

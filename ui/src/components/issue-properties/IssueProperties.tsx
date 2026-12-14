@@ -156,6 +156,7 @@ import {
   type TaskDetailRelationItem,
 } from "../task-detail/TaskDetailRelationsPanel";
 import { taskStatusIconProps } from "@/lib/task-status-presentation";
+import { t as i18nT, tx } from "@/i18n";
 
 function splitMiddleTruncation(value: string): { prefix: string; suffix: string } | null {
   const splitAt = Math.max(value.lastIndexOf("/"), value.lastIndexOf("\\"));
@@ -187,7 +188,7 @@ function TruncatedCopyable({ value, icon: Icon }: { value: string; icon: Compone
       <button
         type="button"
         className={cn(
-          "cursor-pointer text-left font-mono text-sm transition-colors hover:text-foreground",
+          "cursor-pointer text-start font-mono text-sm transition-colors hover:text-foreground",
           streamlinedUiEnabled ? "min-w-0 flex-1" : "min-w-0 truncate",
         )}
         onClick={handleCopy}
@@ -953,9 +954,9 @@ export function IssueProperties({
             <InlineEntitySelector
               value={assigneeOverrideModel}
               options={modelOverrideOptions}
-              placeholder="Default model"
+              placeholder={i18nT("s.5fbae11ede")}
               disablePortal
-              noneLabel="Default model"
+              noneLabel={i18nT("s.5fbae11ede")}
               searchPlaceholder="Search models..."
               emptyMessage="No models found."
               onChange={updateAssigneeOverrideModel}
@@ -1102,10 +1103,10 @@ export function IssueProperties({
   const approverLabel = approverValues.map((value) => executionParticipantLabel(value)).join(", ");
   const reviewerTrigger = reviewerValues.length > 0
     ? <span className="text-sm truncate min-w-0" title={reviewerLabel}>{reviewerLabel}</span>
-    : <span className="text-sm text-muted-foreground">None</span>;
+    : <span className="text-sm text-muted-foreground">{tx("None")}</span>;
   const approverTrigger = approverValues.length > 0
     ? <span className="text-sm truncate min-w-0" title={approverLabel}>{approverLabel}</span>
-    : <span className="text-sm text-muted-foreground">None</span>;
+    : <span className="text-sm text-muted-foreground">{tx("None")}</span>;
   // PAP-16506 P4: who may give the `in_review` verdict. Only an agent sets this,
   // and only the two opt-in constraints are worth a row — the default (`null` ≡
   // "anyone can approve") is what every issue already does, so it shows nothing.
@@ -1239,7 +1240,7 @@ export function IssueProperties({
       ) : null}
     </span>
   ) : (
-    <span className="text-sm text-muted-foreground">None</span>
+    <span className="text-sm text-muted-foreground">{tx("None")}</span>
   );
   const labelsExtra = !streamlinedPropertiesEnabled && (issue.labelIds ?? []).length > 0 ? (
     <button
@@ -1420,7 +1421,7 @@ export function IssueProperties({
             <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
       ) : null}
           <span className="flex min-w-0 flex-col items-start">
-            <span className={cn("text-sm", monitorNextCheckAt ? "font-semibold text-foreground" : "text-muted-foreground")}>{monitorPrimary}</span>
+            <span className={cn("text-sm", monitorNextCheckAt ? "font-semibold text-foreground" : "text-muted-foreground")}>{tx(monitorPrimary)}</span>
             {monitorSecondary ? (
               <span className="text-xs text-muted-foreground">{monitorSecondary}</span>
             ) : null}
@@ -1437,7 +1438,7 @@ export function IssueProperties({
             <span className="text-sm font-semibold">Monitor</span>
             {monitorAttemptCount > 0 ? <span className="text-xs text-muted-foreground">Attempt {monitorAttemptCount}</span> : null}
           </div>
-          <div className="space-y-3 px-4 py-3 text-left">
+          <div className="space-y-3 px-4 py-3 text-start">
             <div>
               <div className="text-xs text-muted-foreground">Next check</div>
               <div className="text-sm">{formatMonitorAbsoluteFull(monitorNextCheckAt)}</div>
@@ -1547,7 +1548,7 @@ export function IssueProperties({
             <dd className="text-foreground">
               {scheduledRetryAbsolute}
               {scheduledRetryRelative ? (
-                <span className="ml-1 text-muted-foreground">· {scheduledRetryRelative}</span>
+                <span className="ms-1 text-muted-foreground">· {scheduledRetryRelative}</span>
               ) : null}
             </dd>
           </>
@@ -1619,7 +1620,7 @@ export function IssueProperties({
             </span>
           )}
         </Button>
-        <span className="text-right text-xs text-muted-foreground">
+        <span className="text-end text-xs text-muted-foreground">
           {retryNow.isPending
             ? "Promoting scheduled retry"
             : scheduledRetryRetryNowSuccess
@@ -1717,7 +1718,7 @@ export function IssueProperties({
       )}
     </div>
   ) : (
-    <span className="text-sm text-muted-foreground">None</span>
+    <span className="text-sm text-muted-foreground">{tx("None")}</span>
   );
   const labelsContent = (
     <>
@@ -1740,7 +1741,7 @@ export function IssueProperties({
               <button
                 key={label.id}
                 className={cn(
-                  "flex items-center gap-2 w-full px-2 py-1.5 text-xs rounded hover:bg-accent/50 text-left",
+                  "flex items-center gap-2 w-full px-2 py-1.5 text-xs rounded hover:bg-accent/50 text-start",
                   selected && "bg-accent"
                 )}
                 onClick={() => toggleLabel(label.id)}
@@ -1792,7 +1793,7 @@ export function IssueProperties({
       <span className="min-w-0 truncate text-sm" title={assigneeUserLabel}>{assigneeUserLabel}</span>
     </>
   ) : (
-    <span className="text-sm text-muted-foreground">Unassigned</span>
+    <span className="text-sm text-muted-foreground">{tx("Unassigned")}</span>
   );
 
   // Grouped picker options (design surface 2): a board-users section and an
@@ -1847,7 +1848,7 @@ export function IssueProperties({
     <button
       key={option.value || "__none__"}
       className={cn(
-        "flex items-center gap-2 w-full px-2 py-1.5 text-xs rounded hover:bg-accent/50 text-left",
+        "flex items-center gap-2 w-full px-2 py-1.5 text-xs rounded hover:bg-accent/50 text-start",
         option.value === selectedAssigneeValue && "bg-accent",
       )}
       onClick={() => {
@@ -1871,7 +1872,7 @@ export function IssueProperties({
       ) : null}
       <span className="min-w-0 flex-1 truncate">{option.label}</span>
       {option.value === selectedAssigneeValue ? (
-        <Check className="ml-auto h-3.5 w-3.5 shrink-0 text-foreground" aria-hidden="true" />
+        <Check className="ms-auto h-3.5 w-3.5 shrink-0 text-foreground" aria-hidden="true" />
       ) : null}
     </button>
   );
@@ -2043,7 +2044,7 @@ export function IssueProperties({
       <span className="text-sm truncate min-w-0" title={projectName(issue.projectId)}>{projectName(issue.projectId)}</span>
     </>
   ) : (
-    <span className="text-sm text-muted-foreground">None</span>
+    <span className="text-sm text-muted-foreground">{tx("None")}</span>
   );
   const projectPickerOptions = orderItemsBySelectedAndRecent(
     [
@@ -2133,7 +2134,7 @@ export function IssueProperties({
       ) : null}
     </div>
   ) : (
-    <span className="text-sm text-muted-foreground">None</span>
+    <span className="text-sm text-muted-foreground">{tx("None")}</span>
   );
   const subtasksTrigger = childIssues.length > 0 ? (
     <div className="flex min-w-0 flex-col items-start gap-1">
@@ -2147,7 +2148,7 @@ export function IssueProperties({
       ) : null}
     </div>
   ) : (
-    <span className="text-sm text-muted-foreground">None</span>
+    <span className="text-sm text-muted-foreground">{tx("None")}</span>
   );
   const visibleRelatedTasks = relatedTasksExpanded
     ? relatedTasks
@@ -2192,7 +2193,7 @@ export function IssueProperties({
       className="min-w-0 max-w-full"
     />
   ) : (
-    <span className="text-sm text-muted-foreground">None</span>
+    <span className="text-sm text-muted-foreground">{tx("None")}</span>
   );
   const parentSearchActive = normalizedParentSearch.length > 0;
   // When the user types, search on the server. The default list caps at 500 rows
@@ -2236,7 +2237,7 @@ export function IssueProperties({
           <button
             key={candidate.id}
             className={cn(
-              "flex w-full items-center gap-2 px-2 py-1.5 text-left text-xs rounded hover:bg-accent/50",
+              "flex w-full items-center gap-2 px-2 py-1.5 text-start text-xs rounded hover:bg-accent/50",
               candidate.id === issue.parentId && "bg-accent",
             )}
             onClick={() => {
@@ -2326,7 +2327,7 @@ export function IssueProperties({
             <button
               key={candidate.id}
               className={cn(
-                "flex w-full items-center gap-2 px-2 py-1.5 text-left text-xs rounded hover:bg-accent/50",
+                "flex w-full items-center gap-2 px-2 py-1.5 text-start text-xs rounded hover:bg-accent/50",
                 selected && "bg-accent",
               )}
               onClick={() => toggleBlockedBy(candidate.id)}
@@ -2336,7 +2337,7 @@ export function IssueProperties({
                 {candidate.identifier ? `${candidate.identifier} ` : ""}
                 {candidate.title}
               </span>
-              {selected && <Check className="ml-auto h-3.5 w-3.5 shrink-0 text-foreground" aria-hidden="true" />}
+              {selected && <Check className="ms-auto h-3.5 w-3.5 shrink-0 text-foreground" aria-hidden="true" />}
             </button>
           );
         })}
@@ -2366,7 +2367,7 @@ export function IssueProperties({
             key={child.id}
             to={`/issues/${child.identifier ?? child.id}`}
             state={issueLinkState}
-            className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left text-xs hover:bg-accent/50"
+            className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-start text-xs hover:bg-accent/50"
             onClick={() => setSubtasksOpen(false)}
           >
             <StatusIcon {...taskStatusIconProps(child)} className="h-3 w-3" />
@@ -2398,7 +2399,7 @@ export function IssueProperties({
   );
 
   const propertiesBody = (
-    <div className={cn(streamlinedPropertiesEnabled && "task-detail-properties pl-4")}>
+    <div className={cn(streamlinedPropertiesEnabled && "task-detail-properties ps-4")}>
       <PropertySection
         title={streamlinedPropertiesEnabled ? "Work" : "Triage"}
         first
@@ -2634,7 +2635,7 @@ export function IssueProperties({
               />
             </div>
           ) : (
-            <span className="text-sm text-muted-foreground">None</span>
+            <span className="text-sm text-muted-foreground">{tx("None")}</span>
           )}
         </PropertyRow>
 
@@ -2900,7 +2901,7 @@ export function IssueProperties({
                   <div className="space-y-0.5">
                     <button
                       type="button"
-                      className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left hover:bg-accent/50"
+                      className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-start hover:bg-accent/50"
                       onClick={() => saveWorkspaceSelection(null)}
                     >
                       <span className="min-w-0 flex-1">
@@ -2911,7 +2912,7 @@ export function IssueProperties({
                     </button>
                     <button
                       type="button"
-                      className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left hover:bg-accent/50"
+                      className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-start hover:bg-accent/50"
                       onClick={() => saveWorkspaceSelection("isolated_workspace")}
                     >
                       <span className="min-w-0 flex-1">
@@ -2922,7 +2923,7 @@ export function IssueProperties({
                     </button>
                     <button
                       type="button"
-                      className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left hover:bg-accent/50"
+                      className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-start hover:bg-accent/50"
                       onClick={() => setWorkspacePickerStep("reuse")}
                     >
                       <span className="min-w-0 flex-1">
@@ -2971,7 +2972,7 @@ export function IssueProperties({
                           <button
                             key={option.key}
                             type="button"
-                            className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-left hover:bg-accent/50"
+                            className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-start hover:bg-accent/50"
                             onClick={() => saveWorkspaceSelection("reuse_existing", option.workspace)}
                           >
                             <span className="min-w-0 flex-1">
@@ -3318,14 +3319,14 @@ export function IssueProperties({
               <span
                 data-slot="task-detail-pane-tab-divider"
                 aria-hidden="true"
-                className="absolute left-0 top-1/2 h-4 w-px -translate-y-1/2 bg-border"
+                className="absolute start-0 top-1/2 h-4 w-px -translate-y-1/2 bg-border"
               />
             ) : null}
             {trigger}
             {tab.closable ? (
               <button
                 type="button"
-                className="absolute right-2.5 top-1/2 z-20 inline-flex size-5 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-(length:--rad-3) focus-visible:ring-ring group-hover/pane-tab:opacity-100 group-focus-within/pane-tab:opacity-100"
+                className="absolute end-2.5 top-1/2 z-20 inline-flex size-5 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground opacity-0 transition-opacity hover:bg-accent hover:text-foreground focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-(length:--rad-3) focus-visible:ring-ring group-hover/pane-tab:opacity-100 group-focus-within/pane-tab:opacity-100"
                 aria-label={`Close ${tab.label} tab`}
                 onPointerDown={(event) => {
                   event.preventDefault();

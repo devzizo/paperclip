@@ -1,6 +1,7 @@
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Shown above a composer while a send waits for the connection. The text stays
@@ -30,12 +31,12 @@ export function PendingSendNotice({
 }) {
   const replayable = Boolean(onResendNow);
   const title = !replayable
-    ? `We couldn’t confirm whether this ${noun} was sent.`
+    ? i18nT("s.b4a88d847f", { noun: noun })
     : resending
-      ? "Sending…"
+      ? i18nT("s.cf765512cc")
       : stalled
-        ? `Couldn’t send this ${noun} yet.`
-        : "Sending when reconnected…";
+        ? i18nT("s.8bf30fdbd7", { noun: noun })
+        : i18nT("s.b4ebd298dd");
   const detail = replayable
     ? persisted ? `Your ${noun} is saved on this device.`
       : "Browser storage is unavailable. Keep this tab open or copy your text before leaving."
@@ -54,13 +55,9 @@ export function PendingSendNotice({
       <p className="text-muted-foreground">{detail}</p>
       <div className="flex items-center gap-2">
         {onResendNow ? (
-          <Button type="button" size="sm" variant="outline" disabled={resending} onClick={onResendNow}>
-            Resend now
-          </Button>
+          <Button type="button" size="sm" variant="outline" disabled={resending} onClick={onResendNow}>{i18nT("s.e4b3113a8d")}</Button>
         ) : null}
-        <Button type="button" size="sm" variant="ghost" disabled={resending} onClick={onCancel}>
-          Cancel
-        </Button>
+        <Button type="button" size="sm" variant="ghost" disabled={resending} onClick={onCancel}>{i18nT("s.77dfd2135f")}</Button>
       </div>
     </div>
   );

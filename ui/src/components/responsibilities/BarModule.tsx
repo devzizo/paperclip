@@ -49,6 +49,7 @@ import { NotRightForm, useBarProposalActions } from "./BarProposalCard";
 import { MetricGlance } from "./MetricGlance";
 import { EditBarDialog, RecordReading, useBarConversation } from "./ResponsibilityBarCard";
 import { MetricTile, useResponsibilityMetrics } from "./ResponsibilityMetricSet";
+import { t as i18nT } from "@/i18n";
 
 /**
  * The bar module of the spare "One screen v2" layout. A bar is up to three
@@ -106,7 +107,7 @@ function ProposalPreview({ interaction, agentsById }: { interaction: ProposeResp
   return (
     <div className="flex flex-col gap-4" data-bar-proposal="" data-testid="bar-proposal">
       <div className="flex flex-col gap-1">
-        <p className="text-xs text-muted-foreground">{agentName} proposes</p>
+        <p className="text-xs text-muted-foreground">{agentName}{" "}{i18nT("s.ac5ab33f6e")}</p>
         <p className="text-sm text-foreground">{interaction.payload.bar.standard}</p>
       </div>
       <div className={tileGrid(preview.metrics.length)}>
@@ -121,7 +122,7 @@ function ProposalPreview({ interaction, agentsById }: { interaction: ProposeResp
                 data-dropped=""
               >
                 <span className="truncate text-sm text-muted-foreground line-through">{metric.title}</span>
-                <Button type="button" size="xs" variant="ghost" disabled={busy} onClick={() => toggle(index)}>Keep</Button>
+                <Button type="button" size="xs" variant="ghost" disabled={busy} onClick={() => toggle(index)}>{i18nT("s.466fc49274")}</Button>
               </div>
             );
           }
@@ -135,15 +136,15 @@ function ProposalPreview({ interaction, agentsById }: { interaction: ProposeResp
               showReadLine={false}
               className="rounded-md border border-border px-3 py-2.5"
               menu={metric.role === "primary"
-                ? supporting > 0 ? <span className="pr-1.5 pt-1 text-xs text-muted-foreground" data-always-kept="">Always kept</span> : null
+                ? supporting > 0 ? <span className="pe-1.5 pt-1 text-xs text-muted-foreground" data-always-kept="">{i18nT("s.6004568a97")}</span> : null
                 : (
                   <Button
                     type="button"
                     size="icon-xs"
                     variant="ghost"
                     className="text-muted-foreground"
-                    aria-label={`Drop “${metric.title}”`}
-                    title="Drop"
+                    aria-label={i18nT("s.613a629f1d", { title: metric.title })}
+                    title={i18nT("s.0a088b3115")}
                     disabled={busy}
                     onClick={() => toggle(index)}
                     data-drop-metric=""
@@ -165,13 +166,9 @@ function ProposalPreview({ interaction, agentsById }: { interaction: ProposeResp
         />
       ) : (
         <div className="flex flex-wrap items-center justify-end gap-2">
-          <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setNotRight(true)}>
-            Not right
-          </Button>
+          <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setNotRight(true)}>{i18nT("s.e48fbff393")}</Button>
           <Button type="button" size="sm" disabled={busy} onClick={() => accept.mutate(keptMetricIndexes(supporting, dropped))}>
-            {accept.isPending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}
-            Use this bar
-          </Button>
+            {accept.isPending ? <Loader2 aria-hidden="true" className="animate-spin" /> : null}{i18nT("s.3d6bff44c5")}</Button>
         </div>
       )}
     </div>
@@ -197,14 +194,14 @@ function VisualizationMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button type="button" size="icon-xs" variant="ghost" className="text-muted-foreground" aria-label={`Options for “${metric.title}”`} disabled={busy}>
+        <Button type="button" size="icon-xs" variant="ghost" className="text-muted-foreground" aria-label={i18nT("s.4d0520d66e", { title: metric.title })} disabled={busy}>
           <MoreHorizontal aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {forms.length > 1 ? (
           <DropdownMenuSub>
-            <DropdownMenuSubTrigger>Show as</DropdownMenuSubTrigger>
+            <DropdownMenuSubTrigger>{i18nT("s.d3d608b9cc")}</DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
               <DropdownMenuRadioGroup
                 value={current}
@@ -219,7 +216,7 @@ function VisualizationMenu({
             </DropdownMenuSubContent>
           </DropdownMenuSub>
         ) : null}
-        {onRemove ? <DropdownMenuItem variant="destructive" onSelect={onRemove}>Remove</DropdownMenuItem> : null}
+        {onRemove ? <DropdownMenuItem variant="destructive" onSelect={onRemove}>{i18nT("s.e963907dac")}</DropdownMenuItem> : null}
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -307,25 +304,25 @@ function SetVisualizations({
         ))}
       </div>
       {showAs.error ? (
-        <p role="alert" className="text-xs text-destructive">Couldn’t change how it is shown. {describeError(showAs.error).body}</p>
+        <p role="alert" className="text-xs text-destructive">{i18nT("s.0f42b6b57d")}{" "}{describeError(showAs.error).body}</p>
       ) : null}
       <AlertDialog open={removing !== null} onOpenChange={(open) => { if (!open) setRemoving(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove “{removing?.title}”?</AlertDialogTitle>
-            <AlertDialogDescription>Its readings are kept.</AlertDialogDescription>
+            <AlertDialogTitle>{i18nT("s.fd67b7cf1d")}{removing?.title}”?</AlertDialogTitle>
+            <AlertDialogDescription>{i18nT("s.d8e7575889")}</AlertDialogDescription>
           </AlertDialogHeader>
           {remove.error ? (
-            <p role="alert" className="text-sm text-destructive">Couldn’t remove it. {describeError(remove.error).body}</p>
+            <p role="alert" className="text-sm text-destructive">{i18nT("s.711e0a7c5b")}{" "}{describeError(remove.error).body}</p>
           ) : null}
           <AlertDialogFooter className="items-center sm:justify-between">
-            <AlertDialogCancel>Keep it</AlertDialogCancel>
+            <AlertDialogCancel>{i18nT("s.d9f3692497")}</AlertDialogCancel>
             <Button
               variant="destructive"
               disabled={remove.isPending || !removing}
               onClick={() => removing && remove.mutate(removing, { onSuccess: () => setRemoving(null) })}
             >
-              {remove.isPending ? "Removing…" : "Remove"}
+              {remove.isPending ? i18nT("s.579d7e74c9") : i18nT("s.e963907dac")}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -367,20 +364,19 @@ export function BarModule({
   const menu = editable && !byHandIsPrimary ? (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button size="icon-xs" variant="ghost" className="text-muted-foreground" aria-label="More for the bar">
+        <Button size="icon-xs" variant="ghost" className="text-muted-foreground" aria-label={i18nT("s.0dd2c298c6")}>
           <MoreHorizontal aria-hidden="true" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onSelect={() => setEditing(true)}>{hasMetric ? "Edit by hand" : "Set it by hand"}</DropdownMenuItem>
-        {hasMetric ? <DropdownMenuItem onSelect={() => setRecording(true)}>Record a reading</DropdownMenuItem> : null}
+        <DropdownMenuItem onSelect={() => setEditing(true)}>{hasMetric ? i18nT("s.5f1782942a") : i18nT("s.828468d145")}</DropdownMenuItem>
+        {hasMetric ? <DropdownMenuItem onSelect={() => setRecording(true)}>{i18nT("s.96cac11a91")}</DropdownMenuItem> : null}
       </DropdownMenuContent>
     </DropdownMenu>
   ) : null;
   const changeButton = editable && hasMetric && !proposal && !talking && conversation.canTalk ? (
     <Button size="xs" variant="ghost" disabled={starting} onClick={startTalking} data-bar-edit-primary="">
-      {starting ? <Loader2 aria-hidden="true" className="animate-spin" /> : <MessageSquare aria-hidden="true" />}
-      Change it with {defaultAgent}
+      {starting ? <Loader2 aria-hidden="true" className="animate-spin" /> : <MessageSquare aria-hidden="true" />}{i18nT("s.8c728111a1")}{" "}{defaultAgent}
     </Button>
   ) : null;
 
@@ -389,19 +385,19 @@ export function BarModule({
     body = <ProposalPreview interaction={proposal} agentsById={agentsById} />;
   } else if (!hasMetric) {
     body = !editable ? (
-      <p className="text-sm text-muted-foreground">No bar.</p>
+      <p className="text-sm text-muted-foreground">{i18nT("s.1b16f3389a")}</p>
     ) : talking ? null : (
       <div className="flex flex-col items-start gap-3" data-bar-empty="">
-        <p className="text-sm text-muted-foreground">How will you know this is going well?</p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.cf04982aff")}</p>
         {byHandIsPrimary ? (
           <>
-            <Button size="sm" onClick={() => setEditing(true)} data-bar-edit-primary="">Set it by hand</Button>
-            {noAgent ? <p className="text-xs text-muted-foreground">No agent is free to talk it through.</p> : null}
+            <Button size="sm" onClick={() => setEditing(true)} data-bar-edit-primary="">{i18nT("s.828468d145")}</Button>
+            {noAgent ? <p className="text-xs text-muted-foreground">{i18nT("s.da48120531")}</p> : null}
           </>
         ) : (
           <Button size="sm" disabled={!loaded || starting} onClick={startTalking} data-bar-edit-primary="">
             {starting ? <Loader2 aria-hidden="true" className="animate-spin" /> : <MessageSquare aria-hidden="true" />}
-            {loaded ? `Set it with ${defaultAgent}` : "Set it with an agent"}
+            {loaded ? i18nT("s.1e0dfce86f", { defaultAgent: defaultAgent }) : i18nT("s.edf886777c")}
           </Button>
         )}
       </div>
@@ -413,22 +409,19 @@ export function BarModule({
   return (
     <Card id="responsibility-bar" elevation="low" className="gap-4 px-5 py-4" aria-labelledby={headingId} data-bar-module="">
       <div className="flex min-h-6 items-center justify-between gap-2">
-        <h2 id={headingId} className="text-sm font-semibold text-foreground">The bar</h2>
+        <h2 id={headingId} className="text-sm font-semibold text-foreground">{i18nT("s.490975fc6b")}</h2>
         <div className="flex items-center gap-1">
           {changeButton}
           {menu}
         </div>
       </div>
       {talking ? (
-        <p className="text-sm text-muted-foreground" data-bar-talking="">
-          Talking it through with {talkingWith}.{" "}
-          <Link to={`/issues/${talking.identifier ?? talking.issueId}`} className="font-medium text-foreground underline-offset-4 hover:underline">
-            Open the conversation
-          </Link>
+        <p className="text-sm text-muted-foreground" data-bar-talking="">{i18nT("s.4751e80132")}{" "}{talkingWith}.{" "}
+          <Link to={`/issues/${talking.identifier ?? talking.issueId}`} className="font-medium text-foreground underline-offset-4 hover:underline">{i18nT("s.96e8e8b4e4")}</Link>
         </p>
       ) : null}
       {conversation.start.error ? (
-        <p role="alert" className="text-sm text-destructive">Couldn’t start the conversation. {describeError(conversation.start.error).body}</p>
+        <p role="alert" className="text-sm text-destructive">{i18nT("s.31c2540d5c")}{" "}{describeError(conversation.start.error).body}</p>
       ) : null}
       {conversation.loadError ? (
         <QueryErrorState error={conversation.loadError} size="inline" action="load the bar conversation"
@@ -440,7 +433,7 @@ export function BarModule({
         <Dialog open={recording} onOpenChange={setRecording}>
           <DialogContent className="sm:max-w-sm">
             <DialogHeader>
-              <DialogTitle>Record a reading</DialogTitle>
+              <DialogTitle>{i18nT("s.96cac11a91")}</DialogTitle>
               <DialogDescription className="sr-only">{responsibility.rollup.metric?.name}</DialogDescription>
             </DialogHeader>
             <RecordReading responsibility={responsibility} />

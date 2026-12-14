@@ -14,6 +14,7 @@ import { DecisionCardFooter } from "./DecisionCardFooter";
 import { NeedsYouPanel, NeedsYouPanelNote, NeedsYouPanelRow } from "./coordinator/NeedsYouCardKit";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Inline verbs for the cards whose server actions now work in place (PAP-749
@@ -50,7 +51,7 @@ export type InlineVerbsPresentation = "card" | "panel";
 
 function failedRunError(item: AttentionItem): string {
   const excerpt = item.detail?.kind === "failed_run" || item.detail?.kind === "agent_error" ? item.detail.failureReasonExcerpt : null;
-  return metadataString(item, "error") ?? metadataString(item, "errorReason") ?? excerpt ?? metadataString(item, "errorCode") ?? "The run failed";
+  return metadataString(item, "error") ?? metadataString(item, "errorReason") ?? excerpt ?? metadataString(item, "errorCode") ?? i18nT("s.16d47ec35c");
 }
 
 /** Retry the failed run's task, and open the run log. */
@@ -113,14 +114,12 @@ export function FailedRunActions({
       <DecisionCardFooter leading={leading}>
         {item.subject.href && (
           <Button asChild variant={issueId ? "outline" : "default"} size="sm">
-            <Link to={item.subject.href}>View run</Link>
+            <Link to={item.subject.href}>{i18nT("s.c8005bd393")}</Link>
           </Button>
         )}
         {issueId && (
           <Button type="button" size="sm" disabled={retry.isPending} onClick={() => retry.mutate()}>
-            {retry.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-            Retry run
-          </Button>
+            {retry.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}{i18nT("s.a845f66ade")}</Button>
         )}
       </DecisionCardFooter>
     </>;
@@ -132,17 +131,13 @@ export function FailedRunActions({
     <ActionsFooter leading={leading}>
       {item.subject.href && (
         <Button asChild variant="outline" size="sm">
-          <Link to={item.subject.href}>
-            Open run
-            <ExternalLink className="h-3.5 w-3.5" />
+          <Link to={item.subject.href}>{i18nT("s.1da8f16245")}<ExternalLink className="h-3.5 w-3.5" />
           </Link>
         </Button>
       )}
       {issueId && (
         <Button type="button" size="sm" disabled={retry.isPending} onClick={() => retry.mutate()}>
-          {retry.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RotateCcw className="h-3.5 w-3.5" />}
-          Retry
-        </Button>
+          {retry.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RotateCcw className="h-3.5 w-3.5" />}{i18nT("s.9f5cd8a2e8")}</Button>
       )}
     </ActionsFooter>
     </>
@@ -209,9 +204,7 @@ export function BudgetAlertActions({
 
   const limitInput = (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-      <label className="text-xs font-medium text-muted-foreground" htmlFor={`attention-budget-${item.id}`}>
-        New limit (USD)
-      </label>
+      <label className="text-xs font-medium text-muted-foreground" htmlFor={`attention-budget-${item.id}`}>{i18nT("s.815d0642ed")}</label>
       <Input
         id={`attention-budget-${item.id}`}
         value={draft}
@@ -231,30 +224,30 @@ export function BudgetAlertActions({
     return <>
       <NeedsYouPanel>
         <div className="flex items-baseline justify-between gap-3">
-          <span className="truncate text-(length:--text-compact) font-medium text-foreground">{`${formatCents(observed)} spent of ${formatCents(limit)}`}</span>
-          <span className="shrink-0 text-xs text-muted-foreground">{`${percent}% used`}</span>
+          <span className="truncate text-(length:--text-compact) font-medium text-foreground">{i18nT("s.2c72248c45", { v0: formatCents(observed), v1: formatCents(limit) })}</span>
+          <span className="shrink-0 text-xs text-muted-foreground">{i18nT("s.5b4e96fd0b", { percent: percent })}</span>
         </div>
-        <div className="h-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Budget used" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(percent, 100)}>
+        <div className="h-1 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label={i18nT("s.98c64cf978")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.min(percent, 100)}>
           <div className={cn("h-full rounded-full", !isWarning || percent >= 100 ? "bg-destructive" : "bg-amber-500")} style={{ width: `${Math.min(percent, 100)}%` }} />
         </div>
         <NeedsYouPanelNote>
           {[scope ? `${scope[0]!.toUpperCase()}${scope.slice(1)} limit` : "Limit", isWarning ? "Work continues until the limit is reached" : "New runs are paused"].join(" · ")}
         </NeedsYouPanelNote>
         {raising ? limitInput : null}
-        {raising && tooLow ? <p className="text-xs text-destructive">The new limit must be more than the current spend.</p> : null}
+        {raising && tooLow ? <p className="text-xs text-destructive">{i18nT("s.4d85888411")}</p> : null}
       </NeedsYouPanel>
       {footerContext}
       <DecisionCardFooter leading={leading}>
         <Button type="button" variant="ghost" size="sm" disabled={resolve.isPending} onClick={() => resolve.mutate({ action: "keep_paused" })}>
-          {isWarning ? "Dismiss warning" : "Keep paused"}
+          {isWarning ? i18nT("s.a3da6a26c6") : i18nT("s.de12f780fd")}
         </Button>
         {raising ? <>
-          <Button type="button" variant="outline" size="sm" disabled={resolve.isPending} onClick={() => setRaising(false)}>Cancel</Button>
+          <Button type="button" variant="outline" size="sm" disabled={resolve.isPending} onClick={() => setRaising(false)}>{i18nT("s.77dfd2135f")}</Button>
           <Button type="button" size="sm" disabled={raiseDisabled} onClick={raise}>
             {resolve.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-            {isWarning ? "Raise limit" : "Raise limit & resume"}
+            {isWarning ? i18nT("s.6c557f28a1") : i18nT("s.8112ab4b68")}
           </Button>
-        </> : <Button type="button" size="sm" disabled={resolve.isPending} onClick={() => setRaising(true)}>Increase limit…</Button>}
+        </> : <Button type="button" size="sm" disabled={resolve.isPending} onClick={() => setRaising(true)}>{i18nT("s.783ccc23be")}</Button>}
       </DecisionCardFooter>
     </>;
   }
@@ -262,11 +255,11 @@ export function BudgetAlertActions({
   return (
     <div className="space-y-3" data-attention-budget-actions>
       <p className="text-sm text-muted-foreground">
-        {`Spend is ${formatCents(observed)} of a ${formatCents(limit)} limit.`}
-        {isWarning ? " This warning does not pause work." : " Work in this scope is paused."}
+        {i18nT("s.49a61341d4", { v0: formatCents(observed), v1: formatCents(limit) })}
+        {isWarning ? i18nT("s.015f554f8d") : i18nT("s.89d39bf05b")}
       </p>
       {limitInput}
-      {tooLow && <p className="text-xs text-destructive">The new limit must be more than the current spend.</p>}
+      {tooLow && <p className="text-xs text-destructive">{i18nT("s.4d85888411")}</p>}
       <ActionsFooter leading={leading}>
         <Button
           type="button"
@@ -275,11 +268,11 @@ export function BudgetAlertActions({
           disabled={resolve.isPending}
           onClick={() => resolve.mutate({ action: "keep_paused" })}
         >
-          {isWarning ? "Dismiss warning" : "Keep paused"}
+          {isWarning ? i18nT("s.a3da6a26c6") : i18nT("s.de12f780fd")}
         </Button>
         <Button type="button" size="sm" disabled={raiseDisabled} onClick={raise}>
           {resolve.isPending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ArrowUpRight className="h-3.5 w-3.5" />}
-          {isWarning ? "Raise limit" : "Raise limit & resume"}
+          {isWarning ? i18nT("s.6c557f28a1") : i18nT("s.8112ab4b68")}
         </Button>
       </ActionsFooter>
     </div>

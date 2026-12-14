@@ -15,6 +15,7 @@ import { queryKeys } from "@/lib/queryKeys";
 import { describeReadingAge } from "@/lib/responsibilities";
 import { cn } from "@/lib/utils";
 import { ResponsibilityHealthBadge, StaleFlag } from "./ResponsibilityHealthBadge";
+import { t as i18nT } from "@/i18n";
 
 const REPORT_HEALTH: Record<ResponsibilityStatusReportStatus, ResponsibilityHealth> = {
   behind: "behind",
@@ -49,7 +50,7 @@ export function describeStatusAuthor(
     : current.userId
       ? current.userId === ownerUserId ? "the owner" : "a teammate"
       : "an agent no longer here";
-  return `Written by ${who} · ${describeReadingAge(current.writtenAt, now)}`;
+  return i18nT("s.aa64645d9d", { who: who, v1: describeReadingAge(current.writtenAt, now) });
 }
 
 /**
@@ -103,7 +104,7 @@ export function ResponsibilityStatusBlock({
         <p className="text-sm text-foreground" data-agent-status-message="">{current.message}</p>
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
           <span>{describeStatusAuthor(current, agentsById, now, responsibility.ownerUserId)}</span>
-          {current.outOfDate ? <StaleFlag label="Out of date" /> : null}
+          {current.outOfDate ? <StaleFlag label={i18nT("s.5eae06db7f")} /> : null}
         </p>
         {editable && reporterName ? (
           <div className="flex flex-wrap items-center gap-2">
@@ -117,16 +118,16 @@ export function ResponsibilityStatusBlock({
               data-ask-for-update=""
             >
               {ask.isPending ? <Loader2 aria-hidden="true" className="animate-spin" /> : <MessageSquare aria-hidden="true" />}
-              {requested ? `Asked ${reporterName} for an update` : `Ask ${reporterName} for an update`}
+              {requested ? i18nT("s.2953af8800", { reporterName: reporterName }) : i18nT("s.bf6f68a908", { reporterName: reporterName })}
             </Button>
             {ask.error ? (
-              <p role="alert" className="text-xs text-destructive">Couldn’t ask. {describeError(ask.error).body}</p>
+              <p role="alert" className="text-xs text-destructive">{i18nT("s.49f30bd651")}{" "}{describeError(ask.error).body}</p>
             ) : null}
           </div>
         ) : null}
       </div>
       <div className="flex flex-col gap-1.5 border-t border-border pt-3" data-derived-status="">
-        <span className="text-xs text-muted-foreground">From the number</span>
+        <span className="text-xs text-muted-foreground">{i18nT("s.fc941ba6fb")}</span>
         {derived}
       </div>
     </div>

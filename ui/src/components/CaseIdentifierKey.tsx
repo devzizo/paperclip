@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react
 import { Check } from "lucide-react";
 import { copyTextToClipboard } from "@/lib/clipboard";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export function CaseCopyableToken({
   value,
@@ -40,7 +41,7 @@ export function CaseCopyableToken({
       <button
         type="button"
         className={cn(
-          "min-w-0 cursor-copy text-left transition-colors hover:text-foreground",
+          "min-w-0 cursor-copy text-start transition-colors hover:text-foreground",
           truncate ? "truncate" : "whitespace-normal break-all",
           className,
         )}
@@ -56,9 +57,7 @@ export function CaseCopyableToken({
           aria-live="polite"
           className="pointer-events-none absolute bottom-full left-1/2 mb-1.5 inline-flex -translate-x-1/2 items-center gap-1 rounded-md bg-foreground px-2 py-1 text-xs whitespace-nowrap text-background"
         >
-          <Check className="h-3 w-3 shrink-0" />
-          Copied
-        </span>
+          <Check className="h-3 w-3 shrink-0" />{i18nT("s.8e3df45a49")}</span>
       ) : null}
     </span>
   );
@@ -82,7 +81,7 @@ export function CaseIdentifierKey({
     >
       <CaseCopyableToken
         value={identifier}
-        label="case ID"
+        label={i18nT("s.d8df392566")}
         className="shrink-0 font-mono text-xs text-muted-foreground"
         containerClassName="shrink-0"
         stopPropagation={stopPropagation}
@@ -90,7 +89,7 @@ export function CaseIdentifierKey({
       {caseKey ? (
         <CaseCopyableToken
           value={caseKey}
-          label="case key"
+          label={i18nT("s.7235f608db")}
           className="font-mono text-xs text-muted-foreground"
           stopPropagation={stopPropagation}
         />

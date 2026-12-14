@@ -19,7 +19,7 @@ export function PanelDivider({ section }: { section: PanelSection }) {
       <div className="relative flex items-end justify-between gap-3 pb-(--tac-divider-bar)">
         <span className="relative flex min-w-0 max-w-(--tac-divider-max)" style={SHADOW}>
           <h3
-            className="flex h-(--tac-divider-h) min-w-0 items-center gap-2 rounded-tl-md bg-(--tac-folder) bg-(image:--tac-board-grain) pl-2.5 pr-0.5 text-xs font-medium text-(--tac-folder-ink)"
+            className="flex h-(--tac-divider-h) min-w-0 items-center gap-2 rounded-ss-md bg-(--tac-folder) bg-(image:--tac-board-grain) ps-2.5 pe-0.5 text-xs font-medium text-(--tac-folder-ink)"
             title={section.run ? `${section.label} · run started ${section.run.startedLabel}` : section.label}
           >
             <span className="truncate">{section.label}</span>
@@ -34,12 +34,12 @@ export function PanelDivider({ section }: { section: PanelSection }) {
           </svg>
         </span>
         {/* Stuck to the board's edge by its foot, the rest standing proud. */}
-        {section.reviewCount > 0 ? <StateFlag review="needs_review" count={section.reviewCount} className="relative z-10 -mb-(--tac-divider-bar) mr-2 shrink-0" /> : null}
+        {section.reviewCount > 0 ? <StateFlag review="needs_review" count={section.reviewCount} className="relative z-10 -mb-(--tac-divider-bar) me-2 shrink-0" /> : null}
         {/* The board's top edge, running the width of the pane. */}
-        <span aria-hidden className="absolute inset-x-0 bottom-0 block h-(--tac-divider-bar) rounded-r-full bg-(--tac-folder)" />
+        <span aria-hidden className="absolute inset-x-0 bottom-0 block h-(--tac-divider-bar) rounded-e-full bg-(--tac-folder)" />
       </div>
       {section.run ? (
-        <p className="pl-0.5 text-(length:--text-micro) leading-4 text-(--tac-meta)">
+        <p className="ps-0.5 text-(length:--text-micro) leading-4 text-(--tac-meta)">
           Run started{" "}
           <time dateTime={section.run.startedAt} className="font-mono">
             {section.run.startedLabel}

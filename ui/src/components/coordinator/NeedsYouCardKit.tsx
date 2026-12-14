@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { attentionCardKind, attentionCardType, type AttentionCardType, type AttentionItem } from "@paperclipai/shared";
 import { cn } from "@/lib/utils";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 /**
  * The parts every Needs You card is built from (PAP-775, Paper "A · Compact
@@ -40,8 +41,8 @@ const APPROVAL_LABELS: Record<string, string> = {
 export function needsYouCardLabel(item: AttentionItem): string {
   const type = attentionCardType(item);
   if (type === "board_approval") return APPROVAL_LABELS[String(item.subject.metadata?.type ?? "")] ?? CARD_TYPE_LABELS.board_approval;
-  if (type === "failed_run" && item.sourceKind === "agent_error_alert") return "Fix an agent error";
-  if (type === "budget_stop" && item.subject.metadata?.thresholdType === "soft") return "Review a budget warning";
+  if (type === "failed_run" && item.sourceKind === "agent_error_alert") return i18nT("s.893903747d");
+  if (type === "budget_stop" && item.subject.metadata?.thresholdType === "soft") return i18nT("s.ee9ee83884");
   return CARD_TYPE_LABELS[type];
 }
 
@@ -83,7 +84,7 @@ export function NeedsYouPanelRow({ icon, title, meta, onOpen, href, label }: {
     </span>
     {onOpen || href ? <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" /> : null}
   </>;
-  const className = "flex w-full min-w-0 items-center gap-2.5 text-left";
+  const className = "flex w-full min-w-0 items-center gap-2.5 text-start";
   if (href) return <a href={href} aria-label={label} className={cn(className, "hover:[&_span]:text-foreground")}>{body}</a>;
   if (onOpen) return <button type="button" aria-label={label} onClick={onOpen} className={cn(className, "rounded-sm hover:[&_span]:text-foreground")}>{body}</button>;
   return <div className={className}>{body}</div>;

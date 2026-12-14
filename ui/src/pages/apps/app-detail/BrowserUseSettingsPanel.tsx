@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { t as i18nT } from "@/i18n";
 
 function CredentialSettings({
   companyId,
@@ -50,36 +51,27 @@ function CredentialSettings({
   return (
     <div className="space-y-3">
       <div className="space-y-2">
-        <Label htmlFor={`${id}-limit`}>
-          Maximum cost per browser run (USD)
-        </Label>
+        <Label htmlFor={`${id}-limit`}>{i18nT("s.e24647eb7c")}</Label>
         <Input
           id={`${id}-limit`}
           type="number"
           min="0"
           step="0.01"
           value={limit}
-          placeholder="Use the remaining Paperclip budget"
+          placeholder={i18nT("s.eca499ff77")}
           onChange={(e) => setLimit(e.target.value)}
         />
-        <p className="text-sm text-muted-foreground">
-          The agent can choose a lower limit. Paperclip also applies any
-          remaining hard budget limit.
-        </p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.6c4ba6aa25")}</p>
       </div>
       <fieldset className="space-y-2">
-        <legend className="text-sm font-medium">Allowed saved profiles</legend>
-        <p className="text-sm text-muted-foreground">
-          Fresh browsers are the default. Selected profiles let agents use their
-          saved website logins. Manage profiles in{" "}
+        <legend className="text-sm font-medium">{i18nT("s.5f7341103d")}</legend>
+        <p className="text-sm text-muted-foreground">{i18nT("s.66c575fbd4")}{" "}
           <a
             href="https://cloud.browser-use.com"
             target="_blank"
             rel="noreferrer"
             className="underline"
-          >
-            Browser Use Cloud
-          </a>
+          >{i18nT("s.4bf9da6df1")}</a>
           .
         </p>
         {profiles.data?.map((p) => (
@@ -98,10 +90,10 @@ function CredentialSettings({
           </Label>
         ))}
         {profiles.data?.length === 0 && (
-          <p className="text-sm text-muted-foreground">No saved profiles.</p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.c56c16ecdd")}</p>
         )}
         {(profiles.isLoading || profilesView.kind === "reconnecting") && (
-          <p className="text-sm text-muted-foreground">Loading profiles…</p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.b8f34c5753")}</p>
         )}
         {profilesView.kind === "error" && (
           <QueryErrorState
@@ -122,15 +114,10 @@ function CredentialSettings({
         />
       ) : null}
       {save.error ? (
-        <p role="alert" className="text-sm text-destructive">
-          Could not save browser settings. Check your credential access and try
-          again.
-        </p>
+        <p role="alert" className="text-sm text-destructive">{i18nT("s.e6105724e5")}</p>
       ) : null}
       {save.isSuccess && (
-        <p role="status" className="text-sm text-muted-foreground">
-          Browser settings saved.
-        </p>
+        <p role="status" className="text-sm text-muted-foreground">{i18nT("s.b20e44f468")}</p>
       )}
       <div className="flex justify-end">
         <Button
@@ -143,9 +130,7 @@ function CredentialSettings({
             )
           }
           onClick={() => save.mutate()}
-        >
-          Save browser settings
-        </Button>
+        >{i18nT("s.883c4ed8a9")}</Button>
       </div>
     </div>
   );
@@ -169,18 +154,16 @@ export function BrowserUseSettingsPanel({
   const grantId = selected || eligible[0]?.id;
   return (
     <section className="space-y-4">
-      <h2 className="text-lg font-semibold">Browser settings</h2>
+      <h2 className="text-lg font-semibold">{i18nT("s.27e3c5188d")}</h2>
       {eligible.length > 1 && (
-        <Label className="flex flex-col gap-2">
-          Credential
-          <select
+        <Label className="flex flex-col gap-2">{i18nT("s.8bede3eae8")}<select
             value={grantId}
             onChange={(e) => setSelected(e.target.value)}
             className="rounded-md border bg-background p-2"
           >
             {eligible.map((g, i) => (
               <option key={g.id} value={g.id}>
-                {g.kind === "user" ? "Personal" : "Shared"} credential {i + 1}
+                {g.kind === "user" ? i18nT("s.40f0732379") : i18nT("s.50d0d8dd11")}{" "}{i18nT("s.bdfa1c955b")}{" "}{i + 1}
               </option>
             ))}
           </select>
@@ -193,10 +176,7 @@ export function BrowserUseSettingsPanel({
           grantId={grantId}
         />
       ) : (
-        <p className="text-sm text-muted-foreground">
-          The credential owner or a shared connection manager can configure
-          saved profiles and cost limits.
-        </p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.612454da7a")}</p>
       )}
     </section>
   );

@@ -1,3 +1,4 @@
+import { tx } from "@/i18n";
 import type { CSSProperties } from "react";
 import { resolveTaskStatusPresentation, type TaskStatusPresentationInput } from "../lib/task-status-presentation";
 import { cn } from "../lib/utils";
@@ -37,7 +38,7 @@ export function StatusBadge({ status, label, className }: { status: string; labe
         className
       )}
     >
-      {label ?? status.replace(/[_-]/g, " ")}
+      {label ?? tx(status.replace(/[_-]/g, " "))}
     </span>
   );
 }
@@ -55,7 +56,7 @@ export function AgentStatusBadge({ status }: { status: string }) {
       className="status-chip inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium leading-none whitespace-nowrap shrink-0"
       style={scStyle(cssVar)}
     >
-      {label.replace(/_/g, " ")}
+      {tx(label.replace(/_/g, " "))}
     </span>
   );
 }

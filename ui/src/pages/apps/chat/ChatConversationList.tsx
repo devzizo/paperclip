@@ -66,7 +66,7 @@ export function ChatConversationList({
           <div className="min-w-0 flex-1 space-y-1">
             <div className="break-words">
               {row.issueIdentifier && (
-                <span className="mr-2 text-xs text-muted-foreground">
+                <span className="me-2 text-xs text-muted-foreground">
                   {row.issueIdentifier}
                 </span>
               )}

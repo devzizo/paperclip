@@ -22,6 +22,7 @@ import { useArtifactPreview } from "@/components/artifacts/ArtifactPreview";
 import { ArtifactsListView } from "@/components/artifacts/ArtifactsListView";
 import { ArtifactSingleTile, ArtifactStackTile, ArtifactTileGrid, ArtifactsV1Filters, artifactsV1View, subjectFromCompanyArtifact, type ArtifactsV1View } from "@/components/artifacts/v1";
 import { useArtifactsV1Enabled } from "@/hooks/useArtifactsV1Enabled";
+import { t as i18nT } from "@/i18n";
 export { ARTIFACT_KIND_FILTERS, ARTIFACT_GROUP_OPTIONS, artifactGroupByLabel } from "@/components/artifacts/ArtifactsToolbar";
 
 const ARTIFACTS_PAGE_SIZE = 30;
@@ -243,16 +244,16 @@ export function Artifacts() {
   useEffect(() => {
     if (viewingSelectedStack && selectedGroup) {
       setBreadcrumbs([
-        { label: "Artifacts", href: "/artifacts" },
+        { get label() { return i18nT("s.a5b79f5961"); }, href: "/artifacts" },
         { label: `${selectedGroup.issue.identifier} · ${selectedGroup.title}` },
       ]);
     } else {
-      setBreadcrumbs([{ label: "Artifacts" }]);
+      setBreadcrumbs([{ get label() { return i18nT("s.a5b79f5961"); } }]);
     }
   }, [setBreadcrumbs, viewingSelectedStack, selectedGroup]);
 
   if (!selectedCompanyId) {
-    return <EmptyState icon={Package} message="Select an organization to view artifacts." />;
+    return <EmptyState icon={Package} message={i18nT("s.0bbfd3502c")} />;
   }
 
   const showGroupCards = viewingStackList;
@@ -261,15 +262,15 @@ export function Artifacts() {
 
   const emptyMessage = showGroupCards
     ? searching
-      ? "No artifact stacks match this search."
-      : "No artifact stacks yet."
+      ? i18nT("s.f777f05733")
+      : i18nT("s.6af74f8d89")
     : searching
-      ? "No artifacts match this search."
+      ? i18nT("s.34032a6222")
       : viewingSelectedStack
-        ? "No artifacts in this stack match the current filters."
+        ? i18nT("s.5422bd60e2")
         : kind === "all"
-          ? "No artifacts yet. Outputs attached to tasks will appear here."
-          : "No artifacts of this type yet.";
+          ? i18nT("s.94b16f745a")
+          : i18nT("s.fe72cc1c1a");
 
   return (
     <div className="w-full max-w-6xl space-y-5">
@@ -291,9 +292,7 @@ export function Artifacts() {
             data-testid="artifact-stack-back"
             className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
           >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            All stacks
-          </Link>
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />{i18nT("s.bf264ca976")}</Link>
           {selectedGroup ? (
             <span className="truncate text-muted-foreground">
               <span className="text-foreground/80">{selectedGroup.issue.identifier}</span>{" "}
@@ -350,7 +349,7 @@ export function Artifacts() {
           )}
           {preview.modal}
           <div ref={loadMoreRef} className="flex min-h-10 items-center justify-center pb-2 text-xs text-muted-foreground">
-            {isFetchingNextPage ? "Loading more artifacts..." : hasNextPage ? null : isFetching ? "Updating artifacts..." : null}
+            {isFetchingNextPage ? i18nT("s.01b727d9b4") : hasNextPage ? null : isFetching ? i18nT("s.aa324657c5") : null}
           </div>
         </>
       ) : (
@@ -366,11 +365,11 @@ export function Artifacts() {
           </div>
           <div ref={loadMoreRef} className="flex min-h-10 items-center justify-center pb-2 text-xs text-muted-foreground">
             {isFetchingNextPage
-              ? "Loading more artifacts..."
+              ? i18nT("s.01b727d9b4")
               : hasNextPage
                 ? null
                 : isFetching
-                  ? "Updating artifacts..."
+                  ? i18nT("s.aa324657c5")
                   : null}
           </div>
         </>

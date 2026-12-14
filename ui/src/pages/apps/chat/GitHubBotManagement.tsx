@@ -117,8 +117,8 @@ export function GitHubRepositoryAccess({
       </p>
       <div className="flex flex-wrap items-center gap-3">
         <div className="relative min-w-0 flex-1 basis-48">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input aria-label="Search repositories" placeholder="Search repositories" className="pl-9"
+          <Search className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input aria-label="Search repositories" placeholder="Search repositories" className="ps-9"
             value={search} maxLength={200} onChange={(event) => setSearch(event.target.value)} />
         </div>
         <Button variant="outline" size="sm" disabled={pending || list.isFetching || !summary || !summary.totalCount || (!disableAll && !summary.availableCount)}
@@ -486,7 +486,7 @@ function ReviewResult({ review }: { review: GitHubTaskReview }) {
                   {review.assessment.findings.map((finding) => (
                     <div
                       key={finding.key}
-                      className="space-y-2 border-l border-border pl-4"
+                      className="space-y-2 border-s border-border ps-4"
                     >
                       <p className="break-all font-mono text-xs">
                         {finding.path}:{finding.line} · {finding.severity}
@@ -549,7 +549,7 @@ export function GitHubReviewList({
                 <code>{review.headSha.slice(0, 7)}</code>
               </p>
             </div>
-            <div className="space-y-1 text-right">
+            <div className="space-y-1 text-end">
               <p className="font-medium">{gitHubReviewResultLabel(review)}</p>
               <time
                 className="text-xs text-muted-foreground"

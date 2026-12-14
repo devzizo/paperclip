@@ -5,6 +5,7 @@ import { GithubIcon } from "./icons/github-icon";
 import { SearchableSelect } from "./SearchableSelect";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { t as i18nT } from "@/i18n";
 
 function RepoRow({ repo, onRemove }: { repo: ProjectRepository; onRemove: () => void }) {
   return (
@@ -16,7 +17,7 @@ function RepoRow({ repo, onRemove }: { repo: ProjectRepository; onRemove: () => 
           {repo.connections.join(" · ")}
         </span>}
       </div>
-      {repo.private && <LockKeyhole className="size-3 shrink-0 text-muted-foreground" aria-label="Private repository" />}
+      {repo.private && <LockKeyhole className="size-3 shrink-0 text-muted-foreground" aria-label={i18nT("s.03e2352b7d")} />}
       <Button type="button" variant="ghost" size="icon-sm" aria-label={`Remove ${repo.fullName}`} onClick={onRemove}><X className="size-4" /></Button>
     </div>
   );
@@ -42,10 +43,10 @@ export function RepositoryEditor({ selected, onChange, state = "ready", availabl
     searchText: repo.connections.join(" "), repo,
   }));
   const addClassName = selected.length ? "self-start" : "h-24 w-full flex-col gap-2";
-  const addLabel = selected.length ? "Add another repo" : "Add GitHub repo";
+  const addLabel = selected.length ? i18nT("s.25770bb8e2") : i18nT("s.f17d8687f6");
   return (
     <fieldset disabled={disabled} className="flex min-w-0 flex-col gap-3">
-      <div className="flex items-baseline gap-2"><span className="text-sm font-medium">Source repos</span><span className="text-xs text-muted-foreground">optional</span></div>
+      <div className="flex items-baseline gap-2"><span className="text-sm font-medium">{i18nT("s.d6e4cd6129")}</span><span className="text-xs text-muted-foreground">{i18nT("s.48a7b8889e")}</span></div>
       {selected.map((repo) => <RepoRow key={repo.id} repo={repo} onRemove={() => onChange(selected.filter((item) => item.id !== repo.id))} />)}
       {state === "disconnected" ? (
         <Popover>
@@ -53,29 +54,29 @@ export function RepositoryEditor({ selected, onChange, state = "ready", availabl
           <PopoverContent align="start" className="w-72">
             <div className="flex flex-col gap-3">
               <GithubIcon className="size-5" />
-              <div className="flex flex-col gap-1"><p className="text-sm font-medium">Connect GitHub to pick a repo</p><p className="text-xs text-muted-foreground">Choose from repos you can access through your GitHub connections.</p></div>
-              <Button type="button" onClick={onConnect}><GithubIcon className="size-4" />Connect GitHub</Button>
+              <div className="flex flex-col gap-1"><p className="text-sm font-medium">{i18nT("s.df10f5ccb6")}</p><p className="text-xs text-muted-foreground">{i18nT("s.3548033f5c")}</p></div>
+              <Button type="button" onClick={onConnect}><GithubIcon className="size-4" />{i18nT("s.ab6f5ed0e9")}</Button>
             </div>
           </PopoverContent>
         </Popover>
       ) : showPicker ? (
         <div ref={picker} className="flex flex-col gap-2">
           <SearchableSelect<string, (typeof options)[number]>
-            value="" groups={[{ id: "available", label: "Available GitHub repos", options }]}
-            placeholder={addLabel} searchPlaceholder="Search GitHub repos…"
+            value="" groups={[{ id: "available", get label() { return i18nT("s.78fba125e4"); }, options }]}
+            placeholder={addLabel} searchPlaceholder={i18nT("s.38ee9266d8")}
             contentClassName="max-h-(--radix-popover-content-available-height) overflow-hidden [&_[data-slot=command]]:max-h-(--radix-popover-content-available-height) [&_[data-slot=command-list]]:min-h-0 [&_[data-slot=command-list]]:flex-1 [&_[data-slot=command-input-wrapper]]:shrink-0"
             loading={state === "loading"} loadingMessage="Loading GitHub repos…"
-            emptyMessage={state === "error" ? "Couldn’t load GitHub repos. Try again." : state === "empty" ? "No repos available. Connect an account with repo access." : "No matching repos. Try another search or connection."}
+            emptyMessage={state === "error" ? i18nT("s.64ccd457c9") : state === "empty" ? i18nT("s.8d000275fc") : i18nT("s.88f326b641")}
             renderValue={() => <span className="flex items-center gap-2 text-foreground"><GithubIcon className="size-4" />{addLabel}</span>}
             renderOption={({ repo }) => <><GitBranch className="size-4 shrink-0 text-muted-foreground" /><span className="flex min-w-0 flex-1 flex-col gap-1"><span className="truncate">{repo.fullName}</span><span className="truncate text-xs text-muted-foreground">{repo.connections.join(" · ")}</span></span>{repo.private && <LockKeyhole className="size-3 shrink-0 text-muted-foreground" />}</>}
             onValueChange={(_, option) => { onChange([...selected, option.repo]); setShowPicker(false); }}
             createItem={state === "error"
-              ? { render: () => <>Try again</>, onSelect: () => { onRetry(); } }
-              : { render: () => <><Plus className="size-4" />Connect another GitHub account</>, onSelect: onConnect }}
+              ? { render: () => <>{i18nT("s.042c862e44")}</>, onSelect: () => { onRetry(); } }
+              : { render: () => <><Plus className="size-4" />{i18nT("s.2dca064e55")}</>, onSelect: onConnect }}
           />
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs text-muted-foreground">{"All GitHub connections you can use."}</p>
-            <Button type="button" variant="ghost" size="sm" onClick={() => setShowPicker(false)}>Cancel</Button>
+            <p className="text-xs text-muted-foreground">{i18nT("s.3367ef37af")}</p>
+            <Button type="button" variant="ghost" size="sm" onClick={() => setShowPicker(false)}>{i18nT("s.77dfd2135f")}</Button>
           </div>
         </div>
       ) : <Button type="button" variant="outline" className={addClassName} onClick={() => setShowPicker(true)}><GithubIcon className="size-4" />{addLabel}</Button>}

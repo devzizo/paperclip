@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import type { Project } from "@paperclipai/shared";
 import { companyProjectsQuery } from "@/lib/company-projects-query";
+import { t as i18nT } from "@/i18n";
 
 // Sidebar star reveals with the row's own group, not the shared unnamed group.
 const STAR_ROW_REVEAL =
@@ -100,7 +101,7 @@ export function SidebarStarredProjects() {
   }
 
   return (
-    <div className="flex flex-col gap-0.5" aria-label="Starred projects">
+    <div className="flex flex-col gap-0.5" aria-label={i18nT("s.14c2474112")}>
       {starredProjects.map((project) => {
         const routeRef = projectRouteRef(project);
         const isActive = activeProjectRef === routeRef || activeProjectRef === project.id;
@@ -117,8 +118,8 @@ export function SidebarStarredProjects() {
               if (isMobile) setSidebarOpen(false);
             }}
             className={cn(
-              "flex min-w-0 flex-1 items-center gap-2.5 mx-2 rounded-lg px-2 py-1.5 pointer-coarse:py-1 pr-8 text-(length:--text-compact) font-medium transition-colors",
-              "pl-6",
+              "flex min-w-0 flex-1 items-center gap-2.5 mx-2 rounded-lg px-2 py-1.5 pointer-coarse:py-1 pe-8 text-(length:--text-compact) font-medium transition-colors",
+              "ps-6",
               isActive
                 ? "bg-accent text-foreground"
                 : "text-foreground/80 hover:bg-accent/50 hover:text-foreground",
@@ -126,9 +127,9 @@ export function SidebarStarredProjects() {
           >
             <ProjectTile color={project.color ?? null} icon={project.icon ?? null} size="xs" />
             <span className="flex-1 truncate">{project.name}</span>
-            {project.visibility === "private" ? <Lock className="size-3.5 shrink-0 text-muted-foreground" aria-label="Private project" /> : null}
+            {project.visibility === "private" ? <Lock className="size-3.5 shrink-0 text-muted-foreground" aria-label={i18nT("s.505bbd84a2")} /> : null}
             {project.pauseReason === "budget" ? (
-              <BudgetSidebarMarker title="Project paused by budget" />
+              <BudgetSidebarMarker title={i18nT("s.07dd7db880")} />
             ) : null}
           </NavLink>
         );
@@ -139,7 +140,7 @@ export function SidebarStarredProjects() {
 
             {!isMobile ? (
               // Desktop: quiet inline unstar revealed on hover/focus.
-              <span className="absolute right-3 top-1/2 -translate-y-1/2">
+              <span className="absolute end-3 top-1/2 -translate-y-1/2">
                 <StarToggle
                   size="row"
                   quiet
@@ -159,8 +160,8 @@ export function SidebarStarredProjects() {
                   <Button
                     variant="ghost"
                     size="icon-xs"
-                    className="absolute right-3 top-1/2 h-6 w-6 -translate-y-1/2 opacity-100"
-                    aria-label={`Open actions for ${project.name}`}
+                    className="absolute end-3 top-1/2 h-6 w-6 -translate-y-1/2 opacity-100"
+                    aria-label={i18nT("s.a5ebaa93b9", { name: project.name })}
                   >
                     <MoreHorizontal className="h-3.5 w-3.5" />
                   </Button>
@@ -178,7 +179,7 @@ export function SidebarStarredProjects() {
                     ) : (
                       <Star className="size-4 fill-amber-500 text-amber-500" />
                     )}
-                    <span>Remove from starred</span>
+                    <span>{i18nT("s.93e94f724a")}</span>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
@@ -193,7 +194,7 @@ export function SidebarStarredProjects() {
                     ) : (
                       <LogOut className="size-4" />
                     )}
-                    <span>Leave project</span>
+                    <span>{i18nT("s.7db1f1f5e8")}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>

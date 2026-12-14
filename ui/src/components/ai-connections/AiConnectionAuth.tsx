@@ -12,6 +12,7 @@ import {
   type AiAuthMethod,
   type AiProvider,
 } from "./model";
+import { t as i18nT } from "@/i18n";
 
 /** Redacted view of the existing login lifecycle, supplied by the host. */
 export type AiAuthState =
@@ -67,17 +68,15 @@ function AuthAttempt({
       className="flex flex-col gap-4"
     >
       <div className="flex flex-col gap-1">
-        <h3 className="text-sm font-semibold">Connect {info.name}</h3>
+        <h3 className="text-sm font-semibold">{i18nT("s.b65463cb6a")}{" "}{info.name}</h3>
         <p className="text-xs text-muted-foreground">
           {aiMethodLabel(provider, method)}
         </p>
       </div>
       {state.phase === "connected" ? (
         <>
-          <p role="status" className="text-sm">
-            Connected. This account is saved in Connections and can be reused.
-          </p>
-          <Button onClick={onDone}>Use connection</Button>
+          <p role="status" className="text-sm">{i18nT("s.845d208f62")}</p>
+          <Button onClick={onDone}>{i18nT("s.e484145bb7")}</Button>
         </>
       ) : (
         <>
@@ -85,7 +84,7 @@ function AuthAttempt({
             <p role="status" className="text-sm text-muted-foreground">
               {state.phase === "unsupported"
                 ? state.message
-                : "This provider does not offer a subscription connection."}
+                : i18nT("s.eb9f33d692")}
             </p>
           ) : (
             <>
@@ -95,9 +94,7 @@ function AuthAttempt({
                 </p>
               )}
               {state.phase === "cancelled" && (
-                <p role="status" className="text-sm text-muted-foreground">
-                  Sign-in cancelled. No connection was created.
-                </p>
+                <p role="status" className="text-sm text-muted-foreground">{i18nT("s.b15358f198")}</p>
               )}
               {method === "api_key" ? (
                 <ProviderApiKeyCard
@@ -105,7 +102,7 @@ function AuthAttempt({
                   value={value}
                   onChange={setValue}
                   onSubmit={submit}
-                  placeholder="Enter API key here"
+                  placeholder={i18nT("s.4991fd6260")}
                   disabled={busy}
                   autoFocus
                 />
@@ -142,8 +139,7 @@ function AuthAttempt({
                   )}
                 </ProviderSubscriptionCard>
               ) : (
-                <p className="text-sm text-muted-foreground">
-                  Sign in with your {info.subscriptionName}.
+                <p className="text-sm text-muted-foreground">{i18nT("s.85ddbadf99")}{" "}{info.subscriptionName}.
                 </p>
               )}
             </>
@@ -155,31 +151,25 @@ function AuthAttempt({
                 setValue("");
                 onCancel();
               }}
-            >
-              Cancel
-            </Button>
+            >{i18nT("s.77dfd2135f")}</Button>
             {!unsupported &&
               (method === "api_key" ? (
                 <Button disabled={busy || !value.trim()} onClick={submit}>
-                  {busy ? "Connecting…" : "Connect"}
+                  {busy ? i18nT("s.fd3e796994") : i18nT("s.b65463cb6a")}
                 </Button>
               ) : state.phase === "waiting" ? (
                 provider === "anthropic" ? (
-                  <Button disabled={!value.trim()} onClick={submit}>
-                    Submit code
-                  </Button>
+                  <Button disabled={!value.trim()} onClick={submit}>{i18nT("s.32aefbd20a")}</Button>
                 ) : (
-                  <span role="status" className="text-sm text-muted-foreground">
-                    Waiting for sign-in…
-                  </span>
+                  <span role="status" className="text-sm text-muted-foreground">{i18nT("s.6c3c690803")}</span>
                 )
               ) : (
                 <Button disabled={busy} onClick={onStart}>
                   {busy
-                    ? "Preparing sign-in…"
+                    ? i18nT("s.514845a812")
                     : state.phase === "idle"
-                      ? "Sign in"
-                      : "Try again"}
+                      ? i18nT("s.ada2e9e96f")
+                      : i18nT("s.042c862e44")}
                 </Button>
               ))}
           </div>

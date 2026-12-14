@@ -276,7 +276,7 @@ export function GitHubChatSetup() {
     <SetupWizardFooter onSaveExit={exit} disabled={busy}>
       {label && action && (
         <Button disabled={busy || disabled || loading} onClick={() => void run(action)}>
-          {(busy || loading) && <Loader2 className="mr-2 size-4 animate-spin" />}
+          {(busy || loading) && <Loader2 className="me-2 size-4 animate-spin" />}
           {label}
         </Button>
       )}

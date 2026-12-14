@@ -43,6 +43,7 @@ import { ProposedResponsibilitiesReview } from "./ProposedResponsibilitiesReview
 import { ResponsibilityBarCard } from "./ResponsibilityBarCard";
 import { ResponsibilityArtifacts, ResponsibilitySkills } from "./ResponsibilitySkillsAndArtifacts";
 import { WorkSignalList } from "./WorkSignalList";
+import { t as i18nT } from "@/i18n";
 
 type AreaRef = Pick<ResponsibilityArea, "id" | "title" | "status">;
 
@@ -113,8 +114,8 @@ function RemoveLinkButton({ label, pending, onRemove }: { label: string; pending
     <Button
       size="icon-xs"
       variant="ghost"
-      aria-label={`Remove ${label} from this responsibility`}
-      title="Remove from this responsibility. It stays wherever else it is filed."
+      aria-label={i18nT("s.750db4db48", { label: label })}
+      title={i18nT("s.1624f1cbce")}
       disabled={pending}
       onClick={onRemove}
     >
@@ -126,7 +127,7 @@ function RemoveLinkButton({ label, pending, onRemove }: { label: string; pending
 /** One row: the shared entity row for the item, with actions beside it (not inside the link). */
 function WorkRow({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
   return (
-    <li className="flex items-center gap-1 pr-3">
+    <li className="flex items-center gap-1 pe-3">
       <div className="min-w-0 flex-1">{children}</div>
       {actions ? <div className="flex shrink-0 items-center gap-1">{actions}</div> : null}
     </li>
@@ -186,11 +187,9 @@ export function ResponsibilityPageLayout({
         variant="ghost"
         className="shrink-0 text-muted-foreground"
         onClick={() => actions.newTask({ defaultTitle: signal.text })}
-        aria-label={`New task for an agent: ${signal.text}`}
+        aria-label={i18nT("s.f96f08a283", { text: signal.text })}
       >
-        <SquarePen aria-hidden="true" />
-        New task for an agent
-      </Button>
+        <SquarePen aria-hidden="true" />{i18nT("s.726d5dc572")}</Button>
     );
   };
 
@@ -212,11 +211,10 @@ export function ResponsibilityPageLayout({
           identifier={task.identifier ?? undefined}
           title={task.title}
           to={issueUrl(task)}
-          trailing={task.status === "blocked" ? <span className="text-xs text-(--status-task-icon-blocked)">Blocked</span> : null}
+          trailing={task.status === "blocked" ? <span className="text-xs text-(--status-task-icon-blocked)">{i18nT("s.99613c74ce")}</span> : null}
         />
         {viaProject ? (
-          <p className="pb-2 pl-12 text-xs text-muted-foreground">
-            Here through{" "}
+          <p className="pb-2 ps-12 text-xs text-muted-foreground">{i18nT("s.eb28ce1fc0")}{" "}
             <Link to={projectUrl(viaProject)} className="underline-offset-4 hover:underline">
               {viaProject.name}
             </Link>
@@ -233,8 +231,8 @@ export function ResponsibilityPageLayout({
           companyId={companyId}
           proposed={[responsibility]}
           areas={responsibility.area ? [responsibility.area] : []}
-          heading="Proposed for you"
-          description="Confirm it to start giving its work to agents, or adjust the bar and numbers first."
+          heading={i18nT("s.32f08527ec")}
+          description={i18nT("s.d14eb0ecd8")}
           onReviewed={actions.onProposalReviewed}
         />
       ) : null}
@@ -256,7 +254,7 @@ export function ResponsibilityPageLayout({
               onSave={(description) => actions.saveDescription(description.trim() || null)}
               as="p"
               className="text-sm text-muted-foreground"
-              placeholder="What this covers (optional)"
+              placeholder={i18nT("s.86eda0c304")}
               multiline
               nullable
             />
@@ -264,48 +262,44 @@ export function ResponsibilityPageLayout({
           <div className="flex shrink-0 items-center gap-2">
             {isActive ? (
               <Button variant="outline" onClick={() => actions.newTask({ defaultTitle: "" })}>
-                <SquarePen aria-hidden="true" />
-                New task for an agent
-              </Button>
+                <SquarePen aria-hidden="true" />{i18nT("s.726d5dc572")}</Button>
             ) : null}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button size="icon" variant="ghost" aria-label="More actions for this responsibility">
+                <Button size="icon" variant="ghost" aria-label={i18nT("s.e7af30d1c2")}>
                   <MoreHorizontal aria-hidden="true" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 {isActive ? (
-                  <DropdownMenuItem onSelect={() => actions.setStatus("let_go")}>Let go</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => actions.setStatus("let_go")}>{i18nT("s.f2de3ca93c")}</DropdownMenuItem>
                 ) : responsibility.status === "let_go" || responsibility.status === "dismissed" ? (
-                  <DropdownMenuItem onSelect={() => actions.setStatus("active")}>Take it back on</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => actions.setStatus("active")}>{i18nT("s.d41a4d97fc")}</DropdownMenuItem>
                 ) : null}
                 <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive" onSelect={actions.requestDelete}>
-                  Delete…
-                </DropdownMenuItem>
+                <DropdownMenuItem variant="destructive" onSelect={actions.requestDelete}>{i18nT("s.2695739497")}</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
         </div>
         <dl className="flex flex-col gap-2 text-sm">
           <div className="flex flex-wrap items-center gap-1">
-            <dt className="text-xs text-muted-foreground">Area</dt>
+            <dt className="text-xs text-muted-foreground">{i18nT("s.2745debaa6")}</dt>
             <dd>
               <AreaControl responsibilityId={responsibility.id} area={responsibility.area} areas={areas} />
             </dd>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <dt className="text-xs text-muted-foreground">Agents on this</dt>
+            <dt className="text-xs text-muted-foreground">{i18nT("s.10922268ad")}</dt>
             <dd>
               <AgentsAtWorkList agents={working} agentsById={agentsById} />
             </dd>
           </div>
         </dl>
         {responsibility.status === "let_go" ? (
-          <p className="text-sm text-muted-foreground">You let go of this. Take it back on from the menu to own it again.</p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.a9911aacd2")}</p>
         ) : responsibility.status === "dismissed" ? (
-          <p className="text-sm text-muted-foreground">You dismissed this when it was proposed. Take it back on from the menu if you do own it.</p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.3eecb11dd3")}</p>
         ) : null}
       </header>
 
@@ -314,7 +308,7 @@ export function ResponsibilityPageLayout({
       <section aria-labelledby="responsibility-work-summary-heading" className="flex flex-col gap-3">
         <SectionHeading
           id="responsibility-work-summary-heading"
-          title="Across the work"
+          title={i18nT("s.bd7345cf63")}
           question="What its projects, tasks and routines need, and what they are getting done."
         />
         {responsibility.rollup.workSummary.length > 0 ? (
@@ -324,9 +318,7 @@ export function ResponsibilityPageLayout({
             responsibilityHref={() => "#responsibility-bar"}
           />
         ) : (
-          <p className="text-sm text-muted-foreground">
-            Nothing to report yet. Once projects, tasks or routines are filed here, what they need shows up here.
-          </p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.2cb24fdde2")}</p>
         )}
       </section>
 
@@ -335,7 +327,7 @@ export function ResponsibilityPageLayout({
       <section aria-labelledby="responsibility-routines-heading" className="flex flex-col gap-2">
         <SectionHeading
           id="responsibility-routines-heading"
-          title="Routines"
+          title={i18nT("s.a445e5ad1f")}
           count={responsibility.routines.length}
           question="Tasks that repeat."
           action={editable ? picker("routine") : null}
@@ -363,9 +355,7 @@ export function ResponsibilityPageLayout({
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-muted-foreground">
-            No routines yet. A routine is work that repeats, like a weekly review. Add one you already have.
-          </p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.35b3d26246")}</p>
         )}
       </section>
 
@@ -379,7 +369,7 @@ export function ResponsibilityPageLayout({
       <section aria-labelledby="responsibility-projects-heading" className="flex flex-col gap-2">
         <SectionHeading
           id="responsibility-projects-heading"
-          title="Projects"
+          title={i18nT("s.53e890d5f0")}
           count={responsibility.projects.length}
           question="What groups of work move the number?"
           action={editable ? picker("project") : null}
@@ -406,7 +396,7 @@ export function ResponsibilityPageLayout({
                     meta={
                       projectDue ? (
                         <span className={cn("text-xs tabular-nums", projectDue.late ? "text-(--status-task-icon-blocked)" : "text-muted-foreground")}>
-                          {projectDue.late ? `Late · ${projectDue.label}` : `Due ${projectDue.label}`}
+                          {projectDue.late ? i18nT("s.e4ff391e6d", { label: projectDue.label }) : `Due ${projectDue.label}`}
                         </span>
                       ) : null
                     }
@@ -417,45 +407,39 @@ export function ResponsibilityPageLayout({
             })}
           </ul>
         ) : (
-          <p className="text-sm text-muted-foreground">
-            No projects yet. A project groups the tasks that move this number, with a due date if it has one.
-          </p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.23c9556eb6")}</p>
         )}
       </section>
 
       <section aria-labelledby="responsibility-tasks-heading" className="flex flex-col gap-2">
         <SectionHeading
           id="responsibility-tasks-heading"
-          title="Tasks"
+          title={i18nT("s.090ec5f560")}
           count={responsibility.rollup.openTasks}
           question="Open work, done or not done."
           action={editable ? picker("task") : null}
         />
         {tasks.blocked > 0 ? (
           <p className="text-sm text-(--status-task-icon-blocked)">
-            {tasks.blocked === 1 ? "1 task is blocked." : `${tasks.blocked} tasks are blocked.`}
+            {tasks.blocked === 1 ? i18nT("s.5dcfa490e2") : i18nT("s.8116080df8", { blocked: tasks.blocked })}
           </p>
         ) : null}
         {tasks.open.length > 0 ? (
           <ul className="flex flex-col">{tasks.open.map(renderTask)}</ul>
         ) : (
-          <p className="text-sm text-muted-foreground">
-            No open tasks. {isActive ? "Create one for an agent, or add a task you already have." : "Add a task you already have."}
+          <p className="text-sm text-muted-foreground">{i18nT("s.e09282be01")}{" "}{isActive ? i18nT("s.3f0c36c2a6") : i18nT("s.b20595a2b9")}
           </p>
         )}
         {tasks.done.length > 0 ? (
           <div className="flex flex-col gap-1">
             <Button size="sm" variant="ghost" className="w-fit" aria-expanded={showDone} onClick={() => setShowDone((value) => !value)}>
               <ChevronDown aria-hidden="true" className={cn("transition-transform", !showDone && "-rotate-90")} />
-              {showDone ? "Hide" : "Show"} {tasks.done.length} done
-            </Button>
+              {showDone ? i18nT("s.34d8b60fe2") : i18nT("s.d97d1ee339")} {tasks.done.length}{" "}{i18nT("s.e5fd9cfe0e")}</Button>
             {showDone ? <ul className="flex flex-col">{tasks.done.map(renderTask)}</ul> : null}
           </div>
         ) : null}
         {responsibility.tasksTruncated ? (
-          <p className="text-xs text-muted-foreground">
-            Showing the first {RESPONSIBILITY_DETAIL_TASK_LIMIT} tasks. The counts include all of them.
-          </p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.cb16f89901")}{" "}{RESPONSIBILITY_DETAIL_TASK_LIMIT}{" "}{i18nT("s.caa9bbb30a")}</p>
         ) : null}
       </section>
 

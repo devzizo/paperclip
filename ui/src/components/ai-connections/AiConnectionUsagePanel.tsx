@@ -6,6 +6,7 @@ import { describeError } from "@/api/errors";
 import { Button } from "@/components/ui/button";
 import { QuotaBar } from "@/components/QuotaBar";
 import { formatDateTime, formatNumber } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 const usageNumber = (value: number) => formatNumber(value, { maximumFractionDigits: 20 });
 const amount = (value: number, unit: string | null) => unit === "USD"
@@ -24,11 +25,11 @@ function limitLabel(window: AiConnectionUsageLimit) {
 
 function limitValue(window: AiConnectionUsageLimit) {
   if (window.used === 0 && window.limit === 0) return `${amount(window.limit, window.unit)} cap`;
-  if (window.used != null && window.limit != null) return `${amount(window.used, window.unit)} / ${amount(window.limit, window.unit)} used`;
-  if (window.usedPercent != null) return `${usageNumber(window.usedPercent)}% used`;
+  if (window.used != null && window.limit != null) return i18nT("s.a18189375e", { v0: amount(window.used, window.unit), v1: amount(window.limit, window.unit) });
+  if (window.usedPercent != null) return i18nT("s.32e2d04f4a", { v0: usageNumber(window.usedPercent) });
   if (window.used != null) return `${amount(window.used, window.unit)} used`;
-  if (window.remainingPercent != null) return `${usageNumber(window.remainingPercent)}% left`;
-  return "Not reported";
+  if (window.remainingPercent != null) return i18nT("s.7f7c45f262", { v0: usageNumber(window.remainingPercent) });
+  return i18nT("s.98e8568201");
 }
 
 function limitDetails(window: AiConnectionUsageLimit) {
@@ -62,14 +63,14 @@ function overageSummary(usage: AiConnectionUsage) {
 
 function usageError(usage: AiConnectionUsage) {
   switch (usage.errorCode) {
-    case "authentication_required": return "Sign in again to check usage.";
-    case "permission_denied": return "Usage access denied.";
-    case "rate_limited": return "Too many checks. Try again later.";
-    case "provider_unavailable": return "Provider unavailable. Try again.";
-    case "invalid_response": return "Couldn’t read usage. Try again.";
-    case "connection_unavailable": return "Reconnect to check usage.";
-    case "unsupported": return "Usage unavailable.";
-    default: return usage.message ?? "Usage unavailable.";
+    case "authentication_required": return i18nT("s.decfed61f9");
+    case "permission_denied": return i18nT("s.fa90c0f10f");
+    case "rate_limited": return i18nT("s.ee3e94a584");
+    case "provider_unavailable": return i18nT("s.b0a4de0aaf");
+    case "invalid_response": return i18nT("s.02938962da");
+    case "connection_unavailable": return i18nT("s.c8a754f127");
+    case "unsupported": return i18nT("s.b6ab3d98a3");
+    default: return usage.message ?? i18nT("s.b6ab3d98a3");
   }
 }
 
@@ -80,20 +81,20 @@ export function AiConnectionUsagePanel({ account, observation, cachedOnly = fals
   const supported = supportsAiConnectionUsage(account.provider, account.method);
   const usage = cachedOnly ? observation : probe.isSuccess ? probe.data : undefined;
   return (
-    <section aria-label="Account usage limits" className="space-y-3">
+    <section aria-label={i18nT("s.31ed49509e")} className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-sm font-semibold">Usage</h3>
+        <h3 className="text-sm font-semibold">{i18nT("s.0bb18642b7")}</h3>
         {supported && !cachedOnly && <Button variant="outline" size="sm" disabled={probe.isPending || account.status !== "connected"} onClick={() => probe.mutate()}>
-          {probe.isPending ? "Checking…" : usage?.status === "ok" ? "Refresh" : "Check usage"}
+          {probe.isPending ? i18nT("s.820d6004b0") : usage?.status === "ok" ? i18nT("s.56e3badc4e") : i18nT("s.84f4200c89")}
         </Button>}
       </div>
-      {cachedOnly && !usage && <p className="text-xs text-muted-foreground">Usage not observed.</p>}
-      {!supported && <p className="text-xs text-muted-foreground">Unavailable for this sign-in method.</p>}
+      {cachedOnly && !usage && <p className="text-xs text-muted-foreground">{i18nT("s.995364c75b")}</p>}
+      {!supported && <p className="text-xs text-muted-foreground">{i18nT("s.0492531073")}</p>}
       {probe.error && <p role="alert" className="text-sm text-destructive">{describeError(probe.error).body}</p>}
       {usage && usage.status !== "ok" && <p role={usage.status === "unsupported" ? "status" : "alert"} className="text-sm text-muted-foreground">{usageError(usage)}</p>}
       {usage?.status === "ok" && (
         <div className="space-y-3" aria-live="polite">
-          {usage.limits.length === 0 && <p className="text-xs text-muted-foreground">Usage not reported.</p>}
+          {usage.limits.length === 0 && <p className="text-xs text-muted-foreground">{i18nT("s.9566e223d9")}</p>}
           {usage.limits.map((window) => {
             const details = limitDetails(window);
             return <div key={window.id} className="space-y-1.5">
@@ -106,10 +107,10 @@ export function AiConnectionUsagePanel({ account, observation, cachedOnly = fals
             </div>;
           })}
           {usage.overage && <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="text-muted-foreground">Overage</span>
+            <span className="text-muted-foreground">{i18nT("s.317c3a76cb")}</span>
             <span className="font-mono">{overageSummary(usage)}</span>
           </div>}
-          <p className="text-xs text-muted-foreground">Updated <time className="font-mono" dateTime={usage.checkedAt} title={formatDateTime(usage.checkedAt)}>{formatDateTime(usage.checkedAt, { includeYear: false })}</time>{usage.planType ? ` · ${usage.planType}` : ""}</p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.f2f8570ddd")}{" "}<time className="font-mono" dateTime={usage.checkedAt} title={formatDateTime(usage.checkedAt)}>{formatDateTime(usage.checkedAt, { includeYear: false })}</time>{usage.planType ? ` · ${usage.planType}` : ""}</p>
         </div>
       )}
     </section>

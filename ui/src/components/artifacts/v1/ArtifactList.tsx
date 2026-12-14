@@ -39,7 +39,7 @@ function TaskIdCell({ identifier }: { identifier?: string | null }) {
 
 function UpdatedCell({ updatedAt }: { updatedAt?: string | null }) {
   return (
-    <span className="w-(--task-row-time-width) shrink-0 text-right text-xs text-muted-foreground tabular-nums">
+    <span className="w-(--task-row-time-width) shrink-0 text-end text-xs text-muted-foreground tabular-nums">
       {updatedAt ? timeAgo(updatedAt) : null}
     </span>
   );
@@ -65,13 +65,13 @@ export function ArtifactListRow({ subject, to, onClick, nested = false }: Artifa
   const { updatedAt, taskIdentifier } = subject;
   return (
     <li className="relative">
-      {nested ? <span aria-hidden data-testid="artifact-v1-list-guide" className="absolute inset-y-0 left-13 w-px bg-border" /> : null}
+      {nested ? <span aria-hidden data-testid="artifact-v1-list-guide" className="absolute inset-y-0 start-13 w-px bg-border" /> : null}
       <ArtifactRow
         subject={{ ...subject, updatedAt: null }}
         to={to}
         onClick={onClick}
         smallIcon
-        className={cn(LIST_ROW, nested ? "pl-18" : cn("pl-8", ROW_RULE))}
+        className={cn(LIST_ROW, nested ? "ps-18" : cn("ps-8", ROW_RULE))}
         testId={nested ? "artifact-v1-list-child" : "artifact-v1-list-row"}
         trailing={<ArtifactListColumns identifier={nested ? null : taskIdentifier} updatedAt={updatedAt} />}
       />
@@ -98,7 +98,7 @@ export function ArtifactTaskListRow({
 }) {
   return (
     <li data-testid="artifact-v1-list-task" data-expanded={expanded}>
-      <div className={cn("relative flex w-full items-center gap-2 py-2 pl-2 pr-3 transition-colors hover:bg-accent/50", !expanded && ROW_RULE)}>
+      <div className={cn("relative flex w-full items-center gap-2 py-2 ps-2 pe-3 transition-colors hover:bg-accent/50", !expanded && ROW_RULE)}>
         <button
           type="button"
           aria-expanded={expanded}

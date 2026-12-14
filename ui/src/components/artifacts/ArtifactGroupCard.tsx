@@ -5,6 +5,7 @@ import { Link } from "@/lib/router";
 import { ArtifactPreview } from "@/components/artifacts/ArtifactCard";
 import { formatDate } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { t as i18nT, enOnly } from "@/i18n";
 
 interface ArtifactGroupCardProps {
   group: CompanyArtifactGroup;
@@ -21,7 +22,7 @@ interface ArtifactGroupCardProps {
 export function ArtifactGroupCard({ group, to }: ArtifactGroupCardProps) {
   const stacked = group.count > 1;
   const preview = group.previewArtifacts[0];
-  const countLabel = `${group.count} artifact${group.count === 1 ? "" : "s"}`;
+  const countLabel = `${group.count} artifact${enOnly(group.count === 1 ? "" : "s")}`;
 
   return (
     <div className="relative">
@@ -58,7 +59,7 @@ export function ArtifactGroupCard({ group, to }: ArtifactGroupCardProps) {
               <Layers className="h-7 w-7" aria-hidden="true" />
             </div>
           )}
-          <Badge variant="ghost" className="absolute right-2 top-2 bg-background/85 text-(length:--text-micro) text-foreground/90 shadow-sm backdrop-blur">
+          <Badge variant="ghost" className="absolute end-2 top-2 bg-background/85 text-(length:--text-micro) text-foreground/90 shadow-sm backdrop-blur">
             <Layers className="h-3 w-3" aria-hidden="true" />
             {group.count}
           </Badge>
@@ -80,7 +81,7 @@ export function ArtifactGroupCard({ group, to }: ArtifactGroupCardProps) {
           <div className="mt-0.5 flex items-center gap-1.5 text-(length:--text-micro) text-muted-foreground/65">
             <span>{countLabel}</span>
             <span className="text-muted-foreground/50">·</span>
-            <span>Updated {formatDate(group.updatedAt)}</span>
+            <span>{i18nT("s.f2f8570ddd")}{" "}{formatDate(group.updatedAt)}</span>
           </div>
         </div>
       </Link>

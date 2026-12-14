@@ -321,7 +321,7 @@ export function ProfileWizard({
                   saveDraft.mutate({ goToStep: 2, completedStep: 1, seed: seedSelections() })
                 }
               >
-                {busy ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : null}
+                {busy ? <Loader2 className="me-1.5 h-4 w-4 animate-spin" /> : null}
                 Continue
               </Button>
             ) : null}
@@ -331,14 +331,14 @@ export function ProfileWizard({
                 disabled={busy}
                 onClick={() => saveDraft.mutate({ goToStep: 3, completedStep: 2 })}
               >
-                {busy ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : null}
+                {busy ? <Loader2 className="me-1.5 h-4 w-4 animate-spin" /> : null}
                 Continue
               </Button>
             ) : null}
 
             {step === 3 ? (
               <Button disabled={busy} onClick={() => finish.mutate()}>
-                {busy ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" /> : null}
+                {busy ? <Loader2 className="me-1.5 h-4 w-4 animate-spin" /> : null}
                 Save profile
               </Button>
             ) : null}
@@ -465,7 +465,7 @@ export function StepName({
               type="button"
               onClick={() => onTemplate(t.key)}
               className={cn(
-                "flex flex-col items-start gap-1 rounded-md border px-4 py-3 text-left transition-colors",
+                "flex flex-col items-start gap-1 rounded-md border px-4 py-3 text-start transition-colors",
                 template === t.key
                   ? "border-primary bg-primary/5 ring-1 ring-primary"
                   : "border-border hover:border-primary/40 hover:bg-accent/40",
@@ -642,7 +642,7 @@ export function StepAssign({
 
       {(projects.length > 0 || routines.length > 0) && onToggleProject && onToggleRoutine ? (
         <Collapsible open={moreOpen} onOpenChange={setMoreOpen} className="rounded-lg border border-border">
-          <CollapsibleTrigger className="flex w-full items-center justify-between px-4 py-3 text-left">
+          <CollapsibleTrigger className="flex w-full items-center justify-between px-4 py-3 text-start">
             <span className="text-sm font-medium text-foreground">More targets</span>
             <ChevronDown className={cn("h-4 w-4 text-muted-foreground transition-transform", moreOpen && "rotate-180")} />
           </CollapsibleTrigger>

@@ -86,7 +86,7 @@ export function LabToolbar({ state, onChange }: { state: LabState; onChange: (pa
       <span className={TITLE}>Artifact directions</span>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <Segmented label="Kit" options={KIT_OPTIONS} value={state.direction} onChange={(direction) => onChange({ direction })} />
-        <div className="ml-auto flex items-center gap-4">
+        <div className="ms-auto flex items-center gap-4">
           <Segmented label="Theme" options={THEME_OPTIONS} value={state.theme} onChange={(theme) => onChange({ theme })} />
           <span className="flex items-center gap-1.5">
             <span>animation</span>
@@ -97,7 +97,7 @@ export function LabToolbar({ state, onChange }: { state: LabState; onChange: (pa
       <span className={TITLE}>Artifact surfaces</span>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <Segmented label="Surface" options={VIEW_OPTIONS} value={state.view} onChange={(view) => onChange({ view })} />
-        <span className="ml-auto hidden lg:inline">0–5 kit · t theme · a animation</span>
+        <span className="ms-auto hidden lg:inline">0–5 kit · t theme · a animation</span>
       </div>
     </div>
   );

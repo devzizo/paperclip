@@ -29,8 +29,8 @@ const STATES = {
 
 // Line-height after the size: tailwind-merge drops a leading that precedes a font size.
 const SIZES = {
-  sm: "gap-1.5 py-1.5 pl-2 pr-2.5 text-(length:--text-nano) leading-none",
-  md: "gap-1.5 py-1.5 pl-2 pr-2.5 text-xs leading-none",
+  sm: "gap-1.5 py-1.5 ps-2 pe-2.5 text-(length:--text-nano) leading-none",
+  md: "gap-1.5 py-1.5 ps-2 pe-2.5 text-xs leading-none",
 } as const;
 
 export function StateMark({

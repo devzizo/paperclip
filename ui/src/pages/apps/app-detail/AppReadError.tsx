@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "@/lib/router";
 import { QueryErrorState, type QueryViewSize, type QueryViewState } from "@/components/QueryView";
+import { t as i18nT } from "@/i18n";
 
 export function AppReadError({ failure, onRetry, action = "load tools for this app", size = "panel" }: {
   failure: QueryViewState<unknown>;
@@ -17,7 +18,7 @@ export function AppReadError({ failure, onRetry, action = "load tools for this a
 export function AppNotFound() {
   const navigate = useNavigate();
   return <div className="max-w-3xl p-6">
-    <p className="text-sm text-muted-foreground">We couldn't find that app.</p>
-    <Button className="mt-4" variant="outline" onClick={() => navigate("/apps")}>Back to connectors</Button>
+    <p className="text-sm text-muted-foreground">{i18nT("s.54c28af15d")}</p>
+    <Button className="mt-4" variant="outline" onClick={() => navigate("/apps")}>{i18nT("s.8934af7bfb")}</Button>
   </div>;
 }

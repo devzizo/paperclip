@@ -29,12 +29,12 @@ const noop = () => {};
 
 export function PanelFrame({ kit, artifacts, width = TASK_DETAIL_PANE_WIDTH }: { kit: DirectionKit; artifacts: LabArtifact[]; width?: number }) {
   return (
-    <aside className="flex bg-card flex-col border-l border-border relative shrink-0" style={{ width }}>
+    <aside className="flex bg-card flex-col border-s border-border relative shrink-0" style={{ width }}>
       <SidePanelFrame
         presentation="docked"
         contentMode="full-bleed"
         headerSize="task-detail"
-        className="flex-1 border-l-0"
+        className="flex-1 border-s-0"
         header={
           <div className="flex min-w-0 flex-1 items-center self-stretch">
             <SidePanelTabs

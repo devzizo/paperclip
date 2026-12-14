@@ -11,6 +11,7 @@ import {
 import { OutputPrimaryCard } from "./OutputPrimaryCard";
 import { OutputRow } from "./OutputRow";
 import { cn, relativeTime } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 interface IssueOutputSectionProps {
   workProducts: IssueWorkProduct[] | null | undefined;
@@ -63,7 +64,7 @@ function OutputMediaPreview({
           loading="lazy"
         />
       )}
-      <div className="absolute inset-x-0 bottom-0 bg-black/65 px-2 py-1.5 text-left">
+      <div className="absolute inset-x-0 bottom-0 bg-black/65 px-2 py-1.5 text-start">
         <p className="truncate text-xs font-medium text-white" title={filename}>{filename}</p>
         <p className="truncate text-(length:--text-nano) text-white/65">{metaBits.join(" · ")}</p>
       </div>
@@ -80,7 +81,7 @@ function OutputMediaPreview({
       <button
         type="button"
         className={className}
-        aria-label={`Browse ${filename} in gallery`}
+        aria-label={i18nT("s.0b8e1a41cf", { filename: filename })}
         onClick={() => onMediaClick(item)}
       >
         {preview}
@@ -120,10 +121,10 @@ export function IssueOutputSection({ workProducts, resolveCreatorName, onMediaCl
   const fileRest = rest.filter((item) => !isMediaOutput(item));
 
   return (
-    <section className="space-y-3" aria-label="Task outputs">
+    <section className="space-y-3" aria-label={i18nT("s.328e5d3a42")}>
       <div className="flex items-center gap-2">
         <Play className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-        <h3 className="text-sm font-medium text-muted-foreground">Output</h3>
+        <h3 className="text-sm font-medium text-muted-foreground">{i18nT("s.4bed336194")}</h3>
         <span className="text-xs text-muted-foreground">{count}</span>
       </div>
 
@@ -135,7 +136,7 @@ export function IssueOutputSection({ workProducts, resolveCreatorName, onMediaCl
 
       {rest.length > 0 ? (
         <div className="space-y-2">
-          <p className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">Also produced</p>
+          <p className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">{i18nT("s.a9f6ae8639")}</p>
           {mediaRest.length > 0 ? (
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {mediaRest.map((item) => (

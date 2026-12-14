@@ -3,6 +3,7 @@ import { Hourglass } from "lucide-react";
 import { Link } from "@/lib/router";
 import { agentQueueConfigureHref, agentQueueWaitParts } from "@/lib/agent-queue-wait";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 /**
  * A run that waits for one of its agent's concurrency slots:
@@ -40,10 +41,8 @@ export function AgentQueueWait({
           <Link
             to={agentQueueConfigureHref(queue)}
             className="text-foreground/80 underline-offset-2 hover:text-foreground hover:underline"
-            aria-label={`Configure ${queue.agentName}'s concurrent run limit`}
-          >
-            Configure
-          </Link>
+            aria-label={i18nT("s.357228e3c6", { agentName: queue.agentName })}
+          >{i18nT("s.792c81a4cf")}</Link>
         </>
       ) : null}
     </span>
@@ -52,7 +51,7 @@ export function AgentQueueWait({
 
 /** List-row form: one muted word, the full sentence on hover. */
 export function AgentQueueWaitChip({ queue }: { queue: ExecutionAgentQueue | null }) {
-  const title = queue ? agentQueueWaitParts(queue).join(" · ") : "Waiting to start";
+  const title = queue ? agentQueueWaitParts(queue).join(" · ") : i18nT("s.0bc8a5b243");
   return (
     <span
       className="inline-flex shrink-0 items-center gap-1 text-xs text-muted-foreground"
@@ -60,8 +59,6 @@ export function AgentQueueWaitChip({ queue }: { queue: ExecutionAgentQueue | nul
       aria-label={title}
       data-testid="agent-queue-wait-chip"
     >
-      <Hourglass className="size-3" aria-hidden="true" />
-      Waiting
-    </span>
+      <Hourglass className="size-3" aria-hidden="true" />{i18nT("s.33d3063284")}</span>
   );
 }

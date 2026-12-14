@@ -231,7 +231,7 @@ export function TokensPanel({
           </p>
         </div>
         <Button size="sm" onClick={startIssuing}>
-          <Plus className="mr-1.5 h-3.5 w-3.5" />
+          <Plus className="me-1.5 h-3.5 w-3.5" />
           Issue token
         </Button>
       </div>
@@ -316,7 +316,7 @@ export function TokensPanel({
             </code>
             {revealed ? (
               <Button variant="outline" size="sm" onClick={() => void copyToken(created.token)}>
-                <Copy className="mr-1 h-3.5 w-3.5" />
+                <Copy className="me-1 h-3.5 w-3.5" />
                 Copy
               </Button>
             ) : (
@@ -345,14 +345,14 @@ export function TokensPanel({
               <div className="hidden overflow-x-auto rounded-lg border border-border sm:block">
                 <table className="w-full min-w-(--sz-44rem) text-sm">
                   <thead>
-                    <tr className="border-b border-border bg-muted/40 text-left text-(length:--text-micro) font-semibold uppercase tracking-wide text-muted-foreground">
+                    <tr className="border-b border-border bg-muted/40 text-start text-(length:--text-micro) font-semibold uppercase tracking-wide text-muted-foreground">
                       <th className="px-4 py-2.5">Token</th>
                       <th className="px-4 py-2.5">Owner</th>
                       <th className="px-4 py-2.5">Created</th>
                       <th className="px-4 py-2.5">Last used</th>
                       <th className="px-4 py-2.5">Expiry</th>
                       <th className="px-4 py-2.5">Status</th>
-                      <th className="px-4 py-2.5 text-right" />
+                      <th className="px-4 py-2.5 text-end" />
                     </tr>
                   </thead>
                   <tbody>
@@ -371,7 +371,7 @@ export function TokensPanel({
                           </td>
                           <td className="px-4 py-3 text-muted-foreground"><ExpiryValue token={token} /></td>
                           <td className="px-4 py-3"><StatusBadge status={status} /></td>
-                          <td className="px-4 py-3 text-right">
+                          <td className="px-4 py-3 text-end">
                             {status !== "revoked" ? (
                               <Button
                                 variant="ghost"

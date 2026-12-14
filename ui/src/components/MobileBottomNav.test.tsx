@@ -140,7 +140,7 @@ describe("MobileBottomNav", () => {
     const badge = container.querySelector('[data-slot="mobile-nav-badge"]');
     expect(badge).not.toBeNull();
     expect(badge?.textContent).toBe("96");
-    expect(badge?.className).toContain("left-3");
-    expect(badge?.className).not.toContain("-right-2");
+    expect(badge?.className).toContain("start-3");
+    expect(badge?.className).not.toContain("-end-2");
   });
 });

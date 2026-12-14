@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { useSidebar } from "../context/SidebarContext";
 import { usePanel } from "../context/PanelContext";
 import { cn } from "../lib/utils";
+import { t as i18nT } from "@/i18n";
 
 function resolveScrollTarget() {
   const mainContent = document.getElementById("main-content");
@@ -98,10 +99,10 @@ export function ScrollToBottom() {
         "z-40 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background shadow-md hover:bg-accent transition-(--tp-background-color-right) duration-200",
         isMobile && composerDock
           ? "absolute bottom-full left-1/2 -translate-x-1/2 mb-3"
-          : "fixed bottom-(--sz-calc-21) right-6 md:bottom-6",
-        !isMobile && panelVisible && panelContent && "md:right-(--sz-calc-22)",
+          : "fixed bottom-(--sz-calc-21) end-6 md:bottom-6",
+        !isMobile && panelVisible && panelContent && "md:end-(--sz-calc-22)",
       )}
-      aria-label="Scroll to bottom"
+      aria-label={i18nT("s.c84caa3705")}
     >
       <ArrowDown className="h-4 w-4" />
     </button>

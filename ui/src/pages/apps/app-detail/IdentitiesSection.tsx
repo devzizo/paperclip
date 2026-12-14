@@ -47,6 +47,7 @@ import {
   type GrantStatusTone,
 } from "../connection-identity";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT, tx } from "@/i18n";
 
 /** Section labels on the connection page match the plugin page: a quiet line over one grouped surface. */
 const GROUP_LABEL = "px-4 text-sm text-muted-foreground";
@@ -189,9 +190,7 @@ export function IdentitiesSection({
     return (
       <section className="flex flex-col gap-3">
         <IdentitiesHeading />
-        <InlineBanner tone="warning" compact>
-          We couldn't load who this connection acts as. Reload the page to try again.
-        </InlineBanner>
+        <InlineBanner tone="warning" compact>{i18nT("s.08df0725be")}</InlineBanner>
       </section>
     );
   }
@@ -203,18 +202,18 @@ export function IdentitiesSection({
       : sharedWithAgents;
     return (
       <section className="flex flex-col gap-3">
-        <h2 className={GROUP_LABEL}>GitHub identity</h2>
+        <h2 className={GROUP_LABEL}>{i18nT("s.66ebbce54a")}</h2>
         <p className="px-4 text-sm text-muted-foreground">
           {identityAgents.length > 1
-            ? "These agents use this GitHub account for everyone’s work, instead of the person giving instructions."
-            : "This agent uses this GitHub account for everyone’s work, instead of the person giving instructions."}
+            ? i18nT("s.264d7d3677")
+            : i18nT("s.0cac27a0b2")}
         </p>
         <IdentityRow
-          title={github ? <span className={ANALYTICS_MASK_CLASS}>@{github.login}</span> : "Dedicated GitHub account"}
+          title={github ? <span className={ANALYTICS_MASK_CLASS}>@{github.login}</span> : i18nT("s.b454c172ee")}
           status={agentGrant?.status ?? null}
           detail={identityAgents.length > 0 ? (
             <span>
-              {identityAgents.length > 1 ? "Used by " : "Used only by "}
+              {identityAgents.length > 1 ? i18nT("s.2f0359fd23") : i18nT("s.ede85eba8a")}
               {identityAgents.map((agent, index) => (
                 <Fragment key={agent.id}>
                   {index > 0 ? ", " : null}
@@ -230,9 +229,7 @@ export function IdentitiesSection({
           ) : "Dedicated to one agent"}
           actions={!agentGrant && dedicatedAgent && capabilities?.canConfigure ? (
             <Button size="sm" disabled={connectPending} onClick={() => onConnectAgent(dedicatedAgent.id)}>
-              {connectPending ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}
-              Connect dedicated account
-            </Button>
+              {connectPending ? <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" /> : null}{i18nT("s.b728386ffc")}</Button>
           ) : null}
         />
         {shareAgents && dedicatedAgent && agentGrant?.status === "active" && grantsQuery?.canShareDedicatedIdentity ? (
@@ -242,9 +239,9 @@ export function IdentitiesSection({
               selectedAgentIds={sharedAgentIds}
               pending={shareAgents.pending}
               triggerLabel={identityAgents.length > 1
-                ? `Shared with ${identityAgents.length - 1} ${identityAgents.length === 2 ? "agent" : "agents"}`
-                : "Share this account with other agents"}
-              emptyMessage="No other agents yet."
+                ? i18nT("s.ce558c3bcb", { v0: identityAgents.length - 1, v1: tx(identityAgents.length === 2 ? "agent" : "agents") })
+                : i18nT("s.56693a68bf")}
+              emptyMessage={i18nT("s.12bfc9d553")}
               onSave={(agentIds) => {
                 if (agentIds.size > DEDICATED_ACCOUNT_SHARE_LIMIT) {
                   setShareLimitError(`Share this account with ${DEDICATED_ACCOUNT_SHARE_LIMIT} agents or fewer. Nothing was saved.`);
@@ -294,14 +291,12 @@ export function IdentitiesSection({
           personalGrant ? null : (
             <IdentityRow
               id="personal-identity"
-              title="Personal account"
+              title={i18nT("s.5f9085be76")}
               status={null}
               detail="Personal identity"
               actions={capabilities?.canConnectAsCurrentUser ? (
                   <Button size="sm" disabled={connectPending} onClick={onConnectAsMe}>
-                    {connectPending ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}
-                    Connect as me
-                  </Button>
+                    {connectPending ? <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" /> : null}{i18nT("s.dc2be00ef4")}</Button>
                 ) : null}
             />
           )
@@ -309,20 +304,16 @@ export function IdentitiesSection({
           orgGrant ? (
             orgGrant.capabilities?.canEditAudience ? (
               <div className="flex justify-end px-4">
-                  <Button size="sm" variant="outline" onClick={() => onOpenAudience(orgGrant.id)}>
-                    Manage access
-                  </Button>
+                  <Button size="sm" variant="outline" onClick={() => onOpenAudience(orgGrant.id)}>{i18nT("s.a86dd53098")}</Button>
               </div>
             ) : null
           ) : (
             <IdentityRow
-              title="Organization account"
+              title={i18nT("s.df699d6673")}
               status={null}
               detail="Organization identity"
               actions={capabilities?.canCreateOrganizationGrant ? (
-                  <Button size="sm" disabled={connectPending} onClick={onConnectOrganization}>
-                    Connect organization identity
-                  </Button>
+                  <Button size="sm" disabled={connectPending} onClick={onConnectOrganization}>{i18nT("s.b9362ac40b")}</Button>
                 ) : null}
             />
           )
@@ -367,12 +358,12 @@ function GitHubConnectionSummary({
       ? "Mixed access; scope varies by installation"
       : null;
   const repositorySummary = github.repositorySelection === "none"
-    ? "No repositories selected"
-    : `${github.repositoryCount} selected ${github.repositoryCount === 1 ? "repository" : "repositories"}`;
+    ? i18nT("s.f3020a638a")
+    : `${github.repositoryCount} selected ${github.repositoryCount === 1 ? i18nT("s.7d98ad90ac") : i18nT("s.ddbdf83535")}`;
   return (
     <div className="divide-y divide-border overflow-hidden rounded-2xl bg-muted/50">
       <div className="flex min-h-11 items-center justify-between gap-4 px-4 py-2">
-        <div className="text-sm text-muted-foreground">GitHub account</div>
+        <div className="text-sm text-muted-foreground">{i18nT("s.de649978d4")}</div>
         <a className={cn("truncate text-sm text-foreground hover:underline", ANALYTICS_MASK_CLASS)} href={`https://github.com/${encodeURIComponent(github.login)}`} target="_blank" rel="noreferrer">
           @{github.login}
         </a>
@@ -380,7 +371,7 @@ function GitHubConnectionSummary({
       <div className="space-y-3 px-4 py-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-sm font-medium text-foreground">Repositories</div>
+            <div className="text-sm font-medium text-foreground">{i18nT("s.c91e6e6a53")}</div>
             {repositoryWarning ? (
               <div
                 role="note"
@@ -395,49 +386,43 @@ function GitHubConnectionSummary({
           </div>
           <div className="flex items-center gap-2">
             {onRefreshAccess && configurationUrl ? (
-              <Button size="icon-sm" variant="ghost" aria-label="Refresh access" title="Refresh access" disabled={refreshPending} onClick={onRefreshAccess}>
+              <Button size="icon-sm" variant="ghost" aria-label={i18nT("s.8228750e41")} title={i18nT("s.8228750e41")} disabled={refreshPending} onClick={onRefreshAccess}>
                 {refreshPending ? <Loader2 className="animate-spin" aria-hidden="true" /> : <RefreshCw aria-hidden="true" />}
               </Button>
             ) : null}
             {configurationUrl ? (
               <Button asChild size="sm" variant="outline">
-                <a href={configurationUrl} target="_blank" rel="noreferrer">Add More Repos on GitHub</a>
+                <a href={configurationUrl} target="_blank" rel="noreferrer">{i18nT("s.cde880fd93")}</a>
               </Button>
             ) : onRefreshAccess ? (
               <Button size="sm" variant="outline" disabled={refreshPending} onClick={onRefreshAccess}>
-                {refreshPending ? <Loader2 className="animate-spin" aria-hidden="true" /> : <RefreshCw aria-hidden="true" />}
-                Load GitHub configuration
-              </Button>
+                {refreshPending ? <Loader2 className="animate-spin" aria-hidden="true" /> : <RefreshCw aria-hidden="true" />}{i18nT("s.067684b37b")}</Button>
             ) : null}
           </div>
         </div>
         {github.repositories ? (
-          github.repositories.length ? <ul aria-label="Accessible GitHub repositories" tabIndex={0} className={cn("max-h-(--sz-github-repository-list) space-y-2 overflow-y-auto text-sm", ANALYTICS_MASK_CLASS)}>
+          github.repositories.length ? <ul aria-label={i18nT("s.51c0095b80")} tabIndex={0} className={cn("max-h-(--sz-github-repository-list) space-y-2 overflow-y-auto text-sm", ANALYTICS_MASK_CLASS)}>
             {github.repositories.map((repository) => (
               <li key={repository.id}>
                 <a className="flex items-center gap-2 text-muted-foreground hover:underline" href={`https://github.com/${repository.fullName.split("/").map(encodeURIComponent).join("/")}`} target="_blank" rel="noreferrer">
                   <GithubIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span className="break-all">{repository.fullName}</span>
-                  {repository.private === true ? <Lock className="h-3 w-3 shrink-0" role="img" aria-label="Private repository" /> : null}
+                  {repository.private === true ? <Lock className="h-3 w-3 shrink-0" role="img" aria-label={i18nT("s.03e2352b7d")} /> : null}
                 </a>
               </li>
             ))}
-          </ul> : <p role="status" className="text-sm text-muted-foreground">
-            No accessible repositories.
-          </p>
+          </ul> : <p role="status" className="text-sm text-muted-foreground">{i18nT("s.3f9d12933b")}</p>
         ) : (
-          <p className="text-sm text-muted-foreground">Refresh access to load the current repository list.</p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.5d79a0fc0b")}</p>
         )}
-        {configurationUrl ? <p className="text-xs text-muted-foreground">
-          Missing an organization or repository? <a href={configurationUrl} target="_blank" rel="noreferrer" className="text-foreground hover:underline">Configure access on GitHub</a>, then refresh this list.
-        </p> : null}
+        {configurationUrl ? <p className="text-xs text-muted-foreground">{i18nT("s.a604600ca9")}{" "}<a href={configurationUrl} target="_blank" rel="noreferrer" className="text-foreground hover:underline">{i18nT("s.10ca993374")}</a>{i18nT("s.e58f0a63d6")}</p> : null}
       </div>
     </div>
   );
 }
 
 function IdentitiesHeading() {
-  return <h2 className={GROUP_LABEL}>Which humans can use this credential?</h2>;
+  return <h2 className={GROUP_LABEL}>{i18nT("s.3437907b39")}</h2>;
 }
 
 function HumanAccessCards({
@@ -568,7 +553,7 @@ export function AudienceDialog({
     <Dialog open onOpenChange={(open) => { if (!open) onCancel(); }}>
       <DialogContent className={ANALYTICS_MASK_CLASS}>
         <DialogHeader>
-          <DialogTitle>Who can use this identity</DialogTitle>
+          <DialogTitle>{i18nT("s.2decf21ec4")}</DialogTitle>
           <DialogDescription className={ANALYTICS_MASK_CLASS}>
             {grantAccountLabel(grant)} · {appName}
           </DialogDescription>
@@ -603,15 +588,12 @@ export function AudienceDialog({
               selectedUserIds={selected}
               onChange={setSelected}
               triggerLabel={selected.size === 0
-                ? "Choose people"
-                : `${selected.size} ${selected.size === 1 ? "person" : "people"} selected`}
+                ? i18nT("s.a23c1367dc")
+                : `${selected.size} ${selected.size === 1 ? i18nT("s.d39a47507b") : i18nT("s.ab3ccc8dba")} selected`}
             />
           ) : null}
 
-          <p className="text-xs text-muted-foreground">
-            This controls whose work can use the identity. It does not change which agents have the
-            connection.
-          </p>
+          <p className="text-xs text-muted-foreground">{i18nT("s.d5b95a0dbd")}</p>
 
           {error ? (
             <InlineBanner tone="warning" compact>
@@ -621,16 +603,12 @@ export function AudienceDialog({
         </div>
 
         <DialogFooter>
-          <Button variant="ghost" onClick={onCancel} disabled={pending}>
-            Cancel
-          </Button>
+          <Button variant="ghost" onClick={onCancel} disabled={pending}>{i18nT("s.77dfd2135f")}</Button>
           <Button
             disabled={pending || !canSave}
             onClick={() => onSave(scope === "all" ? [] : [...selected])}
           >
-            {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-            Save audience
-          </Button>
+            {pending ? <Loader2 className="me-2 h-4 w-4 animate-spin" /> : null}{i18nT("s.0434e8224f")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -667,9 +645,9 @@ export function RevokeGrantDialog({
   const personal = grant.kind === "user";
   const title = personal
     ? isOwnIdentity
-      ? `Revoke your ${providerName} identity?`
-      : `Revoke this ${providerName} identity?`
-    : "Revoke the organization identity?";
+      ? i18nT("s.234861d39e", { providerName: providerName })
+      : i18nT("s.39c9c4a240", { providerName: providerName })
+    : i18nT("s.31297ac174");
   const body = personal
     ? isOwnIdentity
       ? "Agents will stop acting as you. Work that needs this identity can ask you to connect again."
@@ -687,18 +665,14 @@ export function RevokeGrantDialog({
         </AlertDialogHeader>
         {children}
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={pending} autoFocus>
-            Cancel
-          </AlertDialogCancel>
+          <AlertDialogCancel disabled={pending} autoFocus>{i18nT("s.77dfd2135f")}</AlertDialogCancel>
           <AlertDialogAction
             disabled={pending}
             onClick={(event) => {
               event.preventDefault();
               onConfirm();
             }}
-          >
-            Revoke identity
-          </AlertDialogAction>
+          >{i18nT("s.38a6af10e1")}</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

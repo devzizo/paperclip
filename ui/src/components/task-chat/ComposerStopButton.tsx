@@ -1,5 +1,6 @@
 import { Loader2, Square } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 interface ComposerStopButtonProps {
   stopping: boolean;
@@ -23,13 +24,13 @@ export function ComposerStopButton({
       type="button"
       onClick={onStop}
       disabled={disabled || stopping}
-      title={stopping ? "Stopping…" : "Stop response"}
-      aria-label={stopping ? "Stopping…" : "Stop"}
+      title={stopping ? i18nT("s.827c9721c4") : i18nT("s.68a76b55a2")}
+      aria-label={stopping ? i18nT("s.827c9721c4") : i18nT("s.9e253470c8")}
       className={cn(
         "flex size-8 min-h-8 min-w-8 shrink-0 aspect-square items-center justify-center rounded-full transition-transform hover:scale-105 disabled:scale-100 disabled:opacity-50",
         variant === "secondary"
           ? "border border-border bg-secondary text-secondary-foreground hover:bg-accent"
-          : "bg-foreground text-background",
+          : "bg-primary text-primary-foreground",
         className,
       )}
       data-testid={testId}

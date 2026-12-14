@@ -15,6 +15,7 @@ import { Link } from "@/lib/router";
 import { issueUrl } from "@/lib/utils";
 import { AutomationStartIcon, WebhookDetails } from "./AutomationParts";
 import { localTimeZone } from "./MakeRoutineDialog";
+import { t as i18nT } from "@/i18n";
 
 const DEFAULT_NOT_RIGHT = "That automation isn't right yet.";
 
@@ -35,12 +36,12 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 
 /** "Pricing", "Pricing and Market", "Pricing, Market and Ops", as links. */
 function FiledUnder({ items }: { items: ReadonlyArray<{ id: string; title: string }> }) {
-  if (items.length === 0) return <span className="text-muted-foreground">No responsibility: the task is not filed under one.</span>;
+  if (items.length === 0) return <span className="text-muted-foreground">{i18nT("s.51b6ac3b4f")}</span>;
   return (
     <span>
       {items.map((item, index) => (
         <span key={item.id}>
-          {index > 0 ? (index === items.length - 1 ? " and " : ", ") : null}
+          {index > 0 ? (index === items.length - 1 ? i18nT("s.4f413364b4") : ", ") : null}
           <Link to={responsibilityPath(item.id)} className="underline-offset-4 hover:underline">{item.title}</Link>
         </span>
       ))}
@@ -56,16 +57,16 @@ function HowItStarts({ payload }: { payload: ProposeAutomationInteraction["paylo
       <span className="flex min-w-0 items-center gap-1.5">
         <AutomationStartIcon kind={START_KIND[trigger.kind]} />
         <span>
-          {trigger.kind === "schedule" ? `On a schedule: ${payload.startLabel}`
-            : trigger.kind === "webhook" ? "From a webhook, when another system calls it"
-              : `A standing check: ${payload.startLabel.charAt(0).toLowerCase()}${payload.startLabel.slice(1)}`}
+          {trigger.kind === "schedule" ? i18nT("s.73f37b4987", { startLabel: payload.startLabel })
+            : trigger.kind === "webhook" ? i18nT("s.d7abb8f1cb")
+              : i18nT("s.f0a4a7d1d1", { v0: payload.startLabel.charAt(0).toLowerCase(), v1: payload.startLabel.slice(1) })}
         </span>
       </span>
-      {trigger.kind === "webhook" ? <span className="text-muted-foreground">Called by: {trigger.caller}</span> : null}
+      {trigger.kind === "webhook" ? <span className="text-muted-foreground">{i18nT("s.36964fe02a")}{" "}{trigger.caller}</span> : null}
       {trigger.kind === "standing_check" ? (
         <>
-          <span className="text-muted-foreground">Looks for: {trigger.lookFor}</span>
-          <span className="text-muted-foreground">When it finds it: {trigger.whenFound}</span>
+          <span className="text-muted-foreground">{i18nT("s.12cf8a78b5")}{" "}{trigger.lookFor}</span>
+          <span className="text-muted-foreground">{i18nT("s.5661c21908")}{" "}{trigger.whenFound}</span>
         </>
       ) : null}
     </span>
@@ -149,15 +150,14 @@ export function AutomationProposalCard({ interaction }: { interaction: ProposeAu
         <div className="flex min-w-0 items-start gap-2">
           <Check aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
           {routineId ? (
-            <span className="min-w-0">
-              Automation set up:{" "}
+            <span className="min-w-0">{i18nT("s.d5f8f18cff")}{" "}
               <Link to={routinePath(routineId)} className="font-medium text-foreground underline-offset-4 hover:underline">
                 {result?.routineTitle ?? payload.title}
               </Link>
               {" "}· {payload.startLabel}
             </span>
           ) : (
-            <span>Setting up the automation…</span>
+            <span>{i18nT("s.b0edc46389")}</span>
           )}
         </div>
         {payload.trigger.kind === "webhook" && webhookUrl ? (
@@ -174,7 +174,7 @@ export function AutomationProposalCard({ interaction }: { interaction: ProposeAu
   if (interaction.status === "rejected" || result?.outcome === "replaced") {
     return (
       <p id={`interaction-${interaction.id}`} data-testid="automation-proposal-closed" className="text-sm text-muted-foreground">
-        {result?.outcome === "replaced" ? "Proposed automation, replaced by a newer one: " : "Not this automation: "}
+        {result?.outcome === "replaced" ? i18nT("s.c808679ebb") : i18nT("s.ade862d79e")}
         {payload.title} ({payload.startLabel})
       </p>
     );
@@ -191,14 +191,14 @@ export function AutomationProposalCard({ interaction }: { interaction: ProposeAu
   };
   return (
     <article id={`interaction-${interaction.id}`} data-testid="automation-proposal" data-trigger={payload.trigger.kind}
-      aria-label={`Proposed automation for ${payload.sourceTitle}`}
+      aria-label={i18nT("s.952bdb3475", { sourceTitle: payload.sourceTitle })}
       className="rounded-md border border-border bg-card/60 px-3 py-3">
       <div className="flex items-start gap-3">
         <AgentAvatar agent={agentQuery.data ?? undefined} name={agentName} size={24} />
         <div className="flex min-w-0 flex-1 flex-col gap-3">
           <div className="flex min-w-0 flex-col gap-1">
             <p className="text-sm font-medium text-foreground">
-              {agentName} proposed an automation for {sourceLink}
+              {agentName}{" "}{i18nT("s.edb68970aa")}{" "}{sourceLink}
             </p>
             {payload.message ? <p className="text-sm text-foreground">{payload.message}</p> : null}
           </div>
@@ -207,49 +207,41 @@ export function AutomationProposalCard({ interaction }: { interaction: ProposeAu
             <p className="text-base text-foreground">{payload.title}</p>
           </div>
           <dl className="flex flex-col gap-2">
-            <Row label="Each time">
+            <Row label={i18nT("s.55765a58b7")}>
               <span className="line-clamp-4 whitespace-pre-line" title={payload.instructions}>{payload.instructions}</span>
             </Row>
-            <Row label="How it starts"><HowItStarts payload={payload} /></Row>
-            <Row label="Who runs it">{agentName}</Row>
-            <Row label="Filed under"><FiledUnder items={payload.filedUnder} /></Row>
+            <Row label={i18nT("s.e32de7d094")}><HowItStarts payload={payload} /></Row>
+            <Row label={i18nT("s.5eef32f959")}>{agentName}</Row>
+            <Row label={i18nT("s.0f51f700b8")}><FiledUnder items={payload.filedUnder} /></Row>
           </dl>
           {payload.trigger.kind === "webhook" ? (
-            <p className="text-xs text-muted-foreground">Once it is set up, you get the address to call and its secret to give that system.</p>
+            <p className="text-xs text-muted-foreground">{i18nT("s.0d6075c8fc")}</p>
           ) : null}
           {error ? (
             <p className="text-sm text-destructive" role="alert">{describeError(error).body}</p>
           ) : null}
           {notRight ? (
             <form className="flex flex-col gap-2" onSubmit={submitNotRight}>
-              <label htmlFor={reasonId} className="text-xs text-muted-foreground">What should change? (optional)</label>
+              <label htmlFor={reasonId} className="text-xs text-muted-foreground">{i18nT("s.06cbf8c620")}</label>
               <Textarea
                 id={reasonId}
                 rows={2}
                 value={reason}
                 autoFocus
-                placeholder="e.g. Run it on Mondays instead, and only for paying customers"
+                placeholder={i18nT("s.512cb2f2cc")}
                 onChange={(event) => setReason(event.target.value)}
               />
               <div className="flex flex-wrap items-center justify-end gap-2">
-                <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setNotRight(false)}>
-                  Back
-                </Button>
+                <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setNotRight(false)}>{i18nT("s.b52b36b726")}</Button>
                 <Button type="submit" size="sm" variant="outline" disabled={busy}>
-                  {decline.isPending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : null}
-                  Send
-                </Button>
+                  {decline.isPending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : null}{i18nT("s.9bc2575c39")}</Button>
               </div>
             </form>
           ) : (
             <div className="flex flex-wrap items-center justify-end gap-2">
-              <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setNotRight(true)}>
-                Not right
-              </Button>
+              <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setNotRight(true)}>{i18nT("s.e48fbff393")}</Button>
               <Button type="button" size="sm" disabled={busy} onClick={() => accept.mutate()}>
-                {accept.isPending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <Check aria-hidden className="h-4 w-4" />}
-                Set it up
-              </Button>
+                {accept.isPending ? <Loader2 aria-hidden className="h-4 w-4 animate-spin" /> : <Check aria-hidden className="h-4 w-4" />}{i18nT("s.40fae241a1")}</Button>
             </div>
           )}
         </div>

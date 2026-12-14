@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/card";
 import { companyDirectoryQueryOptions, useAccountIdentity } from "@/api/companies-query";
 import { useToast } from "@/context/ToastContext";
 import { queryKeys } from "@/lib/queryKeys";
+import { t as i18nT, tx } from "@/i18n";
 
 export function InstanceAccess() {
   const { userId: accountUserId, settled: accountSettled } = useAccountIdentity();
@@ -22,9 +23,9 @@ export function InstanceAccess() {
 
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Settings", href: "/company/settings" },
-      { label: "Instance settings", href: "/company/settings/instance/general" },
-      { label: "Access" },
+      { get label() { return i18nT("s.c7f73bb54d"); }, href: "/company/settings" },
+      { get label() { return i18nT("s.29178a29cc"); }, href: "/company/settings/instance/general" },
+      { get label() { return i18nT("s.2f81a22de0"); } },
     ]);
   }, [setBreadcrumbs]);
 
@@ -76,7 +77,7 @@ export function InstanceAccess() {
       await queryClient.invalidateQueries({ queryKey: queryKeys.access.userCompanyAccess(selectedUserId!) });
       await queryClient.invalidateQueries({ queryKey: queryKeys.access.adminUsers(search) });
       await queryClient.invalidateQueries({ queryKey: queryKeys.companies.all });
-      pushToast({ title: "Organization access updated", tone: "success" });
+      pushToast({ title: i18nT("s.6d1b4a6fa2"), tone: "success" });
     },
   });
 
@@ -91,7 +92,7 @@ export function InstanceAccess() {
       if (selectedUserId) {
         await queryClient.invalidateQueries({ queryKey: queryKeys.access.userCompanyAccess(selectedUserId) });
       }
-      pushToast({ title: "Instance role updated", tone: "success" });
+      pushToast({ title: i18nT("s.82f4bd3500"), tone: "success" });
     },
   });
 
@@ -101,12 +102,12 @@ export function InstanceAccess() {
     !accountSettled ||
     (usersQuery.isSuccess && (companiesQuery.isPending || companiesView.kind === "reconnecting"))
   ) {
-    return <div className="text-sm text-muted-foreground">Loading instance access…</div>;
+    return <div className="text-sm text-muted-foreground">{i18nT("s.ad22d1ba0f")}</div>;
   }
 
   if (usersView.kind === "error") {
     if (usersView.errorKind === "forbidden") {
-      return <div className="text-sm text-destructive">Instance admin access is required to manage users.</div>;
+      return <div className="text-sm text-destructive">{i18nT("s.e1bc825e18")}</div>;
     }
     return (
       <QueryErrorState
@@ -136,22 +137,20 @@ export function InstanceAccess() {
       <div className="space-y-3">
         <div className="flex items-center gap-2">
           <Shield className="h-5 w-5 text-muted-foreground" />
-          <h1 className="text-lg font-semibold">Instance Access</h1>
+          <h1 className="text-lg font-semibold">{i18nT("s.a68aaf5644")}</h1>
         </div>
-        <p className="max-w-3xl text-sm text-muted-foreground">
-          Search users, manage instance-admin status, and control which organizations they can access.
-        </p>
+        <p className="max-w-3xl text-sm text-muted-foreground">{i18nT("s.cdc85baf82")}</p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-(--gtc-34)">
         <Card className="block space-y-4 p-4">
           <label className="block space-y-2 text-sm">
-            <span className="font-medium">Search users</span>
+            <span className="font-medium">{i18nT("s.1bd6226dd1")}</span>
             <input
               className="w-full rounded-md border border-border bg-background px-3 py-2"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search by name or email"
+              placeholder={i18nT("s.db074aa730")}
             />
           </label>
           <div className="space-y-2">
@@ -160,7 +159,7 @@ export function InstanceAccess() {
                 key={user.id}
                 type="button"
                 onClick={() => setSelectedUserId(user.id)}
-                className={`w-full rounded-lg border px-3 py-3 text-left transition-colors ${
+                className={`w-full rounded-lg border px-3 py-3 text-start transition-colors ${
                   user.id === selectedUserId
                     ? "border-foreground bg-accent"
                     : "border-border hover:bg-accent/40"
@@ -176,8 +175,7 @@ export function InstanceAccess() {
                   ) : null}
                 </div>
                 <div className="mt-2 text-xs text-muted-foreground">
-                  {user.activeCompanyMembershipCount} active organization memberships
-                </div>
+                  {user.activeCompanyMembershipCount}{" "}{i18nT("s.206cc09178")}</div>
               </button>
             ))}
           </div>
@@ -185,9 +183,9 @@ export function InstanceAccess() {
 
         <Card className="block space-y-4 p-5">
           {!selectedUserId ? (
-            <div className="text-sm text-muted-foreground">Select a user to inspect instance access.</div>
+            <div className="text-sm text-muted-foreground">{i18nT("s.0ad5d593a4")}</div>
           ) : userAccessQuery.isLoading || userAccessView.kind === "reconnecting" ? (
-            <div className="text-sm text-muted-foreground">Loading user access…</div>
+            <div className="text-sm text-muted-foreground">{i18nT("s.b1cbfbc7a4")}</div>
           ) : userAccessView.kind === "error" ? (
             <QueryErrorState
               error={userAccessQuery.error}
@@ -211,16 +209,14 @@ export function InstanceAccess() {
                   onClick={() => setAdminMutation.mutate(!(selectedUser?.isInstanceAdmin ?? false))}
                   disabled={setAdminMutation.isPending}
                 >
-                  {selectedUser?.isInstanceAdmin ? "Remove instance admin" : "Promote to instance admin"}
+                  {selectedUser?.isInstanceAdmin ? i18nT("s.903668e276") : i18nT("s.07a7363a16")}
                 </Button>
               </div>
 
               <div className="space-y-3">
                 <div>
-                  <h2 className="text-sm font-semibold">Organization access</h2>
-                  <p className="text-sm text-muted-foreground">
-                    Toggle organization membership for this user. New access defaults to an active operator membership.
-                  </p>
+                  <h2 className="text-sm font-semibold">{i18nT("s.aa5c8ca8d4")}</h2>
+                  <p className="text-sm text-muted-foreground">{i18nT("s.baa14e8f12")}</p>
                 </div>
                 <div className="grid gap-3 md:grid-cols-2">
                   {companies.map((company) => (
@@ -251,13 +247,13 @@ export function InstanceAccess() {
                     onClick={() => updateCompanyAccessMutation.mutate()}
                     disabled={updateCompanyAccessMutation.isPending}
                   >
-                    {updateCompanyAccessMutation.isPending ? "Saving…" : "Save organization access"}
+                    {updateCompanyAccessMutation.isPending ? i18nT("s.56a2285c5b") : i18nT("s.204f8ea60d")}
                   </Button>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <h2 className="text-sm font-semibold">Current memberships</h2>
+                <h2 className="text-sm font-semibold">{i18nT("s.a79d390abc")}</h2>
                 <div className="space-y-2">
                   {(userAccessQuery.data?.companyAccess ?? []).map((membership) => (
                     <div
@@ -267,7 +263,7 @@ export function InstanceAccess() {
                       <div>
                         <div className="font-medium">{membership.companyName || membership.companyId}</div>
                         <div className="text-muted-foreground">
-                          {membership.membershipRole || "unset"} • {membership.status}
+                          {tx(membership.membershipRole || "unset")} • {tx(membership.status)}
                         </div>
                       </div>
                       <div className="text-xs text-muted-foreground">

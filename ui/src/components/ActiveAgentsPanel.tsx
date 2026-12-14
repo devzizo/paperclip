@@ -134,7 +134,7 @@ export function ActiveAgentsPanel({
         {title}
       </h3>
       {runs.length === 0 ? (
-        <div className="rounded-xl border border-border p-4">
+        <div className="rounded-xl border border-border bg-card p-4">
           <p className="text-sm text-muted-foreground">{emptyMessage}</p>
         </div>
       ) : (
@@ -240,7 +240,7 @@ export const AgentRunCard = memo(function AgentRunCard({
         )}
         <time
           dateTime={run.finishedAt ?? run.startedAt ?? run.createdAt}
-          className="text-right font-sans text-xs text-muted-foreground/70"
+          className="text-end font-sans text-xs text-muted-foreground/70"
         >
           {timestamp}
         </time>

@@ -1,3 +1,4 @@
+import { tx } from "@/i18n";
 import { useId } from "react";
 import { AGENT_ROLES, AGENT_ROLE_LABELS } from "@paperclipai/shared";
 import type { MuseInvitationDraft } from "@/lib/muse-invitation-draft";
@@ -174,7 +175,7 @@ export function ExternalAgentInviteContent({
     : connection.phase === "connected" ? "Connecting…" : "Confirming connection…";
   return <>
     <div className="min-h-0 space-y-6 overflow-y-auto px-6 pb-6 pt-8 sm:px-8">
-      <div className="space-y-3 pr-5">
+      <div className="space-y-3 pe-5">
         {muse && <Button variant="ghost" size="sm" onClick={onBack}><ArrowLeft className="size-4" />Back</Button>}
         {provider && <AdapterMark type={provider.adapter} className="size-10" />}
         <div className="space-y-2">
@@ -234,7 +235,7 @@ export function ExternalAgentInviteContent({
     <div className="flex items-center justify-between gap-3 border-t px-6 py-4 sm:px-8">
       <div className="flex items-center gap-2">
         <Button variant="ghost" onClick={muse ? onClose : provider ? onBack : onClose}>
-          {provider && !muse && <ArrowLeft className="size-4" />}{muse ? ready ? "Close" : "Save & exit" : provider ? "Back" : "Cancel"}
+          {provider && !muse && <ArrowLeft className="size-4" />}{tx(muse ? ready ? "Close" : "Save & exit" : provider ? "Back" : "Cancel")}
         </Button>
       </div>
       {provider && (approvalHref ? <Button asChild><Link to={approvalHref} onClick={onClose}>Review approval</Link></Button>

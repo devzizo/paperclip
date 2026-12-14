@@ -60,7 +60,7 @@ export function MobileDesktopNudge({
   }
 
   return (
-    <section aria-labelledby={headingId} className="flex flex-col gap-3 rounded-lg border bg-muted/40 p-3 text-left sm:hidden">
+    <section aria-labelledby={headingId} className="flex flex-col gap-3 rounded-lg border bg-muted/40 p-3 text-start sm:hidden">
       <div className="flex items-start gap-3">
         <Monitor className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <div className="flex min-w-0 flex-col gap-1">

@@ -34,6 +34,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { SidePanelTab } from "./SidePanelTab";
 import type { SidePanelTabItem } from "./types";
+import { dndAccessibility } from "@/lib/dnd-accessibility";
+import { tx } from "@/i18n";
 
 interface SortableSidePanelTabProps {
   tab: SidePanelTabItem;
@@ -78,12 +80,12 @@ function SortableSidePanelTab({
         <span
           aria-hidden
           data-side-panel-tab-separator="true"
-          className="pointer-events-none absolute inset-y-2 -left-0.5 w-px bg-border/60"
+          className="pointer-events-none absolute inset-y-2 -start-0.5 w-px bg-border/60"
         />
       ) : null}
       <SidePanelTab
         id={tab.id}
-        label={tab.label}
+        label={tx(tab.label)}
         ariaLabel={tab.ariaLabel}
         icon={tab.icon}
         status={tab.status}
@@ -128,14 +130,14 @@ function StreamlinedTabDragPreview({
       )}
     >
       <span className={cn(
-        "min-w-0 flex-auto overflow-hidden whitespace-nowrap pl-(--side-panel-streamlined-tab-padding-left)",
-        tab.closable === false ? "pr-1.5" : "pr-6",
+        "min-w-0 flex-auto overflow-hidden whitespace-nowrap ps-(--side-panel-streamlined-tab-padding-left)",
+        tab.closable === false ? "pe-1.5" : "pe-6",
         labelIsTruncated && "side-panel-tab-label-fade",
       )}>
-        {tab.label}
+        {tx(tab.label)}
       </span>
       {tab.closable === false ? null : (
-        <span className="absolute right-0.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center text-muted-foreground">
+        <span className="absolute end-0.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center text-muted-foreground">
           <X className="size-3.5" />
         </span>
       )}
@@ -339,7 +341,7 @@ export function SidePanelTabs({
             : "overflow-x-auto",
         )}
       >
-        <DndContext
+        <DndContext accessibility={dndAccessibility()}
           sensors={sensors}
           collisionDetection={closestCenter}
           onDragStart={handleDragStart}

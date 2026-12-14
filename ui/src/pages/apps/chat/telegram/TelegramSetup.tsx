@@ -433,7 +433,7 @@ export function TelegramSetup() {
             </div>
           )}
 
-          <ol className="list-decimal space-y-2.5 pl-5 text-sm">
+          <ol className="list-decimal space-y-2.5 ps-5 text-sm">
             <li>
               <a
                 href="https://t.me/BotFather"
@@ -602,7 +602,7 @@ export function TelegramSetup() {
             </p>
           </div>
 
-          <ol className="list-decimal space-y-3 pl-5 text-sm">
+          <ol className="list-decimal space-y-3 ps-5 text-sm">
             <li>
               <a
                 href={telegramBotLink(endpoint.botUsername)}

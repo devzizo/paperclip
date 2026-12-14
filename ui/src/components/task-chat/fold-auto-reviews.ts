@@ -3,8 +3,9 @@ import type {
   TaskChatItem,
   TaskChatProviderActivityItem,
 } from "./task-chat-model";
+import { t as i18nT } from "@/i18n";
 
-const TARGET_LABEL = "Target Execution Id";
+const TARGET_LABEL = i18nT("s.6582fe80bf");
 
 function detail(item: TaskChatProviderActivityItem, label: string): string | undefined {
   const value = item.details.find((entry) => entry.label === label)?.value?.trim();

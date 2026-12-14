@@ -4,6 +4,7 @@ import { QuotaBar } from "./QuotaBar";
 import { quotaUnavailableMessage } from "../lib/quota-refresh";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export function AccountQuotaPanels({
   accounts,
@@ -20,12 +21,12 @@ export function AccountQuotaPanels({
           key={account.accountKey ?? account.provider}
         >
           <p className={cn("text-sm font-medium", ANALYTICS_MASK_CLASS)}>
-            {account.accountLabel ?? "Subscription account"}
+            {account.accountLabel ?? i18nT("s.d44365917f")}
           </p>
           {(failed || !account.ok) && (
             <p className="text-sm text-muted-foreground">
               {account.errorFamily === "credentials_unavailable"
-                ? "Connect or reconnect a subscription in AI connections to view its quota."
+                ? i18nT("s.159b02cd09")
                 : quotaUnavailableMessage(account.windows.length > 0)}
             </p>
           )}
@@ -33,9 +34,9 @@ export function AccountQuotaPanels({
             <div key={`${window.label}:${index}`} className="space-y-1 text-sm">
               <div className="flex justify-between gap-3">
                 <span>{window.label}</span>
-                <span className="font-mono text-muted-foreground">{window.valueLabel ?? "Usage not reported"}</span>
+                <span className="font-mono text-muted-foreground">{window.valueLabel ?? i18nT("s.3c9efcec13")}</span>
               </div>
-              {window.resetsAt && <p className="text-xs font-mono text-muted-foreground">Resets {formatDateTime(window.resetsAt)}</p>}
+              {window.resetsAt && <p className="text-xs font-mono text-muted-foreground">{i18nT("s.da1a3c8018")}{" "}{formatDateTime(window.resetsAt)}</p>}
             </div>
           ) : (
             <QuotaBar
@@ -46,8 +47,8 @@ export function AccountQuotaPanels({
               leftLabel={
                 window.valueLabel ??
                 (window.usedPercent === null
-                  ? "Usage not reported"
-                  : `${window.usedPercent}% used`)
+                  ? i18nT("s.3c9efcec13")
+                  : i18nT("s.5c856a5920", { usedPercent: window.usedPercent }))
               }
               rightLabel={
                 window.resetsAt
@@ -57,8 +58,7 @@ export function AccountQuotaPanels({
             />
           ))}
           {account.capturedAt && (
-            <p className="text-xs font-mono text-muted-foreground">
-              Last checked {formatDateTime(account.capturedAt)}
+            <p className="text-xs font-mono text-muted-foreground">{i18nT("s.ada1b72559")}{" "}{formatDateTime(account.capturedAt)}
             </p>
           )}
         </section>

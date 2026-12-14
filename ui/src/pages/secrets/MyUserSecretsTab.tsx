@@ -19,6 +19,7 @@ import { SetMyUserSecretDialog } from "./SetMyUserSecretDialog";
 import { SecretPathName } from "./SecretPathName";
 import { myValueState } from "./my-value-state";
 import { describeError } from "@/api/errors";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Secrets → My secrets tab. Lists every secret the organization asks each
@@ -41,11 +42,11 @@ export function MyUserSecretsTab({ companyId }: { companyId: string }) {
     mutationFn: (secret: CompanySecret) => secretsApi.removeMyUserSecret(companyId, secret.id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.secrets.myUserSecrets(companyId) });
-      pushToast({ title: "Your value was removed", tone: "info" });
+      pushToast({ title: i18nT("s.c7908355c8"), tone: "info" });
     },
     onError: (err) =>
       pushToast({
-        title: "Couldn't remove your value",
+        title: i18nT("s.eb0df3f0d6"),
         body: describeError(err).body,
         tone: "error",
       }),
@@ -60,14 +61,11 @@ export function MyUserSecretsTab({ companyId }: { companyId: string }) {
   );
 
   return (
-    <section aria-label="My secrets" className="flex flex-1 flex-col gap-4">
-      <p className="max-w-xl text-sm text-muted-foreground">
-        Values only you provide. Agents use them when they work for you.
-        {missingCount > 0 ? (
+    <section aria-label={i18nT("s.fbba28b527")} className="flex flex-1 flex-col gap-4">
+      <p className="max-w-xl text-sm text-muted-foreground">{i18nT("s.0a535a5a1f")}{missingCount > 0 ? (
           <span className="text-foreground">
             {" "}
-            {missingCount} still {missingCount === 1 ? "needs" : "need"} your value.
-          </span>
+            {missingCount} still {missingCount === 1 ? "needs" : "need"}{" "}{i18nT("s.9ed60894f9")}</span>
         ) : null}
       </p>
 
@@ -145,28 +143,22 @@ function MyUserSecretRow({
           <span className="text-xs text-muted-foreground">{definition.usageGuidance}</span>
         ) : null}
         {disabledDefinition ? (
-          <span className="text-xs text-muted-foreground">
-            Turned off by an admin. Agents won't ask for it.
-          </span>
+          <span className="text-xs text-muted-foreground">{i18nT("s.f63fbfb097")}</span>
         ) : state === "inactive" ? (
-          <span className="text-xs text-muted-foreground">
-            Your value is turned off. Replace it to use it again.
-          </span>
+          <span className="text-xs text-muted-foreground">{i18nT("s.2d1d2cb0dd")}</span>
         ) : null}
       </div>
 
       {secret ? (
         <span className="flex items-center gap-1">
-          <span className="mr-2 flex items-center gap-1.5 text-sm text-muted-foreground">
+          <span className="me-2 flex items-center gap-1.5 text-sm text-muted-foreground">
             <Check className="size-3.5" aria-hidden />
             {replaced
               ? `Replaced ${relativeTime(replaced)}`
               : `Added ${relativeTime(secret.createdAt)}`}
           </span>
           {!disabledDefinition ? (
-            <Button variant="ghost" size="sm" onClick={onSet}>
-              Replace
-            </Button>
+            <Button variant="ghost" size="sm" onClick={onSet}>{i18nT("s.a7cf7b25a7")}</Button>
           ) : null}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -181,16 +173,12 @@ function MyUserSecretRow({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem variant="destructive" disabled={clearing} onSelect={onClear}>
-                Remove your value
-              </DropdownMenuItem>
+              <DropdownMenuItem variant="destructive" disabled={clearing} onSelect={onClear}>{i18nT("s.5ee243d86b")}</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </span>
       ) : !disabledDefinition ? (
-        <Button size="sm" onClick={onSet}>
-          Set value
-        </Button>
+        <Button size="sm" onClick={onSet}>{i18nT("s.4bc7997234")}</Button>
       ) : null}
     </li>
   );

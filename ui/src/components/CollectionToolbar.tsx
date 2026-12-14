@@ -53,7 +53,7 @@ export function CollectionToolbar({
           </div>
         ) : null}
         {(controls || actions) ? (
-          <div className="flex min-w-0 flex-wrap items-center gap-1 sm:ml-auto sm:flex-nowrap">
+          <div className="flex min-w-0 flex-wrap items-center gap-1 sm:ms-auto sm:flex-nowrap">
             {controls ? (
               <div data-slot="collection-toolbar-controls" className="flex min-w-0 flex-wrap items-center gap-1">
                 {controls}

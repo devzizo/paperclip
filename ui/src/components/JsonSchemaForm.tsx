@@ -22,6 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SecretBindingPicker, type SecretBindingValue } from "./SecretBindingPicker";
+import { t as i18nT } from "@/i18n";
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -197,7 +198,7 @@ export function validateField(
 
   // Required check
   if (isRequired && (value === undefined || value === null || value === "")) {
-    return "This field is required";
+    return i18nT("s.dedbaded6d");
   }
 
   // Skip further validation if empty and not required
@@ -207,19 +208,19 @@ export function validateField(
     return null;
   }
   if (type === "secret-ref" && typeof value === "object") {
-    return "Invalid secret reference";
+    return i18nT("s.90ee011add");
   }
   if (type === "object" && (typeof value !== "object" || Array.isArray(value))) {
-    return "Enter a valid JSON object";
+    return i18nT("s.00d1e89cad");
   }
 
   if (type === "string" || type === "secret-ref") {
     const str = String(value);
     if (schema.minLength != null && str.length < schema.minLength) {
-      return `Must be at least ${schema.minLength} characters`;
+      return i18nT("s.1fe1f2264c", { minLength: schema.minLength });
     }
     if (schema.maxLength != null && str.length > schema.maxLength) {
-      return `Must be at most ${schema.maxLength} characters`;
+      return i18nT("s.d54f22d490", { maxLength: schema.maxLength });
     }
     if (schema.pattern) {
       // Guard against ReDoS: reject overly complex patterns from plugin JSON Schemas.
@@ -229,7 +230,7 @@ export function validateField(
         try {
           const re = new RegExp(schema.pattern);
           if (!re.test(str)) {
-            return `Must match pattern: ${schema.pattern}`;
+            return i18nT("s.b34e5f1ff1", { pattern: schema.pattern });
           }
         } catch {
           // Invalid regex in schema — skip
@@ -240,34 +241,34 @@ export function validateField(
 
   if (type === "number" || type === "integer") {
     const num = Number(value);
-    if (isNaN(num)) return "Must be a valid number";
+    if (isNaN(num)) return i18nT("s.6b08587c2d");
     if (schema.minimum != null && num < schema.minimum) {
-      return `Must be at least ${schema.minimum}`;
+      return i18nT("s.f2187aa6f6", { minimum: schema.minimum });
     }
     if (schema.maximum != null && num > schema.maximum) {
-      return `Must be at most ${schema.maximum}`;
+      return i18nT("s.c95452ad72", { maximum: schema.maximum });
     }
     if (schema.exclusiveMinimum != null && num <= schema.exclusiveMinimum) {
-      return `Must be greater than ${schema.exclusiveMinimum}`;
+      return i18nT("s.26672283c9", { exclusiveMinimum: schema.exclusiveMinimum });
     }
     if (schema.exclusiveMaximum != null && num >= schema.exclusiveMaximum) {
-      return `Must be less than ${schema.exclusiveMaximum}`;
+      return i18nT("s.b8882c9e37", { exclusiveMaximum: schema.exclusiveMaximum });
     }
     if (type === "integer" && !Number.isInteger(num)) {
-      return "Must be a whole number";
+      return i18nT("s.9caead7fdc");
     }
     if (schema.multipleOf != null && num % schema.multipleOf !== 0) {
-      return `Must be a multiple of ${schema.multipleOf}`;
+      return i18nT("s.45834804ee", { multipleOf: schema.multipleOf });
     }
   }
 
   if (type === "array") {
     const arr = value as unknown[];
     if (schema.minItems != null && arr.length < schema.minItems) {
-      return `Must have at least ${schema.minItems} items`;
+      return i18nT("s.d71c8393c6", { minItems: schema.minItems });
     }
     if (schema.maxItems != null && arr.length > schema.maxItems) {
-      return `Must have at most ${schema.maxItems} items`;
+      return i18nT("s.4ef0722bfb", { maxItems: schema.maxItems });
     }
   }
 
@@ -394,7 +395,7 @@ const FieldWrapper = React.memo(({
         {label && (
           <Label className="text-sm font-medium">
             {label}
-            {required && <span className="ml-1 text-destructive">*</span>}
+            {required && <span className="ms-1 text-destructive">*</span>}
           </Label>
         )}
       </div>
@@ -461,7 +462,7 @@ const BooleanField = React.memo(({
           className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
         >
           {label}
-          {isRequired && <span className="ml-1 text-destructive">*</span>}
+          {isRequired && <span className="ms-1 text-destructive">*</span>}
         </Label>
       )}
       {description && (
@@ -553,12 +554,12 @@ const EnumField = React.memo(({
         disabled={disabled}
       >
         <SelectTrigger className="w-full" aria-label={label} aria-required={isRequired}>
-          <SelectValue placeholder="Select an option" />
+          <SelectValue placeholder={i18nT("s.08d7aa35da")} />
         </SelectTrigger>
         <SelectContent>
           {showUnsetOption && (
             <SelectItem value={ENUM_UNSET_VALUE} textValue="None">
-              <span className="text-muted-foreground">None</span>
+              <span className="text-muted-foreground">{i18nT("s.6eef664840")}</span>
             </SelectItem>
           )}
           {options.map((option) => (
@@ -654,7 +655,7 @@ const SecretField = React.memo(({
           onChange={(e) => onChange(e.target.value)}
           placeholder={String(defaultValue ?? "")}
           disabled={disabled}
-          className="min-h-(--sz-140px) pr-10 font-mono text-xs"
+          className="min-h-(--sz-140px) pe-10 font-mono text-xs"
           aria-invalid={!!error}
         />
       ) : (
@@ -673,7 +674,7 @@ const SecretField = React.memo(({
           readOnly
           placeholder={String(defaultValue ?? "")}
           disabled={disabled}
-          className="min-h-(--sz-140px) pr-10 font-mono text-xs italic text-muted-foreground"
+          className="min-h-(--sz-140px) pe-10 font-mono text-xs italic text-muted-foreground"
           aria-invalid={!!error}
         />
       )}
@@ -681,7 +682,7 @@ const SecretField = React.memo(({
         type="button"
         variant="ghost"
         size="sm"
-        className="absolute right-0 top-0 px-3 py-2 hover:bg-transparent"
+        className="absolute end-0 top-0 px-3 py-2 hover:bg-transparent"
         onClick={() => setIsVisible(!isVisible)}
         disabled={disabled}
       >
@@ -691,7 +692,7 @@ const SecretField = React.memo(({
           <Eye className="h-4 w-4 text-muted-foreground" />
         )}
         <span className="sr-only">
-          {isVisible ? "Hide secret" : "Show secret"}
+          {isVisible ? i18nT("s.314e04f278") : i18nT("s.87e9c5d7a8")}
         </span>
       </Button>
     </div>
@@ -705,14 +706,14 @@ const SecretField = React.memo(({
         onChange={(e) => onChange(e.target.value)}
         placeholder={String(defaultValue ?? "")}
         disabled={disabled}
-        className="pr-10"
+        className="pe-10"
         aria-invalid={!!error}
       />
       <Button
         type="button"
         variant="ghost"
         size="sm"
-        className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+        className="absolute end-0 top-0 h-full px-3 py-2 hover:bg-transparent"
         onClick={() => setIsVisible(!isVisible)}
         disabled={disabled}
       >
@@ -722,7 +723,7 @@ const SecretField = React.memo(({
           <Eye className="h-4 w-4 text-muted-foreground" />
         )}
         <span className="sr-only">
-          {isVisible ? "Hide secret" : "Show secret"}
+          {isVisible ? i18nT("s.314e04f278") : i18nT("s.87e9c5d7a8")}
         </span>
       </Button>
     </div>
@@ -733,7 +734,7 @@ const SecretField = React.memo(({
       label={label}
       description={
         description ||
-        "Pick an existing organization secret, or paste a raw value (Paperclip will store it as a secret on save)."
+        i18nT("s.ca33688604")
       }
       required={isRequired}
       error={error}
@@ -744,7 +745,7 @@ const SecretField = React.memo(({
           value={bindingValue}
           onChange={handlePickerChange}
           label=""
-          placeholder="Select an existing secret"
+          placeholder={i18nT("s.cdeafb39ea")}
           allowVersionSelector={false}
           emptyHint="No active secrets yet. Create one or paste a raw value below."
           disabled={disabled}
@@ -762,9 +763,7 @@ const SecretField = React.memo(({
                     setIsVisible(false);
                   }}
                   disabled={disabled}
-                >
-                  Hide raw value input
-                </button>
+                >{i18nT("s.639565f9d3")}</button>
               ) : null}
             </div>
           ) : (
@@ -773,9 +772,7 @@ const SecretField = React.memo(({
               className="text-(length:--text-micro) text-muted-foreground hover:text-foreground"
               onClick={() => setShowRawInput(true)}
               disabled={disabled}
-            >
-              Or paste a raw value
-            </button>
+            >{i18nT("s.f74ec178c0")}</button>
           )
         ) : null}
       </div>
@@ -974,8 +971,8 @@ const ArrayField = React.memo(({
             onChange([...items, newItem]);
           }}
         >
-          <Plus className="mr-2 h-4 w-4" />
-          {isComplex ? "Add item" : "Add"}
+          <Plus className="me-2 h-4 w-4" />
+          {isComplex ? i18nT("s.5bcf4db433") : i18nT("s.61cc55aa04")}
         </Button>
       </div>
 
@@ -986,8 +983,7 @@ const ArrayField = React.memo(({
             className="group relative flex items-start space-x-2 rounded-lg border p-3"
           >
             <div className="flex-1">
-              <div className="mb-2 text-xs font-medium text-muted-foreground">
-                Item {index + 1}
+              <div className="mb-2 text-xs font-medium text-muted-foreground">{i18nT("s.ecdda59aea")}{" "}{index + 1}
               </div>
               <FormField
                 propSchema={itemSchema}
@@ -1020,14 +1016,12 @@ const ArrayField = React.memo(({
               }}
             >
               <Trash2 className="h-4 w-4" />
-              <span className="sr-only">Remove item</span>
+              <span className="sr-only">{i18nT("s.76ecba1f27")}</span>
             </Button>
           </div>
         ))}
         {items.length === 0 && (
-          <div className="rounded-lg border border-dashed p-4 text-center text-xs text-muted-foreground">
-            No items added yet.
-          </div>
+          <div className="rounded-lg border border-dashed p-4 text-center text-xs text-muted-foreground">{i18nT("s.25e09773fa")}</div>
         )}
       </div>
       {error && (
@@ -1062,7 +1056,7 @@ function JsonObjectField({ value, onChange, disabled, label, error }: {
   };
   return <div className="space-y-2">
     <Textarea aria-label={`${label} JSON`} aria-invalid={!!error} value={text} onChange={(event) => change(event.target.value)} disabled={disabled} rows={5} className="font-mono text-sm" />
-    <p className="text-xs text-muted-foreground">Enter a JSON object using the action's argument names.</p>
+    <p className="text-xs text-muted-foreground">{i18nT("s.67d6796548")}</p>
     {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
   </div>;
 }
@@ -1099,7 +1093,7 @@ const ObjectField = React.memo(({
         className="flex w-full items-center justify-between"
         onClick={() => setIsCollapsed(!isCollapsed)}
       >
-        <div className="text-left">
+        <div className="text-start">
           <Label className="cursor-pointer text-sm font-semibold">
             {label}
           </Label>
@@ -1388,9 +1382,7 @@ export function JsonSchemaForm({
           "py-4 text-center text-sm text-muted-foreground",
           className,
         )}
-      >
-        No configuration options available.
-      </div>
+      >{i18nT("s.eff655025c")}</div>
     );
   }
 
@@ -1425,7 +1417,7 @@ export function JsonSchemaForm({
         <div className="space-y-3 rounded-lg border border-dashed">
           <button
             type="button"
-            className="flex w-full items-center justify-between px-4 py-3 text-left"
+            className="flex w-full items-center justify-between px-4 py-3 text-start"
             onClick={() => setIsAdvancedOpen((open) => !open)}
             aria-expanded={isAdvancedOpen}
           >

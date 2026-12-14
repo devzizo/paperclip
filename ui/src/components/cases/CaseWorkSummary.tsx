@@ -6,6 +6,7 @@ import { IssueReferencePill } from "@/components/IssueReferencePill";
 import { IssueStatusBadge } from "@/components/StatusBadge";
 import { PropertyRow } from "@/components/issue-properties/primitives";
 import { taskStatusIconProps } from "@/lib/task-status-presentation";
+import { t as i18nT } from "@/i18n";
 
 export type CaseAgentMap = ReadonlyMap<string, AvatarAgent & { status?: string }>;
 
@@ -27,23 +28,23 @@ export function CaseWorkSummary({ caseData, pendingHandoff, agents }: {
     ?? (pending?.state === "awaiting_release" ? `Waiting for ${from} to finish.`
       : destination?.status === "paused" ? `${to} is paused.` : `Waiting for ${to} to start.`);
 
-  return <section className="space-y-3" aria-label="Case work">
-    <h2 className="text-sm font-semibold">Work</h2>
+  return <section className="space-y-3" aria-label={i18nT("s.87750ddb8f")}>
+    <h2 className="text-sm font-semibold">{i18nT("s.00040bab8a")}</h2>
     {caseData.workIssueId ? <div className="space-y-3">
       {task ? <div>
-        <PropertyRow label="Task"><IssueReferencePill issue={task} className="min-h-11 md:min-h-0" /></PropertyRow>
-        <PropertyRow label="Workflow"><span className="text-sm">{caseData.workflow?.name ?? "Case instructions"}</span></PropertyRow>
-        {caseData.phase && <PropertyRow label="Phase"><span className="text-sm">{caseData.phase}</span></PropertyRow>}
-        <PropertyRow label="Agent">{assignee ? <AgentIdentity agent={assignee} size="xs" /> : <span className="text-sm text-muted-foreground">Unassigned</span>}</PropertyRow>
-        <PropertyRow label="Task status"><IssueStatusBadge {...taskStatusIconProps(task)} /></PropertyRow>
-      </div> : <p className="text-sm text-muted-foreground">The primary task is unavailable.</p>}
+        <PropertyRow label={i18nT("s.7bb0ddf922")}><IssueReferencePill issue={task} className="min-h-11 md:min-h-0" /></PropertyRow>
+        <PropertyRow label={i18nT("s.d7a484140f")}><span className="text-sm">{caseData.workflow?.name ?? i18nT("s.0df6da6bda")}</span></PropertyRow>
+        {caseData.phase && <PropertyRow label={i18nT("s.f6371a4980")}><span className="text-sm">{caseData.phase}</span></PropertyRow>}
+        <PropertyRow label={i18nT("s.5ce2e6f402")}>{assignee ? <AgentIdentity agent={assignee} size="xs" /> : <span className="text-sm text-muted-foreground">{i18nT("s.e57016edce")}</span>}</PropertyRow>
+        <PropertyRow label={i18nT("s.7dbc579e09")}><IssueStatusBadge {...taskStatusIconProps(task)} /></PropertyRow>
+      </div> : <p className="text-sm text-muted-foreground">{i18nT("s.840321603d")}</p>}
       {pending && pending.state !== "delivered" && pending.state !== "completed" && pending.state !== "cancelled" && <div className="flex items-start gap-2 text-sm">
         <Clock3 aria-hidden className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
         <div className="min-w-0 space-y-1">
-          {pending.state === "awaiting_release" && <p>Next: {pending.workflowTransition?.to.name ?? "Case instructions"} · {pending.phase}</p>}
+          {pending.state === "awaiting_release" && <p>{i18nT("s.69a52c6de6")}{" "}{pending.workflowTransition?.to.name ?? i18nT("s.0df6da6bda")} · {pending.phase}</p>}
           <p className="text-xs leading-relaxed text-muted-foreground">{waiting}</p>
         </div>
       </div>}
-    </div> : <p className="text-sm text-muted-foreground">No task linked</p>}
+    </div> : <p className="text-sm text-muted-foreground">{i18nT("s.1feec7c54a")}</p>}
   </section>;
 }

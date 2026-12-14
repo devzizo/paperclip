@@ -151,7 +151,7 @@ function bindingRows(binding: ActionCardBinding, isStale: boolean): BindingRow[]
       value: (
         <span>
           {binding.application}
-          <span className="ml-1.5 text-xs text-muted-foreground">manifest v{binding.manifestVersion}</span>
+          <span className="ms-1.5 text-xs text-muted-foreground">manifest v{binding.manifestVersion}</span>
         </span>
       ),
     },
@@ -214,7 +214,7 @@ export function ActionCard({
   );
   const editButton = (
     <Button size="sm" variant="outline" onClick={onEditResign} className={mobile ? "w-full" : undefined}>
-      <Pencil className="mr-1 h-3.5 w-3.5" />
+      <Pencil className="me-1 h-3.5 w-3.5" />
       Edit &amp; re-sign
     </Button>
   );

@@ -75,7 +75,7 @@ function Across({ artifact }: { artifact: LabArtifact }) {
       {object}
     </a>
   ) : (
-    <button type="button" tabIndex={-1} aria-hidden className={cn(holder, "cursor-pointer text-left")}>
+    <button type="button" tabIndex={-1} aria-hidden className={cn(holder, "cursor-pointer text-start")}>
       {object}
     </button>
   );
@@ -121,7 +121,7 @@ export function PanelItem({ artifact, showAuthor }: { artifact: LabArtifact; /**
         </p>
         {/* Who and when. Each part leads with its dot; the first dot on a line falls in the clipped margin, so a wrapped line never starts or ends with one. */}
         <p className="overflow-hidden text-(length:--text-micro) leading-4 text-(--tac-meta)">
-          <span className="-ml-3 flex flex-wrap items-baseline">
+          <span className="-ms-3 flex flex-wrap items-baseline">
             {showAuthor ? (
               <Dot>
                 <span className="truncate">{artifact.author}</span>

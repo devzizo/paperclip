@@ -10,6 +10,7 @@ import {
   type BarDraft,
   type BarField,
 } from "@/lib/responsibilities";
+import { t as i18nT } from "@/i18n";
 
 function Field({
   label,
@@ -28,7 +29,7 @@ function Field({
     <label className="flex min-w-0 flex-col gap-1.5 text-sm">
       <span className="font-medium text-foreground">
         {label}
-        {optional ? <span className="font-normal text-muted-foreground"> (optional)</span> : null}
+        {optional ? <span className="font-normal text-muted-foreground">{" "}{i18nT("s.b16c7ac6fa")}</span> : null}
       </span>
       {hint ? <span className="text-xs text-muted-foreground">{hint}</span> : null}
       {children}
@@ -64,7 +65,7 @@ export function ResponsibilityBarFields({
 }) {
   const set = (patch: Partial<BarDraft>) => onChange({ ...draft, ...patch });
   const errorFor = (field: BarField, required: string) =>
-    missing?.has(field) ? required : invalid?.has(field) ? problems?.[field] ?? "Enter a number" : null;
+    missing?.has(field) ? required : invalid?.has(field) ? problems?.[field] ?? i18nT("s.44f5c8f5eb") : null;
   const kind = draft.metricKind;
   const template = METRIC_KIND_OPTIONS.find((option) => option.value === kind);
   const rule = describeDraftStatusRule(draft);
@@ -78,20 +79,20 @@ export function ResponsibilityBarFields({
     />
   );
   const unitField = (
-    <Field label="Unit" optional>
+    <Field label={i18nT("s.f6b935ab33")} optional>
       <Input
         value={draft.metricUnit}
         maxLength={40}
-        placeholder={kind === "range" ? "e.g. months, $" : "e.g. $, days"}
+        placeholder={kind === "range" ? i18nT("s.33527c2d01") : i18nT("s.2032754fc2")}
         onChange={(event) => set({ metricUnit: event.target.value })}
       />
     </Field>
   );
   const directionField = (
-    <Field label="Better when it is">
+    <Field label={i18nT("s.b46f6497d1")}>
       <NativeSelect
         value={draft.metricDirection}
-        aria-label="Better when it is"
+        aria-label={i18nT("s.b46f6497d1")}
         onChange={(event) => set({ metricDirection: event.target.value as ResponsibilityMetricDirection })}
       >
         {METRIC_DIRECTION_OPTIONS.map((option) => (
@@ -103,22 +104,22 @@ export function ResponsibilityBarFields({
   return (
     <div className="flex flex-col gap-4">
       <Field
-        label="The bar"
-        hint="How is success measured? One sentence."
+        label={i18nT("s.490975fc6b")}
+        hint={i18nT("s.0269742c59")}
         error={errorFor("standard", "Describe the bar")}
       >
         <Textarea
           rows={2}
           value={draft.standard}
-          placeholder="e.g. Every investor conversation has a next step within a week"
+          placeholder={i18nT("s.365880444a")}
           aria-invalid={missing?.has("standard") || undefined}
           onChange={(event) => set({ standard: event.target.value })}
         />
       </Field>
-      <Field label="Kind of measure" hint={template?.summary}>
+      <Field label={i18nT("s.4a0c0ae629")} hint={template?.summary}>
         <NativeSelect
           value={kind}
-          aria-label="Kind of measure"
+          aria-label={i18nT("s.4a0c0ae629")}
           onChange={(event) => set({ metricKind: event.target.value as ResponsibilityMetricKind, metricCurrent: "" })}
         >
           {METRIC_KIND_OPTIONS.map((option) => (
@@ -127,13 +128,13 @@ export function ResponsibilityBarFields({
         </NativeSelect>
       </Field>
       <Field
-        label={kind === "yes_no" ? "What should be true" : "What you measure"}
+        label={kind === "yes_no" ? i18nT("s.891ad40b28") : i18nT("s.968967f9ad")}
         error={errorFor("metricName", kind === "yes_no" ? "Say what should be true" : "Name what you measure")}
       >
         <Input
           value={draft.metricName}
           maxLength={200}
-          placeholder={kind === "yes_no" ? "e.g. Board pack sent a week before the meeting" : kind === "range" ? "e.g. Runway" : "e.g. Investors contacted"}
+          placeholder={kind === "yes_no" ? i18nT("s.28cc89e924") : kind === "range" ? i18nT("s.3c6fb0d69d") : i18nT("s.83cf25197c")}
           aria-invalid={missing?.has("metricName") || undefined}
           onChange={(event) => set({ metricName: event.target.value })}
         />
@@ -141,40 +142,40 @@ export function ResponsibilityBarFields({
       {kind === "volume" ? (
         <div className="grid gap-4 sm:grid-cols-3">
           {directionField}
-          <Field label="Target" error={errorFor("metricTarget", "Set a target")}>{numberInput("metricTarget", "e.g. 20")}</Field>
+          <Field label={i18nT("s.61ad50a9b9")} error={errorFor("metricTarget", "Set a target")}>{numberInput("metricTarget", "e.g. 20")}</Field>
           {unitField}
         </div>
       ) : kind === "percentage" ? (
         <div className="grid gap-4 sm:grid-cols-3">
           {directionField}
-          <Field label="Target (%)" error={errorFor("metricTarget", "Set a target")}>{numberInput("metricTarget", "e.g. 90")}</Field>
+          <Field label={i18nT("s.96d74f7ff3")} error={errorFor("metricTarget", "Set a target")}>{numberInput("metricTarget", "e.g. 90")}</Field>
         </div>
       ) : kind === "range" ? (
         <div className="grid gap-4 sm:grid-cols-3">
-          <Field label="Low" error={errorFor("metricLow", "Set the low bound")}>{numberInput("metricLow", "e.g. 12")}</Field>
-          <Field label="High" error={errorFor("metricHigh", "Set the high bound")}>{numberInput("metricHigh", "e.g. 24")}</Field>
+          <Field label={i18nT("s.a124947cbd")} error={errorFor("metricLow", "Set the low bound")}>{numberInput("metricLow", "e.g. 12")}</Field>
+          <Field label={i18nT("s.b1a5954a48")} error={errorFor("metricHigh", "Set the high bound")}>{numberInput("metricHigh", "e.g. 24")}</Field>
           {unitField}
         </div>
       ) : null}
       {rule ? <p className="text-xs text-muted-foreground" data-testid="bar-status-rule">{rule}.</p> : null}
       {showCurrent ? (
         kind === "yes_no" ? (
-          <Field label="Where it is now" optional hint="Is it true today? The agents working on this keep it current.">
+          <Field label={i18nT("s.5d5dbfb351")} optional hint={i18nT("s.baaf94b876")}>
             <NativeSelect
               value={draft.metricCurrent}
-              aria-label="Where it is now"
+              aria-label={i18nT("s.5d5dbfb351")}
               onChange={(event) => set({ metricCurrent: event.target.value })}
             >
-              <option value="">Not known yet</option>
-              <option value="yes">Yes</option>
-              <option value="no">No</option>
+              <option value="">{i18nT("s.72369ab6e1")}</option>
+              <option value="yes">{i18nT("s.5397e0583f")}</option>
+              <option value="no">{i18nT("s.816c52fd2b")}</option>
             </NativeSelect>
           </Field>
         ) : (
           <Field
-            label="Where it is now"
+            label={i18nT("s.5d5dbfb351")}
             optional
-            hint="The latest reading, if you know it. The agents working on this keep it current."
+            hint={i18nT("s.963f7e19e8")}
             error={errorFor("metricCurrent", "")}
           >
             <Input

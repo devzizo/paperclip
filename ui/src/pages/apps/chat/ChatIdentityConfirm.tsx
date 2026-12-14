@@ -138,14 +138,14 @@ export function ChatIdentityConfirm() {
         </div>
         <div className="flex items-center justify-between gap-4 py-3">
           <dt className="text-sm text-muted-foreground">External identity</dt>
-          <dd className={cn("text-right text-sm font-medium", ANALYTICS_MASK_CLASS)}>
+          <dd className={cn("text-end text-sm font-medium", ANALYTICS_MASK_CLASS)}>
             {identity.externalLabel}
             {identity.externalDetail ? ` · ${identity.externalDetail}` : ""}
           </dd>
         </div>
         <div className="flex items-center justify-between gap-4 py-3">
           <dt className="text-sm text-muted-foreground">Paperclip account</dt>
-          <dd className="text-right text-sm font-medium">{paperclipAccount}</dd>
+          <dd className="text-end text-sm font-medium">{paperclipAccount}</dd>
         </div>
         <div className="flex items-center justify-between gap-4 py-3">
           <dt className="text-sm text-muted-foreground">Agent</dt>

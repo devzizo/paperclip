@@ -7,6 +7,7 @@ import {
   type ToolConnection,
   type ToolConnectionCredentialPolicy,
 } from "@paperclipai/shared";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Canonical user-facing vocabulary for connection identity (PAP-17835).
@@ -75,15 +76,15 @@ export function connectionNameForCredentialPolicy(
 export function grantStatusLabel(status: ConnectionGrantStatus | null): string {
   switch (status) {
     case "active":
-      return "Connected";
+      return i18nT("s.c2f9b7b489");
     case "needs_reauthorization":
-      return "Needs attention";
+      return i18nT("s.a126722ec0");
     case "expired":
-      return "Expired";
+      return i18nT("s.a689a999a5");
     case "revoked":
-      return "Revoked";
+      return i18nT("s.85f17ac049");
     default:
-      return "Not connected";
+      return i18nT("s.8b02f3de39");
   }
 }
 
@@ -114,9 +115,9 @@ export function grantAccountLabel(
 ): string {
   const tenantName = grant?.providerTenant?.name?.trim();
   if (tenantName) return tenantName;
-  if (grant?.kind === "user") return options.subjectLabel?.trim() || "Connected account";
-  if (grant?.kind === "agent") return options.subjectLabel?.trim() || "Dedicated account";
-  return "Shared credential";
+  if (grant?.kind === "user") return options.subjectLabel?.trim() || i18nT("s.a86f2ef264");
+  if (grant?.kind === "agent") return options.subjectLabel?.trim() || i18nT("s.87481cc033");
+  return i18nT("s.5702709cdc");
 }
 
 /**
@@ -126,8 +127,8 @@ export function grantAccountLabel(
  */
 export function audienceSummary(grant: Pick<ConnectionGrant, "members"> | null): string {
   const count = grant?.members?.length ?? 0;
-  if (count === 0) return "All organization members";
-  return `${count} selected ${count === 1 ? "member" : "members"}`;
+  if (count === 0) return i18nT("s.eef9f938b6");
+  return `${count} selected ${count === 1 ? i18nT("s.6467baa3b1") : i18nT("s.f13eb5859f")}`;
 }
 
 export function audienceUserIds(grant: Pick<ConnectionGrant, "members"> | null): Set<string> {

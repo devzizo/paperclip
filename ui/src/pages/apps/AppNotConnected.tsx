@@ -23,6 +23,7 @@ import { connectionAddress } from "./AppDetail";
 import { ReviewPanel } from "./app-detail/ReviewPanel";
 import { appApplicationTabHref, appTabHref, appTabLabel, isAppTabKey, type AppTabKey } from "./app-tabs";
 import { appGalleryPluginKey, appPluginHref } from "./app-plugin-routes";
+import { t as i18nT } from "@/i18n";
 
 export function AppNotConnected() {
   const { applicationId = "", tab } = useParams<{ applicationId: string; tab?: string }>();
@@ -95,7 +96,7 @@ export function AppNotConnected() {
     if (!activeTab || !pluginName) return;
     const tabLabel = appTabLabel(activeTab);
     setBreadcrumbs([
-      { label: "Plugins", href: "/apps" },
+      { get label() { return i18nT("s.ab2e26dd8b"); }, href: "/apps" },
       ...(pluginKey
         ? [{ label: pluginName, href: appPluginHref(pluginKey) }, { label: tabLabel }]
         : [{ label: `${pluginName} ${tabLabel}` }]),
@@ -110,7 +111,7 @@ export function AppNotConnected() {
     return <Navigate to={appApplicationTabHref(applicationId, "permissions")} replace />;
   }
   if (!selectedCompanyId) {
-    return <div className="p-6 text-sm text-muted-foreground">Select an organization to manage apps.</div>;
+    return <div className="p-6 text-sm text-muted-foreground">{i18nT("s.f6f2a610c9")}</div>;
   }
   if (!applicationId || !activeTab) {
     return <Navigate to={applicationId ? appApplicationTabHref(applicationId, "permissions") : "/apps"} replace />;
@@ -141,8 +142,8 @@ export function AppNotConnected() {
   if (!application) {
     return (
       <div className="max-w-3xl space-y-3 p-6 text-sm text-muted-foreground">
-        <p>This app doesn’t exist anymore.</p>
-        <Button variant="outline" size="sm" onClick={() => navigate("/apps")}>Back to connectors</Button>
+        <p>{i18nT("s.9e6e939e12")}</p>
+        <Button variant="outline" size="sm" onClick={() => navigate("/apps")}>{i18nT("s.8934af7bfb")}</Button>
       </div>
     );
   }
@@ -174,13 +175,13 @@ export function AppNotConnected() {
       )
       : grantsQuery.data?.capabilities.canConfigure === true);
   const reconnectUnavailableMessage = grantsQuery.isLoading || grantsView.kind === "reconnecting"
-    ? "Checking who can reconnect this identity…"
+    ? i18nT("s.343b80cf24")
     : grantsView.kind === "error"
-      ? "We couldn't verify who can reconnect this identity. Reload the page to try again."
+      ? i18nT("s.ceee3f7527")
       : previousConnection?.credentialPolicy === "per_user"
         && retainedPersonalUserId !== grantsQuery.data?.currentUserId
-        ? "The person this connection belongs to must reconnect it."
-        : "You don't have permission to reconnect this identity.";
+        ? i18nT("s.716e583853")
+        : i18nT("s.a8adf0b37f");
   const connectHref = newConnectionHref({
     applicationId,
     appName: application.name,
@@ -211,7 +212,7 @@ export function AppNotConnected() {
           <ReviewPanel connectionId={previousConnection.id} />
         ) : (
           <EmptyTab
-            title="Nothing is waiting for your OK right now."
+            title={i18nT("s.81b81fe516")}
             body="Review requests will appear here after this app is connected."
           />
         )
@@ -243,7 +244,7 @@ function ApplicationHeader({
         <div className="flex items-center gap-2">
           <h1 className="truncate text-2xl font-bold tracking-tight">{applicationName}</h1>
           <span className="inline-flex items-center rounded-full border border-border bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground">
-            {connectedCount > 0 ? `${connectedCount} connected` : "Not connected"}
+            {connectedCount > 0 ? `${connectedCount} connected` : i18nT("s.8b02f3de39")}
           </span>
         </div>
         {description && (
@@ -271,21 +272,21 @@ function ConnectionCallout({
     <section className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border px-4 py-3">
       <div>
         <h2 className="text-sm font-semibold text-foreground">
-          {previousConnection ? "Needs attention" : "Not connected"}
+          {previousConnection ? i18nT("s.a126722ec0") : i18nT("s.8b02f3de39")}
         </h2>
         <p className="mt-0.5 text-sm text-muted-foreground">
           {previousConnection
             ? previousConnection.authKind === "oauth"
-              ? `Sign in to ${applicationName} again to restore access.`
-              : `Add a working ${applicationName} key to restore access.`
-            : `Connect ${applicationName} so agents can use it.`}
+              ? i18nT("s.4d5fec4a0b", { applicationName: applicationName })
+              : i18nT("s.67135c1dca", { applicationName: applicationName })
+            : i18nT("s.4a8222ffcf", { applicationName: applicationName })}
         </p>
         {previousConnection && !canReconnect ? (
           <p className="mt-1 text-sm text-muted-foreground">{reconnectUnavailableMessage}</p>
         ) : null}
       </div>
       {!previousConnection || canReconnect ? (
-        <Button onClick={onConnect}>{previousConnection ? "Reconnect" : "Connect"}</Button>
+        <Button onClick={onConnect}>{previousConnection ? i18nT("s.6988b16a8f") : i18nT("s.b65463cb6a")}</Button>
       ) : null}
     </section>
   );
@@ -294,14 +295,10 @@ function ConnectionCallout({
 function PermissionsTab({ previousConnection }: { previousConnection: ToolConnection | null }) {
   return (
     <section>
-      <h2 className="text-sm font-bold text-foreground">Permissions paused</h2>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Reconnect this app to edit who can use it and which actions need a human first.
-      </p>
+      <h2 className="text-sm font-bold text-foreground">{i18nT("s.99a3a7a64b")}</h2>
+      <p className="mt-1 text-sm text-muted-foreground">{i18nT("s.ca54397333")}</p>
       {previousConnection && (
-        <p className="mt-3 text-xs text-muted-foreground">
-          Previous setup is retained for reconnect, but access controls stay read-only until the app is online.
-        </p>
+        <p className="mt-3 text-xs text-muted-foreground">{i18nT("s.d70a426b6d")}</p>
       )}
     </section>
   );

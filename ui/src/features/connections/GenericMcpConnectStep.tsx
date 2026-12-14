@@ -296,7 +296,7 @@ export function GenericMcpConnectStep({
               type="button"
               variant="ghost"
               size="sm"
-              className="-ml-2.5"
+              className="-ms-2.5"
               onClick={() => onHeadersChange([...headers, newCustomHeaderRow()])}
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
@@ -344,7 +344,7 @@ export function GenericMcpConnectStep({
                   aria-label="Copy callback URL"
                   onClick={() => void copyCallbackUrl(callbackUrl)}
                 >
-                  {callbackCopied ? <Check className="mr-2 h-4 w-4" aria-hidden="true" /> : <Copy className="mr-2 h-4 w-4" aria-hidden="true" />}
+                  {callbackCopied ? <Check className="me-2 h-4 w-4" aria-hidden="true" /> : <Copy className="me-2 h-4 w-4" aria-hidden="true" />}
                   {callbackCopied ? "Copied" : callbackCopyFailed ? "Copy failed" : "Copy"}
                 </Button>
               </div>
@@ -530,7 +530,7 @@ export function GenericMcpConnectStep({
               Back
             </Button>
             <Button onClick={onConnect} disabled={submitting || !canSubmit || Boolean(headerError)}>
-              {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {submitting && <Loader2 className="me-2 h-4 w-4 animate-spin" />}
               {submitting ? "Checking…" : "Check link"}
             </Button>
           </div>

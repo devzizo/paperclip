@@ -25,6 +25,7 @@ import { ResponsibilityStandingSummary } from "./ResponsibilityMeasures";
 import { NarrativeParagraph, useDashboardNarrative } from "./ResponsibilityNarrative";
 import { HEALTH_ICON, ProposalsNotice } from "./ResponsibilityViewParts";
 import type { DashboardViewProps } from "./view-props";
+import { t as i18nT } from "@/i18n";
 
 const LINE_TEXT: Record<ExplanationLine["role"], string> = {
   holding: "text-foreground",
@@ -66,17 +67,17 @@ const BoardCard = memo(function BoardCard({ responsibility }: { responsibility: 
           {responsibility.title}
         </span>
         <span className="mt-0.5 line-clamp-2 text-xs text-muted-foreground" title={standard || undefined}>
-          {standard || "No bar yet."}
+          {standard || i18nT("s.8e4636186d")}
         </span>
 
         <span className="mt-2.5 flex min-w-0 items-center gap-1.5 tabular-nums" data-board-reading="">
           <span className={cn("whitespace-nowrap text-lg font-semibold", value ? "text-foreground" : "text-muted-foreground")}>
-            {value ?? (metric ? "No reading" : "No number")}
+            {value ?? (metric ? i18nT("s.ecb9167bec") : i18nT("s.1efd49322a"))}
           </span>
           {metric?.stale ? (
-            <span className="text-(--status-task-icon-todo)" title="Not updated recently">
+            <span className="text-(--status-task-icon-todo)" title={i18nT("s.e9a5f9621c")}>
               <Clock aria-hidden="true" className="size-3.5" />
-              <span className="sr-only">, not updated recently</span>
+              <span className="sr-only">{i18nT("s.9d39463f60")}</span>
             </span>
           ) : null}
         </span>
@@ -100,7 +101,7 @@ const BoardCard = memo(function BoardCard({ responsibility }: { responsibility: 
                 </span>
               </span>
             ))}
-            {why.more > 0 ? <span className="pl-3 text-xs text-muted-foreground">and {why.more} more</span> : null}
+            {why.more > 0 ? <span className="ps-3 text-xs text-muted-foreground">{i18nT("s.cffa50a32c")}{" "}{why.more}{" "}{i18nT("s.e7c95b4c28")}</span> : null}
           </span>
         ) : null}
       </Link>
@@ -130,7 +131,7 @@ function AreaRow({ row }: { row: BoardAreaRow }) {
       header={
         <BoardAreaHeader
           headingId={headingId}
-          title={row.area?.title ?? "Not in an area"}
+          title={row.area?.title ?? i18nT("s.694c84912c")}
           archived={row.area?.status === "archived"}
           ownedLabel={row.ownedLabel}
           shareLabel={row.share?.label ?? null}

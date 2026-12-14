@@ -110,10 +110,10 @@ export function SectionTableRow({
           <span className="flex min-w-0 items-center gap-2" data-row-title="">
             {leading}
             <span className="min-w-0 truncate text-foreground" title={title}>{title}</span>
-            {aside ? <span className="ml-auto flex shrink-0 items-center pl-2">{aside}</span> : null}
+            {aside ? <span className="ms-auto flex shrink-0 items-center ps-2">{aside}</span> : null}
           </span>
           {stat != null && stat !== "" ? (
-            <span className="min-w-0 truncate text-muted-foreground tabular-nums sm:whitespace-nowrap sm:text-right" data-row-stat="">{stat}</span>
+            <span className="min-w-0 truncate text-muted-foreground tabular-nums sm:whitespace-nowrap sm:text-end" data-row-stat="">{stat}</span>
           ) : (
             <span aria-hidden="true" className="hidden sm:block" />
           )}
@@ -132,7 +132,7 @@ export function SectionTableFooterButton({ children, onClick }: { children: Reac
     <button
       type="button"
       onClick={onClick}
-      className="flex min-h-11 w-full items-center border-t border-border px-4 text-left text-sm text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+      className="flex min-h-11 w-full items-center border-t border-border px-4 text-start text-sm text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       data-section-footer=""
     >
       {children}
@@ -169,7 +169,7 @@ export function TaskRefStat({ identifier, when }: { identifier: string | null; w
   return (
     <span className="inline-flex items-center gap-3">
       {identifier ? <span className="font-mono">{identifier}</span> : null}
-      <span className="sm:inline-block sm:min-w-16 sm:text-right">{when}</span>
+      <span className="sm:inline-block sm:min-w-16 sm:text-end">{when}</span>
     </span>
   );
 }

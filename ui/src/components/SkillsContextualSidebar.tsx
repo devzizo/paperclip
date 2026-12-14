@@ -8,6 +8,7 @@ import {
 import { ContextualSidebarFrame } from "./ContextualSidebarFrame";
 import { SidebarNavItem } from "./SidebarNavItem";
 import { contextualSidebarStyles } from "./contextual-sidebar-styles";
+import { t as i18nT } from "@/i18n";
 
 export {
   resolveSkillsDiscoveryView,
@@ -24,52 +25,48 @@ export function SkillsContextualSidebar() {
   return (
     <ContextualSidebarFrame
       surface="skills"
-      title="Skills"
+      title={i18nT("s.e09212c7d3")}
       icon={Library}
       fallbackTo="/dashboard"
       showHeader={false}
-      className="border-r border-border bg-background"
+      className="border-e border-border bg-background"
     >
       <nav
-        aria-label="Skills"
+        aria-label={i18nT("s.e09212c7d3")}
         data-slot="contextual-sidebar-nav"
         className={contextualSidebarStyles.nav}
       >
         <div data-slot="contextual-sidebar-group" className={contextualSidebarStyles.group}>
           <SidebarNavItem
             to={SKILLS_NAVIGATION_HREFS.installed}
-            label="Installed"
+            label={i18nT("s.7bb4405cdf")}
             icon={Library}
             active={activeView === "installed"}
             end
           />
           <SidebarNavItem
             to={SKILLS_NAVIGATION_HREFS.discover}
-            label="Discover"
+            label={i18nT("s.4827ea2271")}
             icon={Compass}
             active={activeView === "discover"}
             end
           />
-          <SidebarNavItem to={SKILLS_NAVIGATION_HREFS.sources} label="Sources" icon={GithubIcon} active={activeView === "sources"} />
+          <SidebarNavItem to={SKILLS_NAVIGATION_HREFS.sources} label={i18nT("s.2eb56be3c2")} icon={GithubIcon} active={activeView === "sources"} />
         </div>
 
         <div data-slot="contextual-sidebar-section" className={contextualSidebarStyles.section}>
           <div
             data-slot="contextual-sidebar-section-label"
             className={contextualSidebarStyles.sectionLabel}
-          >
-            Author
-          </div>
+          >{i18nT("s.5fda23d620")}</div>
           <p
             data-slot="contextual-sidebar-section-description"
             className={contextualSidebarStyles.sectionDescription}
-          >
-            Skills you create, edit, and test.
-          </p>
+          >{i18nT("s.a50eda1722")}</p>
           <div data-slot="contextual-sidebar-group" className={contextualSidebarStyles.group}>
             <SidebarNavItem
               to={SKILLS_NAVIGATION_HREFS.authored}
-              label="My Skills"
+              label={i18nT("s.ef540365ec")}
               icon={PencilRuler}
               active={activeView === "authored"}
             />

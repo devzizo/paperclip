@@ -276,7 +276,7 @@ function CollapsedFeedGroup({
         onClick={() => setExpanded((e) => !e)}
         data-fc="card"
         className={cn(
-          "group ml-3 mr-3 md:ml-0 my-2 flex w-(--sz-calc-1) md:w-(--sz-calc-2) items-center gap-2 rounded-lg border bg-card p-(--sz-18px) text-left text-xs transition-(--tp-background-color-border-color) duration-150",
+          "group ms-3 me-3 md:ms-0 my-2 flex w-(--sz-calc-1) md:w-(--sz-calc-2) items-center gap-2 rounded-lg border bg-card p-(--sz-18px) text-start text-xs transition-(--tp-background-color-border-color) duration-150",
           "cursor-pointer hover:bg-accent hover:border-muted-foreground/30",
         )}
       >
@@ -292,15 +292,15 @@ function CollapsedFeedGroup({
         }
         <span className="flex-1 min-w-0 truncate">
           <span data-fc="actor" className="font-medium text-(--hex-959596) group-hover:text-white">{actorName}</span>
-          <span data-fc="verb" className="ml-1 text-(--hex-959596)">made {group.events.length} updates to</span>
-          <span data-fc="title" className="ml-1 text-(--hex-959596) group-hover:text-white">{entityName ?? group.entityId}</span>
+          <span data-fc="verb" className="ms-1 text-(--hex-959596)">made {group.events.length} updates to</span>
+          <span data-fc="title" className="ms-1 text-(--hex-959596) group-hover:text-white">{entityName ?? group.entityId}</span>
         </span>
         <span data-fc="time" className="text-muted-foreground shrink-0">
           {timeAgo(group.latestEvent.createdAt)}
         </span>
       </button>
       {expanded && (
-        <div className="ml-8">
+        <div className="ms-8">
           {group.events.map((evt) => (
             <FeedCard
               key={evt.id}
@@ -625,7 +625,7 @@ export function ActivityFeed({ className }: ActivityFeedProps) {
              it visually meets the vertical divider between the chat pane
              and this feed. On mobile there's no handle, so left-0 is fine. */}
         <div
-          className="pointer-events-none absolute bottom-0 right-0 left-0 h-px bg-border md:-left-3"
+          className="pointer-events-none absolute bottom-0 end-0 start-0 h-px bg-border md:-start-3"
           aria-hidden
         />
         <div className="min-w-0 flex-1">

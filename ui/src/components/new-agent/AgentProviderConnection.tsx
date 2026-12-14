@@ -32,6 +32,7 @@ import { FooterNav } from "../onboarding/FooterNav";
 import { MAKE_ROOM, CARD_ENTER } from "../onboarding/onboarding-motion";
 import { buildFixedClaudeOAuthBinding } from "../environment-variables-editor/model";
 import type { EnvBinding } from "@paperclipai/shared";
+import { t as i18nT } from "@/i18n";
 
 export type ProviderConnection = {
   env: Record<string, EnvBinding>;
@@ -347,11 +348,11 @@ export function AgentProviderConnection({
     <div className="min-w-0 max-w-full">
       <ModelSourceTiles
         animateLayout={!wizardCard && !managedAccount?.providerDialog}
-        label={advancedConnection ? "Connection type" : "Connect your model provider"}
+        label={advancedConnection ? i18nT("s.86b28cea8a") : i18nT("s.fe42200afc")}
         sources={advancedConnection ? [
           { id: "subscription", label: provider, icon: providerMark, credentialMode: "subscription" },
           { id: "api", label: provider, icon: providerMark, credentialMode: "api" },
-          { id: "advanced", label: "Advanced", icon: <Cable className="size-6 text-muted-foreground" />, credentialMode: "advanced" },
+          { id: "advanced", get label() { return i18nT("s.4d06472695"); }, icon: <Cable className="size-6 text-muted-foreground" />, credentialMode: "advanced" },
         ] : [
           {
             id: adapterType,
@@ -371,7 +372,7 @@ export function AgentProviderConnection({
         }}
       />
       {!advancedConnection && (!opened || managedAccount) && !managedAccount?.fixedMethod && (
-        <div className="-ml-3 mt-1">
+        <div className="-ms-3 mt-1">
           <CredentialModeLink mode={method} onChange={switchMode} />
         </div>
       )}
@@ -389,8 +390,8 @@ export function AgentProviderConnection({
       </> : <>
       {!opened && savedKeys.options.length > 0 && (
         <p className="mt-2 text-sm text-muted-foreground">
-          {savedKeys.options.length} saved API{" "}
-          {savedKeys.options.length === 1 ? "key available" : "keys available"}.
+          {savedKeys.options.length}{" "}{i18nT("s.86d5e88352")}{" "}
+          {savedKeys.options.length === 1 ? i18nT("s.7a2624917a") : i18nT("s.33d833cf2a")}.
         </p>
       )}
       {method === "subscription" &&
@@ -420,8 +421,8 @@ export function AgentProviderConnection({
               <OnboardingLoginCard
                 revealTogether={wizardCard}
                 instruction={wizardCard ? <span className="grid gap-1">
-                  <span>Provide your {provider} API key to connect.</span>
-                  {managedAccount?.defaultAccountDialog && <span>This will be your default {provider} account.</span>}
+                  <span>{i18nT("s.26826d3105")}{" "}{provider}{" "}{i18nT("s.36179c94fa")}</span>
+                  {managedAccount?.defaultAccountDialog && <span>{i18nT("s.4bfacd4430")}{" "}{provider}{" "}{i18nT("s.c1e6305ff5")}</span>}
                 </span> :
                   savedKeys.options.length
                     ? "Choose a saved API key or enter a new one"
@@ -442,14 +443,14 @@ export function AgentProviderConnection({
                 />
                 {!selectedKey && (
                   <OnboardingCardField
-                    label="API key"
+                    label={i18nT("s.cf678cab87")}
                     masked
                     autoFocus
                     value={apiKey}
                     placeholder={
                       storedConnection
-                        ? "Key entered. Retry the connection."
-                        : "Enter API key here"
+                        ? i18nT("s.8ed62d2758")
+                        : i18nT("s.4991fd6260")
                     }
                     onChange={(value) => {
                       onDraftChanged?.();
@@ -463,9 +464,7 @@ export function AgentProviderConnection({
                 )}
               </OnboardingLoginCard>
             ) : needsLogin && loginHostPending ? (
-              <p role="status" className="text-sm text-muted-foreground">
-                Sign-in starts when your agent's computer is ready.
-              </p>
+              <p role="status" className="text-sm text-muted-foreground">{i18nT("s.2a037d2820")}</p>
             ) : inlineLogin && (managedAccount?.preparingEnvironment || (needsHealth && health.isPending && !needsLogin) ||
                 (canUseLocalLogin && !needsLogin && !localLogin.error && localLogin.status !== "expired" && !localReady &&
                   (localLogin.preparing || !localLogin.authorizationUrl))) ? (
@@ -475,10 +474,9 @@ export function AgentProviderConnection({
               </ProviderSubscriptionCard>
             ) : inlineLogin && needsLogin && awaitingLoginRequest ? (
               <OnboardingLoginCard revealTogether instruction={`Connect your ${provider} subscription.`}>
-                <Button type="button" disabled={managedAccount?.disabled} className="w-fit gap-1 rounded-full py-0 pl-3 pr-6"
+                <Button type="button" disabled={managedAccount?.disabled} className="w-fit gap-1 rounded-full py-0 ps-3 pe-6"
                   onClick={() => setLoginRequested(true)}>
-                  <span className="size-(--sz-30px) shrink-0">{signInMark}</span>Prepare sign-in
-                </Button>
+                  <span className="size-(--sz-30px) shrink-0">{signInMark}</span>{i18nT("s.a7a8f6c8c8")}</Button>
               </OnboardingLoginCard>
             ) : needsLogin ? !awaitingLoginRequest && (
               <AdapterLoginPanel
@@ -523,7 +521,7 @@ export function AgentProviderConnection({
               />
             ) : savedSubscription ? null : localReady ? (
               <p role="status" className="text-sm text-muted-foreground">
-                {error ? "Retry saving your connected account." : "Saving your connected account…"}
+                {error ? i18nT("s.0ea7d533c6") : i18nT("s.f7e35c29f7")}
               </p>
             ) : canUseLocalLogin && !storedLogin.data ? (
               <LocalProviderLoginInstructions
@@ -535,10 +533,10 @@ export function AgentProviderConnection({
             ) : (
               <p className="text-sm text-muted-foreground">
                 {storedLogin.data
-                  ? "Use your saved Claude subscription for this agent."
+                  ? i18nT("s.3c0ccb5073")
                   : canLogin
-                    ? "Use the existing provider connection for this environment."
-                    : "This environment does not support browser sign-in. Connect with an API key instead."}
+                    ? i18nT("s.5634a7cf52")
+                    : i18nT("s.c8f9746829")}
               </p>
             )}
           </div>
@@ -546,9 +544,7 @@ export function AgentProviderConnection({
       </motion.div>
       </OnboardingSignInMark.Provider>
       {!managedAccount && method === "subscription" && storedLoginView.kind === "error" && (
-        <p role="alert" className="mt-4 text-sm text-destructive">
-          Could not check your saved Claude subscription. Try again.
-        </p>
+        <p role="alert" className="mt-4 text-sm text-destructive">{i18nT("s.fbb9a1a585")}</p>
       )}
       {error && (
         <p role="alert" className="mt-4 text-sm text-destructive">
@@ -556,7 +552,7 @@ export function AgentProviderConnection({
         </p>
       )}
       {needsHealth && healthView.kind === "error" && (
-        <p role="alert" className="mt-4 text-sm text-destructive">Could not prepare sign-in. Reload this page to try again.</p>
+        <p role="alert" className="mt-4 text-sm text-destructive">{i18nT("s.d9a0c096c9")}</p>
       )}
       {managedAccount?.accessSettings && <div className="mt-6">{managedAccount.accessSettings}</div>}
       {managedAccount?.advancedProviders && <div className="pt-2">{managedAccount.advancedProviders}</div>}
@@ -570,20 +566,20 @@ export function AgentProviderConnection({
         }}
         compact={Boolean(wizardCard)}
         primaryLabel={
-          inlineLogin ? (localReady && error ? "Retry" : "Next") : opened && needsLogin
-            ? loginPhase === "waiting" ? adapterType === "codex_local" ? "Waiting for auth…" : "Waiting for code"
-              : loginPhase === "connecting" ? "Connecting"
-              : automaticComputer && authorizationUrl ? `Continue to ${provider}` : `Sign in to ${provider}`
+          inlineLogin ? (localReady && error ? i18nT("s.9f5cd8a2e8") : i18nT("s.bc981983e7")) : opened && needsLogin
+            ? loginPhase === "waiting" ? adapterType === "codex_local" ? i18nT("s.9a25538159") : i18nT("s.dc79263212")
+              : loginPhase === "connecting" ? i18nT("s.c1f3b71fdf")
+              : automaticComputer && authorizationUrl ? i18nT("s.723df2bba1", { provider: provider }) : i18nT("s.688660bce0", { provider: provider })
             : localLoginAction
               ? localLoginAction.label
             : busy
-            ? "Connecting"
+            ? i18nT("s.c1f3b71fdf")
             : method === "subscription" &&
                 (storedLogin.data || savedSubscription)
-              ? "Use saved subscription"
+              ? i18nT("s.3c9453726f")
               : method === "api" && selectedKey
-                ? "Use saved API key"
-                : "Connect"
+                ? i18nT("s.112e29c1ce")
+                : i18nT("s.b65463cb6a")
         }
         primaryDisabled={
           (needsLogin ? loginHostPending : testConnectionPending) ||
@@ -607,7 +603,7 @@ export function AgentProviderConnection({
             !selectedKey)
         }
         loading={busy}
-        loadingLabel={inlineLogin ? "Next" : undefined}
+        loadingLabel={inlineLogin ? i18nT("s.bc981983e7") : undefined}
         primaryIcon={
           inlineLogin ? "arrow" : opened && needsLogin && !awaitingLoginRequest
             ? loginPhase === "ready" ? "none" : "spinner"

@@ -51,8 +51,8 @@ function Thumbnail({ subject, small = false }: { subject: ArtifactSubject; small
 }
 
 /** The row's fill, radius and padding; the inner control and the trailing controls sit inside it. */
-export const ARTIFACT_ROW_CLASS = "flex w-full items-center gap-2 rounded-(--artifact-row-radius) bg-(--artifact-row) py-2 pl-2 pr-3 transition-colors hover:bg-(--artifact-row-hover)";
-const CONTROL_CLASS = "flex min-w-0 flex-1 items-center gap-2 rounded-(--artifact-row-radius) text-left outline-none focus-visible:ring-2 focus-visible:ring-ring";
+export const ARTIFACT_ROW_CLASS = "flex w-full items-center gap-2 rounded-(--artifact-row-radius) bg-(--artifact-row) py-2 ps-2 pe-3 transition-colors hover:bg-(--artifact-row-hover)";
+const CONTROL_CLASS = "flex min-w-0 flex-1 items-center gap-2 rounded-(--artifact-row-radius) text-start outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export interface ArtifactRowProps {
   subject: ArtifactSubject;
@@ -94,7 +94,7 @@ export function ArtifactRow({ subject, to, href, external = false, onClick, expa
         <span className="flex items-center gap-1 text-xs leading-4 text-muted-foreground">
           {facts.map((fact, i) => (
             <span key={fact} className="whitespace-nowrap">
-              {i > 0 ? <span className="mr-1">·</span> : null}
+              {i > 0 ? <span className="me-1">·</span> : null}
               {fact}
             </span>
           ))}

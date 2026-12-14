@@ -252,7 +252,7 @@ function CancelMonitorButton({ onCancel }: { onCancel: () => Promise<unknown> })
   return (
     <AlertDialog open={open} onOpenChange={(next) => { if (!pending) { setOpen(next); setError(null); } }}>
       <AlertDialogTrigger asChild>
-        <Button type="button" variant="ghost" size="icon" className="absolute right-2 top-2" aria-label="Cancel monitor" title="Cancel monitor">
+        <Button type="button" variant="ghost" size="icon" className="absolute end-2 top-2" aria-label="Cancel monitor" title="Cancel monitor">
           <X className="h-4 w-4" aria-hidden="true" />
         </Button>
       </AlertDialogTrigger>
@@ -311,7 +311,7 @@ export function IssueMonitorBanner({
       tone={copy.tone}
       icon={Clock}
       title={copy.bannerTitle}
-      className={cn("relative my-3 sm:items-center", canCancel && "pr-12")}
+      className={cn("relative my-3 sm:items-center", canCancel && "pe-12")}
       actions={onCheckNow && !copy.workspaceWait && !copy.checkUnavailable ? <CheckNowButton onCheckNow={() => onCheckNow(source)} checkingNow={checkingNow} reviewRequested={copy.pullRequestReview} /> : null}
     >
       {canCancel ? <CancelMonitorButton key={issue.id} onCancel={onCancelMonitor} /> : null}

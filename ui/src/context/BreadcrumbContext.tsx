@@ -1,4 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode, type MouseEventHandler } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode, type MouseEventHandler } from "react";
+import { tx, useTranslation } from "@/i18n";
 
 export interface Breadcrumb {
   label: string;
@@ -80,12 +81,21 @@ export function buildDocumentTitle(breadcrumbs: Breadcrumb[], companyName?: stri
         : breadcrumb.label;
     });
   const companyPart = companyName?.trim() ? [companyName.trim()] : [];
-  const parts = [...pageParts, ...companyPart, "Paperclip"];
-  return parts.join(" • ");
+  // The product wordmark is intentionally not part of the visible title: the
+  // logo carries the brand, the title carries the page and company.
+  // Drop repeats, e.g. a settings page whose last crumb is the company name itself.
+  return [...pageParts, ...companyPart].filter((part, index, parts) => part !== parts[index - 1]).join(" • ");
 }
 
 export function BreadcrumbProvider({ children, companyName }: BreadcrumbProviderProps) {
-  const [breadcrumbs, setBreadcrumbsState] = useState<Breadcrumb[]>([]);
+  const [rawBreadcrumbs, setBreadcrumbsState] = useState<Breadcrumb[]>([]);
+  const { i18n: i18nInstance } = useTranslation();
+  // Pages pass English UI labels; translate known UI strings at render. Unknown text (user data) is unchanged.
+  const breadcrumbs = useMemo(
+    () => rawBreadcrumbs.map((crumb) => ({ ...crumb, label: tx(crumb.label) })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [rawBreadcrumbs, i18nInstance.language],
+  );
   const [breadcrumbToolbar, setBreadcrumbToolbarState] = useState<ReactNode | null>(null);
   const [breadcrumbPanelControl, setBreadcrumbPanelControlState] =
     useState<BreadcrumbPanelControl | null>(null);

@@ -4,6 +4,7 @@ import type { CompanyArtifact } from "@/api/artifacts";
 import { Link } from "@/lib/router";
 import { cn, formatDate } from "@/lib/utils";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 interface ArtifactCardProps {
   artifact: CompanyArtifact;
@@ -38,7 +39,7 @@ type PreviewArtifact = Pick<CompanyArtifact, "mediaKind" | "contentPath" | "titl
 function ImagePreview({ artifact }: { artifact: PreviewArtifact }) {
   const [errored, setErrored] = useState(false);
   if (errored || !artifact.contentPath) {
-    return <PlaceholderPreview label="Image" />;
+    return <PlaceholderPreview label={i18nT("s.50e19fda0d")} />;
   }
   return (
     <PreviewFrame>
@@ -137,7 +138,7 @@ function VideoPreview({ artifact }: { artifact: PreviewArtifact }) {
 function TextPreview({ artifact }: { artifact: PreviewArtifact }) {
   const preview = artifact.previewText?.trim();
   if (!preview) {
-    return <PlaceholderPreview label={artifact.source === "document" ? "Document" : "Text"} />;
+    return <PlaceholderPreview label={artifact.source === "document" ? i18nT("s.e214b8a299") : i18nT("s.c3328c39b0")} />;
   }
   return (
     <PreviewFrame className="bg-card">
@@ -150,7 +151,7 @@ function TextPreview({ artifact }: { artifact: PreviewArtifact }) {
           {preview}
         </p>
       </div>
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-card to-transparent" />
+      <div className="pointer-events-none absolute bottom-0 start-0 end-0 h-10 bg-gradient-to-t from-card to-transparent" />
     </PreviewFrame>
   );
 }
@@ -165,7 +166,7 @@ export function ArtifactPreview({ artifact }: { artifact: PreviewArtifact }) {
     case "document":
       return <TextPreview artifact={artifact} />;
     case "file":
-      return <PlaceholderPreview label="File" />;
+      return <PlaceholderPreview label={i18nT("s.2c3cafa4db")} />;
     case "empty":
     default:
       return <PlaceholderPreview />;
@@ -219,12 +220,12 @@ export function ArtifactCard({ artifact }: ArtifactCardProps) {
           </h3>
           <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
             {artifact.openPath ? (
-              <SecondaryAction href={artifact.openPath} title="Open file in new tab">
+              <SecondaryAction href={artifact.openPath} title={i18nT("s.165abce6c3")}>
                 <ExternalLink className="h-3.5 w-3.5" />
               </SecondaryAction>
             ) : null}
             {artifact.downloadPath ? (
-              <SecondaryAction href={artifact.downloadPath} download title="Download file">
+              <SecondaryAction href={artifact.downloadPath} download title={i18nT("s.774025da27")}>
                 <Download className="h-3.5 w-3.5" />
               </SecondaryAction>
             ) : null}
@@ -232,7 +233,7 @@ export function ArtifactCard({ artifact }: ArtifactCardProps) {
         </div>
 
         <div className="mt-0.5 flex items-center gap-1.5 text-(length:--text-micro) text-muted-foreground/65">
-          <span>Last edited {formatDate(artifact.updatedAt)}</span>
+          <span>{i18nT("s.7e2f47ecc4")}{" "}{formatDate(artifact.updatedAt)}</span>
           {artifact.createdByAgent ? (
             <>
               <span className="text-muted-foreground/50">·</span>

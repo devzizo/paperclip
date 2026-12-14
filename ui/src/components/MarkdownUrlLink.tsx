@@ -4,6 +4,7 @@ import { GithubIcon } from "./icons/github-icon";
 import { parseGitHubLink } from "@/lib/github-link";
 import { recognizeLinkPreview, type LinkPreviewState, type LinkPreview as Preview } from "@paperclipai/shared";
 import { LinkPreview, linkPreviewStateIcon, linkPreviewStateLabel } from "./LinkPreview";
+import { t as i18nT } from "@/i18n";
 
 function isExternalHttpUrl(href: string | undefined): boolean {
   if (!href) return false;
@@ -58,8 +59,8 @@ export function MarkdownUrlLink({ href, children, title, style, knownState, exte
   const target = recognizeLinkPreview(href);
   const render = (state: LinkPreviewState = knownState ?? "unknown", describedBy?: string, preview?: Preview | null) => {
     const StateIcon = target ? linkPreviewStateIcon[state] ?? linkPreviewStateIcon.unknown : Icon;
-    const leadingIcon = github ? <StateIcon aria-hidden="true" className="mr-1 inline h-3.5 w-3.5 align-(--va-0_125em)" /> : null;
-    const trailingIcon = external && !github ? <ExternalLink aria-hidden="true" className="ml-1 inline h-3 w-3 align-(--va-0_125em)" /> : null;
+    const leadingIcon = github ? <StateIcon aria-hidden="true" className="me-1 inline h-3.5 w-3.5 align-(--va-0_125em)" /> : null;
+    const trailingIcon = external && !github ? <ExternalLink aria-hidden="true" className="ms-1 inline h-3 w-3 align-(--va-0_125em)" /> : null;
     return <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : { rel: "noreferrer" })}
@@ -75,7 +76,7 @@ export function MarkdownUrlLink({ href, children, title, style, knownState, exte
       title={describedBy ? undefined : title ?? (github ? `${github.description}\n${href}` : undefined)}
       style={style}
     >
-      {github ? <span className="sr-only">{github.kind === "pull_request" ? "GitHub pull request: " : github.kind === "issue" ? "GitHub issue: " : "GitHub: "}</span> : null}
+      {github ? <span className="sr-only">{github.kind === "pull_request" ? i18nT("s.45b6de1cb8") : github.kind === "issue" ? i18nT("s.87ed03f26b") : i18nT("s.baa8a19c5c")}</span> : null}
       {renderLinkBody(label, leadingIcon, trailingIcon)}
     </a>;
   };

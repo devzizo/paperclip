@@ -2,6 +2,7 @@ import type { ResponsibilityHealth, ResponsibilityMetricSummary } from "@papercl
 import { describeMetricReading, describeStale, type MetricReading } from "@/lib/responsibilities";
 import { cn } from "@/lib/utils";
 import { healthStatusStyle, StaleFlag } from "./ResponsibilityHealthBadge";
+import { t as i18nT } from "@/i18n";
 
 /** How far the reading is toward its target, in the status hue. Width is the measured share (data). */
 export function MetricProgress({
@@ -94,7 +95,7 @@ export function MetricGlance({
   className?: string;
 }) {
   if (!metric) {
-    return <p className={cn("text-sm text-muted-foreground", className)}>No number to track yet</p>;
+    return <p className={cn("text-sm text-muted-foreground", className)}>{i18nT("s.898e3496ab")}</p>;
   }
   const reading = describeMetricReading(metric);
   const hero = size === "hero";
@@ -102,11 +103,11 @@ export function MetricGlance({
     <div className={cn("flex min-w-0 flex-col", hero ? "gap-2" : "gap-1", className)}>
       <p className="flex flex-wrap items-baseline gap-x-1.5 tabular-nums" aria-label={reading.summary}>
         <span className={cn("font-semibold text-foreground", hero ? "text-2xl" : "text-sm")}>
-          {reading.current ?? "No reading yet"}
+          {reading.current ?? i18nT("s.af383a586b")}
         </span>
         <span className={cn("text-muted-foreground", hero ? "text-sm" : "text-xs")}>{reading.targetLabel}</span>
       </p>
-      <MetricMeter reading={reading} health={health} label={`${metric.name}, toward its bar`} />
+      <MetricMeter reading={reading} health={health} label={i18nT("s.fe761431e7", { name: metric.name })} />
       <p className={cn("flex min-w-0 flex-wrap items-center gap-x-2 text-muted-foreground", hero ? "text-sm" : "text-xs")}>
         <span className={cn(!hero && "truncate")}>{metric.name}</span>
         {metric.stale && metric.updatedAt ? <StaleFlag label={describeStale(metric.updatedAt, now)} /> : null}

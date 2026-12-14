@@ -27,12 +27,12 @@ export function ProjectAccessNotice({ agentName = "This agent", projectName, rea
         {!ready && !canManage && <p className="text-sm text-muted-foreground">A person with agent-management permission can add this project in the agent’s Permissions / Trust settings.</p>}
       </div>
     </div>
-    <div className="flex flex-wrap gap-2 pl-8">
+    <div className="flex flex-wrap gap-2 ps-8">
       {ready ? canRetry && <Button size="sm" onClick={onRetry}>Retry task<ArrowRight className="size-4" aria-hidden /></Button>
         : <Button size="sm" variant="outline" onClick={onManage}>{canManage ? "Manage project access" : "View agent access"}<ArrowRight className="size-4" aria-hidden /></Button>}
     </div>
     {error && <p role="alert" className="text-sm text-destructive">{describeError(error).body}</p>}
-    {!ready && <details className="pl-8 text-xs text-muted-foreground"><summary className="cursor-pointer">Run details</summary>
+    {!ready && <details className="ps-8 text-xs text-muted-foreground"><summary className="cursor-pointer">Run details</summary>
       <dl className="mt-3 grid grid-cols-2 gap-2"><dt>Stopped during</dt><dd>Workspace setup</dd><dt>Reason</dt><dd>Project outside allowed scope</dd><dt>Provider started</dt><dd>No</dd></dl>
     </details>}
   </section>;

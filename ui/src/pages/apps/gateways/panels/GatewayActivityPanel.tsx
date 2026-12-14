@@ -86,7 +86,7 @@ function ActivityRow({ event }: { event: ToolGatewayActivityEvent }) {
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
-        className="flex w-full items-start gap-2.5 px-4 py-3 text-left hover:bg-accent/50"
+        className="flex w-full items-start gap-2.5 px-4 py-3 text-start hover:bg-accent/50"
         aria-expanded={open}
       >
         {open ? (
@@ -108,7 +108,7 @@ function ActivityRow({ event }: { event: ToolGatewayActivityEvent }) {
       </button>
 
       {open ? (
-        <div className="border-t border-border bg-muted/30 px-4 py-3 pl-10 text-xs">
+        <div className="border-t border-border bg-muted/30 px-4 py-3 ps-10 text-xs">
           <dl>
             {rawTool ? <Fact label="Tool" value={rawTool} mono /> : null}
             {event.invocation?.status ? <Fact label="Call status" value={event.invocation.status} /> : null}

@@ -90,7 +90,7 @@ export function PanelCard({ artifact }: { artifact: LabArtifact }) {
         {/* The state mark shares the kind line when both fit and drops under it when they do not; neither truncates the other. */}
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
           <MetaLine parts={meta} wrap className="max-w-full leading-4.5" />
-          <StateMark review={artifact.review} className="ml-auto" />
+          <StateMark review={artifact.review} className="ms-auto" />
         </div>
         {artifact.summary ? (
           <p data-summary className="mt-1.5 line-clamp-2 wrap-anywhere text-xs leading-4 text-foreground">
@@ -102,7 +102,7 @@ export function PanelCard({ artifact }: { artifact: LabArtifact }) {
       <footer className="mt-auto flex min-w-0 flex-wrap items-center gap-2 pt-4">
         <Byline artifact={artifact} />
         {/* If the byline and the actions do not fit one row (a narrow pane), the actions wrap under it, still at the right. */}
-        <div className="ml-auto flex shrink-0 items-center gap-0.5">
+        <div className="ms-auto flex shrink-0 items-center gap-0.5">
           {secondary.map((action) => (
             <SecondaryAction
               key={action.intent}
@@ -113,7 +113,7 @@ export function PanelCard({ artifact }: { artifact: LabArtifact }) {
             />
           ))}
           {/* The button says "Open" (screen 10); its accessible name keeps the product's words — "Read document: …". */}
-          <ButtonAction action={{ ...primary, label: "Open" }} stretch="after:rounded-lg" className={secondary.length > 0 ? "ml-1" : undefined} />
+          <ButtonAction action={{ ...primary, label: "Open" }} stretch="after:rounded-lg" className={secondary.length > 0 ? "ms-1" : undefined} />
         </div>
       </footer>
     </li>

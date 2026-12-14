@@ -288,7 +288,7 @@ export function GatewaysTab({ companyId }: { companyId: string }) {
           }}
           disabled={profileLoading}
         >
-          <Plus className="mr-1.5 h-3.5 w-3.5" />
+          <Plus className="me-1.5 h-3.5 w-3.5" />
           Create gateway
         </Button>
       </div>
@@ -377,11 +377,11 @@ export function GatewaysTab({ companyId }: { companyId: string }) {
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Button type="button" variant="outline" size="sm" onClick={() => void copyText(endpoint, "Gateway endpoint")}>
-                      <Copy className="mr-1.5 h-3.5 w-3.5" />
+                      <Copy className="me-1.5 h-3.5 w-3.5" />
                       Copy endpoint
                     </Button>
                     <Button type="button" variant="outline" size="sm" onClick={() => startIssuing(gateway.id)}>
-                      <KeyRound className="mr-1.5 h-3.5 w-3.5" />
+                      <KeyRound className="me-1.5 h-3.5 w-3.5" />
                       Issue token
                     </Button>
                   </div>
@@ -523,7 +523,7 @@ export function GatewaysTab({ companyId }: { companyId: string }) {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="font-medium text-foreground">New token for {createdToken.name}</div>
                       <Button type="button" variant="outline" size="sm" onClick={() => void copyText(createdToken.token, "Gateway bearer token")}>
-                        <Copy className="mr-1.5 h-3.5 w-3.5" />
+                        <Copy className="me-1.5 h-3.5 w-3.5" />
                         Copy token
                       </Button>
                     </div>
@@ -578,7 +578,7 @@ export function GatewaysTab({ companyId }: { companyId: string }) {
                                       onClick={() => setConfirmingRevokeTokenId(token.id)}
                                       aria-label={`Revoke ${token.name}`}
                                     >
-                                      <RotateCcw className="mr-1 h-3.5 w-3.5" />
+                                      <RotateCcw className="me-1 h-3.5 w-3.5" />
                                       Revoke
                                     </Button>
                                   ) : null}
@@ -594,7 +594,7 @@ export function GatewaysTab({ companyId }: { companyId: string }) {
                                     className="h-7 px-2"
                                     onClick={() => setConfirmingRevokeTokenId(null)}
                                   >
-                                    <X className="mr-1 h-3.5 w-3.5" />
+                                    <X className="me-1 h-3.5 w-3.5" />
                                     Cancel
                                   </Button>
                                   <Button
@@ -605,7 +605,7 @@ export function GatewaysTab({ companyId }: { companyId: string }) {
                                     onClick={() => revokeTokenMutation.mutate(token.id)}
                                     disabled={revokeTokenMutation.isPending}
                                   >
-                                    <Check className="mr-1 h-3.5 w-3.5" />
+                                    <Check className="me-1 h-3.5 w-3.5" />
                                     Confirm
                                   </Button>
                                 </div>
@@ -625,7 +625,7 @@ export function GatewaysTab({ companyId }: { companyId: string }) {
                       ) : (
                         snippets.map((snippet) => (
                           <details key={snippet.client} className="rounded px-2 py-1 open:bg-muted/40">
-                            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-left">
+                            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-start">
                               <span className="flex min-w-0 items-center gap-2 text-foreground">
                                 <ChevronDown className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                                 <span className="truncate">{snippet.label}</span>
@@ -640,7 +640,7 @@ export function GatewaysTab({ companyId }: { companyId: string }) {
                                   void copyText(formatSnippetConfig(snippet.config), `${snippet.label} snippet`);
                                 }}
                               >
-                                <Copy className="mr-1 h-3.5 w-3.5" />
+                                <Copy className="me-1 h-3.5 w-3.5" />
                                 Copy
                               </Button>
                             </summary>

@@ -37,7 +37,7 @@ export function StackSingle({ group }: { group: LabGroup }) {
       <div className="flex min-w-0 flex-col px-1.5 pb-1.5 pt-2.5">
         {/* Two lines at most, like a folder's pocket; the identifier a folder wears on its tab leads the first. */}
         <h3 className="line-clamp-2 wrap-anywhere text-sm font-medium leading-5 text-foreground">
-          <span className="mr-2 whitespace-nowrap font-mono text-(length:--text-micro) leading-none">{group.taskIdentifier}</span>
+          <span className="me-2 whitespace-nowrap font-mono text-(length:--text-micro) leading-none">{group.taskIdentifier}</span>
           <TitleAction action={stackAction(group)} stretch="after:rounded-lg" title={`${group.taskIdentifier} ${group.title}`}>
             {group.title}
           </TitleAction>

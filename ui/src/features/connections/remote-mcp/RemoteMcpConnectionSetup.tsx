@@ -156,7 +156,7 @@ export function RemoteMcpConnectionSetup({ provider, state: s, actions: a, agent
         <div className="mx-auto max-w-2xl space-y-6">
         {s.step === "connect" && <>
           <div className="space-y-3">
-            <ol className="list-decimal space-y-2 pl-5 text-sm">{provider.instructions.map((instruction) => <li key={instruction}>{instruction}</li>)}</ol>
+            <ol className="list-decimal space-y-2 ps-5 text-sm">{provider.instructions.map((instruction) => <li key={instruction}>{instruction}</li>)}</ol>
             {external("setup", `Open ${provider.name} setup guide`)}
           </div>
           {s.connectStatus === "sign_in" && provider.supportsBrowserAuth ? <>

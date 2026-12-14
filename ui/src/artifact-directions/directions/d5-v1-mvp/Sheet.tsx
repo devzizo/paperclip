@@ -88,7 +88,7 @@ function BarsGlyph() {
   return (
     <div aria-hidden className="absolute" style={GLYPH_BOX}>
       {[35, 64, 64].map((width, i) => (
-        <span key={i} className="absolute left-0 rounded-full" style={{ top: i * 26, width, height: 12, background: "var(--v1-ink-faint)" }} />
+        <span key={i} className="absolute start-0 rounded-full" style={{ top: i * 26, width, height: 12, background: "var(--v1-ink-faint)" }} />
       ))}
     </div>
   );
@@ -120,7 +120,7 @@ export function IconSheet({ artifact, play = false }: { artifact: LabArtifact; p
           className="absolute flex items-center justify-center rounded-full"
           style={{ right: 20, top: 20, width: 44, height: 44, background: "var(--v1-ink)", color: "var(--v1-paper)" }}
         >
-          <Play className="ml-0.5" style={{ width: 20, height: 20 }} fill="currentColor" strokeWidth={0} />
+          <Play className="ms-0.5" style={{ width: 20, height: 20 }} fill="currentColor" strokeWidth={0} />
         </span>
       ) : null}
     </div>

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem } from "@/components/ui/command";
+import { t as i18nT } from "@/i18n";
 
 export interface AgentChatPickerProps {
   agents: Agent[];
@@ -26,8 +27,8 @@ export function AgentChatPicker({ open, onOpenChange, trigger, ...props }: Agent
       {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
       <DialogContent aria-describedby={undefined} className="gap-0 overflow-hidden p-0 sm:max-w-md">
         <div className="px-4 pt-4 pb-3">
-          <DialogTitle>Chat with an agent</DialogTitle>
-          {props.existingChatAgentIds && <p className="mt-2 text-sm text-muted-foreground">One conversation per agent. Pick up where you left off.</p>}
+          <DialogTitle>{i18nT("s.b5e325e872")}</DialogTitle>
+          {props.existingChatAgentIds && <p className="mt-2 text-sm text-muted-foreground">{i18nT("s.a568546bfe")}</p>}
         </div>
         {/* The dialog unmounts its content on close, so each search starts empty. */}
         <AgentChatPickerResults key={String(open)} {...props} onComplete={() => onOpenChange(false)} />
@@ -65,29 +66,29 @@ function AgentChatPickerResults({ agents, onSelect, onComplete, loading, error, 
   return (
     <Command>
       <CommandInput
-        aria-label="Search agents by name or role"
-        placeholder="Search by name or role…"
+        aria-label={i18nT("s.7e401bd441")}
+        placeholder={i18nT("s.cb15a8c5b3")}
         value={search}
         onValueChange={setSearch}
       />
       {selectionError && <p role="alert" className="px-4 py-3 text-sm text-destructive">{selectionError}</p>}
-      {openingId && <p role="status" className="sr-only">Opening conversation…</p>}
+      {openingId && <p role="status" className="sr-only">{i18nT("s.abb3d7c4f6")}</p>}
       {error ? (
         <div role="alert" className="flex flex-col items-start gap-2 p-4 text-sm">
-          <p>Couldn’t load agents. Try again.</p>
-          {onRetry && <Button variant="outline" size="sm" onClick={onRetry}>Retry</Button>}
+          <p>{i18nT("s.87845a8cfd")}</p>
+          {onRetry && <Button variant="outline" size="sm" onClick={onRetry}>{i18nT("s.9f5cd8a2e8")}</Button>}
         </div>
       ) : loading ? (
-        <p role="status" className="p-4 text-sm text-muted-foreground">Loading agents…</p>
+        <p role="status" className="p-4 text-sm text-muted-foreground">{i18nT("s.aa8e27d122")}</p>
       ) : (
         <CommandList>
           <CommandEmpty>
             <div className="flex flex-col items-center gap-2 px-4">
-              <span>{agents.length ? `No agents match “${search}”` : "No agents yet."}</span>
+              <span>{agents.length ? i18nT("s.fea302f26d", { search: search }) : i18nT("s.62561f471b")}</span>
               {agents.length ? <>
-                <span className="text-xs text-muted-foreground">Try another name or role.</span>
-                <Button variant="ghost" size="sm" onClick={() => setSearch("")}>Clear search</Button>
-              </> : <span className="text-xs text-muted-foreground">Create an agent from the Agents page to start chatting.</span>}
+                <span className="text-xs text-muted-foreground">{i18nT("s.bb064a71ed")}</span>
+                <Button variant="ghost" size="sm" onClick={() => setSearch("")}>{i18nT("s.67300d0fed")}</Button>
+              </> : <span className="text-xs text-muted-foreground">{i18nT("s.be2599270e")}</span>}
             </div>
           </CommandEmpty>
           <CommandGroup>
@@ -107,11 +108,11 @@ function AgentChatPickerResults({ agents, onSelect, onComplete, loading, error, 
                     <span className="truncate font-medium">{agent.name}</span>
                     <span className="truncate text-xs text-muted-foreground">{agent.title ?? agent.role}</span>
                   </span>
-                  {unreadCount > 0 && <Badge variant="ghost" aria-label={`${unreadCount} unread ${unreadCount === 1 ? "message" : "messages"} from ${agent.name}`} className="shrink-0 bg-primary font-mono tabular-nums text-primary-foreground">{unreadCount}</Badge>}
-                  {existingChatAgentIds && <span className="shrink-0 text-xs text-muted-foreground">{existingIds.has(agent.id) ? "Open chat" : "New chat"}</span>}
-                  {agent.status === "paused" && <span className="text-xs text-(--status-agent-paused)">Paused</span>}
-                  {agent.status === "terminated" && <span className="text-xs text-muted-foreground">Terminated</span>}
-                  {agent.status === "pending_approval" && <span className="text-xs text-muted-foreground">Awaiting approval</span>}
+                  {unreadCount > 0 && <Badge variant="ghost" aria-label={i18nT("s.f1b5d56db4", { unreadCount: unreadCount, v1: unreadCount === 1 ? i18nT("s.6f9b9af3cd") : i18nT("s.17f3467db1"), name: agent.name })} className="shrink-0 bg-primary font-mono tabular-nums text-primary-foreground">{unreadCount}</Badge>}
+                  {existingChatAgentIds && <span className="shrink-0 text-xs text-muted-foreground">{existingIds.has(agent.id) ? i18nT("s.d2104ca304") : i18nT("s.009bf6b90c")}</span>}
+                  {agent.status === "paused" && <span className="text-xs text-(--status-agent-paused)">{i18nT("s.c7dfb6f1d9")}</span>}
+                  {agent.status === "terminated" && <span className="text-xs text-muted-foreground">{i18nT("s.a1848f42ec")}</span>}
+                  {agent.status === "pending_approval" && <span className="text-xs text-muted-foreground">{i18nT("s.d0a0d8070f")}</span>}
                 </CommandItem>
               );
             })}

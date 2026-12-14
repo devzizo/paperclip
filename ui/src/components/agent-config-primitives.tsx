@@ -20,51 +20,51 @@ import { AGENT_ROLE_LABELS } from "@paperclipai/shared";
 
 /* ---- Help text for (?) tooltips ---- */
 export const help: Record<string, string> = {
-  name: "Display name for this agent.",
-  title: "Job title shown in the org chart.",
-  role: "Organizational role. Determines position and capabilities.",
-  reportsTo: "The agent this one reports to in the org hierarchy.",
-  capabilities: "Describes what this agent can do. Shown in the org chart and used for task routing.",
-  adapterType: "How this agent runs: local CLI (Claude/Codex/OpenCode), OpenClaw Gateway, spawned process, or generic HTTP webhook.",
-  cwd: "Deprecated legacy working directory fallback for local adapters. Existing agents may still carry this value, but new configurations should use project workspaces instead.",
+  get name() { return i18nT("s.218242d4fe"); },
+  get title() { return i18nT("s.aa9834e772"); },
+  get role() { return i18nT("s.f1327d15fd"); },
+  get reportsTo() { return i18nT("s.57937e63d5"); },
+  get capabilities() { return i18nT("s.042371f914"); },
+  get adapterType() { return i18nT("s.e1b34e8c9f"); },
+  get cwd() { return i18nT("s.246fdfdd33"); },
   promptTemplate: "Sent on every heartbeat. Keep this small and dynamic. Use it for current-task framing, not large static instructions. Supports {{ agent.id }}, {{ agent.name }}, {{ agent.role }} and other template variables.",
-  model: "Override the default model used by the adapter.",
-  thinkingEffort: "Control model reasoning depth. Supported values vary by adapter/model.",
-  chrome: "Enable Claude's Chrome integration by passing --chrome.",
-  dangerouslySkipPermissions: "Run unattended by auto-approving adapter permission prompts when supported.",
-  dangerouslyBypassSandbox: "Run Codex without sandbox restrictions. Required for filesystem/network access.",
-  search: "Enable Codex web search capability during runs.",
-  fastMode: "Enable Codex Fast mode. This burns credits/tokens much faster and is supported on GPT-6, GPT-5.6, GPT-5.5, GPT-5.4, and manual Codex model IDs.",
-  workspaceStrategy: "How Paperclip should realize an execution workspace for this agent. Keep project_primary for normal cwd execution, or use git_worktree for issue-scoped isolated checkouts.",
-  workspaceBaseRef: "Base git ref used when creating a worktree branch. Leave blank to use the resolved workspace ref or HEAD.",
+  get model() { return i18nT("s.ba4f99e844"); },
+  get thinkingEffort() { return i18nT("s.ba698c4798"); },
+  get chrome() { return i18nT("s.4952df5cd8"); },
+  get dangerouslySkipPermissions() { return i18nT("s.5865926b1a"); },
+  get dangerouslyBypassSandbox() { return i18nT("s.7ab59380c6"); },
+  get search() { return i18nT("s.1f3af9b1d8"); },
+  get fastMode() { return i18nT("s.aa3a9c37a9"); },
+  get workspaceStrategy() { return i18nT("s.86e70aa1f5"); },
+  get workspaceBaseRef() { return i18nT("s.f61dc237ba"); },
   workspaceBranchTemplate: "Template for naming derived branches. Supports {{issue.identifier}}, {{issue.title}}, {{agent.name}}, {{project.id}}, {{workspace.repoRef}}, and {{slug}}.",
-  worktreeParentDir: "Directory where derived worktrees should be created. Absolute, ~-prefixed, and repo-relative paths are supported.",
-  runtimeServicesJson: "Optional workspace runtime service definitions. Use this for shared app servers, workers, or other long-lived companion processes attached to the workspace.",
-  maxTurnsPerRun: "Maximum number of agentic turns (tool calls) per heartbeat run.",
-  command: "The command to execute (e.g. node, python).",
-  localCommand: "Override the path to the CLI command you want the adapter to call (e.g. /usr/local/bin/claude, codex, opencode).",
-  args: "Command-line arguments, comma-separated.",
-  extraArgs: "Extra CLI arguments for local adapters, comma-separated.",
-  envVars: "Environment variables injected into the adapter process. Use plain values or secret references.",
-  secretAccess:
-    "Secrets this agent can reach. Env-var bindings are injected at run start; API-access bindings are fetched on demand via the run-bound agent API and never written to the environment.",
-  bootstrapPrompt: "Only sent when Paperclip starts a fresh session. Use this for stable setup guidance that should not be repeated on every heartbeat.",
-  payloadTemplateJson: "Optional JSON merged into remote adapter request payloads before Paperclip adds its standard wake and workspace fields.",
-  webhookUrl: "The URL that receives POST requests when the agent is invoked.",
-  heartbeatInterval: "Run this agent automatically on a timer. Useful for periodic tasks like checking for new work.",
-  intervalSec: "Seconds between automatic heartbeat invocations.",
-  timeoutSec: "Maximum seconds a run can take before being terminated. 0 means no timeout.",
-  graceSec: "Seconds to wait after sending interrupt before force-killing the process.",
-  wakeOnDemand: "Allow this agent to be woken by assignments, API calls, UI actions, or automated systems.",
-  cooldownSec: "Minimum seconds between consecutive heartbeat runs.",
-  maxConcurrentRuns: "Maximum number of heartbeat runs that can execute simultaneously for this agent.",
-  maxTurnContinuationEnabled: "Automatically queue bounded continuation runs when an adapter stops because its per-run turn cap was exhausted.",
-  maxTurnContinuationMaxAttempts: "Maximum automatic continuations after one max-turn stop. This is separate from max turns per run.",
-  maxTurnContinuationDelaySec: "Seconds to wait before starting each max-turn continuation.",
-  budgetMonthlyCents: "Monthly spending limit in cents. 0 means no limit.",
+  get worktreeParentDir() { return i18nT("s.5156652fb2"); },
+  get runtimeServicesJson() { return i18nT("s.31d4eb5b7f"); },
+  get maxTurnsPerRun() { return i18nT("s.6549630a7d"); },
+  get command() { return i18nT("s.c5373d13b1"); },
+  get localCommand() { return i18nT("s.007257762a"); },
+  get args() { return i18nT("s.1e50e05f91"); },
+  get extraArgs() { return i18nT("s.4adf09f15a"); },
+  get envVars() { return i18nT("s.50b61dda50"); },
+  get secretAccess() { return i18nT("s.a13e386dc7"); },
+  get bootstrapPrompt() { return i18nT("s.9eca31c17b"); },
+  get payloadTemplateJson() { return i18nT("s.8eb267ae1f"); },
+  get webhookUrl() { return i18nT("s.7f1a9d1cc2"); },
+  get heartbeatInterval() { return i18nT("s.7c3c865172"); },
+  get intervalSec() { return i18nT("s.f3cfd770d4"); },
+  get timeoutSec() { return i18nT("s.9eeb3a8078"); },
+  get graceSec() { return i18nT("s.06ea36019c"); },
+  get wakeOnDemand() { return i18nT("s.f809c3396e"); },
+  get cooldownSec() { return i18nT("s.4e9b8421bd"); },
+  get maxConcurrentRuns() { return i18nT("s.a519c30259"); },
+  get maxTurnContinuationEnabled() { return i18nT("s.4c6f1459ad"); },
+  get maxTurnContinuationMaxAttempts() { return i18nT("s.8355c4b320"); },
+  get maxTurnContinuationDelaySec() { return i18nT("s.fc2229631b"); },
+  get budgetMonthlyCents() { return i18nT("s.6fef348ae2"); },
 };
 
 import { getAdapterLabels } from "../adapters/adapter-display-registry";
+import { t as i18nT } from "@/i18n";
 
 export const adapterLabels = getAdapterLabels();
 
@@ -389,56 +389,47 @@ export function ChoosePathButton() {
         type="button"
         className="inline-flex items-center rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground hover:bg-accent/50 transition-colors shrink-0"
         onClick={() => setOpen(true)}
-      >
-        Choose
-      </button>
+      >{i18nT("s.78b7c9f6d6")}</button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Specify path manually</DialogTitle>
-            <DialogDescription>
-              Browser security blocks apps from reading full local paths via a file picker.
-              Copy the absolute path and paste it into the input.
-            </DialogDescription>
+            <DialogTitle>{i18nT("s.69e3ccf65a")}</DialogTitle>
+            <DialogDescription>{i18nT("s.518ee87d0f")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 text-sm">
             <section className="space-y-1.5">
-              <p className="font-medium">macOS (Finder)</p>
-              <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
-                <li>Find the folder in Finder.</li>
-                <li>Hold <kbd>Option</kbd> and right-click the folder.</li>
-                <li>Click "Copy &lt;folder name&gt; as Pathname".</li>
-                <li>Paste the result into the path input.</li>
+              <p className="font-medium">{i18nT("s.3062366dfb")}</p>
+              <ol className="list-decimal space-y-1 ps-5 text-muted-foreground">
+                <li>{i18nT("s.104cd52e7c")}</li>
+                <li>{i18nT("s.3bd3283228")}{" "}<kbd>Option</kbd>{" "}{i18nT("s.bb9f12a9ca")}</li>
+                <li>{i18nT("s.32393ab7b6")}</li>
+                <li>{i18nT("s.17b3e1f6a2")}</li>
               </ol>
               <p className="rounded-md bg-muted px-2 py-1 font-mono text-xs">
                 /Users/yourname/Documents/project
               </p>
             </section>
             <section className="space-y-1.5">
-              <p className="font-medium">Windows (File Explorer)</p>
-              <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
-                <li>Find the folder in File Explorer.</li>
-                <li>Hold <kbd>Shift</kbd> and right-click the folder.</li>
-                <li>Click "Copy as path".</li>
-                <li>Paste the result into the path input.</li>
+              <p className="font-medium">{i18nT("s.4301ae38c1")}</p>
+              <ol className="list-decimal space-y-1 ps-5 text-muted-foreground">
+                <li>{i18nT("s.90ba575473")}</li>
+                <li>{i18nT("s.3bd3283228")}{" "}<kbd>Shift</kbd>{" "}{i18nT("s.bb9f12a9ca")}</li>
+                <li>{i18nT("s.752e3bffda")}</li>
+                <li>{i18nT("s.17b3e1f6a2")}</li>
               </ol>
-              <p className="rounded-md bg-muted px-2 py-1 font-mono text-xs">
-                C:\Users\yourname\Documents\project
-              </p>
+              <p className="rounded-md bg-muted px-2 py-1 font-mono text-xs">{i18nT("s.a3deabf8a5")}</p>
             </section>
             <section className="space-y-1.5">
-              <p className="font-medium">Terminal fallback (macOS/Linux)</p>
-              <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
-                <li>Run <code>cd /path/to/folder</code>.</li>
-                <li>Run <code>pwd</code>.</li>
-                <li>Copy the output and paste it into the path input.</li>
+              <p className="font-medium">{i18nT("s.ed492ceda6")}</p>
+              <ol className="list-decimal space-y-1 ps-5 text-muted-foreground">
+                <li>{i18nT("s.b1b392607d")}{" "}<code>cd /path/to/folder</code>.</li>
+                <li>{i18nT("s.b1b392607d")}{" "}<code>pwd</code>.</li>
+                <li>{i18nT("s.a1b1947e82")}</li>
               </ol>
             </section>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>
-              OK
-            </Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>{i18nT("s.9ce3bd4224")}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -456,7 +447,7 @@ export function InlineField({ label, hint, children }: { label: string; hint?: s
         <label className="text-xs text-muted-foreground">{label}</label>
         {hint && <HintIcon text={hint} />}
       </div>
-      <div className="w-24 ml-auto">{children}</div>
+      <div className="w-24 ms-auto">{children}</div>
     </div>
   );
 }

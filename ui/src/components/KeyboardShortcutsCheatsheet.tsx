@@ -1,4 +1,5 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { t as i18nT } from "@/i18n";
 
 interface ShortcutEntry {
   keys: string[];
@@ -17,46 +18,46 @@ const sections: ShortcutSection[] = [
   {
     title: "Inbox",
     shortcuts: [
-      { keys: ["j"], label: "Move down" },
-      { keys: ["↓"], label: "Move down" },
-      { keys: ["k"], label: "Move up" },
-      { keys: ["↑"], label: "Move up" },
-      { keys: ["←"], label: "Collapse selected group" },
-      { keys: ["→"], label: "Expand selected group" },
-      { keys: ["Enter"], label: "Open selected item" },
-      { keys: ["a"], label: "Archive item" },
-      { keys: ["y"], label: "Archive item" },
-      { keys: ["r"], label: "Mark as read" },
-      { keys: ["U"], label: "Mark as unread" },
+      { keys: ["j"], get label() { return i18nT("s.260ff8ae71"); } },
+      { keys: ["↓"], get label() { return i18nT("s.260ff8ae71"); } },
+      { keys: ["k"], get label() { return i18nT("s.b4f57cd0cd"); } },
+      { keys: ["↑"], get label() { return i18nT("s.b4f57cd0cd"); } },
+      { keys: ["←"], get label() { return i18nT("s.a03b4f0932"); } },
+      { keys: ["→"], get label() { return i18nT("s.2782c7b013"); } },
+      { keys: ["Enter"], get label() { return i18nT("s.8daad27b53"); } },
+      { keys: ["a"], get label() { return i18nT("s.431393945d"); } },
+      { keys: ["y"], get label() { return i18nT("s.431393945d"); } },
+      { keys: ["r"], get label() { return i18nT("s.c1ee860bc3"); } },
+      { keys: ["U"], get label() { return i18nT("s.5eeffe7d45"); } },
     ],
   },
   {
     title: "Task detail",
     shortcuts: [
-      { keys: ["y"], label: "Quick-archive back to inbox" },
-      { keys: ["g", "i"], label: "Go to inbox" },
-      { keys: ["g", "c"], label: "Focus comment composer" },
+      { keys: ["y"], get label() { return i18nT("s.951d5d3345"); } },
+      { keys: ["g", "i"], get label() { return i18nT("s.5f9aa7f3e0"); } },
+      { keys: ["g", "c"], get label() { return i18nT("s.07e205c213"); } },
     ],
   },
   {
     title: "Decisions",
     shortcuts: [
-      { keys: ["j"], label: "Move down" },
-      { keys: ["↓"], label: "Move down" },
-      { keys: ["k"], label: "Move up" },
-      { keys: ["↑"], label: "Move up" },
-      { keys: ["Enter"], label: "Open or close selected decision" },
-      { keys: ["x"], label: "Dismiss selected decision" },
+      { keys: ["j"], get label() { return i18nT("s.260ff8ae71"); } },
+      { keys: ["↓"], get label() { return i18nT("s.260ff8ae71"); } },
+      { keys: ["k"], get label() { return i18nT("s.b4f57cd0cd"); } },
+      { keys: ["↑"], get label() { return i18nT("s.b4f57cd0cd"); } },
+      { keys: ["Enter"], get label() { return i18nT("s.1eb7863a79"); } },
+      { keys: ["x"], get label() { return i18nT("s.23b115f9de"); } },
     ],
   },
   {
     title: "Global",
     shortcuts: [
-      { keys: ["/"], label: "Search current page or quick search" },
-      { keys: ["c"], label: "New task" },
-      { keys: ["["], label: "Toggle sidebar" },
-      { keys: ["]"], label: "Toggle panel" },
-      { keys: ["?"], label: "Show keyboard shortcuts" },
+      { keys: ["/"], get label() { return i18nT("s.b6208acd99"); } },
+      { keys: ["c"], get label() { return i18nT("s.17b2b838c5"); } },
+      { keys: ["["], get label() { return i18nT("s.8b9b1bbd66"); } },
+      { keys: ["]"], get label() { return i18nT("s.5cb5c9c469"); } },
+      { keys: ["?"], get label() { return i18nT("s.9855e6634e"); } },
     ],
   },
 ];
@@ -104,9 +105,7 @@ export function KeyboardShortcutsCheatsheetContent() {
         ))}
       </div>
       <div className="border-t border-border px-5 py-3">
-        <p className="text-xs text-muted-foreground">
-          Press <KeyCap>Esc</KeyCap> to close &middot; Shortcuts are disabled in text fields
-        </p>
+        <p className="text-xs text-muted-foreground">{i18nT("s.ea683ad616")}{" "}<KeyCap>{i18nT("s.1f7a4f9e2f")}</KeyCap>{" "}{i18nT("s.c98d9e3c3f")}</p>
       </div>
     </>
   );
@@ -123,7 +122,7 @@ export function KeyboardShortcutsCheatsheet({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md gap-0 p-0 overflow-hidden" showCloseButton={false}>
         <DialogHeader className="px-5 pt-5 pb-3">
-          <DialogTitle className="text-base">Keyboard shortcuts</DialogTitle>
+          <DialogTitle className="text-base">{i18nT("s.266695479a")}</DialogTitle>
         </DialogHeader>
         <KeyboardShortcutsCheatsheetContent />
       </DialogContent>

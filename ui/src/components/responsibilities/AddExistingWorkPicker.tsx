@@ -14,6 +14,7 @@ import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { companyProjectsQuery } from "@/lib/company-projects-query";
 import { queryKeys } from "@/lib/queryKeys";
+import { t as i18nT } from "@/i18n";
 
 export type ResponsibilityWorkKind = "project" | "task" | "routine" | "skill";
 
@@ -34,7 +35,7 @@ interface PickerOption {
  */
 export function describeLinkError(error: unknown, kind: ResponsibilityWorkKind): string {
   if (error instanceof ApiError && error.status === 404) {
-    return `That ${NOUN[kind]} is no longer available to you. It may have been deleted or made private.`;
+    return i18nT("s.b99e067ab7", { v0: NOUN[kind] });
   }
   return describeError(error).body;
 }
@@ -160,8 +161,7 @@ export function AddExistingWorkPicker({
       ) : (
         <PopoverTrigger asChild>
           <Button size="sm" variant="ghost">
-            <Plus aria-hidden="true" />
-            Add existing {NOUN[kind]}
+            <Plus aria-hidden="true" />{i18nT("s.de5b20492d")}{" "}{NOUN[kind]}
           </Button>
         </PopoverTrigger>
       )}
@@ -170,8 +170,8 @@ export function AddExistingWorkPicker({
           <CommandInput
             value={query}
             onValueChange={setQuery}
-            placeholder={`Search ${NOUN[kind]}s…`}
-            aria-label={`Search ${NOUN[kind]}s`}
+            placeholder={i18nT("s.cf553415b3", { v0: NOUN[kind] })}
+            aria-label={i18nT("s.a6db513c87", { v0: NOUN[kind] })}
           />
           <CommandList>
             {sourceView.kind === "error" ? (
@@ -185,13 +185,13 @@ export function AddExistingWorkPicker({
                 />
               </div>
             ) : !sourceView.data ? (
-              <p className="px-3 py-4 text-sm text-muted-foreground" role="status">Loading…</p>
+              <p className="px-3 py-4 text-sm text-muted-foreground" role="status">{i18nT("s.33ce417454")}</p>
             ) : (
               <>
                 <CommandEmpty>
                   {options.length > 0 && available.length === 0
-                    ? `Every matching ${NOUN[kind]} is already here.`
-                    : `No ${NOUN[kind]}s found.`}
+                    ? i18nT("s.19448bf759", { v0: NOUN[kind] })
+                    : i18nT("s.75a15aa4b8", { v0: NOUN[kind] })}
                 </CommandEmpty>
                 {available.map((option) => (
                   <CommandItem

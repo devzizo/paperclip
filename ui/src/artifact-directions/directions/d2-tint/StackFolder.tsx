@@ -44,7 +44,7 @@ export function StackFolder({ group }: { group: LabGroup }) {
     <li data-unit="stack-folder" data-count={group.count} className="group/unit relative flex min-w-0 flex-col">
       <div className="flex h-6 shrink-0">
         {/* Pointer-only: the title below is the folder's link for the keyboard and for assistive technology. */}
-        <a href={action.href} tabIndex={-1} aria-hidden className="flex items-center rounded-tl-xl bg-(--tint-folder-back) pl-3.5 pr-1 font-mono text-(length:--text-micro) font-medium leading-none text-foreground">
+        <a href={action.href} tabIndex={-1} aria-hidden className="flex items-center rounded-ss-xl bg-(--tint-folder-back) ps-3.5 pe-1 font-mono text-(length:--text-micro) font-medium leading-none text-foreground">
           {group.taskIdentifier}
         </a>
         {/* The tab's shoulder: one curve from the tab's top down to the back panel's. */}
@@ -52,7 +52,7 @@ export function StackFolder({ group }: { group: LabGroup }) {
           <path d="M0 0C14 0 14 24 28 24H0Z" className="fill-(--tint-folder-back)" />
         </svg>
       </div>
-      <div className="flex flex-1 flex-col rounded-b-xl rounded-tr-xl bg-(--tint-folder-back)">
+      <div className="flex flex-1 flex-col rounded-b-xl rounded-se-xl bg-(--tint-folder-back)">
         {/* The mouth clips at the pocket's edge. Its contents rest 12px down and rise on hover. */}
         <div aria-hidden data-mouth className="relative mx-4 mt-1 aspect-5/2 flex-auto overflow-hidden">
           <div className="absolute inset-x-0 -bottom-2 top-0 grid translate-y-3 grid-cols-12 grid-rows-1 gap-2 transition-transform duration-(--motion-duration-fast) ease-(--motion-ease-standard) motion-safe:group-hover/unit:translate-y-0 motion-safe:group-focus-within/unit:translate-y-0 motion-reduce:transition-none">
@@ -63,7 +63,7 @@ export function StackFolder({ group }: { group: LabGroup }) {
         </div>
         <div className={`flex flex-col rounded-b-xl rounded-t-lg bg-(--tint-slab) p-3.5 group-active/unit:bg-(--tint-slab-raised) ${MOTION}`}>
           <h3 className="line-clamp-2 wrap-anywhere text-sm font-medium leading-5 text-foreground">
-            <TitleAction action={action} stretch="after:top-6 after:rounded-xl after:rounded-tl-none" title={`${group.taskIdentifier} ${group.title}`}>
+            <TitleAction action={action} stretch="after:top-6 after:rounded-xl after:rounded-ss-none" title={`${group.taskIdentifier} ${group.title}`}>
               {group.title}
             </TitleAction>
           </h3>

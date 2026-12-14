@@ -22,7 +22,7 @@ export function LedgerSheet({ artifact, size }: { artifact: LabArtifact; size: O
   return (
     <Scaled size={size} box="ledger">
       <Paper ear={false} mask="var(--tac-mask-punch)" className="text-(length:--tac-type-body)">
-        <span className="absolute inset-y-0 left-(--tac-ledger-margin) right-0 block border-l-(length:--tac-rule-w) border-(--tac-ledger-rule) font-mono leading-none text-(--tac-ink)">
+        <span className="absolute inset-y-0 start-(--tac-ledger-margin) end-0 block border-l-(length:--tac-rule-w) border-(--tac-ledger-rule) font-mono leading-none text-(--tac-ink)">
           {Array.from({ length: LEDGER_ROWS }, (_, row) => (
             <span
               key={row}
@@ -34,7 +34,7 @@ export function LedgerSheet({ artifact, size }: { artifact: LabArtifact; size: O
               {Array.from({ length: LEDGER_COLS }, (_, col) => (
                 <span
                   key={col}
-                  className="flex items-center overflow-hidden whitespace-nowrap border-r-(length:--tac-rule-w) border-(--tac-ledger-rule) px-(--tac-gap-para) last:border-r-0"
+                  className="flex items-center overflow-hidden whitespace-nowrap border-r-(length:--tac-rule-w) border-(--tac-ledger-rule) px-(--tac-gap-para) last:border-e-0"
                 >
                   {rows[row]?.[col] ?? ""}
                 </span>

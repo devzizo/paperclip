@@ -102,7 +102,7 @@ export function StackTile({ group }: { group: LabGroup }) {
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           {/* h2: on the stacks page a stack sits directly under the page title. */}
           <h2 className="line-clamp-2 text-sm font-medium wrap-break-word text-foreground">
-            <span className={cn(META_TEXT, "mr-2 font-normal text-(--solid-meta)")}>{group.taskIdentifier}</span>
+            <span className={cn(META_TEXT, "me-2 font-normal text-(--solid-meta)")}>{group.taskIdentifier}</span>
             {group.title}
           </h2>
           <footer className="mt-auto flex items-end gap-2">

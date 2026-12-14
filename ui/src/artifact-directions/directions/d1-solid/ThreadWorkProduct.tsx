@@ -60,7 +60,7 @@ export function ThreadWorkProduct({ artifact }: { artifact: LabArtifact }) {
     <article
       data-solid="thread-row"
       data-kind={artifact.kind}
-      className={cn("group/slab @container relative flex min-w-0 items-center gap-3 p-2 pr-3", SLAB, SLAB_HOVER)}
+      className={cn("group/slab @container relative flex min-w-0 items-center gap-3 p-2 pe-3", SLAB, SLAB_HOVER)}
     >
       <KindBlock artifact={artifact} size="sm" />
       <div className="min-w-32 flex-1">

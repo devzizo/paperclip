@@ -8,6 +8,7 @@ import { getAdapterLabel } from "../adapters/adapter-display-registry";
 import { queryKeys } from "../lib/queryKeys";
 import { formatCents } from "../lib/utils";
 import { NeedsYouPanel, NeedsYouPanelNote, NeedsYouPanelRow } from "./coordinator/NeedsYouCardKit";
+import { t as i18nT } from "@/i18n";
 
 function payloadString(payload: Record<string, unknown> | undefined, key: string): string | null {
   const value = payload?.[key];
@@ -51,8 +52,8 @@ export function ApprovalCardPanel({ item, companyId, artifactRow, onViewDetails 
       adapter ? getAdapterLabel(adapter) : null,
     ].filter(Boolean).join(" · ");
     return <NeedsYouPanel>
-      <NeedsYouPanelRow icon={<UserRound />} title={budget ? `${name} · ${wholeDollars(budget)} / month` : name} meta={meta || undefined} onOpen={onViewDetails} label="View configuration" />
-      <NeedsYouPanelNote>{budget ? "Approval creates the agent with this monthly spending limit." : "Approval creates the agent."}</NeedsYouPanelNote>
+      <NeedsYouPanelRow icon={<UserRound />} title={budget ? i18nT("s.385cc86120", { name: name, v1: wholeDollars(budget) }) : name} meta={meta || undefined} onOpen={onViewDetails} label={i18nT("s.086b3939fa")} />
+      <NeedsYouPanelNote>{budget ? i18nT("s.b4cdc70b75") : i18nT("s.2b9e9eb9ad")}</NeedsYouPanelNote>
     </NeedsYouPanel>;
   }
   // The ask above already says the request's title and summary, so the panel
@@ -61,8 +62,8 @@ export function ApprovalCardPanel({ item, companyId, artifactRow, onViewDetails 
   const recommended = payloadString(payload, "recommendedAction");
   const next = payloadString(payload, "nextActionOnApproval");
   return <NeedsYouPanel>
-    <NeedsYouPanelRow icon={<FileText />} title={recommended ?? kind} meta={recommended ? kind : undefined} onOpen={onViewDetails} label="View details" />
-    {next ? <NeedsYouPanelNote>{`On approval: ${next}`}</NeedsYouPanelNote> : null}
+    <NeedsYouPanelRow icon={<FileText />} title={recommended ?? kind} meta={recommended ? kind : undefined} onOpen={onViewDetails} label={i18nT("s.badd385121")} />
+    {next ? <NeedsYouPanelNote>{i18nT("s.05edf769dd", { next: next })}</NeedsYouPanelNote> : null}
   </NeedsYouPanel>;
 }
 

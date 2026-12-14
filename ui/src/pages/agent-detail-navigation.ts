@@ -1,4 +1,5 @@
 import { auditSectionHref, type AuditSection } from "./audit/audit-navigation";
+import { t as i18nT } from "@/i18n";
 
 export type AgentAuditView = Extract<AuditSection, "activity" | "runs" | "costs" | "budgets">;
 
@@ -24,33 +25,33 @@ export const AGENT_DETAIL_NAVIGATION: ReadonlyArray<{
   items: ReadonlyArray<{ value: AgentLocalDetailView; label: string }>;
 }> = [
   {
-    label: "Agent",
+    get label() { return i18nT("s.5ce2e6f402"); },
     items: [
-      { value: "overview", label: "Overview" },
-      { value: "instructions", label: "Identity" },
-      { value: "runtime", label: "Harness / Runtime" },
-      { value: "secrets", label: "Secrets & variables" },
-      { value: "permissions", label: "Permissions / Trust" },
-      { value: "advanced", label: "Advanced" },
+      { value: "overview", get label() { return i18nT("s.0efc2e6be4"); } },
+      { value: "instructions", get label() { return i18nT("s.7e5a975b6a"); } },
+      { value: "runtime", get label() { return i18nT("s.90bf15c617"); } },
+      { value: "secrets", get label() { return i18nT("s.0642a8795f"); } },
+      { value: "permissions", get label() { return i18nT("s.9460161210"); } },
+      { value: "advanced", get label() { return i18nT("s.4d06472695"); } },
     ],
   },
   {
-    label: "Audit",
+    get label() { return i18nT("s.fa1703dd78"); },
     items: [
-      { value: "activity", label: "Activity" },
-      { value: "runs", label: "Runs" },
-      { value: "costs", label: "Costs" },
-      { value: "budgets", label: "Budgets" },
+      { value: "activity", get label() { return i18nT("s.81c0d915fa"); } },
+      { value: "runs", get label() { return i18nT("s.fcde5c325d"); } },
+      { value: "costs", get label() { return i18nT("s.799b3e5c23"); } },
+      { value: "budgets", get label() { return i18nT("s.c13c824248"); } },
     ],
   },
 ] as const;
 
 const HIDDEN_VIEW_LABELS: Partial<Record<AgentLocalDetailView, string>> = {
-  skills: "Skills",
-  tools: "Tools",
-  channels: "Channels",
-  "api-keys": "API Keys",
-  revisions: "Agent history",
+  get skills() { return i18nT("s.e09212c7d3"); },
+  get tools() { return i18nT("s.4fa8cc860c"); },
+  get channels() { return i18nT("s.18e03e2a37"); },
+  get "api-keys"() { return i18nT("s.e18ffc8d67"); },
+  get revisions() { return i18nT("s.c783eeb350"); },
 };
 
 export const AGENT_AUDIT_VIEWS: ReadonlySet<AgentLocalDetailView> = new Set(["activity", "runs", "costs", "budgets"]);
@@ -61,7 +62,7 @@ export function isAgentAuditView(view: AgentDetailView): view is AgentAuditView 
 
 export function agentDetailViewLabel(view: AgentLocalDetailView): string {
   const item = AGENT_DETAIL_NAVIGATION.flatMap((section) => section.items).find((entry) => entry.value === view);
-  return item?.label ?? HIDDEN_VIEW_LABELS[view] ?? "Overview";
+  return item?.label ?? HIDDEN_VIEW_LABELS[view] ?? i18nT("s.0efc2e6be4");
 }
 
 export function parseAgentDetailView(value: string | null): AgentLocalDetailView {

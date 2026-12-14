@@ -28,6 +28,7 @@ import {
   RESPONSIBILITY_DELEGATION_MODE_OPTIONS,
 } from "@/lib/responsibilities";
 import { issueUrl } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export interface ResponsibilityDelegateTarget {
   id: string;
@@ -98,7 +99,7 @@ export function ResponsibilityDelegateDialog({
     const primaryAgent = ordered[0]?.id === primaryAgentId ? ordered[0] : null;
     const others = primaryAgent ? ordered.slice(1) : ordered;
     return [
-      ...(primaryAgent ? [{ id: "primary", label: "Your primary agent", options: [toOption(primaryAgent)] }] : []),
+      ...(primaryAgent ? [{ id: "primary", get label() { return i18nT("s.545a8d2865"); }, options: [toOption(primaryAgent)] }] : []),
       ...(others.length > 0 ? [{ id: "others", label: primaryAgent ? "Other agents" : undefined, options: others.map(toOption) }] : []),
     ];
   }, [ordered, primaryAgentId]);
@@ -166,11 +167,9 @@ export function ResponsibilityDelegateDialog({
           <div className="flex flex-col gap-4">
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
-                <CircleCheck className="size-5 text-(--status-task-icon-done)" aria-hidden="true" />
-                Task created
-              </DialogTitle>
+                <CircleCheck className="size-5 text-(--status-task-icon-done)" aria-hidden="true" />{i18nT("s.de1d015c28")}</DialogTitle>
               <DialogDescription>
-                {assignee ? `${assignee.name} has it.` : "The agent has it."} It is filed under {responsibility.title}.
+                {assignee ? i18nT("s.eaf2057cd8", { name: assignee.name }) : i18nT("s.402f7bc279")}{" "}{i18nT("s.a8046986d8")}{" "}{responsibility.title}.
               </DialogDescription>
             </DialogHeader>
             <Link
@@ -184,28 +183,26 @@ export function ResponsibilityDelegateDialog({
               <span>{created.issue.title}</span>
             </Link>
             <DialogFooter className="sm:justify-between">
-              <Button variant="ghost" onClick={() => setCreated(null)}>
-                Give another task
-              </Button>
-              <Button onClick={() => onOpenChange(false)}>Done</Button>
+              <Button variant="ghost" onClick={() => setCreated(null)}>{i18nT("s.85501281fd")}</Button>
+              <Button onClick={() => onOpenChange(false)}>{i18nT("s.e9b450d14b")}</Button>
             </DialogFooter>
           </div>
         ) : (
           <form className="flex flex-col gap-5" onSubmit={submit}>
             <DialogHeader>
-              <DialogTitle>New task for an agent</DialogTitle>
-              <DialogDescription>Creates a task under {responsibility.title} and gives it to the agent.</DialogDescription>
+              <DialogTitle>{i18nT("s.726d5dc572")}</DialogTitle>
+              <DialogDescription>{i18nT("s.2ea7fcb924")}{" "}{responsibility.title}{" "}{i18nT("s.d4c8b08578")}</DialogDescription>
             </DialogHeader>
 
             <div className="flex flex-col gap-2">
-              <span className="text-sm font-medium text-foreground">Who</span>
+              <span className="text-sm font-medium text-foreground">{i18nT("s.7d531617dd")}</span>
               <SearchableSelect<string, AgentOption>
                 value={effectiveAgentId}
                 groups={groups}
                 onValueChange={(value) => setAgentId(value)}
-                placeholder={agentsQuery.isPending ? "Loading agents…" : "Choose an agent"}
-                searchPlaceholder="Search agents…"
-                emptyMessage="No agents can take this. Add an agent first."
+                placeholder={agentsQuery.isPending ? i18nT("s.aa8e27d122") : i18nT("s.faaaf2b469")}
+                searchPlaceholder={i18nT("s.97ce8aa50f")}
+                emptyMessage={i18nT("s.ddd36080e5")}
                 loading={agentsQuery.isPending}
                 triggerAriaLabel="Agent"
                 disablePortal
@@ -222,7 +219,7 @@ export function ResponsibilityDelegateDialog({
             </div>
 
             <div className="flex flex-col gap-2">
-              <span className="text-sm font-medium text-foreground">How</span>
+              <span className="text-sm font-medium text-foreground">{i18nT("s.0c81abc87b")}</span>
               <RadioCardGroup
                 ariaLabel="How the agent works"
                 value={mode}
@@ -237,40 +234,36 @@ export function ResponsibilityDelegateDialog({
             </div>
 
             <label className="flex flex-col gap-2 text-sm">
-              <span className="font-medium text-foreground">What to do</span>
+              <span className="font-medium text-foreground">{i18nT("s.779b1d581e")}</span>
               <Input
                 ref={titleInput}
                 value={title}
                 maxLength={200}
-                placeholder="e.g. Draft the investor update"
+                placeholder={i18nT("s.591b6ffc2e")}
                 onChange={(event) => setTitle(event.target.value)}
                 required
               />
             </label>
             <label className="flex flex-col gap-2 text-sm">
-              <span className="font-medium text-foreground">
-                Anything else <span className="font-normal text-muted-foreground">(optional)</span>
+              <span className="font-medium text-foreground">{i18nT("s.ead9064285")}{" "}<span className="font-normal text-muted-foreground">{i18nT("s.b16c7ac6fa")}</span>
               </span>
               <Textarea
                 rows={3}
                 value={instructions}
-                placeholder="Context, constraints, or what done looks like"
+                placeholder={i18nT("s.3a97374fb6")}
                 onChange={(event) => setInstructions(event.target.value)}
               />
             </label>
 
             {delegate.error ? (
-              <p role="alert" className="text-sm text-destructive">
-                Couldn’t create the task. {describeError(delegate.error).body}
+              <p role="alert" className="text-sm text-destructive">{i18nT("s.3f1329984a")}{" "}{describeError(delegate.error).body}
               </p>
             ) : null}
 
             <DialogFooter className="sm:justify-between">
-              <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-                Cancel
-              </Button>
+              <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{i18nT("s.77dfd2135f")}</Button>
               <Button type="submit" disabled={!title.trim() || !effectiveAgentId || delegate.isPending}>
-                {delegate.isPending ? "Creating task…" : "Create task"}
+                {delegate.isPending ? i18nT("s.3ff0e29b3e") : i18nT("s.f1f1450ff8")}
               </Button>
             </DialogFooter>
           </form>

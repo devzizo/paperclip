@@ -94,6 +94,7 @@ import {
 } from "./connection-owner";
 import { describeError, errorStatus } from "@/api/errors";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 const APP_OAUTH_OUTCOME_CHANNEL = "paperclip.app-oauth-outcome";
 const OAUTH_POLL_TIMEOUT_MS = 5 * 60 * 1000;
@@ -147,7 +148,7 @@ export function AppDetail(props: { renderActions?: (connection: ToolConnection) 
   const { connectionId = "" } = useParams<{ connectionId: string }>();
   const connection = useQuery({ queryKey: queryKeys.tools.connection(connectionId), queryFn: ({ signal }) => toolsApi.getConnection(connectionId, { signal, fresh: true }), enabled: !!connectionId });
   const view = useQueryView(connection);
-  if (connection.isPending || view.kind === "reconnecting") return <p role="status">Loading connection…</p>;
+  if (connection.isPending || view.kind === "reconnecting") return <p role="status">{i18nT("s.f1e8532fa9")}</p>;
   if (view.kind === "error" && view.errorKind === "not_found") return <AppNotFound />;
   if (view.kind === "error") {
     return <QueryErrorState size="page" error={connection.error} action="load the connection" onRetry={view.retry} retrying={view.isFetching} />;
@@ -281,13 +282,13 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
     : grantsQuery.data?.capabilities.canConfigure === true;
   const grantsPending = grantsQuery.isLoading || grantsView.kind === "reconnecting";
   const reconnectUnavailableMessage = grantsPending
-    ? "Checking who can reconnect this identity…"
+    ? i18nT("s.343b80cf24")
     : grantsView.kind === "error"
-      ? "We couldn't verify who can reconnect this identity. Reload the page to try again."
+      ? i18nT("s.ceee3f7527")
       : managedIdentityGrant?.kind === "user"
         && managedPersonalUserId !== grantsQuery.data?.currentUserId
-        ? "The person this connection belongs to must reconnect it."
-        : "You don't have permission to reconnect this identity.";
+        ? i18nT("s.716e583853")
+        : i18nT("s.a8adf0b37f");
   const logoEntry = useMemo(
     () => galleryEntryFor((galleryQuery.data?.apps ?? []) as AppGalleryDisplayEntry[], connection, application),
     [galleryQuery.data, connection, application],
@@ -342,7 +343,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
   useEffect(() => {
     if (!activeTab) return;
     setBreadcrumbs([
-      { label: "Plugins", href: "/apps" },
+      { get label() { return i18nT("s.ab2e26dd8b"); }, href: "/apps" },
       ...(pluginHref ? [{ label: baseAppName, href: pluginHref }] : []),
       { label: appName },
     ]);
@@ -364,7 +365,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
     connectionId,
     connection,
     catalog,
-    onError: error => pushToast({ title: "Couldn't save that", body: describeError(error).body, tone: "error" }),
+    onError: error => pushToast({ title: i18nT("s.ea05af31ac"), body: describeError(error).body, tone: "error" }),
   });
   const profile = useMemo(
     () => (profilesQuery.data?.profiles ?? []).find((p) => p.profileKey === `app:${connectionId}`),
@@ -393,7 +394,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
     [connectionId, connection?.applicationId, active, profilesQuery.data?.profiles, policiesQuery.data?.policies, agents],
   );
   const dedicatedSharing = useDedicatedAccountSharing(connectionId, agentsQuery.data, grantsQuery.data?.dedicatedAgentIds,
-    (error) => pushToast({ title: "Couldn't share this account", body: describeError(error).body, tone: "error" }));
+    (error) => pushToast({ title: i18nT("s.ec2c5d48c9"), body: describeError(error).body, tone: "error" }));
   const disconnectRemote = useMutation({
     mutationFn: () => toolsApi.archiveConnection(connectionId),
     onSuccess: (removed) => {
@@ -408,7 +409,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       }));
       navigate("/apps");
     },
-    onError: (error) => pushToast({ title: "Couldn't disconnect", body: describeError(error).body, tone: "error" }),
+    onError: (error) => pushToast({ title: i18nT("s.7daa76f042"), body: describeError(error).body, tone: "error" }),
   });
   const [renaming, setRenaming] = useState(false);
   const [nameDraft, setNameDraft] = useState("");
@@ -422,7 +423,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't rename the app",
+        title: i18nT("s.02497952c7"),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -537,7 +538,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't update the connection",
+        title: i18nT("s.1addf0421b"),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -557,7 +558,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
         const message = oauthStartFailureMessage(error, describeError(error).body);
         setSignInError(message);
         pushToast({
-          title: "Couldn't start sign-in",
+          title: i18nT("s.7ead712aad"),
           body: message,
           tone: "error",
         });
@@ -569,7 +570,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       const message = oauthStartFailureMessage(error, describeError(error).body);
       setSignInError(message);
       pushToast({
-        title: "Couldn't start sign-in",
+        title: i18nT("s.7ead712aad"),
         body: message,
         tone: "error",
       });
@@ -607,7 +608,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
         const message = oauthStartFailureMessage(error, describeError(error).body);
         setSignInError(message);
         pushToast({
-          title: "Couldn't start sign-in",
+          title: i18nT("s.7ead712aad"),
           body: message,
           tone: "error",
         });
@@ -619,7 +620,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       const message = oauthStartFailureMessage(error, describeError(error).body);
       setSignInError(message);
       pushToast({
-        title: "Couldn't start sign-in",
+        title: i18nT("s.7ead712aad"),
         body: message,
         tone: "error",
       });
@@ -644,7 +645,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       queryClient.invalidateQueries({ queryKey: queryKeys.apps.attention(selectedCompanyId) });
       pushToast({
         title: `${appName} connected`,
-        body: "Sign-in finished and tools are ready.",
+        body: i18nT("s.3c7f48050e"),
         tone: "success",
       });
     };
@@ -755,10 +756,10 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       invalidateGrants();
       setAudienceOpenGrantId(null);
       pushToast({
-        title: "Audience saved",
+        title: i18nT("s.f96b2b362a"),
         body: (grant.members?.length ?? 0) === 0
           ? "Every organization member can use this identity."
-          : `${grant.members?.length} ${grant.members?.length === 1 ? "member" : "members"} can use this identity.`,
+          : `${grant.members?.length} ${grant.members?.length === 1 ? i18nT("s.6467baa3b1") : i18nT("s.f13eb5859f")} can use this identity.`,
         tone: "success",
       });
     },
@@ -778,16 +779,16 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       queryClient.invalidateQueries({ queryKey: queryKeys.tools.connections(selectedCompanyId!) });
       queryClient.invalidateQueries({ queryKey: queryKeys.apps.attention(selectedCompanyId!) });
       pushToast({
-        title: `Found ${result.discoveredCount} ${result.discoveredCount === 1 ? "action" : "actions"}`,
+        title: `Found ${result.discoveredCount} ${result.discoveredCount === 1 ? i18nT("s.34eb4c4ef0") : i18nT("s.326b426f9a")}`,
         body: result.quarantinedCount > 0
-          ? `${result.quarantinedCount} new ${result.quarantinedCount === 1 ? "action needs" : "actions need"} your OK.`
+          ? `${result.quarantinedCount} new ${result.quarantinedCount === 1 ? i18nT("s.acadcc4a43") : i18nT("s.3457d9ea5d")} your OK.`
           : undefined,
         tone: "success",
       });
     },
     onError: (error) =>
       pushToast({
-        title: "Couldn't refresh actions",
+        title: i18nT("s.3aa0594294"),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -799,8 +800,8 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       queryClient.invalidateQueries({ queryKey: queryKeys.tools.connectionGrants(connectionId) });
       queryClient.invalidateQueries({ queryKey: queryKeys.apps.attention(selectedCompanyId!) });
       pushToast({
-        title: "GitHub access refreshed",
-        body: "Account, installation, and repository access are current.",
+        title: i18nT("s.a160188d54"),
+        body: i18nT("s.8013371869"),
         tone: "success",
       });
     },
@@ -810,7 +811,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       queryClient.invalidateQueries({ queryKey: queryKeys.tools.connection(connectionId) });
       queryClient.invalidateQueries({ queryKey: queryKeys.apps.attention(selectedCompanyId!) });
       pushToast({
-        title: "Couldn't refresh GitHub access",
+        title: i18nT("s.890707558f"),
         body: describeError(error).body,
         tone: "error",
       });
@@ -855,7 +856,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
   }
 
   if (!selectedCompanyId) {
-    return <div className="p-6 text-sm text-muted-foreground">Select an organization to manage apps.</div>;
+    return <div className="p-6 text-sm text-muted-foreground">{i18nT("s.f6f2a610c9")}</div>;
   }
   if (connectionQuery.isLoading || connectionView.kind === "reconnecting") {
     return (
@@ -876,10 +877,10 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
     return <div className="max-w-4xl space-y-6 pb-12">
       <h1 className={cn("text-xl font-semibold", ANALYTICS_MASK_CLASS)}>{appName}</h1>
       <section role="status" className="space-y-3 rounded-lg border border-border bg-muted p-4">
-        <h2 className="text-sm font-semibold">Connection retired</h2>
+        <h2 className="text-sm font-semibold">{i18nT("s.53d5eb276e")}</h2>
         <p className="text-sm text-muted-foreground">{RETIRED_COMPOSIO_MESSAGE}</p>
-        <p className="text-sm text-muted-foreground">Remove each obsolete connection separately. Removing this one does not remove other connections.</p>
-        <Button variant="outline" onClick={() => navigate("/apps/connect?source=composio")}>Add Composio MCP connection</Button>
+        <p className="text-sm text-muted-foreground">{i18nT("s.bbbc9fa868")}</p>
+        <Button variant="outline" onClick={() => navigate("/apps/connect?source=composio")}>{i18nT("s.3fe190deb5")}</Button>
       </section>
       {grantsQuery.data?.capabilities.canConfigure === true && <DangerZone
         appName={appName}
@@ -942,7 +943,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
       startOAuth.mutate(services ? { workspaceServices: services } : undefined);
     });
   };
-  const status: StatusInfo = aiGrantRevoked ? { label: "Revoked", tone: "attention" } : statusFor(connection);
+  const status: StatusInfo = aiGrantRevoked ? { get label() { return i18nT("s.85f17ac049"); }, tone: "attention" } : statusFor(connection);
   const catalogAuthFailure = catalogView.kind === "error" && isCatalogAuthError(catalogView.error);
   const needsReconnect = !isSetupIncomplete && (
     connection.requiresReauthorization
@@ -986,7 +987,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 pb-12">
       {workspaceGate.dialog}
       <div className="flex flex-col gap-4">
-      <ConnectionBackLink label={pluginHref ? baseAppName : "Plugins"} href={pluginHref ?? "/apps"} />
+      <ConnectionBackLink label={pluginHref ? baseAppName : i18nT("s.ab2e26dd8b")} href={pluginHref ?? "/apps"} />
       <AppDetailHeader
         appName={appName}
         connection={connection}
@@ -1029,16 +1030,14 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
           <p className="min-w-0 flex-1 text-foreground">{signInError ?? oauthReturnMessage}</p>
           <div className="flex flex-wrap items-center gap-2">
             {canReconnect && connection.authKind === "oauth" ? (
-              <Button size="sm" onClick={startSignInForConnection} disabled={startOAuth.isPending || startPersonalAuth.isPending}>
-                Try signing in again
-              </Button>
+              <Button size="sm" onClick={startSignInForConnection} disabled={startOAuth.isPending || startPersonalAuth.isPending}>{i18nT("s.c265097df2")}</Button>
             ) : null}
             {canReconnect && customMcpChangeAuthHref ? (
               <Button size="sm" variant="outline" asChild>
-                <Link to={customMcpChangeAuthHref}>Change sign-in method</Link>
+                <Link to={customMcpChangeAuthHref}>{i18nT("s.909d8ed3c3")}</Link>
               </Button>
             ) : null}
-            <Button size="sm" variant="ghost" onClick={() => { setSignInError(null); clearOAuthReturnParams(); }}>Dismiss</Button>
+            <Button size="sm" variant="ghost" onClick={() => { setSignInError(null); clearOAuthReturnParams(); }}>{i18nT("s.70afe9eff3")}</Button>
           </div>
         </section>
       )}
@@ -1049,13 +1048,11 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
         >
           <div className="flex items-center gap-2 text-muted-foreground">
             <Loader2 className="size-4 animate-spin" aria-hidden />
-            <span>Waiting for sign-in to finish in the new tab…</span>
+            <span>{i18nT("s.df589d4c9d")}</span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {authorization.fallback}
-            <Button type="button" size="sm" variant="ghost" onClick={cancelPendingOAuth}>
-              Cancel
-            </Button>
+            <Button type="button" size="sm" variant="ghost" onClick={cancelPendingOAuth}>{i18nT("s.77dfd2135f")}</Button>
           </div>
         </section>
       )}
@@ -1085,9 +1082,7 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
 
       {activeTab === "review" && (
         isSetupIncomplete
-          ? <section className="rounded-lg border border-border bg-muted/40 px-4 py-4 text-sm text-muted-foreground">
-              Finish connecting {baseAppName} on the Permissions tab before reviewing its actions.
-            </section>
+          ? <section className="rounded-lg border border-border bg-muted/40 px-4 py-4 text-sm text-muted-foreground">{i18nT("s.1899b2cc9e")}{" "}{baseAppName}{" "}{i18nT("s.a1931a8e77")}</section>
           : reviewFailure
           ? <AppReadError failure={reviewFailure} onRetry={() => {
               void catalogQuery.refetch();
@@ -1190,10 +1185,8 @@ function StandardAppDetail({ renderActions, renderAgentSettings, renderConnectio
                 onReplaceAudience={(grant, memberUserIds) =>
                   replaceAudience.mutate({ grantId: grant.id, memberUserIds })}
               />
-              {connection.config?.sourceTemplateKey === "composio" ? <p className="px-4 text-sm text-muted-foreground">
-                These permissions apply to all apps available through this Composio connection. Manage app accounts and sign-in in Composio.
-              </p> : null}
-              {connection.config?.sourceTemplateKey !== "composio" && isRemoteMcpConnectorMethod(connection.config?.sourceTemplateKey, connection.config?.connectionMethodKey) && <p className="px-4 text-sm text-muted-foreground">Paperclip controls access to the tools listed here. App and action permissions inside these tools are managed in {baseAppName}.</p>}
+              {connection.config?.sourceTemplateKey === "composio" ? <p className="px-4 text-sm text-muted-foreground">{i18nT("s.3734de747d")}</p> : null}
+              {connection.config?.sourceTemplateKey !== "composio" && isRemoteMcpConnectorMethod(connection.config?.sourceTemplateKey, connection.config?.connectionMethodKey) && <p className="px-4 text-sm text-muted-foreground">{i18nT("s.b2c91df72b")}{" "}{baseAppName}.</p>}
               <PermissionsPanel
                 afterAgentAccess={<>{instructionsTemplate && <ConnectionInstructionsSettings key={connection.id} connection={connection} provider={instructionsTemplate.provider} template={instructionsTemplate.template} canConfigure={grantsQuery.data?.capabilities?.canConfigure ?? false} />}{renderAgentSettings?.(connection)}</>}
                 actions={actionsContent}
@@ -1336,18 +1329,16 @@ export function AppDetailHeader({
             }}
           >
             <Input
-              aria-label="App name"
+              aria-label={i18nT("s.c877cbb0e8")}
               value={nameDraft}
               onChange={(event) => onNameDraftChange(event.target.value)}
               className="h-9 w-64 text-lg font-semibold"
               autoFocus
             />
             <Button type="submit" size="sm" disabled={renamePending || !nameDraft.trim()}>
-              {renamePending ? <Loader2 className="size-3.5 animate-spin" /> : "Save"}
+              {renamePending ? <Loader2 className="size-3.5 animate-spin" /> : i18nT("s.efc007a393")}
             </Button>
-            <Button type="button" size="sm" variant="ghost" onClick={onRenameCancel} disabled={renamePending}>
-              Cancel
-            </Button>
+            <Button type="button" size="sm" variant="ghost" onClick={onRenameCancel} disabled={renamePending}>{i18nT("s.77dfd2135f")}</Button>
           </form>
         ) : (
           <div className="flex min-w-0 items-center gap-1.5">
@@ -1356,7 +1347,7 @@ export function AppDetailHeader({
               variant="ghost"
               size="icon-sm"
               className="shrink-0 text-muted-foreground"
-              aria-label="Rename app"
+              aria-label={i18nT("s.c5ca9db77e")}
               disabled={!canRename}
               onClick={onRenameStart}
             >
@@ -1368,8 +1359,7 @@ export function AppDetailHeader({
           <StatusBadge status={status} />
           {connection.config?.provider !== "agentmail" && actionCount !== null && (
             <span className="tabular-nums">
-              {actionCount} {actionCount === 1 ? "action" : "actions"} available
-            </span>
+              {actionCount} {actionCount === 1 ? i18nT("s.34eb4c4ef0") : i18nT("s.326b426f9a")}{" "}{i18nT("s.7b231a50a4")}</span>
           )}
           {hint ? <span>{hint}</span> : null}
           {unverifiedHost ? <UnverifiedServerBadge host={unverifiedHost} /> : null}
@@ -1383,8 +1373,8 @@ export function AppDetailHeader({
 /** Returns from a connection to the plugin it belongs to, or to the marketplace when it has none. */
 export function ConnectionBackLink({ label, href }: { label: string; href: string }) {
   return (
-    <Button asChild variant="ghost" size="sm" className="-ml-3 h-8 self-start text-muted-foreground">
-      <Link to={href} aria-label={`Back to ${label}`}>
+    <Button asChild variant="ghost" size="sm" className="-ms-3 h-8 self-start text-muted-foreground">
+      <Link to={href} aria-label={i18nT("s.0cc8a529ed", { label: label })}>
         <ArrowLeft aria-hidden />
         {label}
       </Link>
@@ -1403,7 +1393,7 @@ function ConnectionTabs({ connectionId, active }: { connectionId: string; active
   });
   const waiting = (counts.data?.pendingActionRequestCount ?? 0) + ((counts.data?.quarantinedCatalogEntryCount ?? 0) > 0 ? 1 : 0);
   return (
-    <nav aria-label="Connection sections" className="flex items-center gap-1">
+    <nav aria-label={i18nT("s.4a60b9c4af")} className="flex items-center gap-1">
       {APP_TABS.map((tab) => (
         <Link
           key={tab.key}
@@ -1418,7 +1408,7 @@ function ConnectionTabs({ connectionId, active }: { connectionId: string; active
           {tab.key === "review" && waiting > 0 ? (
             <span className="inline-flex h-5 items-center rounded-md bg-(--status-task-todo)/15 px-1.5 text-xs font-normal text-(--status-task-icon-todo) tabular-nums">
               {waiting}
-              <span className="sr-only"> needing review</span>
+              <span className="sr-only">{" "}{i18nT("s.8b71eb2262")}</span>
             </span>
           ) : null}
         </Link>
@@ -1431,7 +1421,7 @@ function ToolsLoading({ mcpActions = false }: { mcpActions?: boolean }) {
   return (
     <div className="flex items-center gap-2 py-8 text-sm text-muted-foreground" role="status">
       <Loader2 className="h-4 w-4 animate-spin" />
-      {mcpActions ? "Loading MCP actions, this may take a minute." : "Loading tools…"}
+      {mcpActions ? i18nT("s.7e59d67348") : i18nT("s.8237fcee11")}
     </div>
   );
 }
@@ -1518,18 +1508,18 @@ type StatusInfo = { label: string; tone: "connected" | "attention" | "paused" };
 
 function statusFor(connection: ToolConnection): StatusInfo {
   if (isFirstSignInDraft(connection)) {
-    return { label: "Setup incomplete", tone: "attention" };
+    return { get label() { return i18nT("s.7eeb2573b1"); }, tone: "attention" };
   }
   if (connection.status === "draft") {
-    return { label: "Needs attention", tone: "attention" };
+    return { get label() { return i18nT("s.a126722ec0"); }, tone: "attention" };
   }
   if (connection.enabled === false || connection.status === "disabled") {
-    return { label: "Paused", tone: "paused" };
+    return { get label() { return i18nT("s.c7dfb6f1d9"); }, tone: "paused" };
   }
   if (isAttentionHealthStatus(connection.healthStatus) || (connection.connectionPurpose === "ai" && (connection.healthStatus !== "ok" || aiSubscriptionNeedsIsolatedLogin(connection.config)))) {
-    return { label: "Needs attention", tone: "attention" };
+    return { get label() { return i18nT("s.a126722ec0"); }, tone: "attention" };
   }
-  return { label: "Connected", tone: "connected" };
+  return { get label() { return i18nT("s.c2f9b7b489"); }, tone: "connected" };
 }
 
 function StatusBadge({ status }: { status: StatusInfo }) {

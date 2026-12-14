@@ -46,10 +46,10 @@ export function panelLeadKind(a: LabArtifact, failed: boolean): PanelLeadKind {
 }
 
 /** The well: the mono fill, the object's column at the left, the words' margin at the right. */
-const WELL = "relative flex h-25 min-w-0 gap-6 overflow-hidden rounded-(--hy-radius-glyph) bg-(--hy-well-mono) pl-6 pr-3 @max-xs:gap-4 @max-xs:pl-4";
+const WELL = "relative flex h-25 min-w-0 gap-6 overflow-hidden rounded-(--hy-radius-glyph) bg-(--hy-well-mono) ps-6 pe-3 @max-xs:gap-4 @max-xs:ps-4";
 const COLUMN = "w-26 shrink-0 @max-xs:w-20";
 /** The glyph's column with the well's left margin: where the play button goes on a named well. */
-const COLUMN_HIT = "inset-y-0 left-6 w-26 @max-xs:left-4 @max-xs:w-20";
+const COLUMN_HIT = "inset-y-0 start-6 w-26 @max-xs:start-4 @max-xs:w-20";
 const MONO = "text-(length:--text-micro) leading-4";
 
 /** The named well's facts: the headline (a count, else the size) and, under a count, the size. */
@@ -114,7 +114,7 @@ export function PanelPicture({ artifact, onError }: { artifact: LabArtifact; onE
 }
 
 const PLAY_RING = "focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-(--hy-on-kind)";
-const DURATION = "absolute bottom-2 right-2 rounded-(--rad-4) bg-(--hy-scrim) px-1.5 py-1 font-mono text-(length:--text-micro) leading-none text-(--hy-on-kind)";
+const DURATION = "absolute bottom-2 end-2 rounded-(--rad-4) bg-(--hy-scrim) px-1.5 py-1 font-mono text-(length:--text-micro) leading-none text-(--hy-on-kind)";
 
 /** The play button over a lead, above the card's stretched action. The disc is its visible state: it darkens under the pointer and grows while pressed. */
 function PlayButton({ artifact, duration, onPlay, className }: { artifact: LabArtifact; duration: boolean; onPlay: () => void; className: string }) {

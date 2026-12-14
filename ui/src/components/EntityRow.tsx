@@ -131,7 +131,7 @@ export function EntityRow({
   const body = secondaryRow ? (
     <>
       <div className="flex items-center gap-3">{content}</div>
-      <div className={cn("mt-1 pl-5", secondaryRowClassName)}>{secondaryRow}</div>
+      <div className={cn("mt-1 ps-5", secondaryRowClassName)}>{secondaryRow}</div>
     </>
   ) : (
     content

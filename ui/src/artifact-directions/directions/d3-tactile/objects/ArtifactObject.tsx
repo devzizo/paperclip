@@ -42,7 +42,7 @@ const TOP_FLAG_AT: Partial<Record<LabKind, string>> = {
 };
 
 /** Where the unlabelled flag stands: past a slide's index tab; over a ledger's punched margin, clear of its column heads. */
-const NUB_AT: Partial<Record<LabKind, string>> = { slides: "left-3/5", sheet: "left-0" };
+const NUB_AT: Partial<Record<LabKind, string>> = { slides: "left-3/5", sheet: "start-0" };
 
 /** Objects taller than wide; a surface may let these stand proud of what they rest on. */
 export const isPortraitKind = (kind: LabKind) => kind === "document" || kind === "pdf" || kind === "code" || kind === "file";

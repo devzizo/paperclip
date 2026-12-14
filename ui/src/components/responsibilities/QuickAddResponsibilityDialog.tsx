@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { NativeSelect } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { queryKeys } from "@/lib/queryKeys";
+import { t as i18nT } from "@/i18n";
 
 const NO_AREA = "";
 
@@ -79,25 +80,25 @@ export function QuickAddResponsibilityDialog({
       <DialogContent className="sm:max-w-lg" aria-describedby={undefined}>
         <form className="flex flex-col gap-5" onSubmit={submit}>
           <DialogHeader>
-            <DialogTitle>New responsibility</DialogTitle>
+            <DialogTitle>{i18nT("s.ef7ca0835c")}</DialogTitle>
           </DialogHeader>
           <label className="flex flex-col gap-1.5 text-sm">
-            <span className="font-medium text-foreground">What must be true?</span>
+            <span className="font-medium text-foreground">{i18nT("s.da4b2523bb")}</span>
             <Textarea
               autoFocus
               rows={2}
               value={text}
               maxLength={200}
-              placeholder="e.g. Every customer question gets an answer within a day."
+              placeholder={i18nT("s.0bd09aede9")}
               onChange={(event) => setText(event.target.value)}
               onKeyDown={onKeyDown}
             />
           </label>
           {areas.length > 0 ? (
             <label className="flex flex-col gap-1.5 text-sm">
-              <span className="font-medium text-foreground">Area</span>
+              <span className="font-medium text-foreground">{i18nT("s.2745debaa6")}</span>
               <NativeSelect value={areaId} onChange={(event) => setAreaChoice(event.target.value)}>
-                <option value={NO_AREA}>No area</option>
+                <option value={NO_AREA}>{i18nT("s.59c9753199")}</option>
                 {areas.map((area) => (
                   <option key={area.id} value={area.id}>{area.title}</option>
                 ))}
@@ -105,16 +106,13 @@ export function QuickAddResponsibilityDialog({
             </label>
           ) : null}
           {create.error ? (
-            <p role="alert" className="text-sm text-destructive">
-              Couldn’t add the responsibility. {describeError(create.error).body}
+            <p role="alert" className="text-sm text-destructive">{i18nT("s.5d05b09a83")}{" "}{describeError(create.error).body}
             </p>
           ) : null}
           <DialogFooter className="items-center sm:justify-between">
-            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
-            </Button>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{i18nT("s.77dfd2135f")}</Button>
             <Button type="submit" disabled={!sentence || create.isPending}>
-              {create.isPending ? "Adding…" : "Add responsibility"}
+              {create.isPending ? i18nT("s.ffb2e628b0") : i18nT("s.a75691f5b1")}
             </Button>
           </DialogFooter>
         </form>

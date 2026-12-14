@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { QuotaBar } from "./QuotaBar";
 import { CostAmount } from "./CostAmount";
 import { billingTypeDisplayName, formatCents, formatTokens, providerDisplayName } from "@/lib/utils";
+import { t as i18nT, enOnly } from "@/i18n";
 
 interface BillerSpendCardProps {
   row: CostByBiller;
@@ -63,13 +64,11 @@ export function BillerSpendCard({
               {providerDisplayName(row.biller)}
             </CardTitle>
             <CardDescription className="text-xs mt-0.5">
-              <span className="font-mono">{formatTokens(row.inputTokens + row.cachedInputTokens)}</span> in
+              <span className="font-mono">{formatTokens(row.inputTokens + row.cachedInputTokens)}</span>{" "}{i18nT("s.af10ef20dd")}{" · "}
+              <span className="font-mono">{formatTokens(row.outputTokens)}</span>{" "}{i18nT("s.f4800df8d1")}{" · "}
+              {row.providerCount}{" "}{i18nT("s.90c5d1358d")}{enOnly(row.providerCount === 1 ? "" : "s")}
               {" · "}
-              <span className="font-mono">{formatTokens(row.outputTokens)}</span> out
-              {" · "}
-              {row.providerCount} provider{row.providerCount === 1 ? "" : "s"}
-              {" · "}
-              {row.modelCount} model{row.modelCount === 1 ? "" : "s"}
+              {row.modelCount}{" "}{i18nT("s.1d06a0d76f")}{enOnly(row.modelCount === 1 ? "" : "s")}
             </CardDescription>
           </div>
           <div className="text-xl shrink-0">
@@ -82,30 +81,27 @@ export function BillerSpendCard({
       <CardContent className="px-4 pb-4 pt-3 space-y-4">
         {showBudgetUtilization && budgetMonthlyCents > 0 && (
           <QuotaBar
-            label="Period spend"
+            label={i18nT("s.a79b4342ca")}
             percentUsed={budgetPct}
             leftLabel={formatCents(row.costCents)}
-            rightLabel={`${Math.round(budgetPct)}% of company budget`}
+            rightLabel={i18nT("s.c0256722ed", { v0: Math.round(budgetPct) })}
           />
         )}
 
         <div className="text-xs text-muted-foreground">
-          {row.apiRunCount > 0 ? `${row.apiRunCount} metered run${row.apiRunCount === 1 ? "" : "s"}` : "0 metered runs"}
+          {row.apiRunCount > 0 ? i18nT("s.e6009868ba", { apiRunCount: row.apiRunCount, v1: enOnly(row.apiRunCount === 1 ? "" : "s") }) : i18nT("s.864ea09525")}
           {" · "}
           {row.subscriptionRunCount > 0
-            ? `${row.subscriptionRunCount} subscription run${row.subscriptionRunCount === 1 ? "" : "s"}`
-            : "0 subscription runs"}
+            ? i18nT("s.9cfba0216c", { subscriptionRunCount: row.subscriptionRunCount, v1: enOnly(row.subscriptionRunCount === 1 ? "" : "s") })
+            : i18nT("s.5e717c1a3e")}
           {" · "}
-          {formatCents(weekSpendCents)} this week
-        </div>
+          {formatCents(weekSpendCents)}{" "}{i18nT("s.dae1e5f83a")}</div>
 
         {billingTypeBreakdown.length > 0 && (
           <>
             <div className="border-t border-border" />
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
-                Billing types
-              </p>
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{i18nT("s.3a5133a174")}</p>
               <div className="space-y-1.5">
                 {billingTypeBreakdown.map(([billingType, costCents]) => (
                   <div key={billingType} className="flex items-center justify-between gap-2 text-xs">
@@ -122,18 +118,15 @@ export function BillerSpendCard({
           <>
             <div className="border-t border-border" />
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
-                Upstream providers
-              </p>
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">{i18nT("s.32f7074c52")}</p>
               <div className="space-y-1.5">
                 {providerBreakdown.map((entry) => (
                   <div key={entry.provider} className="flex items-center justify-between gap-2 text-xs">
                     <span className="text-muted-foreground">{providerDisplayName(entry.provider)}</span>
-                    <div className="text-right tabular-nums">
+                    <div className="text-end tabular-nums">
                       <div className="font-medium">{formatCents(entry.costCents)}</div>
                       <div className="text-muted-foreground">
-                        {formatTokens(entry.inputTokens + entry.outputTokens)} tok
-                      </div>
+                        {formatTokens(entry.inputTokens + entry.outputTokens)}{" "}{i18nT("s.79bead8e6d")}</div>
                     </div>
                   </div>
                 ))}

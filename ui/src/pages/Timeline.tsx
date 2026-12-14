@@ -31,6 +31,7 @@ import { formatDuration, TIMELINE_COLORS } from "@/lib/timeline/layout";
 import { cn } from "@/lib/utils";
 import { useLocation } from "@/lib/router";
 import { useStreamlinedUiEnabled } from "@/hooks/useStreamlinedUiEnabled";
+import { t as i18nT, enOnly } from "@/i18n";
 
 type RangePreset = "today" | "7d" | "30d" | "custom";
 const TIMELINE_PAGE_LIMIT = 500;
@@ -129,8 +130,8 @@ function rangeWindow(range: DateRangeState): Pick<WorkTimelineParams, "from" | "
 }
 
 function rangeError(range: DateRangeState): string | null {
-  if (!range.fromDate || !range.toDate) return "Choose a start and end date.";
-  if (!rangeWindow(range)) return "Start date must be before end date.";
+  if (!range.fromDate || !range.toDate) return i18nT("s.4b2a620505");
+  if (!rangeWindow(range)) return i18nT("s.0724ce628d");
   return null;
 }
 
@@ -229,7 +230,7 @@ function Segmented<T extends string>({
           aria-pressed={value === opt.value}
           className={cn(
             "px-3 py-1.5 text-xs transition-colors",
-            i > 0 && "border-l border-border",
+            i > 0 && "border-s border-border",
             value === opt.value
               ? "bg-primary text-primary-foreground"
               : "bg-card text-foreground hover:bg-muted",
@@ -247,24 +248,16 @@ function TimelineLegend() {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-3.5 py-2 text-xs text-muted-foreground">
       <span className="flex items-center gap-1.5">
-        <span className="h-2.5 w-4 rounded-sm" style={{ backgroundColor: TIMELINE_COLORS.delegated }} />
-        Delegated
-      </span>
+        <span className="h-2.5 w-4 rounded-sm" style={{ backgroundColor: TIMELINE_COLORS.delegated }} />{i18nT("s.904470db59")}</span>
       <span className="flex items-center gap-1.5">
-        <span className="h-2.5 w-4 rounded-sm" style={{ backgroundColor: TIMELINE_COLORS.automation }} />
-        Automation
-      </span>
+        <span className="h-2.5 w-4 rounded-sm" style={{ backgroundColor: TIMELINE_COLORS.automation }} />{i18nT("s.a15fde5173")}</span>
       <span className="flex items-center gap-1.5">
         <span
           className="h-2.5 w-4 rounded-sm border border-dashed bg-transparent"
           style={{ borderColor: TIMELINE_COLORS.cancelled }}
-        />
-        Cancelled
-      </span>
+        />{i18nT("s.a1bf92eff4")}</span>
       <span className="flex items-center gap-1.5">
-        <span className="h-3.5 w-0.5" style={{ backgroundColor: TIMELINE_COLORS.now }} />
-        Now
-      </span>
+        <span className="h-3.5 w-0.5" style={{ backgroundColor: TIMELINE_COLORS.now }} />{i18nT("s.e3b8204056")}</span>
     </div>
   );
 }
@@ -275,11 +268,11 @@ function TimelineSummaryStats({
   summary: ReturnType<typeof timelineSummary>;
 }) {
   const stats: { label: string; value: string; icon: LucideIcon }[] = [
-    { label: "Runs", value: formatInteger(summary.runs), icon: GanttChartSquare },
-    { label: "Agents", value: formatInteger(summary.agents), icon: Bot },
-    { label: "Run time", value: formatDuration(0, summary.activeMs), icon: Clock3 },
+    { get label() { return i18nT("s.fcde5c325d"); }, value: formatInteger(summary.runs), icon: GanttChartSquare },
+    { get label() { return i18nT("s.64acf7e2a7"); }, value: formatInteger(summary.agents), icon: Bot },
+    { get label() { return i18nT("s.0e53901271"); }, value: formatDuration(0, summary.activeMs), icon: Clock3 },
     {
-      label: "Tokens used",
+      get label() { return i18nT("s.57b5c2abbd"); },
       value: summary.totalTokens > 0 ? formatCompactInteger(summary.totalTokens) : "Not tracked",
       icon: Coins,
     },
@@ -360,7 +353,7 @@ export function Timeline({ embedded = false }: { embedded?: boolean } = {}) {
   if (!selectedCompanyId) {
     return (
       <>
-        <EmptyState icon={GanttChartSquare} message="Select an organization to view its work timeline." />
+        <EmptyState icon={GanttChartSquare} message={i18nT("s.1e7f0e783e")} />
       </>
     );
   }
@@ -369,7 +362,7 @@ export function Timeline({ embedded = false }: { embedded?: boolean } = {}) {
     <div className="flex items-center gap-2">
       <GanttChartSquare className="h-6 w-6 text-muted-foreground" />
       <h1 className="text-3xl font-semibold tracking-tight">
-        {scopedProjectId ? "Project Timeline" : "Work Timeline"}
+        {scopedProjectId ? i18nT("s.8f42135ac1") : i18nT("s.2abae28bd8")}
       </h1>
     </div>
   );
@@ -394,9 +387,7 @@ export function Timeline({ embedded = false }: { embedded?: boolean } = {}) {
   const summary = data ? timelineSummary(data, visibleWindow ?? dataWindow(data)) : null;
 
   const rangeControls = (
-    <label data-canonical-toolbar="timeline-range" className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-muted-foreground">
-      Range
-      <Segmented
+    <label data-canonical-toolbar="timeline-range" className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-muted-foreground">{i18nT("s.a16c5bbe4b")}<Segmented
         value={rangePreset}
         onChange={(preset) => {
           if (preset === "custom") return;
@@ -404,9 +395,9 @@ export function Timeline({ embedded = false }: { embedded?: boolean } = {}) {
           setDateRange(presetRange(preset));
         }}
         options={[
-          { value: "today", label: "Today" },
-          { value: "7d", label: "7 days" },
-          { value: "30d", label: "30 days" },
+          { value: "today", get label() { return i18nT("s.24345a1437"); } },
+          { value: "7d", get label() { return i18nT("s.0a8dd6adce"); } },
+          { value: "30d", get label() { return i18nT("s.7d4278a875"); } },
         ]}
       />
       <Input
@@ -417,9 +408,9 @@ export function Timeline({ embedded = false }: { embedded?: boolean } = {}) {
           setDateRange((prev) => ({ ...prev, fromDate: event.target.value }));
         }}
         className="h-8 w-(--sz-150px) text-xs"
-        aria-label="Timeline start date"
+        aria-label={i18nT("s.079ab46841")}
       />
-      <span>to</span>
+      <span>{i18nT("s.4374aaee24")}</span>
       <Input
         type="date"
         value={dateRange.toDate}
@@ -428,7 +419,7 @@ export function Timeline({ embedded = false }: { embedded?: boolean } = {}) {
           setDateRange((prev) => ({ ...prev, toDate: event.target.value }));
         }}
         className="h-8 w-(--sz-150px) text-xs"
-        aria-label="Timeline end date"
+        aria-label={i18nT("s.38086d4d2d")}
       />
     </label>
   );
@@ -436,14 +427,14 @@ export function Timeline({ embedded = false }: { embedded?: boolean } = {}) {
   const toolbar = (
     <div className="flex flex-wrap items-start gap-3">
       {summary && <TimelineSummaryStats summary={summary} />}
-      <div data-canonical-toolbar="timeline-zoom" role="toolbar" className="ml-auto flex items-center gap-1 pt-3" aria-label="Timeline zoom controls">
+      <div data-canonical-toolbar="timeline-zoom" role="toolbar" className="ms-auto flex items-center gap-1 pt-3" aria-label={i18nT("s.33e04d07b5")}>
         <Button
           type="button"
           variant="outline"
           size="icon-xs"
           onClick={() => adjustZoom(0.8)}
-          aria-label="Zoom out"
-          title="Zoom out"
+          aria-label={i18nT("s.a4ae4b24a1")}
+          title={i18nT("s.a4ae4b24a1")}
         >
           <Minus className="h-3 w-3" />
         </Button>
@@ -452,8 +443,8 @@ export function Timeline({ embedded = false }: { embedded?: boolean } = {}) {
           variant="outline"
           size="icon-xs"
           onClick={() => adjustZoom(1.25)}
-          aria-label="Zoom in"
-          title="Zoom in"
+          aria-label={i18nT("s.4fc05f2763")}
+          title={i18nT("s.4fc05f2763")}
         >
           <Plus className="h-3 w-3" />
         </Button>
@@ -462,8 +453,8 @@ export function Timeline({ embedded = false }: { embedded?: boolean } = {}) {
           variant="outline"
           size="icon-xs"
           onClick={resetZoom}
-          aria-label="Reset zoom"
-          title="Reset zoom"
+          aria-label={i18nT("s.e5737972ce")}
+          title={i18nT("s.e5737972ce")}
         >
           <RotateCcw className="h-3 w-3" />
         </Button>
@@ -493,7 +484,7 @@ export function Timeline({ embedded = false }: { embedded?: boolean } = {}) {
       {error && (
         <EmptyState
           icon={GanttChartSquare}
-          message="Couldn't load the timeline. The aggregation endpoint may be unavailable."
+          message={i18nT("s.3afc32f71e")}
         />
       )}
 
@@ -502,7 +493,7 @@ export function Timeline({ embedded = false }: { embedded?: boolean } = {}) {
           <div className="space-y-3">
             <EmptyState
               icon={GanttChartSquare}
-              message={scopedProjectId ? "No project activity in this window." : "No activity in this window."}
+              message={scopedProjectId ? i18nT("s.dd03283cd9") : i18nT("s.f3a026e8ed")}
             />
             <div className="flex flex-wrap items-center justify-end gap-3">
               {rangeControls}
@@ -526,9 +517,9 @@ export function Timeline({ embedded = false }: { embedded?: boolean } = {}) {
             </Card>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-muted-foreground">
-                {data.spans.length} run{data.spans.length === 1 ? "" : "s"} ·{" "}
-                {new Date(data.window.from).toLocaleString()} to {new Date(data.window.to).toLocaleString()}
-                {data.window.capped ? " · window capped" : ""}
+                {data.spans.length}{" "}{i18nT("s.df6ad19037")}{enOnly(data.spans.length === 1 ? "" : "s")} ·{" "}
+                {new Date(data.window.from).toLocaleString()}{" "}{i18nT("s.4374aaee24")}{" "}{new Date(data.window.to).toLocaleString()}
+                {data.window.capped ? i18nT("s.d3d3c36047") : ""}
               </p>
               {rangeControls}
             </div>

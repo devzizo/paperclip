@@ -1,6 +1,7 @@
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { t as i18nT } from "@/i18n";
 
 export interface FilterValue {
   key: string;
@@ -20,20 +21,18 @@ export function FilterBar({ filters, onRemove, onClear }: FilterBarProps) {
   return (
     <div className="flex items-center gap-2 flex-wrap">
       {filters.map((f) => (
-        <Badge key={f.key} variant="secondary" className="gap-1 pr-1">
+        <Badge key={f.key} variant="secondary" className="gap-1 pe-1">
           <span className="text-muted-foreground">{f.label}:</span>
           <span>{f.value}</span>
           <button
-            className="ml-1 rounded-full hover:bg-accent p-0.5"
+            className="ms-1 rounded-full hover:bg-accent p-0.5"
             onClick={() => onRemove(f.key)}
           >
             <X className="h-3 w-3" />
           </button>
         </Badge>
       ))}
-      <Button variant="ghost" size="sm" className="text-xs h-6" onClick={onClear}>
-        Clear all
-      </Button>
+      <Button variant="ghost" size="sm" className="text-xs h-6" onClick={onClear}>{i18nT("s.c043160a89")}</Button>
     </div>
   );
 }

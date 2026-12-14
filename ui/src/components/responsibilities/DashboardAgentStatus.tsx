@@ -53,6 +53,7 @@ import { ResponsibilitiesEmpty } from "./ResponsibilitiesEmpty";
 import { HEALTH_ICON, HealthDot, ProposalsNotice } from "./ResponsibilityViewParts";
 import { ViewSwitcher } from "./ViewSwitcher";
 import type { DashboardViewProps } from "./view-props";
+import { t as i18nT } from "@/i18n";
 
 const AVATAR_LIMIT = 5;
 const STATUS_OPTIONS = RESPONSIBILITY_STATUS_REPORT_STATUSES.map((value) => ({ value, label: RESPONSIBILITY_STATUS_REPORT_LABEL[value] }));
@@ -93,7 +94,7 @@ export function AgentStatusChip({ kind, label, quiet, outOfDate, className }: {
       <HealthDot health={AGENT_STATUS_HEALTH[kind]} className="size-2" />
       {label}
       {outOfDate ? <Clock aria-hidden="true" className="size-3 shrink-0" /> : null}
-      {outOfDate ? <span className="sr-only"> (out of date)</span> : null}
+      {outOfDate ? <span className="sr-only">{" "}{i18nT("s.ef3dcb9495")}</span> : null}
     </span>
   );
 }
@@ -119,9 +120,9 @@ function Tile({ tile }: { tile: AgentStatusTile }) {
 function AgentStack({ agentIds, agentsById }: { agentIds: readonly string[]; agentsById: ReadonlyMap<string, Agent> }) {
   if (agentIds.length === 0) return null;
   const shown = agentIds.slice(0, AVATAR_LIMIT);
-  const names = agentIds.map((id) => agentsById.get(id)?.name ?? "An agent");
+  const names = agentIds.map((id) => agentsById.get(id)?.name ?? i18nT("s.d95187e699"));
   return (
-    <span className="flex shrink-0 items-center gap-1" aria-label={`Reporting here: ${names.join(", ")}`} role="img">
+    <span className="flex shrink-0 items-center gap-1" aria-label={i18nT("s.0f4ea2a900", { v0: names.join(", ") })} role="img">
       <span className="flex -space-x-1">
         {shown.map((id) => (
           <AgentAvatar key={id} agent={agentsById.get(id) ?? { id }} name={agentsById.get(id)?.name} size={20} />
@@ -152,7 +153,7 @@ function ReporterCell({ row, actions }: { row: AgentStatusRow; actions: RowActio
           <span className="truncate">{author}</span>
         </span>
         <span className={cn("text-xs", row.outOfDate ? "text-(--status-task-icon-todo)" : "text-muted-foreground")}>
-          {row.outOfDate ? `Out of date · written ${writtenAgo(row.writtenAt, actions.now)}` : `Written ${writtenAgo(row.writtenAt, actions.now)}`}
+          {row.outOfDate ? i18nT("s.f2ec415602", { v0: writtenAgo(row.writtenAt, actions.now) }) : `Written ${writtenAgo(row.writtenAt, actions.now)}`}
         </span>
       </div>
     );
@@ -166,7 +167,7 @@ function ReporterCell({ row, actions }: { row: AgentStatusRow; actions: RowActio
         </span>
       ) : null}
       <span className="text-xs text-muted-foreground">
-        {!reporterName ? "No agent can report yet" : row.updateRequested ? "Asked for an update" : "No report yet"}
+        {!reporterName ? i18nT("s.3441001294") : row.updateRequested ? i18nT("s.4d9475ab91") : i18nT("s.4dcfd52db5")}
       </span>
     </div>
   );
@@ -195,7 +196,7 @@ const AgentStatusRowItem = memo(function AgentStatusRowItem({ row, actions }: { 
         </Link>
         <p className="text-xs text-muted-foreground" data-status-message="">
           {row.message}
-          {row.source === "number" ? <span className="text-muted-foreground"> · From the number, not from an agent</span> : null}
+          {row.source === "number" ? <span className="text-muted-foreground">{" "}{i18nT("s.2a268be51e")}</span> : null}
         </p>
       </div>
       <div className="flex min-w-0 flex-col gap-0.5 @4xl:w-40 @4xl:shrink-0" data-status-metric="">
@@ -208,12 +209,12 @@ const AgentStatusRowItem = memo(function AgentStatusRowItem({ row, actions }: { 
             </span>
           </>
         ) : (
-          <span className="text-xs text-muted-foreground">No metric yet</span>
+          <span className="text-xs text-muted-foreground">{i18nT("s.d3ea92e5a0")}</span>
         )}
       </div>
       <div className="@4xl:w-32 @4xl:shrink-0">
         <AgentStatusChip kind={row.kind} label={row.label} quiet={row.source === "number" || row.outOfDate} outOfDate={row.outOfDate} />
-        {row.source === "number" ? <span className="sr-only"> (from the number)</span> : null}
+        {row.source === "number" ? <span className="sr-only">{" "}{i18nT("s.48f5abb5b7")}</span> : null}
       </div>
       <div className="relative z-10 flex flex-col items-start gap-2 @4xl:w-48 @4xl:shrink-0">
         <ReporterCell row={row} actions={actions} />
@@ -225,10 +226,10 @@ const AgentStatusRowItem = memo(function AgentStatusRowItem({ row, actions }: { 
             className="text-muted-foreground"
             disabled={!reporterName || row.updateRequested || asking}
             data-ask-update=""
-            aria-label={reporterName && !row.updateRequested ? `Ask ${reporterName} for an update on ${responsibility.title}` : undefined}
+            aria-label={reporterName && !row.updateRequested ? i18nT("s.333a090387", { reporterName: reporterName, title: responsibility.title }) : undefined}
             onClick={() => actions.onAsk(row)}
           >
-            {!reporterName ? "No agent to ask" : row.updateRequested ? `Waiting for ${reporterName}` : asking ? "Asking…" : "Ask for an update"}
+            {!reporterName ? i18nT("s.79a8fa24d1") : row.updateRequested ? i18nT("s.1840d59cc5", { reporterName: reporterName }) : asking ? i18nT("s.b18ce81df5") : i18nT("s.3c9571b211")}
           </Button>
           <Button
             type="button"
@@ -236,11 +237,9 @@ const AgentStatusRowItem = memo(function AgentStatusRowItem({ row, actions }: { 
             variant="ghost"
             className="text-muted-foreground"
             data-edit-status=""
-            aria-label={`Edit the status of ${responsibility.title}`}
+            aria-label={i18nT("s.e537397427", { title: responsibility.title })}
             onClick={() => actions.onEdit(row)}
-          >
-            Edit
-          </Button>
+          >{i18nT("s.5301648dcf")}</Button>
         </div>
       </div>
     </li>
@@ -272,17 +271,17 @@ function AreaTable({
             aria-expanded={expanded}
             aria-controls={listId}
             onClick={onToggle}
-            className="flex w-full flex-col gap-3 px-5 py-4 text-left transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring @3xl:flex-row @3xl:items-center @3xl:gap-6"
+            className="flex w-full flex-col gap-3 px-5 py-4 text-start transition-colors hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring @3xl:flex-row @3xl:items-center @3xl:gap-6"
           >
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="truncate text-base font-semibold text-foreground">
-                {group.area?.title ?? "Not in an area"}
-                {group.area?.status === "archived" ? <span className="font-normal text-muted-foreground"> · Archived</span> : null}
+                {group.area?.title ?? i18nT("s.694c84912c")}
+                {group.area?.status === "archived" ? <span className="font-normal text-muted-foreground">{" "}{i18nT("s.25c25add4e")}</span> : null}
               </span>
               <span className="line-clamp-2 text-sm font-normal text-muted-foreground" data-area-headline="">
                 {headline
                   ? `${headline.text}${headline.by ? ` (${headline.by})` : headline.fromNumber ? " (from the number)" : ""}`
-                  : "Nothing you own is filed here yet."}
+                  : i18nT("s.7ffc2a845d")}
               </span>
             </span>
             <span className="flex flex-wrap items-center gap-4 @3xl:flex-nowrap">
@@ -313,9 +312,7 @@ function AreaTable({
       {group.area?.status === "archived" ? null : (
         <div className="flex justify-end">
           <Button size="xs" variant="ghost" className="text-muted-foreground" onClick={() => onAddResponsibility(group.area?.id ?? null)}>
-            <Plus aria-hidden="true" />
-            New responsibility
-          </Button>
+            <Plus aria-hidden="true" />{i18nT("s.ef7ca0835c")}</Button>
         </div>
       )}
     </div>
@@ -374,27 +371,26 @@ export function StatusReportDialog({
       <DialogContent>
         <form className="flex flex-col gap-5" onSubmit={submit}>
           <DialogHeader>
-            <DialogTitle>Edit the status</DialogTitle>
+            <DialogTitle>{i18nT("s.067ab537b5")}</DialogTitle>
             <DialogDescription>
-              {row ? `${row.responsibility.title}: ` : ""}say where it stands and why. It shows as written by you until an agent writes a newer one.
-            </DialogDescription>
+              {row ? `${row.responsibility.title}: ` : ""}{i18nT("s.5a57f08532")}</DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-1.5 text-sm">
-            <span className="font-medium text-foreground">Status</span>
-            <ViewSwitcher label="Status" options={STATUS_OPTIONS} value={status} onChange={setStatus} className="self-start" />
+            <span className="font-medium text-foreground">{i18nT("s.bae7d5be70")}</span>
+            <ViewSwitcher label={i18nT("s.bae7d5be70")} options={STATUS_OPTIONS} value={status} onChange={setStatus} className="self-start" />
           </div>
           <label className="flex flex-col gap-1.5 text-sm">
-            <span className="font-medium text-foreground">Why, in one line</span>
+            <span className="font-medium text-foreground">{i18nT("s.5970856e70")}</span>
             <Input
               autoFocus
               value={message}
               maxLength={RESPONSIBILITY_STATUS_REPORT_MESSAGE_MAX}
-              placeholder="e.g. Holding at 1.3 MB with the font cleanup still to land."
+              placeholder={i18nT("s.c176caf67d")}
               onChange={(event) => setMessage(event.target.value.replace(/[\r\n]+/g, " "))}
             />
           </label>
           <label className="flex flex-col gap-1.5 text-sm">
-            <span className="font-medium text-foreground">More detail <span className="font-normal text-muted-foreground">(optional)</span></span>
+            <span className="font-medium text-foreground">{i18nT("s.d62219189f")}{" "}<span className="font-normal text-muted-foreground">{i18nT("s.b16c7ac6fa")}</span></span>
             <Textarea
               value={detail}
               rows={3}
@@ -403,16 +399,13 @@ export function StatusReportDialog({
             />
           </label>
           {save.error ? (
-            <p role="alert" className="text-sm text-destructive">
-              Couldn’t save the status. {describeError(save.error).body}
+            <p role="alert" className="text-sm text-destructive">{i18nT("s.f682647184")}{" "}{describeError(save.error).body}
             </p>
           ) : null}
           <DialogFooter className="items-center sm:justify-between">
-            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
-            </Button>
+            <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>{i18nT("s.77dfd2135f")}</Button>
             <Button type="submit" disabled={!message.trim() || save.isPending}>
-              {save.isPending ? "Saving…" : "Save status"}
+              {save.isPending ? i18nT("s.56a2285c5b") : i18nT("s.2bc1d2107a")}
             </Button>
           </DialogFooter>
         </form>
@@ -486,7 +479,7 @@ function AgentStatusBody({
   return (
     <>
       <section aria-labelledby="agent-status-counts-heading" className="flex flex-col gap-3">
-        <h2 id="agent-status-counts-heading" className="sr-only">Where your responsibilities stand</h2>
+        <h2 id="agent-status-counts-heading" className="sr-only">{i18nT("s.e08826fb11")}</h2>
         <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-4" data-agent-status-tiles="">
           {tiles.tiles.map((tile) => <Tile key={tile.kind} tile={tile} />)}
         </div>
@@ -495,8 +488,8 @@ function AgentStatusBody({
 
       <Card elevation="low" className="gap-3 px-5 py-4" data-agent-status-summary="">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold text-foreground">Summary</h2>
-          <span className="text-xs text-muted-foreground">Composed from what agents wrote</span>
+          <h2 className="text-sm font-semibold text-foreground">{i18nT("s.12b71c3e0f")}</h2>
+          <span className="text-xs text-muted-foreground">{i18nT("s.23c3965f5b")}</span>
         </div>
         <p className="text-sm text-foreground">{summary.lead}</p>
         {summary.lines.length > 0 ? (
@@ -513,28 +506,25 @@ function AgentStatusBody({
         ) : null}
         {summary.waiting ? (
           <p className="text-sm">
-            <span className="text-muted-foreground">Waiting on: </span>
+            <span className="text-muted-foreground">{i18nT("s.6b5e3a1eac")}{" "}</span>
             <span className="text-foreground">{summary.waiting}</span>
           </p>
         ) : null}
       </Card>
 
       {ask.error ? (
-        <p role="alert" className="text-sm text-destructive">
-          Couldn’t ask for an update. {describeError(ask.error).body}
+        <p role="alert" className="text-sm text-destructive">{i18nT("s.b99777152e")}{" "}{describeError(ask.error).body}
         </p>
       ) : null}
 
       <section aria-labelledby="agent-status-areas-heading" className="flex flex-col gap-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div className="flex flex-col gap-1">
-            <h2 id="agent-status-areas-heading" className="text-lg font-semibold text-foreground">Areas</h2>
-            <p className="text-sm text-muted-foreground">Each status as the agent closest to the work wrote it.</p>
+            <h2 id="agent-status-areas-heading" className="text-lg font-semibold text-foreground">{i18nT("s.14ce09a8dd")}</h2>
+            <p className="text-sm text-muted-foreground">{i18nT("s.c3753fa5d4")}</p>
           </div>
           <Button size="sm" onClick={onAddArea}>
-            <Plus aria-hidden="true" />
-            New area
-          </Button>
+            <Plus aria-hidden="true" />{i18nT("s.f0929db80c")}</Button>
         </div>
         {groups.length > 0 ? (
           <div className="flex flex-col gap-6">
@@ -553,7 +543,7 @@ function AgentStatusBody({
             })}
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">Nothing you own yet. Review what was proposed for you, or add a new responsibility.</p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.e7d8c7fb74")}</p>
         )}
       </section>
 

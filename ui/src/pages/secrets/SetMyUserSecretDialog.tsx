@@ -17,6 +17,7 @@ import { secretsApi } from "../../api/secrets";
 import { queryKeys } from "../../lib/queryKeys";
 import { useToastActions } from "../../context/ToastContext";
 import { describeError } from "@/api/errors";
+import { t as i18nT } from "@/i18n";
 
 // Hides the pasted value like a password field while keeping a multi-line box.
 
@@ -100,12 +101,10 @@ export function SetMyUserSecretDialog({
       <DialogContent>
         <DialogHeader>
           <DialogTitle>
-            {existingSecret ? "Replace your value" : "Set your value"}
+            {existingSecret ? i18nT("s.fa17a302a4") : i18nT("s.97028f3033")}
             {definition ? ` for ${definition.name}` : ""}
           </DialogTitle>
-          <DialogDescription>
-            Only you provide this value. Agents use it when they work for you.
-          </DialogDescription>
+          <DialogDescription>{i18nT("s.911676cbf6")}</DialogDescription>
         </DialogHeader>
 
         {definition ? (
@@ -119,36 +118,29 @@ export function SetMyUserSecretDialog({
 
             {isExternal ? (
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-medium text-foreground" htmlFor={fieldId}>
-                  Where your value is stored
-                </label>
+                <label className="text-xs font-medium text-foreground" htmlFor={fieldId}>{i18nT("s.13480da435")}</label>
                 <Input
                   id={fieldId}
                   value={externalRef}
                   onChange={(event) => setExternalRef(event.target.value)}
-                  placeholder="Reference or ARN"
+                  placeholder={i18nT("s.5dbb1781c7")}
                   className="font-mono text-sm"
                   autoComplete="off"
                   spellCheck={false}
                   autoFocus
                 />
-                <p className="text-xs text-muted-foreground">
-                  Points to your own secret in your organization's vault. Paperclip saves the
-                  reference, not the value.
-                </p>
+                <p className="text-xs text-muted-foreground">{i18nT("s.cd2c5041ca")}</p>
               </div>
             ) : (
               <div className="flex flex-col gap-1">
-                <label className="text-xs font-medium text-foreground" htmlFor={fieldId}>
-                  Your value
-                </label>
+                <label className="text-xs font-medium text-foreground" htmlFor={fieldId}>{i18nT("s.990b784e64")}</label>
                 <div className="relative">
                   <Textarea
                     id={fieldId}
                     value={value}
                     onChange={(event) => setValue(event.target.value)}
-                    placeholder="Paste your token or key"
-                    className={`min-h-(--sz-80px) pr-11 font-mono text-sm${showValue ? "" : " secret-value-masked"}`}
+                    placeholder={i18nT("s.ae3719c6e0")}
+                    className={`min-h-(--sz-80px) pe-11 font-mono text-sm${showValue ? "" : " secret-value-masked"}`}
                     autoComplete="off"
                     spellCheck={false}
                     autoFocus
@@ -157,17 +149,15 @@ export function SetMyUserSecretDialog({
                     type="button"
                     variant="ghost"
                     size="icon-xs"
-                    className="absolute right-2 top-2"
-                    aria-label={showValue ? "Hide value" : "Show value"}
+                    className="absolute end-2 top-2"
+                    aria-label={showValue ? i18nT("s.945e0cbf92") : i18nT("s.8b9ac89dc0")}
                     aria-pressed={showValue}
                     onClick={() => setShowValue((current) => !current)}
                   >
                     {showValue ? <EyeOff aria-hidden /> : <Eye aria-hidden />}
                   </Button>
                 </div>
-                <p className="text-xs text-muted-foreground">
-                  Encrypted when saved. After that it can be replaced, never viewed.
-                </p>
+                <p className="text-xs text-muted-foreground">{i18nT("s.f608be57d6")}</p>
               </div>
             )}
 
@@ -180,11 +170,9 @@ export function SetMyUserSecretDialog({
         ) : null}
 
         <DialogFooter className="flex-row items-center justify-between sm:justify-between">
-          <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={save.isPending}>
-            Cancel
-          </Button>
+          <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={save.isPending}>{i18nT("s.77dfd2135f")}</Button>
           <Button onClick={() => save.mutate()} disabled={!canSave || save.isPending}>
-            {save.isPending ? "Saving…" : existingSecret ? "Replace value" : "Save value"}
+            {save.isPending ? i18nT("s.56a2285c5b") : existingSecret ? i18nT("s.3afd4a00fe") : i18nT("s.f63b76ccea")}
           </Button>
         </DialogFooter>
       </DialogContent>

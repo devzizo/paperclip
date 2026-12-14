@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "../../lib/utils";
+import { tx } from "@/i18n";
 
 export function PropertySection({
   children,
@@ -30,7 +31,7 @@ export function PropertySection({
             first ? "pt-0" : "pt-3",
           )}
         >
-          {title}
+          {tx(title)}
         </div>
       ) : null}
       <div className="space-y-0.5">{children}</div>
@@ -62,9 +63,9 @@ export function PropertyRow({
           wrap && "mt-0.5",
         )}
         data-property-label={typeof label === "string" ? label : undefined}
-        title={typeof label === "string" ? label : undefined}
+        title={typeof label === "string" ? tx(label) : undefined}
       >
-        {label}
+        {typeof label === "string" ? tx(label) : label}
       </span>
       <div
         className={cn(

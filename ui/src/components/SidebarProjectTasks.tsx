@@ -9,6 +9,7 @@ import { taskStatusIconProps } from "@/lib/task-status-presentation";
 import { RecentTaskNavItem } from "./RecentTaskNavItem";
 import { TruncatedText } from "./TruncatedText";
 import { StatusIcon } from "./StatusIcon";
+import { t as i18nT } from "@/i18n";
 
 export function SidebarProjectTasks({ project, userId, renderRow, className, renderTask }: {
   project: Pick<Project, "id" | "companyId" | "name">;
@@ -34,18 +35,18 @@ export function SidebarProjectTasks({ project, userId, renderRow, className, ren
         aria-expanded={expanded}
         aria-controls={expanded ? contentId : undefined}
         onClick={() => setExpanded(previous => !previous)}
-        className={cn("design-sidebar-item design-sidebar-project-toggle flex items-center gap-2.5 rounded-lg py-1.5 text-left font-medium focus-visible:outline-ring", className)}
+        className={cn("design-sidebar-item design-sidebar-project-toggle flex items-center gap-2.5 rounded-lg py-1.5 text-start font-medium focus-visible:outline-ring", className)}
       >
         <FolderIcon aria-hidden className="size-4 shrink-0" />
         <TruncatedText className="min-w-0 flex-1 truncate">{project.name}</TruncatedText>
       </button>
     )}
     {expanded && <div id={contentId} className="design-sidebar-primary ms-2">
-      {isPending ? <p className="px-3 py-2 text-xs text-muted-foreground" role="status">Loading tasks…</p>
-        : error ? <p className="px-3 py-2 text-xs text-muted-foreground" role="alert">Couldn’t load tasks.</p>
+      {isPending ? <p className="px-3 py-2 text-xs text-muted-foreground" role="status">{i18nT("s.a3495d5fbf")}</p>
+        : error ? <p className="px-3 py-2 text-xs text-muted-foreground" role="alert">{i18nT("s.77a193a528")}</p>
           : tasks?.length ? tasks.map(task => <div key={task.id}>{renderTask ? renderTask(task)
             : <RecentTaskNavItem className="design-sidebar-item" task={task} label={task.title} iconNode={<StatusIcon {...taskStatusIconProps(task)} />} />}</div>)
-            : <p className="px-3 py-2 text-xs text-muted-foreground">No tasks yet.</p>}
+            : <p className="px-3 py-2 text-xs text-muted-foreground">{i18nT("s.c1c785eaec")}</p>}
     </div>}
   </div>;
 }

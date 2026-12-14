@@ -248,7 +248,7 @@ export function OnboardingChat({
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-8 text-muted-foreground text-sm">
-        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+        <Loader2 className="h-4 w-4 me-2 animate-spin" />
         Loading conversation...
       </div>
     );
@@ -259,7 +259,7 @@ export function OnboardingChat({
       {/* Messages */}
       <div
         ref={scrollRef}
-        className="flex-1 overflow-y-auto space-y-3 mb-3 min-h-(--sz-180px) max-h-(--sz-320px) pr-1"
+        className="flex-1 overflow-y-auto space-y-3 mb-3 min-h-(--sz-180px) max-h-(--sz-320px) pe-1"
       >
         {/* CEO welcome message + chips — delayed reveal */}
         <WelcomeMessage
@@ -283,8 +283,8 @@ export function OnboardingChat({
               className={cn(
                 "rounded-md px-3 py-2 text-sm",
                 isAgent
-                  ? "bg-muted/50 border border-border mr-8"
-                  : "bg-accent/50 border border-accent ml-8",
+                  ? "bg-muted/50 border border-border me-8"
+                  : "bg-accent/50 border border-accent ms-8",
               )}
             >
               <div className="flex items-center gap-1.5 mb-1">
@@ -359,7 +359,7 @@ export function OnboardingChat({
             </div>
             <Button size="sm" onClick={onReviewPlan}>
               Review plan
-              <ArrowRight className="h-3.5 w-3.5 ml-1" />
+              <ArrowRight className="h-3.5 w-3.5 ms-1" />
             </Button>
           </div>
         </div>
@@ -425,7 +425,7 @@ function WelcomeMessage({
     <>
       {/* Message — appears after typing indicator */}
       {showMessage && (
-        <div className="rounded-md px-3 py-2 text-sm bg-muted/50 border border-border mr-8 animate-in fade-in duration-300">
+        <div className="rounded-md px-3 py-2 text-sm bg-muted/50 border border-border me-8 animate-in fade-in duration-300">
           <div className="flex items-center gap-1.5 mb-1">
             <span className="text-(length:--text-nano) font-medium uppercase tracking-wide text-muted-foreground">
               {agentName}
@@ -445,7 +445,7 @@ function WelcomeMessage({
 
       {/* Chips — fade in after message */}
       {showChips && (
-        <div className="flex gap-2 ml-auto justify-end animate-in fade-in duration-500">
+        <div className="flex gap-2 ms-auto justify-end animate-in fade-in duration-500">
           <button
             className="rounded-full border border-border px-3 py-1 text-xs hover:bg-accent/50 transition-colors text-muted-foreground hover:text-foreground"
             onClick={onDiscuss}

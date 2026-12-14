@@ -22,7 +22,7 @@ import { RING, RING_ON, panelActions, panelIconActions, type ActionIcon, type Ar
 const ICON: Record<ActionIcon, LucideIcon> = { open: PanelRight, gallery: Maximize2, download: Download, external: ExternalLink };
 
 /** Covers the slot (the row is the positioned ancestor), so the object is the first action's target too. */
-const OVER_SLOT = "@3xs/desk:after:absolute @3xs/desk:after:inset-y-0 @3xs/desk:after:left-0 @3xs/desk:after:w-(--tac-stage-w) @3xs/desk:after:cursor-pointer";
+const OVER_SLOT = "@3xs/desk:after:absolute @3xs/desk:after:inset-y-0 @3xs/desk:after:start-0 @3xs/desk:after:w-(--tac-stage-w) @3xs/desk:after:cursor-pointer";
 
 /** The kit's focus ring on a repo Button, in place of its own. */
 export const BUTTON_RING = cn("focus-visible:border-transparent", RING, RING_ON.desk);
@@ -65,7 +65,7 @@ export function PanelActions({ artifact, overSlot }: { artifact: LabArtifact; /*
         <TextAction key={action.label} action={action} title={artifact.title} primary={false} overSlot={false} />
       ))}
       {comments != null || icons.length > 0 ? (
-        <span className="ml-auto flex items-center">
+        <span className="ms-auto flex items-center">
           {comments != null ? (
             <Button
               type="button"

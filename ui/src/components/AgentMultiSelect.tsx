@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 export interface AgentMultiSelectOption extends AvatarAgent {
   id: string;
@@ -63,8 +64,8 @@ export function AgentSelect({
           variant="outline"
           size="sm"
           className={cn("w-full justify-between", triggerClassName)}
-          aria-label={addChip ? "Add agent" : undefined}
-          title={addChip ? "Add agent" : undefined}
+          aria-label={addChip ? i18nT("s.2fd97f5841") : undefined}
+          title={addChip ? i18nT("s.2fd97f5841") : undefined}
           disabled={disabled}
         >
           {addChip ? <Plus className="size-3.5" aria-hidden /> : <>
@@ -81,7 +82,7 @@ export function AgentSelect({
           <Input
             value={filter}
             onChange={(event) => setFilter(event.target.value)}
-            placeholder="Filter agents"
+            placeholder={i18nT("s.9b26f6cb75")}
             className="h-8"
             autoFocus
           />
@@ -94,8 +95,8 @@ export function AgentSelect({
               <button
                 key={agent.id}
                 type="button"
-                className="flex w-full items-start gap-2 px-3 py-2 text-left hover:bg-accent/30"
-                aria-label={`Select ${agent.name}`}
+                className="flex w-full items-start gap-2 px-3 py-2 text-start hover:bg-accent/30"
+                aria-label={i18nT("s.c7a4b8be76", { name: agent.name })}
                 onClick={() => {
                   onChange(agent.id);
                   setFilter("");
@@ -110,7 +111,7 @@ export function AgentSelect({
               </button>
             ))}
             {filteredAgents.length === 0 ? (
-              <div className="px-3 py-4 text-sm text-muted-foreground">No matches.</div>
+              <div className="px-3 py-4 text-sm text-muted-foreground">{i18nT("s.0be6a25758")}</div>
             ) : null}
           </div>
         )}
@@ -220,8 +221,8 @@ export function AgentMultiSelect({
               {triggerIcon}
               <span className="truncate">
                 {triggerLabel ?? (selectedCount === 0
-                  ? "Select agents"
-                  : `${selectedCount} ${selectedCount === 1 ? "agent" : "agents"} selected`)}
+                  ? i18nT("s.b5272995ea")
+                  : `${selectedCount} ${selectedCount === 1 ? i18nT("s.0608c40546") : i18nT("s.e7052aeb5d")} selected`)}
               </span>
             </span>
             <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -232,7 +233,7 @@ export function AgentMultiSelect({
           <Input
             value={filter}
             onChange={(event) => setFilter(event.target.value)}
-            placeholder="Filter agents"
+            placeholder={i18nT("s.9b26f6cb75")}
             className="h-8"
             autoFocus
           />
@@ -281,19 +282,17 @@ export function AgentMultiSelect({
               );
             })}
             {filteredAgents.length === 0 ? (
-              <div className="px-3 py-4 text-sm text-muted-foreground">No matches.</div>
+              <div className="px-3 py-4 text-sm text-muted-foreground">{i18nT("s.0be6a25758")}</div>
             ) : null}
           </div>
         )}
           <div className="flex items-center justify-between border-t border-border px-3 py-2">
             <span className="text-xs text-muted-foreground">
-              {workingAgentIds.size === 0 ? "No agents selected" : `${workingAgentIds.size} selected`}
+              {workingAgentIds.size === 0 ? i18nT("s.28f5d7cff0") : `${workingAgentIds.size} selected`}
             </span>
             <div className="flex items-center gap-2">
               {staged ? (
-                <Button type="button" variant="ghost" size="sm" onClick={() => setOpen(false)} disabled={pending}>
-                  Cancel
-                </Button>
+                <Button type="button" variant="ghost" size="sm" onClick={() => setOpen(false)} disabled={pending}>{i18nT("s.77dfd2135f")}</Button>
               ) : null}
               <Button
                 type="button"
@@ -304,7 +303,7 @@ export function AgentMultiSelect({
                 }}
                 disabled={pending}
               >
-                {staged ? (pending ? "Saving…" : "Save") : "Done"}
+                {staged ? (pending ? i18nT("s.56a2285c5b") : i18nT("s.efc007a393")) : i18nT("s.e9b450d14b")}
               </Button>
             </div>
           </div>
@@ -319,7 +318,7 @@ export function AgentMultiSelect({
             </div>
           ))}
           {selectedAgents.length > 3 ? (
-            <p className="px-1.5 pt-0.5 text-xs text-muted-foreground">and {selectedAgents.length - 3} more</p>
+            <p className="px-1.5 pt-0.5 text-xs text-muted-foreground">{i18nT("s.cffa50a32c")}{" "}{selectedAgents.length - 3}{" "}{i18nT("s.e7c95b4c28")}</p>
           ) : null}
         </div>
       ) : null}

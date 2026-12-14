@@ -56,9 +56,13 @@ export function createOAuthDiscovery({ fetchRemoteHttpUrl, assertRemoteEndpointA
   ): Promise<Record<string, unknown> | null> {
     try {
       const response = await fetchRemoteHttpUrl(url);
-      if (!response.ok) return null;
+      if (!response.ok) {
+        console.warn(`[oauth-discovery] metadata ${url} returned HTTP ${response.status}`);
+        return null;
+      }
       return asRecord((await response.json()) as unknown) ?? null;
-    } catch {
+    } catch (error) {
+      console.warn(`[oauth-discovery] metadata ${url} failed: ${error instanceof Error ? error.message : String(error)}`);
       return null;
     }
   }
@@ -128,7 +132,10 @@ export function createOAuthDiscovery({ fetchRemoteHttpUrl, assertRemoteEndpointA
         : null;
     for (const candidate of authServerMetadataUrls(metadata)) {
       const authMetadata = await fetchJsonRecord(candidate.metadataUrl);
-      if (!authMetadata) continue;
+      if (!authMetadata) {
+        console.warn(`[oauth-discovery] authorization-server metadata ${candidate.metadataUrl} unavailable`);
+        continue;
+      }
       const candidateAuthorizationUrl = safeOAuthEndpointUrl(
         "authorization",
         authMetadata.authorization_endpoint,
@@ -151,8 +158,10 @@ export function createOAuthDiscovery({ fetchRemoteHttpUrl, assertRemoteEndpointA
       if (
         advertisedIssuer &&
         !sameOAuthIssuer(advertisedIssuer, candidate.issuer)
-      )
+      ) {
+        console.warn(`[oauth-discovery] issuer mismatch: advertised ${advertisedIssuer}, expected ${candidate.issuer}`);
         continue;
+      }
       // A document can carry its own endpoints and also list other servers.
       // Adopt capabilities only from metadata bound to the selected endpoints
       // and issuer; otherwise offline access could break an unrelated sign-in.
@@ -363,6 +372,7 @@ export function createOAuthDiscovery({ fetchRemoteHttpUrl, assertRemoteEndpointA
     // refusal rather than the generic "does not advertise OAuth sign in", so the
     // operator learns the server offered an unsafe address.
     if (rejections.length > 0) throw rejections[0];
+    console.warn(`[oauth-discovery] no usable OAuth endpoints from candidates: ${[...new Set(metadataCandidates)].join(", ") || "(none)"}`);
     return null;
   }
 

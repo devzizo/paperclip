@@ -1,6 +1,7 @@
 import { AlertCircle, AlertTriangle, ArrowRightLeft, Check, Info, Layers, Loader2, RotateCw, TerminalSquare } from "lucide-react";
 import type { TaskChatProviderActivityItem } from "./task-chat-model";
 import type { ToolIcon } from "./tool-taxonomy";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Provider status notices are harness lifecycle reports (context compaction,
@@ -74,13 +75,13 @@ function summary(item: TaskChatProviderActivityItem): string | undefined {
 
 function retryLabel(item: TaskChatProviderActivityItem): string {
   switch (detail(item, "Reason")) {
-    case "serverOverloaded": return "Retrying after overload";
+    case "serverOverloaded": return i18nT("s.1563c89366");
     case "responseStreamDisconnected":
     case "responseStreamConnectionFailed":
-    case "transport_lost": return "Reconnecting";
-    case "httpConnectionFailed": return "Retrying connection";
-    case "rate_limit": return "Retrying after rate limit";
-    default: return "Retrying";
+    case "transport_lost": return i18nT("s.9d80f91f7f");
+    case "httpConnectionFailed": return i18nT("s.27e843c43e");
+    case "rate_limit": return i18nT("s.f219c76c9f");
+    default: return i18nT("s.fabe33d8df");
   }
 }
 
@@ -100,7 +101,7 @@ export function statusNoticePresentation(
       category: "provider_error",
       icon: AlertCircle,
       tone: "danger",
-      label: "Provider error",
+      get label() { return i18nT("s.34433f594c"); },
       detail: summary(item) ?? "The provider reported an error without a message.",
       active: false,
       fatal: true,
@@ -112,20 +113,20 @@ export function statusNoticePresentation(
   switch (category) {
     case "context_compaction":
       if (phase === "failed") {
-        return { category, icon: AlertTriangle, tone: "warning", label: "Context compaction failed", detail: summary(item), active: false, fatal: false };
+        return { category, icon: AlertTriangle, tone: "warning", get label() { return i18nT("s.a74b45d68b"); }, detail: summary(item), active: false, fatal: false };
       }
       if (phase === "running" && item.status === "interrupted") {
-        return { category, icon: Layers, tone: "neutral", label: "Compaction stopped", active: false, fatal: false };
+        return { category, icon: Layers, tone: "neutral", get label() { return i18nT("s.29c5aabd17"); }, active: false, fatal: false };
       }
       return phase === "running"
-        ? { category, icon: Loader2, tone: "progress", label: "Compacting context", active: true, fatal: false }
-        : { category, icon: Layers, tone: "neutral", label: "Context compacted", active: false, fatal: false };
+        ? { category, icon: Loader2, tone: "progress", get label() { return i18nT("s.f137755be7"); }, active: true, fatal: false }
+        : { category, icon: Layers, tone: "neutral", get label() { return i18nT("s.c924beba0b"); }, active: false, fatal: false };
     case "provider_retry":
       if (!options.resolved && item.status === "interrupted") {
-        return { category, icon: AlertTriangle, tone: "neutral", label: "Retry stopped", detail: summary(item), active: false, fatal: false };
+        return { category, icon: AlertTriangle, tone: "neutral", get label() { return i18nT("s.893388265b"); }, detail: summary(item), active: false, fatal: false };
       }
       return options.resolved
-        ? { category, icon: Check, tone: "neutral", label: "Recovered after retry", detail: summary(item), active: false, fatal: false }
+        ? { category, icon: Check, tone: "neutral", get label() { return i18nT("s.80ef056ad8"); }, detail: summary(item), active: false, fatal: false }
         : { category, icon: RotateCw, tone: "warning", label: `${retryLabel(item)}${attemptSuffix(item)}`, detail: summary(item), active: true, fatal: false };
     case "model_fallback": {
       const model = detail(item, "Fallback model");
@@ -153,6 +154,6 @@ export function statusNoticePresentation(
       };
     }
     case "local_command_output":
-      return { category, icon: TerminalSquare, tone: "neutral", label: "Command output", detail: summary(item), active: false, fatal: false };
+      return { category, icon: TerminalSquare, tone: "neutral", get label() { return i18nT("s.e73be3386e"); }, detail: summary(item), active: false, fatal: false };
   }
 }

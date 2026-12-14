@@ -9,6 +9,7 @@ import {
 import { FlyoutAppearanceProvider, FlyoutHeader, FlyoutOptions } from "./ui/flyout";
 import { Check, User } from "lucide-react";
 import { cn } from "../lib/utils";
+import { t as i18nT } from "@/i18n";
 
 const managerNameCollator = new Intl.Collator(undefined, { sensitivity: "base", numeric: true });
 
@@ -62,7 +63,7 @@ export function ReportsToPicker({
           {unknownManager ? (
             <>
               <User className="h-3 w-3 shrink-0 text-muted-foreground" />
-              <span className="min-w-0 truncate text-muted-foreground">Unknown manager (stale ID)</span>
+              <span className="min-w-0 truncate text-muted-foreground">{i18nT("s.38afe55372")}</span>
             </>
           ) : current ? (
             <>
@@ -73,7 +74,7 @@ export function ReportsToPicker({
                   terminatedManager && "text-amber-900 dark:text-amber-200",
                 )}
               >
-                {`Reports to ${current.name}${terminatedManager ? " (terminated)" : ""}`}
+                {i18nT("s.048ce5981a", { name: current.name, v1: terminatedManager ? " (terminated)" : "" })}
               </span>
             </>
           ) : (
@@ -86,8 +87,8 @@ export function ReportsToPicker({
           )}
         </button>}
       </PopoverTrigger>
-      <PopoverContent className="w-64" align="start" aria-label="Choose manager">
-        <FlyoutHeader>Reports to</FlyoutHeader>
+      <PopoverContent className="w-64" align="start" aria-label={i18nT("s.011a26d27d")}>
+        <FlyoutHeader>{i18nT("s.655fe3daa8")}</FlyoutHeader>
         <FlyoutOptions className="max-h-80 overflow-y-auto">
         <button
           type="button"
@@ -102,21 +103,17 @@ export function ReportsToPicker({
           }}
         >
           <User className="size-5 shrink-0" aria-hidden />
-          <span className="min-w-0 flex-1 text-left">No manager</span>
+          <span className="min-w-0 flex-1 text-start">{i18nT("s.448906b3d4")}</span>
           {value === null && <Check className="size-4 shrink-0" aria-hidden />}
         </button>
         {terminatedManager && (
           <div className="flex min-w-0 items-center gap-2 overflow-hidden px-2 py-1.5 text-xs text-muted-foreground border-b border-border mb-0.5">
             <AgentAvatar agent={current} size={16} className="shrink-0 h-3 w-3"/>
-            <span className="min-w-0 truncate">
-              Current: {current.name} (terminated)
-            </span>
+            <span className="min-w-0 truncate">{i18nT("s.19889c9071")}{" "}{current.name}{" "}{i18nT("s.d46568b798")}</span>
           </div>
         )}
         {unknownManager && (
-          <div className="px-2 py-1.5 text-xs text-muted-foreground border-b border-border mb-0.5">
-            Saved manager is missing from this organization. Choose a new manager or clear.
-          </div>
+          <div className="px-2 py-1.5 text-xs text-muted-foreground border-b border-border mb-0.5">{i18nT("s.f3e5ab04de")}</div>
         )}
         {rows.map((a) => (
           <button
@@ -124,7 +121,7 @@ export function ReportsToPicker({
             key={a.id}
             aria-pressed={a.id === value}
             disabled={disabledIds.has(a.id)}
-            title={disabledIds.has(a.id) ? "Would create a reporting loop" : undefined}
+            title={disabledIds.has(a.id) ? i18nT("s.e85ecc29aa") : undefined}
             className={cn(
               "flex items-center gap-2 w-full min-w-0 px-2 py-1.5 text-xs rounded hover:bg-accent/50 overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed",
               a.id === value && "bg-accent",
@@ -135,7 +132,7 @@ export function ReportsToPicker({
             }}
           >
             <AgentAvatar agent={a} size={24} className="size-6 shrink-0"/>
-            <span className="min-w-0 flex-1 truncate text-left">{a.name}</span>
+            <span className="min-w-0 flex-1 truncate text-start">{a.name}</span>
             {a.id === value && <Check className="size-4 shrink-0" aria-hidden />}
           </button>
         ))}

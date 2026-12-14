@@ -185,7 +185,7 @@ export function IssueChatUxLab() {
             </div>
           </div>
 
-          <aside className="border-t border-border/60 bg-background/70 p-6 lg:border-l lg:border-t-0">
+          <aside className="border-t border-border/60 bg-background/70 p-6 lg:border-s lg:border-t-0">
             <div className="mb-4 flex items-center gap-2 text-(length:--text-micro) font-semibold uppercase tracking-(--tracking-caps) text-muted-foreground">
               <WandSparkles className="h-4 w-4 text-cyan-700 dark:text-cyan-300" />
               Covered states

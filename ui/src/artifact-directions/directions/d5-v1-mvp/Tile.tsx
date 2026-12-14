@@ -33,7 +33,7 @@ function Caption({ title, identifier, facts }: { title: string; identifier: stri
         <span className="flex items-center gap-1 text-xs leading-4 text-muted-foreground">
           {facts.map((fact, i) => (
             <span key={fact} className="whitespace-nowrap">
-              {i > 0 ? <span className="mr-1">·</span> : null}
+              {i > 0 ? <span className="me-1">·</span> : null}
               {fact}
             </span>
           ))}
@@ -50,7 +50,7 @@ function Tile({ label, children, caption }: { label: string; children: ReactNode
         type="button"
         aria-label={label}
         // text-left: a button centres its text by default, which would centre the title set on the sheet.
-        className="flex h-(--v1-tile-h) w-full flex-col items-center gap-5 rounded-(--v1-tile-radius) px-5 text-left outline-none transition-colors hover:bg-(--v1-tile-hover) focus-visible:bg-(--v1-tile-hover) focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex h-(--v1-tile-h) w-full flex-col items-center gap-5 rounded-(--v1-tile-radius) px-5 text-start outline-none transition-colors hover:bg-(--v1-tile-hover) focus-visible:bg-(--v1-tile-hover) focus-visible:ring-2 focus-visible:ring-ring"
       >
         <div className="flex h-(--v1-frame-h) w-full shrink-0 items-end justify-center">{children}</div>
         {caption}

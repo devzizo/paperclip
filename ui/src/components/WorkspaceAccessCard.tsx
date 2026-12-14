@@ -91,7 +91,7 @@ export function WorkspaceAccessCard({
               )}
             >
               {(access.state === "repairing" || access.state === "provisioning") && (
-                <Loader2 className="mr-1.5 h-3 w-3 animate-spin" />
+                <Loader2 className="me-1.5 h-3 w-3 animate-spin" />
               )}
               {STATE_LABELS[access.state]}
             </span>
@@ -108,9 +108,9 @@ export function WorkspaceAccessCard({
             onClick={handlers[access.action.kind]}
           >
             {isBusy && !isWaiting ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="me-2 h-4 w-4 animate-spin" />
             ) : (
-              <Icon className={cn("mr-2 h-4 w-4", isWaiting && "animate-spin")} />
+              <Icon className={cn("me-2 h-4 w-4", isWaiting && "animate-spin")} />
             )}
             {access.action.label}
           </Button>
@@ -142,7 +142,7 @@ export function WorkspaceAccessCard({
               disabled={isBusy}
               onClick={handlers[access.secondaryNotice.action.kind]}
             >
-              <SecondaryNoticeIcon className="mr-2 h-4 w-4" />
+              <SecondaryNoticeIcon className="me-2 h-4 w-4" />
               {access.secondaryNotice.action.label}
             </Button>
           </div>

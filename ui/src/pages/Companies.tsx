@@ -114,7 +114,7 @@ export function Companies() {
       <div className="flex items-center justify-end">
         {isCloud ? null : (
           <Button size="sm" onClick={() => openOnboarding()}>
-            <Plus className="h-3.5 w-3.5 mr-1.5" />
+            <Plus className="h-3.5 w-3.5 me-1.5" />
             New Organization
           </Button>
         )}
@@ -155,7 +155,7 @@ export function Companies() {
                 }
               }}
               interactive
-              className={`block group text-left p-5 ${
+              className={`block group text-start p-5 ${
                 selected ? "border-primary ring-1 ring-primary hover:border-primary" : ""
               }`}
             >
@@ -284,10 +284,10 @@ export function Companies() {
                     {formatCents(company.spentMonthlyCents)}
                     {company.budgetMonthlyCents > 0
                       ? <> / {formatCents(company.budgetMonthlyCents)} <span className="text-xs">({budgetPct}%)</span></>
-                      : <span className="text-xs ml-1">Unlimited budget</span>}
+                      : <span className="text-xs ms-1">Unlimited budget</span>}
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 ml-auto">
+                <div className="flex items-center gap-1.5 ms-auto">
                   <Calendar className="h-3.5 w-3.5" />
                   <span>Created {relativeTime(company.createdAt)}</span>
                 </div>
@@ -302,7 +302,7 @@ export function Companies() {
                   <p className="text-sm text-destructive font-medium">
                     Delete this organization and all its data? This cannot be undone.
                   </p>
-                  <div className="flex items-center gap-2 ml-4 shrink-0">
+                  <div className="flex items-center gap-2 ms-4 shrink-0">
                     <Button
                       variant="ghost"
                       size="sm"

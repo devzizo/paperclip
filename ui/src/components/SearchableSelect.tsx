@@ -13,6 +13,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { fuzzyTextMatchesQuery, normalizeSearchText, scoreFuzzyTextFields } from "@/lib/searchable-select";
 import { cn } from "@/lib/utils";
 import { useMobileEntityPickerViewportStyle } from "@/hooks/useMobileEntityPickerViewportStyle";
+import { t as i18nT } from "@/i18n";
 
 export interface SearchableSelectOption<TValue extends string = string> {
   key: string;
@@ -233,10 +234,10 @@ export function SearchableSelect<
           role="combobox"
           className={cn("w-full justify-between overflow-hidden", className, triggerClassName)}
         >
-          <span className={cn("min-w-0 flex-1 truncate text-left", !selectedOption && "text-muted-foreground")}>
+          <span className={cn("min-w-0 flex-1 truncate text-start", !selectedOption && "text-muted-foreground")}>
             {renderValue ? renderValue(selectedOption) : selectedOption?.label ?? placeholder}
           </span>
-          <ChevronsUpDown className="ml-2 size-4 opacity-50" />
+          <ChevronsUpDown className="ms-2 size-4 opacity-50" />
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -272,7 +273,7 @@ export function SearchableSelect<
           <button
             type="button"
             className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
-            aria-label="Close selector"
+            aria-label={i18nT("s.3e8c63ad5b")}
             onClick={() => closePopover({ suppressTriggerFocus: true })}
           >
             <X className="size-5" />
@@ -314,7 +315,7 @@ export function SearchableSelect<
                           {renderOption
                             ? renderOption(option, { selected })
                             : <span className="min-w-0 truncate">{option.label}</span>}
-                          <Check className={cn("ml-auto size-4", selected ? "opacity-100" : "opacity-0")} />
+                          <Check className={cn("ms-auto size-4", selected ? "opacity-100" : "opacity-0")} />
                         </CommandItem>
                       );
                     })}

@@ -30,6 +30,7 @@ import { GOOGLE_CONTENT_DELETION_NOTICE } from "@/features/connections/googleAcc
 import { oauthStartFailureMessage } from "@/features/connections/oauthFailureMessages";
 import { describeError } from "@/api/errors";
 import { useGoogleWorkspaceServiceGate } from "@/features/connections/GoogleWorkspaceServices";
+import { t as i18nT } from "@/i18n";
 
 export function AdvancedPanel({
   connection,
@@ -73,13 +74,11 @@ export function AdvancedPanel({
       {changeAuthHref ? (
         <div className="flex flex-wrap items-center justify-between gap-3 py-1">
           <div className="min-w-0">
-            <p className="text-sm font-medium text-foreground">Sign-in method</p>
-            <p className="text-xs text-muted-foreground">
-              Switch between browser sign-in, an API key, custom headers, or no sign-in.
-            </p>
+            <p className="text-sm font-medium text-foreground">{i18nT("s.764b4b3d2e")}</p>
+            <p className="text-xs text-muted-foreground">{i18nT("s.145acd0497")}</p>
           </div>
           <Button size="sm" variant="outline" asChild>
-            <Link to={changeAuthHref}>Change sign-in method</Link>
+            <Link to={changeAuthHref}>{i18nT("s.909d8ed3c3")}</Link>
           </Button>
         </div>
       ) : null}
@@ -136,16 +135,14 @@ function KeySection({
         <div className="flex items-start gap-3">
           <Lock className="mt-0.5 h-4 w-4 text-muted-foreground" />
           <div>
-            <h2 className="text-sm font-medium text-foreground">Reconnect</h2>
+            <h2 className="text-sm font-medium text-foreground">{i18nT("s.6988b16a8f")}</h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              {canReplace ? "Replace the stored credential." : unavailableMessage}
+              {canReplace ? i18nT("s.3a6988845a") : unavailableMessage}
             </p>
           </div>
         </div>
         {canReplace && !open && (
-          <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
-            Reconnect
-          </Button>
+          <Button size="sm" variant="outline" onClick={() => setOpen(true)}>{i18nT("s.6988b16a8f")}</Button>
         )}
       </div>
       {open && (
@@ -207,7 +204,7 @@ export function ReconnectCard({
         const message = oauthStartFailureMessage(error, describeError(error).body);
         setStartError(message);
         pushToast({
-          title: "Couldn’t start sign-in",
+          title: i18nT("s.6da48b3a66"),
           body: message,
           tone: "error",
         });
@@ -218,7 +215,7 @@ export function ReconnectCard({
       const message = oauthStartFailureMessage(error, describeError(error).body);
       setStartError(message);
       pushToast({
-        title: "Couldn’t start sign-in",
+        title: i18nT("s.6da48b3a66"),
         body: message,
         tone: "error",
       });
@@ -228,14 +225,14 @@ export function ReconnectCard({
     mutationFn: () => toolsApi.checkConnectionHealth(connection.id),
     onSuccess: () => {
       pushToast({
-        title: "Vercel credential verified",
+        title: i18nT("s.9dd646d133"),
         body: `${humanizeConnectionDisplayName(connection)} is back online.`,
         tone: "success",
       });
       onReconnected();
     },
     onError: (error) => pushToast({
-      title: "Credential still needs attention",
+      title: i18nT("s.5566331ed9"),
       body: describeError(error).body,
       tone: "error",
     }),
@@ -250,35 +247,32 @@ export function ReconnectCard({
       {workspaceGate.dialog}
       <div className="min-w-0">
         <h2 className="text-sm font-semibold text-amber-900 dark:text-amber-100">
-          {methodUnavailable ? "Connection no longer supported" : oauth ? "Reconnect required" : "This app needs reconnecting"}
+          {methodUnavailable ? i18nT("s.440ac3e09c") : oauth ? i18nT("s.c8e1da0794") : i18nT("s.806b0338e9")}
         </h2>
         <p className="mt-0.5 text-sm text-amber-800 dark:text-amber-200">
           {startError
             ?? (methodUnavailable
-              ? "Add a supported connection from Connectors, then remove this connection."
+              ? i18nT("s.f387c9d21f")
               : connection.healthMessage?.trim() || (oauth
-                ? "Authorization expired or was revoked. Sign in again to restore access."
-                : "The key stopped working. Paste a new one to get it back online."))}
+                ? i18nT("s.190b7a6bc0")
+                : i18nT("s.da47e6b611")))}
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-2">
         {!canReconnect ? (
           <p className="text-sm text-amber-800 dark:text-amber-200">
-            {reconnectUnavailableMessage ?? "You don't have permission to reconnect this identity."}
+            {reconnectUnavailableMessage ?? i18nT("s.a8adf0b37f")}
           </p>
         ) : methodUnavailable ? (
           <Button size="sm" variant="outline" asChild>
-            <Link to={`/apps/connect?source=${encodeURIComponent(galleryEntry!.slug)}`}>
-              Add supported connection
-            </Link>
+            <Link to={`/apps/connect?source=${encodeURIComponent(galleryEntry!.slug)}`}>{i18nT("s.63a34d9117")}</Link>
           </Button>
         ) : onReconnect ? (
-          <Button size="sm" variant="outline" onClick={onReconnect}>Reconnect</Button>
+          <Button size="sm" variant="outline" onClick={onReconnect}>{i18nT("s.6988b16a8f")}</Button>
         ) : managedByVercel && !oauth ? (
           <div className="flex items-center gap-2">
             <Button type="button" size="sm" variant="outline" asChild>
-              <a href="https://vercel.com/connect" target="_blank" rel="noreferrer">
-                Manage in Vercel <ArrowUpRight className="ml-1.5 h-3.5 w-3.5" />
+              <a href="https://vercel.com/connect" target="_blank" rel="noreferrer">{i18nT("s.f530ac30f7")}{" "}<ArrowUpRight className="ms-1.5 h-3.5 w-3.5" />
               </a>
             </Button>
             <Button
@@ -287,9 +281,7 @@ export function ReconnectCard({
               disabled={verifyVercel.isPending}
               onClick={() => verifyVercel.mutate()}
             >
-              {verifyVercel.isPending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-              Check again
-            </Button>
+              {verifyVercel.isPending && <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />}{i18nT("s.e185048ce3")}</Button>
           </div>
         ) : oauth ? (
           <Button
@@ -298,15 +290,15 @@ export function ReconnectCard({
             disabled={reconnectOAuth.isPending}
             onClick={() => workspaceGate.run(connection, (services) => { authorization.reserve(); reconnectOAuth.mutate(services); })}
           >
-            {reconnectOAuth.isPending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-            {reconnectOAuth.isPending ? "Opening sign-in…" : "Reconnect"}
+            {reconnectOAuth.isPending && <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />}
+            {reconnectOAuth.isPending ? i18nT("s.fc76c487ce") : i18nT("s.6988b16a8f")}
           </Button>
         ) : (
           <ReconnectForm connection={connection} galleryEntry={galleryEntry} onReconnected={onReconnected} />
         )}
         {canReconnect && changeAuthHref ? (
           <Button size="sm" variant="outline" asChild>
-            <Link to={changeAuthHref}>Change sign-in method</Link>
+            <Link to={changeAuthHref}>{i18nT("s.909d8ed3c3")}</Link>
           </Button>
         ) : null}
       </div>
@@ -361,14 +353,14 @@ function ReconnectForm({
         result.connection.healthStatus === "ok" || result.connection.healthStatus === "healthy" || result.connection.healthStatus === "unknown";
       if (healthy) {
         pushToast({
-          title: "Reconnected",
+          title: i18nT("s.43e3de6ad0"),
           body: `${humanizeConnectionDisplayName(connection)} is back online.`,
           tone: "success",
         });
         onReconnected();
       } else {
         pushToast({
-          title: "Still not working",
+          title: i18nT("s.46fc2fc271"),
           body: result.connection.healthMessage?.trim() || "That key didn't check out. Try another.",
           tone: "error",
         });
@@ -376,7 +368,7 @@ function ReconnectForm({
     },
     onError: (error) =>
       pushToast({
-        title: "That key didn't work",
+        title: i18nT("s.332d669161"),
         body: describeError(error).body,
         tone: "error",
       }),
@@ -388,9 +380,7 @@ function ReconnectForm({
 
   if (connection.credentialSource === "vercel_connect") {
     return (
-      <p className="text-sm text-muted-foreground">
-        Credentials for this connection are managed in Vercel Connect.
-      </p>
+      <p className="text-sm text-muted-foreground">{i18nT("s.31cf3ae20d")}</p>
     );
   }
 
@@ -415,8 +405,7 @@ function ReconnectForm({
                 target="_blank"
                 rel="noreferrer"
                 className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-foreground underline underline-offset-2"
-              >
-                Where do I find this? <ArrowUpRight className="h-3 w-3" />
+              >{i18nT("s.78c6404488")}{" "}<ArrowUpRight className="h-3 w-3" />
               </a>
             )}
           </div>
@@ -424,23 +413,21 @@ function ReconnectForm({
       ) : (
         <Input
           type="password"
-          aria-label="App key"
+          aria-label={i18nT("s.6d3fb6142f")}
           autoComplete="off"
           value={single}
           onChange={(e) => setSingle(e.target.value)}
-          placeholder="Paste your new key"
+          placeholder={i18nT("s.65469acfa9")}
           className="h-10 font-mono"
         />
       )}
       <div className="flex items-center gap-2">
         <Button size="sm" disabled={!filled || reconnect.isPending} onClick={() => reconnect.mutate()}>
-          {reconnect.isPending && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-          {reconnect.isPending ? "Checking..." : "Check & reconnect"}
+          {reconnect.isPending && <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />}
+          {reconnect.isPending ? i18nT("s.494d0f681c") : i18nT("s.b8ed4facca")}
         </Button>
         {onCancel && (
-          <Button size="sm" variant="ghost" onClick={onCancel} disabled={reconnect.isPending}>
-            Cancel
-          </Button>
+          <Button size="sm" variant="ghost" onClick={onCancel} disabled={reconnect.isPending}>{i18nT("s.77dfd2135f")}</Button>
         )}
       </div>
     </div>
@@ -457,8 +444,8 @@ export function TechnicalDetails({
     <Collapsible open={open} onOpenChange={setOpen} asChild>
       <section>
         <CollapsibleTrigger asChild>
-          <button type="button" className="flex w-full items-center gap-3 py-1 text-left">
-            <span className="min-w-0 flex-1 text-sm font-medium text-foreground">Connection details</span>
+          <button type="button" className="flex w-full items-center gap-3 py-1 text-start">
+            <span className="min-w-0 flex-1 text-sm font-medium text-foreground">{i18nT("s.ab30a5cd5d")}</span>
             <ChevronRight
               className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-90")}
             />
@@ -466,9 +453,9 @@ export function TechnicalDetails({
         </CollapsibleTrigger>
         <CollapsibleContent>
           <dl className="mt-4 grid gap-2 pb-2 text-xs sm:grid-cols-(--gtc-59)">
-            <dt className="text-muted-foreground">Address</dt>
+            <dt className="text-muted-foreground">{i18nT("s.d70f93df5e")}</dt>
             <dd className="break-all font-mono text-foreground">{connectionAddress(connection)}</dd>
-            <dt className="text-muted-foreground">Type</dt>
+            <dt className="text-muted-foreground">{i18nT("s.3deb745651")}</dt>
             <dd className="text-foreground">{connectionTransportLabel(connection.transport)}</dd>
           </dl>
         </CollapsibleContent>
@@ -536,9 +523,9 @@ export function DangerZone({
         <CollapsibleTrigger asChild>
           <button
             type="button"
-            className="flex w-full items-center gap-3 py-1 text-left"
+            className="flex w-full items-center gap-3 py-1 text-start"
           >
-            <span className="min-w-0 flex-1 text-sm font-medium text-destructive">Danger zone</span>
+            <span className="min-w-0 flex-1 text-sm font-medium text-destructive">{i18nT("s.963a652eae")}</span>
             <ChevronRight
               className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-90")}
             />
@@ -549,9 +536,9 @@ export function DangerZone({
           <div className="mt-3 divide-y divide-border border-t border-border">
             {connection && onToggleConnection ? (
               <div className="flex items-center justify-between gap-4 py-4">
-                <h2 className="text-sm font-medium text-foreground">Pause connection</h2>
+                <h2 className="text-sm font-medium text-foreground">{i18nT("s.b2e7c2d335")}</h2>
                 <ToggleSwitch
-                  aria-label="Pause connection"
+                  aria-label={i18nT("s.b2e7c2d335")}
                   checked={paused}
                   disabled={toggleDisabled}
                   onCheckedChange={onToggleConnection}
@@ -575,10 +562,10 @@ export function DangerZone({
             {connection?.authKind === "oauth" && !methodUnavailable && (onReconnectIdentity || !canReplaceCredential) ? (
               <div className="flex flex-wrap items-center justify-between gap-3 py-4">
                 <div>
-                  <p className="text-sm font-medium text-foreground">Reconnect</p>
+                  <p className="text-sm font-medium text-foreground">{i18nT("s.6988b16a8f")}</p>
                   <p className="text-xs text-muted-foreground">
                     {canReplaceCredential
-                      ? `Sign in to ${identityProviderName} again.`
+                      ? i18nT("s.e125f213b6", { identityProviderName: identityProviderName })
                       : credentialUnavailableMessage}
                   </p>
                 </div>
@@ -589,9 +576,7 @@ export function DangerZone({
                     disabled={identityActionPending}
                     onClick={onReconnectIdentity}
                   >
-                    {identityActionPending ? <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" /> : null}
-                    Reconnect
-                  </Button>
+                    {identityActionPending ? <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" /> : null}{i18nT("s.6988b16a8f")}</Button>
                 ) : null}
               </div>
             ) : null}
@@ -601,43 +586,33 @@ export function DangerZone({
               && onRevokeIdentity ? (
                 <div className="flex flex-wrap items-center justify-between gap-3 py-4">
                   <div>
-                    <p className="text-sm font-medium text-foreground">Revoke identity</p>
-                    <p className="text-xs text-muted-foreground">
-                      Disconnect the identity currently used by this app.
-                    </p>
+                    <p className="text-sm font-medium text-foreground">{i18nT("s.38a6af10e1")}</p>
+                    <p className="text-xs text-muted-foreground">{i18nT("s.ecc24773b3")}</p>
                   </div>
                   <Button
                     variant="destructive"
                     size="sm"
                     onClick={() => setRevokeTarget(identityGrant)}
-                  >
-                    Revoke
-                  </Button>
+                  >{i18nT("s.0be720759f")}</Button>
                 </div>
             ) : null}
 
             <div className="flex flex-wrap items-center justify-between gap-3 py-4">
               <div>
-                <p className="text-sm font-medium text-foreground">Remove this app</p>
+                <p className="text-sm font-medium text-foreground">{i18nT("s.8c21bb3787")}</p>
                 <p className="text-xs text-muted-foreground">
-                  {`Deletes credentials for ${appName} and removes agent access. Reconnecting requires a new sign-in or key.`}
+                  {i18nT("s.29cf3f2e3a", { appName: appName })}
                 </p>
                 {googleWorkspace ? <p className="text-xs text-muted-foreground">{GOOGLE_CONTENT_DELETION_NOTICE}</p> : null}
               </div>
               {confirming ? (
                 <div className="flex items-center gap-2">
-                  <Button variant="ghost" size="sm" onClick={() => setConfirming(false)} disabled={removing}>
-                    Cancel
-                  </Button>
+                  <Button variant="ghost" size="sm" onClick={() => setConfirming(false)} disabled={removing}>{i18nT("s.77dfd2135f")}</Button>
                   <Button variant="destructive" size="sm" onClick={onRemove} disabled={removing}>
-                    {removing && <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />}
-                    Yes, remove it
-                  </Button>
+                    {removing && <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" />}{i18nT("s.5289fd533b")}</Button>
                 </div>
               ) : (
-                <Button variant="destructive" size="sm" onClick={() => setConfirming(true)}>
-                  Remove app
-                </Button>
+                <Button variant="destructive" size="sm" onClick={() => setConfirming(true)}>{i18nT("s.55d5b016e1")}</Button>
               )}
             </div>
           </div>
@@ -668,8 +643,8 @@ export function connectionAddress(connection: ToolConnection): string {
   const config = connection.config ?? connection.transportConfig ?? {};
   const value = config.url ?? config.endpoint ?? config.remoteUrl;
   if (typeof value === "string" && value.trim().length > 0) return redactUrlSecrets(value);
-  if (connection.transport === "local_stdio") return "Local command";
-  return "Not set";
+  if (connection.transport === "local_stdio") return i18nT("s.3748f38650");
+  return i18nT("s.93039e609d");
 }
 
 export { connectionTransportLabel };

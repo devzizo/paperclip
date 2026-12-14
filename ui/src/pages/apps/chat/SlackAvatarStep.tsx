@@ -119,7 +119,7 @@ export function SlackAvatarContent({
               settings.
             </p>
           </div>
-          <ol className="list-decimal space-y-3 pl-5 text-sm">
+          <ol className="list-decimal space-y-3 ps-5 text-sm">
             <li>
               <a
                 href="https://api.slack.com/apps"

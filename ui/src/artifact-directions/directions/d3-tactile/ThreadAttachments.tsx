@@ -146,7 +146,7 @@ export function ThreadAttachments({ artifacts }: { artifacts: LabArtifact[] }) {
               </li>
             ))}
           </ul>
-          {toReview > 0 ? <StateFlag review="needs_review" count={toReview} className="pointer-events-none absolute -top-2 right-4 z-10" /> : null}
+          {toReview > 0 ? <StateFlag review="needs_review" count={toReview} className="pointer-events-none absolute -top-2 end-4 z-10" /> : null}
         </div>
       </section>
     </div>

@@ -29,6 +29,7 @@ import {
 } from "./ui/dropdown-menu";
 import { IssueGroupHeader } from "./IssueGroupHeader";
 import { Textarea } from "./ui/textarea";
+import { t as i18nT } from "@/i18n";
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -43,10 +44,10 @@ function tomorrowMorningIso(): string {
 
 /** Snooze presets, resolved to a future ISO timestamp at click time. */
 const SNOOZE_PRESETS: ReadonlyArray<{ label: string; resolve: () => string }> = [
-  { label: "1 hour", resolve: () => new Date(Date.now() + HOUR_MS).toISOString() },
-  { label: "4 hours", resolve: () => new Date(Date.now() + 4 * HOUR_MS).toISOString() },
-  { label: "Tomorrow morning", resolve: tomorrowMorningIso },
-  { label: "Next week", resolve: () => new Date(Date.now() + 7 * DAY_MS).toISOString() },
+  { get label() { return i18nT("s.f030c3d667"); }, resolve: () => new Date(Date.now() + HOUR_MS).toISOString() },
+  { get label() { return i18nT("s.7b47150d43"); }, resolve: () => new Date(Date.now() + 4 * HOUR_MS).toISOString() },
+  { get label() { return i18nT("s.4883fe6d7c"); }, resolve: tomorrowMorningIso },
+  { get label() { return i18nT("s.5a20763adf"); }, resolve: () => new Date(Date.now() + 7 * DAY_MS).toISOString() },
 ];
 
 export interface AttentionCloseMenuProps {
@@ -115,8 +116,8 @@ export function AttentionCloseMenu({
             size="icon-xs"
             disabled={busy}
             className={className ?? "text-muted-foreground"}
-            aria-label="Close…"
-            title="Close…"
+            aria-label={i18nT("s.53ff41f313")}
+            title={i18nT("s.53ff41f313")}
             data-attention-close-menu
             onClick={(event) => event.stopPropagation()}
           >
@@ -126,34 +127,28 @@ export function AttentionCloseMenu({
         <DropdownMenuContent align="end">
           {canWithdraw && (
             <DropdownMenuItem onSelect={() => setWithdrawOpen(true)} data-attention-close-mode="withdraw">
-              <Ban className="h-4 w-4" />
-              Withdraw request…
-            </DropdownMenuItem>
+              <Ban className="h-4 w-4" />{i18nT("s.6b77e44460")}</DropdownMenuItem>
           )}
           {canRestore && (
             <DropdownMenuItem onSelect={() => onRestore?.(item)} data-attention-close-mode="restore">
               <RotateCcw className="h-4 w-4" />
-              {hidden?.kind === "snoozed" ? "Restore now" : "Restore"}
+              {hidden?.kind === "snoozed" ? i18nT("s.1e4932de72") : i18nT("s.3cbe6d6b9a")}
             </DropdownMenuItem>
           )}
           {canArchive && (
             <DropdownMenuItem onSelect={() => onArchive?.(item)} data-attention-close-mode="archive">
-              <Archive className="h-4 w-4" />
-              Archive for me
-            </DropdownMenuItem>
+              <Archive className="h-4 w-4" />{i18nT("s.bd872cc63c")}</DropdownMenuItem>
           )}
           {canSnooze && (
             <SnoozeSubmenu
               onSnooze={(until) => onSnooze?.(item, until)}
-              label={hidden?.kind === "snoozed" ? "Change snooze time" : undefined}
+              label={hidden?.kind === "snoozed" ? i18nT("s.72064e24f9") : undefined}
             />
           )}
           {targets.length > 0 && (
             <DropdownMenuSub>
               <DropdownMenuSubTrigger data-attention-close-mode="transfer">
-                <ArrowRightLeft className="h-4 w-4" />
-                Transfer to…
-              </DropdownMenuSubTrigger>
+                <ArrowRightLeft className="h-4 w-4" />{i18nT("s.1578c8260d")}</DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 {targets.map((target) => (
                   <DropdownMenuItem key={target.userId} onSelect={() => transfer(target)}>
@@ -169,9 +164,7 @@ export function AttentionCloseMenu({
               {(canWithdraw || canRestore || canArchive || canSnooze || targets.length > 0) && <DropdownMenuSeparator />}
               <DropdownMenuItem asChild>
                 <Link to={href}>
-                  <ExternalLink className="h-4 w-4" />
-                  Open source
-                </Link>
+                  <ExternalLink className="h-4 w-4" />{i18nT("s.6cc3364a24")}</Link>
               </DropdownMenuItem>
             </>
           )}
@@ -196,20 +189,17 @@ export function AttentionCloseMenu({
           <DialogContent showCloseButton={false} onClick={(event) => event.stopPropagation()}>
             <DialogHeader>
               <DialogTitle>{attentionForOtherText(otherName, "continue")}</DialogTitle>
-              <DialogDescription>
-                The card leaves the list of @{otherName} and goes to @{transferTo.label}. The history records the transfer.
-              </DialogDescription>
+              <DialogDescription>{i18nT("s.6343cf7d94")}{otherName}{" "}{i18nT("s.520665742e")}{transferTo.label}{i18nT("s.fd17669635")}</DialogDescription>
             </DialogHeader>
             <DialogFooter className="sm:justify-between">
-              <Button type="button" variant="outline" onClick={() => setTransferTo(null)}>Cancel</Button>
+              <Button type="button" variant="outline" onClick={() => setTransferTo(null)}>{i18nT("s.77dfd2135f")}</Button>
               <Button
                 type="button"
                 onClick={() => {
                   onTransfer?.(item, transferTo.userId);
                   setTransferTo(null);
                 }}
-              >
-                Transfer to @{transferTo.label}
+              >{i18nT("s.0a092e5e22")}{transferTo.label}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -242,24 +232,20 @@ function WithdrawRequestDialog({
     <Dialog open={open} onOpenChange={(next) => { if (!next) setReason(""); onOpenChange(next); }}>
       <DialogContent showCloseButton={false} onClick={(event) => event.stopPropagation()} data-attention-withdraw-dialog>
         <DialogHeader>
-          <DialogTitle>{otherName ? attentionForOtherText(otherName, "withdraw") : "Withdraw this request?"}</DialogTitle>
+          <DialogTitle>{otherName ? attentionForOtherText(otherName, "withdraw") : i18nT("s.30d359c904")}</DialogTitle>
           <DialogDescription>
-            {title ? <><span className="font-medium text-foreground">{title}</span>{" — "}</> : null}
-            This closes the request for everyone and tells the agent it is out of date. It is not an approval. You cannot undo it.
-          </DialogDescription>
+            {title ? <><span className="font-medium text-foreground">{title}</span>{" — "}</> : null}{i18nT("s.0ea675363d")}</DialogDescription>
         </DialogHeader>
         <Textarea
           value={reason}
           onChange={(event) => setReason(event.target.value)}
-          placeholder="Why is it out of date? (optional, shown in history and to the agent)"
-          aria-label="Reason for withdrawing"
+          placeholder={i18nT("s.419599b818")}
+          aria-label={i18nT("s.1538cf4eb8")}
           className="min-h-16 text-sm"
         />
         <DialogFooter className="sm:justify-between">
-          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
-          <Button type="button" variant="destructive" onClick={() => { onConfirm(reason); setReason(""); }}>
-            Withdraw request
-          </Button>
+          <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>{i18nT("s.77dfd2135f")}</Button>
+          <Button type="button" variant="destructive" onClick={() => { onConfirm(reason); setReason(""); }}>{i18nT("s.f6da70543e")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -295,19 +281,15 @@ export function SnoozeSubmenu({ onSnooze, label = "Snooze for me" }: { onSnooze:
           onKeyDown={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
         >
-          <span className="text-(length:--text-nano) font-medium uppercase tracking-(--tracking-eyebrow) text-muted-foreground">
-            Custom
-          </span>
+          <span className="text-(length:--text-nano) font-medium uppercase tracking-(--tracking-eyebrow) text-muted-foreground">{i18nT("s.081ae3fdc4")}</span>
           <input
             type="datetime-local"
             value={customValue}
             onChange={(e) => setCustomValue(e.target.value)}
-            aria-label="Snooze until"
+            aria-label={i18nT("s.464b90fec3")}
             className="w-full rounded-sm border border-border bg-background px-2 py-1 text-xs"
           />
-          <Button type="button" size="xs" disabled={!customValue} onClick={applyCustom}>
-            Snooze until…
-          </Button>
+          <Button type="button" size="xs" disabled={!customValue} onClick={applyCustom}>{i18nT("s.39efcb970e")}</Button>
         </div>
       </DropdownMenuSubContent>
     </DropdownMenuSub>
@@ -320,8 +302,7 @@ export function AttentionStaleChip({ item }: { item: AttentionItem }) {
   if (!text || !item.stale) return null;
   return (
     <Badge variant="outline" data-attention-stale={item.stale.reason} className="text-muted-foreground">
-      <Clock aria-hidden="true" />
-      Stale · {text}
+      <Clock aria-hidden="true" />{i18nT("s.ede1f54766")}{" "}{text}
     </Badge>
   );
 }
@@ -361,9 +342,9 @@ export function AttentionSnoozedGroup({
 }) {
   if (count === 0) return null;
   return (
-    <section className="space-y-2" aria-label="Snoozed cards" data-attention-snoozed-group>
+    <section className="space-y-2" aria-label={i18nT("s.2f8ba2e2c3")} data-attention-snoozed-group>
       <IssueGroupHeader
-        label={`Snoozed (${count})`}
+        label={i18nT("s.b04d533290", { count: count })}
         collapsible
         collapsed={!open}
         onToggle={onToggle}
@@ -473,12 +454,8 @@ export function AttentionForOtherGate({
                 setPending(null);
                 setSubmissionPending(false);
                 waiting?.reject(new DOMException("Action cancelled.", "AbortError"));
-              }}>
-                Cancel
-              </Button>
-              <Button type="button" variant="outline" size="xs" onClick={(event) => { event.stopPropagation(); setConfirmedAudience(audienceKey); }}>
-                Continue
-              </Button>
+              }}>{i18nT("s.77dfd2135f")}</Button>
+              <Button type="button" variant="outline" size="xs" onClick={(event) => { event.stopPropagation(); setConfirmedAudience(audienceKey); }}>{i18nT("s.2e02623966")}</Button>
             </span>
           </div>
         ) : null}
@@ -520,13 +497,13 @@ export function AttentionStaleGroup({
   const { withdrawable, required, kept } = planStaleWithdraw(items);
   if (items.length === 0) return null;
   const forOthers = withdrawable.filter((item) => attentionOtherAudienceUserId(item, currentUserId));
-  const noun = withdrawable.length === 1 ? "request" : "requests";
+  const noun = withdrawable.length === 1 ? i18nT("s.088e29b0ab") : i18nT("s.54faec366d");
   const closeDialog = () => { setConfirmOpen(false); setReason(""); };
 
   return (
-    <section className="space-y-2" aria-label="Stale cards" data-attention-stale-group>
+    <section className="space-y-2" aria-label={i18nT("s.cdcff0c7bd")} data-attention-stale-group>
       <IssueGroupHeader
-        label={`Stale (${items.length})`}
+        label={i18nT("s.436b3094b4", { length: items.length })}
         collapsible
         collapsed={!open}
         onToggle={onToggle}
@@ -534,7 +511,7 @@ export function AttentionStaleGroup({
         trailing={onWithdrawAll && withdrawable.length > 0 ? (
           <Button type="button" variant="outline" size="xs" disabled={busy} onClick={() => setConfirmOpen(true)}>
             <Ban aria-hidden="true" />
-            {busy ? "Withdrawing…" : "Withdraw all stale"}
+            {busy ? i18nT("s.3dcde338f2") : i18nT("s.58d2aa1de9")}
           </Button>
         ) : null}
       />
@@ -543,34 +520,32 @@ export function AttentionStaleGroup({
       <Dialog open={confirmOpen} onOpenChange={(next) => { if (!next) closeDialog(); }}>
         <DialogContent showCloseButton={false} data-attention-stale-withdraw-dialog>
           <DialogHeader>
-            <DialogTitle>Withdraw {withdrawable.length} stale {noun}?</DialogTitle>
-            <DialogDescription>
-              Each request closes for everyone and its agent is told it is out of date. None of them counts as approved. You cannot undo this.
-            </DialogDescription>
+            <DialogTitle>{i18nT("s.47e5641946")}{" "}{withdrawable.length}{" "}{i18nT("s.a4e976a3d3")}{" "}{noun}?</DialogTitle>
+            <DialogDescription>{i18nT("s.546697afeb")}</DialogDescription>
           </DialogHeader>
           {forOthers.length > 0 && (
             <p className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-sm" data-attention-stale-for-others>
               {forOthers.length === 1
                 ? attentionForOtherText(attentionUserLabel(attentionOtherAudienceUserId(forOthers[0]!, currentUserId)!, userLabelMap), "continue")
-                : `${forOthers.length} of these are for other people. Continue?`}
+                : i18nT("s.c8ec53df88", { length: forOthers.length })}
             </p>
           )}
-          <StaleItemList items={withdrawable} currentUserId={currentUserId} userLabelMap={userLabelMap} titleOf={titleOf} label="Will be withdrawn" />
+          <StaleItemList items={withdrawable} currentUserId={currentUserId} userLabelMap={userLabelMap} titleOf={titleOf} label={i18nT("s.305e9f11ad")} />
           {required.length > 0 && (
-            <StaleItemList items={required} currentUserId={currentUserId} userLabelMap={userLabelMap} titleOf={titleOf} label="Stay open: required, withdraw one at a time" />
+            <StaleItemList items={required} currentUserId={currentUserId} userLabelMap={userLabelMap} titleOf={titleOf} label={i18nT("s.a701899f35")} />
           )}
           {kept.length > 0 && (
-            <StaleItemList items={kept} currentUserId={currentUserId} userLabelMap={userLabelMap} titleOf={titleOf} label="Stay open: no request to withdraw" />
+            <StaleItemList items={kept} currentUserId={currentUserId} userLabelMap={userLabelMap} titleOf={titleOf} label={i18nT("s.c9759e512d")} />
           )}
           <Textarea
             value={reason}
             onChange={(event) => setReason(event.target.value)}
-            placeholder="Why are they out of date? (optional, shown in history and to the agents)"
-            aria-label="Reason for withdrawing stale requests"
+            placeholder={i18nT("s.d20b195f0d")}
+            aria-label={i18nT("s.f95f83c12c")}
             className="min-h-16 text-sm"
           />
           <DialogFooter className="sm:justify-between">
-            <Button type="button" variant="outline" onClick={closeDialog}>Cancel</Button>
+            <Button type="button" variant="outline" onClick={closeDialog}>{i18nT("s.77dfd2135f")}</Button>
             <Button
               type="button"
               variant="destructive"
@@ -580,8 +555,7 @@ export function AttentionStaleGroup({
                 closeDialog();
                 void onWithdrawAll?.(withdrawable, confirmedReason);
               }}
-            >
-              Withdraw {withdrawable.length} {noun}
+            >{i18nT("s.47e5641946")}{" "}{withdrawable.length} {noun}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -620,7 +594,7 @@ function StaleItemList({
               <span className="min-w-0 truncate font-medium text-foreground">{titleOf(item)}</span>
               {task && <span className="font-mono text-xs text-muted-foreground">{task}</span>}
               <span className="text-xs text-muted-foreground">{attentionStaleChipText(item)}</span>
-              {otherUserId && <span className="text-xs text-muted-foreground">For @{attentionUserLabel(otherUserId, userLabelMap)}</span>}
+              {otherUserId && <span className="text-xs text-muted-foreground">{i18nT("s.973f70ee18")}{attentionUserLabel(otherUserId, userLabelMap)}</span>}
             </li>
           );
         })}

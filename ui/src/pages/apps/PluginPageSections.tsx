@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { AppLogo } from "./AppLogo";
 import type { PluginTileState } from "./PluginMarketplace";
+import { t as i18nT } from "@/i18n";
 
 const AUTH_LABEL: Record<ConnectionMethodDef["auth"], string> = { oauth: "OAuth", api_key: "API key", none: "No sign-in" };
 
@@ -47,8 +48,8 @@ function StatusMark({ state, name }: { state: Exclude<PluginTileState, "availabl
   return (
     <span
       role="img"
-      aria-label={attention ? `${name} needs attention` : `${name} connected`}
-      title={attention ? "Needs attention" : "Connected"}
+      aria-label={attention ? i18nT("s.f10dad8f06", { name: name }) : `${name} connected`}
+      title={attention ? i18nT("s.a126722ec0") : i18nT("s.c2f9b7b489")}
       className={cn("grid size-7 shrink-0 place-items-center rounded-lg", attention ? "bg-(--status-task-todo)/15 text-(--status-task-icon-todo)" : "bg-(--status-task-done)/15 text-(--status-task-icon-done)")}
     >
       <Icon className="size-4" aria-hidden />
@@ -96,16 +97,12 @@ export function PluginPageHeader({
         <div className="flex shrink-0 items-center gap-2">
           {state !== "available" && docsUrl ? (
             <Button asChild variant="ghost">
-              <a href={docsUrl} target="_blank" rel="noopener noreferrer">
-                Docs
-                <ArrowUpRight aria-hidden />
+              <a href={docsUrl} target="_blank" rel="noopener noreferrer">{i18nT("s.68a4194227")}<ArrowUpRight aria-hidden />
               </a>
             </Button>
           ) : null}
           {state === "available" && connect ? (
-            <Button type="button" disabled={connect.disabled} title={connect.title} aria-label={`Connect ${name}`} onClick={connect.onSelect}>
-              Connect
-            </Button>
+            <Button type="button" disabled={connect.disabled} title={connect.title} aria-label={`Connect ${name}`} onClick={connect.onSelect}>{i18nT("s.b65463cb6a")}</Button>
           ) : null}
         </div>
       </div>
@@ -117,15 +114,14 @@ export function PluginPageHeader({
 /** The connector a plugin installs: what it is, where it runs and how it signs in. */
 export function PluginConnector({ name, host, signIn }: { name: string; host: string | null; signIn: string | null }) {
   return (
-    <PluginGroup id="plugin-connector-title" label="Connector">
+    <PluginGroup id="plugin-connector-title" label={i18nT("s.ba3583069d")}>
       <div className="flex min-h-14 items-center gap-3 px-4 py-2.5">
         <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-foreground/5 text-foreground">
           <Plug className="size-4" aria-hidden />
         </span>
         <div className="flex min-w-0 flex-1 flex-col">
           <p className="truncate text-sm font-semibold text-foreground">{name}</p>
-          <p className="truncate text-sm text-muted-foreground">
-            Connector{host ? <> · <span className="font-mono text-xs">{host}</span></> : null}
+          <p className="truncate text-sm text-muted-foreground">{i18nT("s.ba3583069d")}{host ? <> · <span className="font-mono text-xs">{host}</span></> : null}
           </p>
         </div>
         {signIn ? <span className="shrink-0 text-sm text-muted-foreground">{signIn}</span> : null}
@@ -138,7 +134,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex min-h-11 items-center justify-between gap-4 px-4 py-2">
       <dt className="shrink-0 text-sm text-muted-foreground">{label}</dt>
-      <dd className="flex min-w-0 justify-end text-right text-sm text-foreground">{children}</dd>
+      <dd className="flex min-w-0 justify-end text-end text-sm text-foreground">{children}</dd>
     </div>
   );
 }
@@ -146,17 +142,17 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
 /** Reference facts about a plugin, drawn from its catalog definition. */
 export function PluginInformation({ category, signIn, host, docsUrl }: { category: string; signIn: string | null; host: string | null; docsUrl?: string }) {
   return (
-    <PluginGroup id="plugin-information-title" label="Information">
+    <PluginGroup id="plugin-information-title" label={i18nT("s.0eb5ed506e")}>
       <dl className="flex flex-col divide-y divide-border">
-        <Fact label="Category">{category}</Fact>
-        {signIn ? <Fact label="Sign-in">{signIn}</Fact> : null}
+        <Fact label={i18nT("s.a3c686e711")}>{category}</Fact>
+        {signIn ? <Fact label={i18nT("s.4cd5be38c6")}>{signIn}</Fact> : null}
         {host ? (
-          <Fact label="Server">
+          <Fact label={i18nT("s.cb0cb170d1")}>
             <span className="truncate font-mono text-xs">{host}</span>
           </Fact>
         ) : null}
         {docsUrl ? (
-          <Fact label="Docs">
+          <Fact label={i18nT("s.68a4194227")}>
             <a href={docsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-w-0 items-center gap-1 underline underline-offset-2">
               <span className="truncate">{docsUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
               <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />

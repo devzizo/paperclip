@@ -21,6 +21,7 @@ import { useCachedUnreadChatCount } from "@/hooks/useCachedUnreadChatCount";
 import { useCompanyHomePath } from "@/hooks/useCompanyHomePath";
 import { useResponsibilitiesEnabled } from "@/hooks/useResponsibilitiesEnabled";
 import { Badge } from "@/components/ui/badge";
+import { t as i18nT, enOnly } from "@/i18n";
 
 interface MobileBottomNavProps {
   visible: boolean;
@@ -46,8 +47,8 @@ type MobileNavItem = MobileNavLinkItem | MobileNavActionItem;
 
 function chatTab(unread: number): MobileNavLinkItem {
   return {
-    type: "link", to: "/chats", label: "Chat", icon: MessageCircle, badge: unread,
-    ariaLabel: unread > 0 ? `Chat, ${unread} unread conversation${unread === 1 ? "" : "s"}` : undefined,
+    type: "link", to: "/chats", get label() { return i18nT("s.2ced57f125"); }, icon: MessageCircle, badge: unread,
+    ariaLabel: unread > 0 ? `Chat, ${unread} unread conversation${enOnly(unread === 1 ? "" : "s")}` : undefined,
   };
 }
 
@@ -74,38 +75,38 @@ export function MobileBottomNav({ visible }: MobileBottomNavProps) {
   const items = useMemo<MobileNavItem[]>(
     () => coordinatorWorkspaceEnabled ? [
       ...(responsibilitiesHome
-        ? [{ type: "link", to: homePath, label: "Home", icon: House } as MobileNavItem]
+        ? [{ type: "link", to: homePath, get label() { return i18nT("s.70f8bb9a8a"); }, icon: House } as MobileNavItem]
         : []),
       chatTab(unreadChats),
-      { type: "link", to: "/issues", label: "Tasks", icon: CircleCheck },
-      { type: "link", to: "/decisions", label: "Inbox", icon: Inbox, badge: attentionCount },
-      { type: "action", label: "New task", icon: SquarePen, onClick: () => openNewIssue() },
+      { type: "link", to: "/issues", get label() { return i18nT("s.090ec5f560"); }, icon: CircleCheck },
+      { type: "link", to: "/decisions", get label() { return i18nT("s.44caf74675"); }, icon: Inbox, badge: attentionCount },
+      { type: "action", get label() { return i18nT("s.17b2b838c5"); }, icon: SquarePen, onClick: () => openNewIssue() },
     ] : !agentChatEnabled && !combinedInboxTasksEnabled ? [
-      { type: "link", to: homePath, label: "Home", icon: House },
-      { type: "link", to: "/issues", label: "Tasks", icon: CircleCheck },
-      { type: "action", label: "New Task", icon: SquarePen, onClick: () => openNewIssue() },
-      { type: "link", to: "/agents/all", label: "Agents", icon: Users },
+      { type: "link", to: homePath, get label() { return i18nT("s.70f8bb9a8a"); }, icon: House },
+      { type: "link", to: "/issues", get label() { return i18nT("s.090ec5f560"); }, icon: CircleCheck },
+      { type: "action", get label() { return i18nT("s.cc3dbd47e1"); }, icon: SquarePen, onClick: () => openNewIssue() },
+      { type: "link", to: "/agents/all", get label() { return i18nT("s.64acf7e2a7"); }, icon: Users },
       {
         type: "link",
         to: "/inbox",
-        label: "Inbox",
+        get label() { return i18nT("s.44caf74675"); },
         icon: Inbox,
         badge: inboxBadge.inbox,
       },
     ] : [
-      { type: "link", to: homePath, label: "Home", icon: House },
+      { type: "link", to: homePath, get label() { return i18nT("s.70f8bb9a8a"); }, icon: House },
       ...(agentChatEnabled ? [chatTab(unreadChats)] : []),
-      { type: "action", label: "New Task", icon: SquarePen, onClick: () => openNewIssue() },
+      { type: "action", get label() { return i18nT("s.cc3dbd47e1"); }, icon: SquarePen, onClick: () => openNewIssue() },
       {
         type: "link",
         to: "/issues",
-        label: "Tasks",
+        get label() { return i18nT("s.090ec5f560"); },
         icon: CircleCheck,
         badge: combinedInboxTasksEnabled ? inboxBadge.inbox : undefined,
       },
-      { type: "link", to: "/agents/all", label: "Agents", icon: Users },
+      { type: "link", to: "/agents/all", get label() { return i18nT("s.64acf7e2a7"); }, icon: Users },
       ...(!combinedInboxTasksEnabled
-        ? [{ type: "link", to: "/inbox", label: "Inbox", icon: Inbox, badge: inboxBadge.inbox } as MobileNavItem]
+        ? [{ type: "link", to: "/inbox", get label() { return i18nT("s.44caf74675"); }, icon: Inbox, badge: inboxBadge.inbox } as MobileNavItem]
         : []),
     ],
     [unreadChats, openNewIssue, inboxBadge.inbox, agentChatEnabled, combinedInboxTasksEnabled, coordinatorWorkspaceEnabled, attentionCount, homePath, responsibilitiesHome],
@@ -114,11 +115,11 @@ export function MobileBottomNav({ visible }: MobileBottomNavProps) {
   return (
     <nav
       className={cn(
-        "mobile-bottom-nav fixed bottom-0 left-0 right-0 z-30 bg-muted md:hidden pb-(--sz-safe-bottom)",
+        "mobile-bottom-nav fixed bottom-0 start-0 end-0 z-30 bg-muted md:hidden pb-(--sz-safe-bottom)",
       )}
       data-visible={visible}
       inert={!visible}
-      aria-label="Mobile navigation"
+      aria-label={i18nT("s.058f36b25e")}
     >
       <div
         className="grid h-16 px-1"
@@ -170,7 +171,7 @@ export function MobileBottomNav({ visible }: MobileBottomNavProps) {
                       <Badge
                         variant="ghost"
                         data-slot="mobile-nav-badge"
-                        className="pointer-events-none absolute -top-1.5 left-3 min-w-4 bg-primary px-1 py-0.5 text-(length:--text-nano) leading-none tabular-nums text-primary-foreground"
+                        className="pointer-events-none absolute -top-1.5 start-3 min-w-4 bg-primary px-1 py-0.5 text-(length:--text-nano) leading-none tabular-nums text-primary-foreground"
                       >
                         {item.badge > 99 ? "99+" : item.badge}
                       </Badge>

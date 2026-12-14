@@ -29,7 +29,7 @@ function Summary({ group }: { group: LabGroup }) {
         <Folder
           size="hero"
           open
-          tab={<span className="truncate pl-3 font-mono text-(length:--text-micro) font-medium tracking-wide text-(--tac-folder-ink)">{group.taskIdentifier}</span>}
+          tab={<span className="truncate ps-3 font-mono text-(length:--text-micro) font-medium tracking-wide text-(--tac-folder-ink)">{group.taskIdentifier}</span>}
           flag={review > 0 ? <StateFlag review="needs_review" count={review} /> : null}
         />
       </span>
@@ -60,10 +60,10 @@ export function GalleryStack({ group }: { group: LabGroup }) {
       <Summary group={group} />
       {days.map((day) => (
         // `day` is the container a day's objects measure themselves against (tokens-gallery.css).
-        <section key={day.day} aria-label={`${day.label}, ${day.items.length} ${countLabel(day.items.length)}`} className="@container/day relative flex flex-col gap-3.5 pl-(--tac-ruler-gutter)">
+        <section key={day.day} aria-label={`${day.label}, ${day.items.length} ${countLabel(day.items.length)}`} className="@container/day relative flex flex-col gap-3.5 ps-(--tac-ruler-gutter)">
           {/* The ruler: a long tick at the day, short ones down its rows. */}
-          <span aria-hidden className="absolute bottom-0 left-0 top-2.5 block w-(--tac-ruler-w) bg-(image:--tac-ruler)" />
-          <span aria-hidden className="absolute left-0 top-2.5 block h-px w-(--tac-ruler-major) bg-(--tac-rule-strong)" />
+          <span aria-hidden className="absolute bottom-0 start-0 top-2.5 block w-(--tac-ruler-w) bg-(image:--tac-ruler)" />
+          <span aria-hidden className="absolute start-0 top-2.5 block h-px w-(--tac-ruler-major) bg-(--tac-rule-strong)" />
           <h3 className="flex items-baseline gap-2.5 text-sm font-semibold leading-5 text-foreground">
             {day.label}
             <span className="text-xs font-normal text-(--tac-meta)">

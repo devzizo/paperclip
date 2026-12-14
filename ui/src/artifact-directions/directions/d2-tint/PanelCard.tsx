@@ -77,7 +77,7 @@ export function PanelCard({ artifact, grouped }: { artifact: LabArtifact; groupe
           {/* The state mark shares the meta line when both fit and drops under it when they do not; neither truncates the other. */}
           <div className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             <MetaLine parts={meta} wrap className="max-w-full" />
-            <StateMark review={artifact.review} className="ml-auto" />
+            <StateMark review={artifact.review} className="ms-auto" />
           </div>
           {artifact.summary ? (
             <p data-summary className="mt-1 line-clamp-2 wrap-anywhere text-xs leading-4 text-foreground">
@@ -99,10 +99,10 @@ export function PanelCard({ artifact, grouped }: { artifact: LabArtifact; groupe
         </div>
       </div>
       {/* `mt-auto`: in a wide pane the cards sit two or three to a row and share its height. */}
-      <footer className={cn("mt-auto flex min-w-0 flex-wrap items-center gap-2", shown ? "pl-1.5" : "pl-1")}>
+      <footer className={cn("mt-auto flex min-w-0 flex-wrap items-center gap-2", shown ? "ps-1.5" : "ps-1")}>
         <Byline artifact={artifact} grouped={grouped} />
         {/* If the byline and the actions do not fit one row (a narrow pane), the actions wrap under it, still at the right. */}
-        <div className="ml-auto flex shrink-0 items-center gap-0.5">
+        <div className="ms-auto flex shrink-0 items-center gap-0.5">
           {secondary.map((action) => (
             <SecondaryAction
               key={action.intent}
@@ -112,7 +112,7 @@ export function PanelCard({ artifact, grouped }: { artifact: LabArtifact; groupe
               className={action.intent === "comments" ? undefined : "w-6.5"}
             />
           ))}
-          <ButtonAction action={primary} stretch="after:rounded-lg" className={secondary.length > 0 ? "ml-1" : undefined} />
+          <ButtonAction action={primary} stretch="after:rounded-lg" className={secondary.length > 0 ? "ms-1" : undefined} />
         </div>
       </footer>
     </li>

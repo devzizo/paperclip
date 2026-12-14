@@ -19,6 +19,7 @@ import { useAccountSessionQuery } from "@/api/companies-query";
 import { useAiConnectionDefaults } from "./useAiConnectionDefaults";
 import { AiDefaultError } from "./AiConnectionDefault";
 import { AI_PROVIDERS } from "./model";
+import { t as i18nT } from "@/i18n";
 
 export function ManagedAiConnectionRow({
   connection,
@@ -29,10 +30,10 @@ export function ManagedAiConnectionRow({
   if (!metadata) return null;
   return (
     <p className="text-xs text-muted-foreground">
-      {metadata.routing ? metadata.routing.kind === "bedrock" ? `Bedrock · ${metadata.routing.region}` : metadata.routing.kind === "openrouter" ? "OpenRouter" : metadata.routing.baseUrl : aiMethodLabel(metadata.provider, metadata.method)} ·{" "}
+      {metadata.routing ? metadata.routing.kind === "bedrock" ? i18nT("s.8b2fc509c2", { region: metadata.routing.region }) : metadata.routing.kind === "openrouter" ? i18nT("s.12ecf701d3") : metadata.routing.baseUrl : aiMethodLabel(metadata.provider, metadata.method)} ·{" "}
       {connection.credentialPolicy === "per_user"
-        ? "Personal"
-        : "Company shared"}
+        ? i18nT("s.40f0732379")
+        : i18nT("s.62c7551116")}
     </p>
   );
 }
@@ -70,7 +71,7 @@ export function ManagedAiConnectionDetails({
       toolsApi.revokeConnectionGrant(connection.id, id),
     onSuccess: (revoked) => {
       const notice = aiSignInRemovalNotice(revoked.signInRemoval);
-      if (notice) pushToast({ title: "Account disconnected", body: notice.body, tone: notice.tone, ...(notice.action ? { action: notice.action } : {}) });
+      if (notice) pushToast({ title: i18nT("s.db66527074"), body: notice.body, tone: notice.tone, ...(notice.action ? { action: notice.action } : {}) });
       return refresh();
     },
   });
@@ -102,9 +103,7 @@ export function ManagedAiConnectionDetails({
           if (accounts.error) void accounts.refetch();
           if (grants.error) void grants.refetch();
         }}
-      >
-        Retry
-      </Button>
+      >{i18nT("s.9f5cd8a2e8")}</Button>
     </div>
   ) : null;
   if ((!account || !grant) && loadFailure) return loadFailure;
@@ -112,8 +111,8 @@ export function ManagedAiConnectionDetails({
     return (
       <p role="status" className="text-sm text-muted-foreground">
         {accounts.isPending || grants.isPending || sessionView.kind === "reconnecting" || accountsView.kind === "reconnecting" || grantsView.kind === "reconnecting"
-          ? "Loading AI account…"
-          : "This account is not available to you."}
+          ? i18nT("s.0e6e686af0")
+          : i18nT("s.c5283ebf90")}
       </p>
     );
   return (
@@ -123,7 +122,7 @@ export function ManagedAiConnectionDetails({
       {defaults.error && defaults.failedProvider && <AiDefaultError provider={AI_PROVIDERS[defaults.failedProvider].name}
         pending={defaults.pending(defaults.failedProvider)} onRetry={defaults.retry} />}
       <AiConnectionAccountDetails account={account} grant={grant} />
-      {account.routing && <details className="rounded-lg border border-border p-4"><summary className="cursor-pointer text-sm font-medium">Provider settings</summary><dl className="mt-4 grid grid-cols-2 gap-3 text-sm"><dt className="text-muted-foreground">Destination</dt><dd className="break-all">{account.routing.baseUrl ?? (account.routing.kind === "bedrock" ? account.routing.region : "OpenRouter")}</dd><dt className="text-muted-foreground">API format</dt><dd>{account.routing.kind === "openrouter" ? "Selected by harness" : account.routing.protocol}</dd><dt className="text-muted-foreground">Authentication</dt><dd>{account.routing.auth}</dd><dt className="text-muted-foreground">Models</dt><dd>{account.routing.models.map(m => m.label ?? m.id).join(", ") || "Enter a model ID on the agent"}</dd></dl></details>}
+      {account.routing && <details className="rounded-lg border border-border p-4"><summary className="cursor-pointer text-sm font-medium">{i18nT("s.afda9c2e56")}</summary><dl className="mt-4 grid grid-cols-2 gap-3 text-sm"><dt className="text-muted-foreground">{i18nT("s.d42713493c")}</dt><dd className="break-all">{account.routing.baseUrl ?? (account.routing.kind === "bedrock" ? account.routing.region : i18nT("s.12ecf701d3"))}</dd><dt className="text-muted-foreground">{i18nT("s.ba7636e47f")}</dt><dd>{account.routing.kind === "openrouter" ? i18nT("s.ecfb34a201") : account.routing.protocol}</dd><dt className="text-muted-foreground">{i18nT("s.ee1acfa55e")}</dt><dd>{account.routing.auth}</dd><dt className="text-muted-foreground">{i18nT("s.f3798f81c7")}</dt><dd>{account.routing.models.map(m => m.label ?? m.id).join(", ") || i18nT("s.bd6fb4076c")}</dd></dl></details>}
       <AiConnectionAccountControls
         account={account}
         grant={grant}
@@ -155,9 +154,7 @@ export function ManagedAiConnectionDetails({
                   size="sm"
                   disabled={stop.isPending}
                   onClick={() => stop.mutate(run.id)}
-                >
-                  Stop run
-                </Button>
+                >{i18nT("s.3fa97baa27")}</Button>
               </div>
             ))}
           </div>

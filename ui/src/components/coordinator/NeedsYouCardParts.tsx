@@ -18,6 +18,7 @@ import { timeAgo } from "@/lib/timeAgo";
 import { DecisionCardFooter } from "@/components/DecisionCardFooter";
 import { NeedsYouPanel, NeedsYouPanelRow, needsYouCardLabel } from "./NeedsYouCardKit";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Who is asking (PAP-775, UI2): the requester's avatar and name, agent or
@@ -35,7 +36,7 @@ export function NeedsYouRequester({ item, agentMap, userLabelMap, currentUserId 
     if (requester.id === currentUserId) return null;
     const name = userLabelMap?.get(requester.id) ?? requester.name ?? "A teammate";
     return <span data-attention-requester="user" className={base} title={name}>
-      <Avatar size="xs" aria-hidden="true"><AvatarFallback>{deriveInitials(name)}</AvatarFallback></Avatar><span className="truncate">from {name}</span>
+      <Avatar size="xs" aria-hidden="true"><AvatarFallback>{deriveInitials(name)}</AvatarFallback></Avatar><span className="truncate">{i18nT("s.0b1e95cfd9")}{" "}{name}</span>
     </span>;
   }
   const agent = requester?.kind === "agent" ? agentMap.get(requester.id) : undefined;
@@ -43,7 +44,7 @@ export function NeedsYouRequester({ item, agentMap, userLabelMap, currentUserId 
   if (!name) return null;
   return <span data-attention-requester="agent" className={base} title={name}>
     <AgentAvatar agent={agent ?? { id: requester?.id, name }} name={name} size={20} />
-    <span className="truncate">from {name}</span>
+    <span className="truncate">{i18nT("s.0b1e95cfd9")}{" "}{name}</span>
   </span>;
 }
 
@@ -84,12 +85,12 @@ export function NeedsYouAudience({ item, currentUserId, userLabelMap, onClaim, c
   const responders = attentionResponderText(item, description, userLabelMap);
   const alternative = onClaim ? attentionClaimAlternative(item) : null;
   return <div className="flex shrink-0 items-center gap-2 text-xs leading-4.5 text-muted-foreground" data-attention-audience={description.kind} title={responders ?? undefined}>
-    {description.kind === "pool" ? <span className="inline-flex items-center gap-1"><UserRound className="size-3.5" aria-hidden="true" />No owner yet</span> : null}
+    {description.kind === "pool" ? <span className="inline-flex items-center gap-1"><UserRound className="size-3.5" aria-hidden="true" />{i18nT("s.afcebb997b")}</span> : null}
     {description.claimable && onClaim ? <Button type="button" variant="outline" size="xs" disabled={claiming} onClick={(event) => { event.stopPropagation(); onClaim(item); }}>
-      <Hand className="h-3 w-3" />{claiming ? "Claiming…" : "Claim"}
+      <Hand className="h-3 w-3" />{claiming ? i18nT("s.25b55e8298") : i18nT("s.dc4e08a408")}
     </Button> : null}
     {alternative?.kind === "assign" ? <Button asChild variant="outline" size="xs">
-      <Link to={alternative.href} disableIssueQuicklook data-attention-open-to-assign onClick={(event) => event.stopPropagation()}>Open to assign</Link>
+      <Link to={alternative.href} disableIssueQuicklook data-attention-open-to-assign onClick={(event) => event.stopPropagation()}>{i18nT("s.77c9b9d503")}</Link>
     </Button> : null}
     {alternative?.kind === "none" ? <span data-attention-no-claim className="sr-only">{ATTENTION_NO_CLAIM_TEXT}</span> : null}
   </div>;
@@ -113,9 +114,9 @@ export function NeedsYouTaskLink({ task, short = false, onOpen }: {
   if (!task?.href) return null;
   const href = task.href;
   return <button type="button" data-attention-task-link title={task.title ?? undefined} onClick={() => onOpen(href)}
-    className={cn("flex min-w-0 items-center gap-1.5 text-left text-(length:--text-compact) leading-5 text-muted-foreground hover:text-foreground", short ? "shrink-0" : "max-w-full")}>
+    className={cn("flex min-w-0 items-center gap-1.5 text-start text-(length:--text-compact) leading-5 text-muted-foreground hover:text-foreground", short ? "shrink-0" : "max-w-full")}>
     {task.status ? <StatusIcon status={task.status} size="sm" /> : null}
-    <span className="min-w-0 truncate">{task.identifier ?? "Open task"}{short || !task.title ? null : ` · ${task.title}`}</span>
+    <span className="min-w-0 truncate">{task.identifier ?? i18nT("s.a1f1752a56")}{short || !task.title ? null : ` · ${task.title}`}</span>
     <ArrowUpRight className="size-4 shrink-0" />
   </button>;
 }
@@ -137,14 +138,14 @@ export function NeedsYouReceiptCard({ receipt, userLabelMap, onDismiss, onOpen, 
   const negative = receipt.outcome === "rejected" || receipt.outcome === "withdrawn";
   return <article className="coordinator-decision-card space-y-3" data-attention-receipt={receipt.outcome} aria-label={attentionReceiptLine(receipt, userLabelMap)}>
     <div className="flex flex-wrap items-center justify-between gap-4">
-      <span className="text-xs leading-4.5 text-muted-foreground">View a request update</span>
+      <span className="text-xs leading-4.5 text-muted-foreground">{i18nT("s.0fe56197df")}</span>
       <div className="flex min-w-0 flex-wrap items-center gap-3 text-xs leading-4.5 text-muted-foreground">
-        <span className="inline-flex min-w-0 items-center gap-1"><Avatar size="xs" aria-hidden="true"><AvatarFallback>{deriveInitials(actor)}</AvatarFallback></Avatar><span>from {actor}</span></span>
+        <span className="inline-flex min-w-0 items-center gap-1"><Avatar size="xs" aria-hidden="true"><AvatarFallback>{deriveInitials(actor)}</AvatarFallback></Avatar><span>{i18nT("s.0b1e95cfd9")}{" "}{actor}</span></span>
         <time dateTime={receipt.createdAt} title={new Date(receipt.createdAt).toLocaleString()}>{timeAgo(receipt.createdAt)}</time>
       </div>
     </div>
     <div className="space-y-1.5">
-      <h2 className={ANALYTICS_MASK_CLASS}>{receipt.title ?? "Your request"}</h2>
+      <h2 className={ANALYTICS_MASK_CLASS}>{receipt.title ?? i18nT("s.9e5e54c3e3")}</h2>
       {receipt.reason ? <p className={cn("text-sm text-muted-foreground", ANALYTICS_MASK_CLASS)}>{receipt.reason}</p> : null}
     </div>
     <NeedsYouPanel>
@@ -152,8 +153,8 @@ export function NeedsYouReceiptCard({ receipt, userLabelMap, onDismiss, onOpen, 
         title={attentionReceiptLine(receipt, userLabelMap).replace(/@/g, "")} />
     </NeedsYouPanel>
     <DecisionCardFooter leading={receipt.issue?.href ? <NeedsYouTaskLink task={{ kind: "issue", id: receipt.issue.id, companyId: "", title: receipt.issue.title, identifier: receipt.issue.identifier, status: null, href: receipt.issue.href, metadata: {} }} onOpen={onOpen} /> : null}>
-      <Button type="button" variant="ghost" disabled={dismissing} onClick={() => onDismiss(receipt)}>Dismiss</Button>
-      {href ? <Button type="button" variant="outline" onClick={() => onOpen(href)}>View request</Button> : null}
+      <Button type="button" variant="ghost" disabled={dismissing} onClick={() => onDismiss(receipt)}>{i18nT("s.70afe9eff3")}</Button>
+      {href ? <Button type="button" variant="outline" onClick={() => onOpen(href)}>{i18nT("s.a40aaa1546")}</Button> : null}
     </DecisionCardFooter>
   </article>;
 }

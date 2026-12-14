@@ -168,7 +168,7 @@ function WaitingChipLink({
         {blocker.title}
       </span>
       {running ? (
-        <span className="ml-0.5 rounded-full bg-blue-500/15 px-1.5 py-0.5 text-(length:--text-nano) font-medium uppercase tracking-wide text-blue-700 dark:bg-blue-400/20 dark:text-blue-200">
+        <span className="ms-0.5 rounded-full bg-blue-500/15 px-1.5 py-0.5 text-(length:--text-nano) font-medium uppercase tracking-wide text-blue-700 dark:bg-blue-400/20 dark:text-blue-200">
           running
         </span>
       ) : null}
@@ -317,7 +317,7 @@ function WaitingOnLiveWorkNotice({
                 <span
                   key={blocker.id}
                   className={cn(
-                    "h-full border-r border-blue-50/80 last:border-r-0 dark:border-blue-950/40",
+                    "h-full border-e border-blue-50/80 last:border-e-0 dark:border-blue-950/40",
                     status === "done"
                       ? "bg-blue-500 dark:bg-blue-400"
                       : status === "running"
@@ -627,7 +627,7 @@ export function IssueBlockedNotice({
                 A run finished successfully, but the task is still open. Paperclip needs someone to choose
                 what happens next.
               </p>
-              <ul className="list-disc space-y-1 pl-5 text-xs leading-5 text-amber-900 dark:text-amber-100">
+              <ul className="list-disc space-y-1 ps-5 text-xs leading-5 text-amber-900 dark:text-amber-100">
                 <li>Mark it done or cancelled.</li>
                 <li>Send it for review or ask for input.</li>
                 <li>Record what is blocking it and who owns that blocker.</li>

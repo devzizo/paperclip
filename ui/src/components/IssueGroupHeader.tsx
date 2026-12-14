@@ -20,11 +20,11 @@ export function IssueGroupHeader({
   className,
 }: IssueGroupHeaderProps) {
   return (
-    <div className={cn("flex items-center py-1.5 pl-1 pr-3", className)}>
+    <div className={cn("flex items-center py-1.5 ps-1 pe-3", className)}>
       {collapsible ? (
         <button
           type="button"
-          className="flex min-w-0 items-center gap-2 text-left"
+          className="flex min-w-0 items-center gap-2 text-start"
           aria-expanded={!collapsed}
           onClick={onToggle}
         >
@@ -46,7 +46,7 @@ export function IssueGroupHeader({
           </span>
         </div>
       )}
-      {trailing ? <div className="ml-auto">{trailing}</div> : null}
+      {trailing ? <div className="ms-auto">{trailing}</div> : null}
     </div>
   );
 }

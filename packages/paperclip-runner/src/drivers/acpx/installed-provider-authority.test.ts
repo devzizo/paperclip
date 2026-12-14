@@ -27,6 +27,39 @@ describe("installed provider authority", () => {
     expect(resolveInstalledProviderAuthority(pathToFileURL(join(f.root, "dist/drivers/acpx/installation-integrity.js")).href)).toBeUndefined();
   });
 
+  async function workspaceFixture(workspaceName: string) {
+    const workspace = await realpath(await mkdtemp(join(tmpdir(), "installed-acpx-workspace-")));
+    roots.push(workspace);
+    await writeFile(join(workspace, "package.json"), JSON.stringify({ name: workspaceName, private: true }));
+    await writeFile(join(workspace, "pnpm-workspace.yaml"), "packages:\n  - server\n");
+    await mkdir(join(workspace, "node_modules/.pnpm"), { recursive: true });
+    const server = join(workspace, "server");
+    const directory = join(server, "dist/vendor/paperclip-runner/drivers/acpx");
+    await mkdir(directory, { recursive: true });
+    const module = join(directory, "installation-integrity.js");
+    await writeFile(module, "export {};\n");
+    const manifest = join(server, "package.json");
+    await writeFile(manifest, JSON.stringify({ name: "@paperclipai/server" }));
+    return { workspace, server, module, manifest };
+  }
+
+  it("adopts the pnpm workspace root for a source/Docker server that shares the workspace store", async () => {
+    const f = await workspaceFixture("paperclip");
+    expect(resolveInstalledProviderAuthority(pathToFileURL(f.module).href)).toEqual({ root: f.workspace, manifest: f.manifest });
+    // The Docker image's layout: no workspace manifest file and a server node_modules of its own.
+    await rm(join(f.workspace, "pnpm-workspace.yaml"));
+    await mkdir(join(f.server, "node_modules/.pnpm"), { recursive: true });
+    expect(resolveInstalledProviderAuthority(pathToFileURL(f.module).href)).toEqual({ root: f.workspace, manifest: f.manifest });
+    // Without a workspace pnpm store the server keeps its own authority.
+    await rm(join(f.workspace, "node_modules"), { recursive: true });
+    expect(resolveInstalledProviderAuthority(pathToFileURL(f.module).href)).toEqual({ root: f.server, manifest: f.manifest });
+  });
+
+  it("keeps the server authority when the parent is not the paperclip workspace", async () => {
+    const f = await workspaceFixture("something-else");
+    expect(resolveInstalledProviderAuthority(pathToFileURL(f.module).href)).toEqual({ root: f.server, manifest: f.manifest });
+  });
+
   it("rejects a substituted package owner", async () => {
     const f = await fixture("unrelated-package");
     expect(() => resolveInstalledProviderAuthority(pathToFileURL(f.module).href)).toThrow("owning server package");

@@ -21,7 +21,11 @@ describe("bundled UI font assets", () => {
       expect(css).toContain(`url("/fonts/${fileName}")`);
     }
 
-    expect(css).toContain('--font-sans: "InterVariable"');
+    // The sans stack is routed through the editorial --font-ui token, which keeps
+    // the bundled Inter ahead of the system fallbacks for Latin text.
+    expect(css).toContain("--font-sans: var(--font-ui);");
+    const editorial = readFileSync(path.join(uiRoot, "src", "editorial-theme.css"), "utf8");
+    expect(editorial).toMatch(/--font-ui:[^;]*"InterVariable"/);
   });
 
   it("includes redistribution notice text for the bundled Inter files", () => {

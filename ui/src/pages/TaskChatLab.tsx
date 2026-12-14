@@ -176,7 +176,7 @@ export function TaskChatLab() {
 
       <div className="flex min-h-0 flex-1">
         {/* State switcher */}
-        <nav className="w-56 shrink-0 overflow-y-auto border-r border-border p-2" aria-label="States">
+        <nav className="w-56 shrink-0 overflow-y-auto border-e border-border p-2" aria-label="States">
           {(["live", "tier-b"] as const).map((tier) => (
             <div key={tier} className="mb-3">
               <p className="mb-1 px-1 text-(length:--text-nano) font-semibold uppercase tracking-wide text-muted-foreground">
@@ -193,7 +193,7 @@ export function TaskChatLab() {
                         setPlayToken((t) => t + 1);
                       }}
                       className={cn(
-                        "w-full rounded px-2 py-1 text-left text-xs",
+                        "w-full rounded px-2 py-1 text-start text-xs",
                         selected === m.id ? "bg-primary text-primary-foreground" : "hover:bg-accent",
                       )}
                     >
@@ -239,7 +239,7 @@ export function TaskChatLab() {
               />
               <span className="w-10 tabular-nums">{speed.toFixed(1)}×</span>
             </label>
-            <div className="ml-auto flex items-center gap-2">
+            <div className="ms-auto flex items-center gap-2">
               <span className="text-muted-foreground">Agent bubble</span>
               <div className="flex items-center gap-0.5 rounded border border-border p-0.5" role="group" aria-label="Agent bubble treatment">
                 {BUBBLE_VARIANTS.map((v) => (

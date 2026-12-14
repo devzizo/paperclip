@@ -40,6 +40,8 @@ import { adoptHardLoadChatBootstrap } from "./lib/issue-chat-bootstrap";
 import { hasPendingWrites, subscribePendingWrites } from "./lib/reload-safety";
 import "@mdxeditor/editor/style.css";
 import "./index.css";
+import { Direction } from "radix-ui";
+import { i18n } from "./i18n";
 
 initPluginBridge(React, ReactDOM);
 
@@ -131,6 +133,8 @@ if (!rootElement) throw new Error("Paperclip root element is missing");
 
 getOrCreatePaperclipReactRoot(window, rootElement).render(
   <StrictMode>
+    {/* Radix primitives (tabs, menus, sliders) default to LTR unless told otherwise. */}
+    <Direction.DirectionProvider dir={i18n.dir(i18n.language)}>
     <AppErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <SentryGate />
@@ -168,5 +172,6 @@ getOrCreatePaperclipReactRoot(window, rootElement).render(
         </ThemeProvider>
       </QueryClientProvider>
     </AppErrorBoundary>
+    </Direction.DirectionProvider>
   </StrictMode>
 );

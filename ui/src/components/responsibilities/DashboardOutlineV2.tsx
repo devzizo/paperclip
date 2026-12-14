@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { DashboardEditModule } from "./DashboardEditModule";
 import { ProposalsNotice } from "./ResponsibilityViewParts";
 import type { DashboardViewProps } from "./view-props";
+import { t as i18nT } from "@/i18n";
 
 /** Which areas are folded, remembered in the browser; works without storage. */
 function useCollapsedAreas(scope: string): [ReadonlySet<string>, (key: string) => void] {
@@ -55,7 +56,7 @@ function RoutineAgentAvatars({
     <span
       className="pointer-events-none flex shrink-0 items-center gap-1"
       role="img"
-      aria-label={`Routine agents: ${names.join(", ")}`}
+      aria-label={i18nT("s.5fd193872a", { v0: names.join(", ") })}
       title={names.join(", ")}
       data-routine-agents={agentIds.join(",")}
     >
@@ -79,15 +80,15 @@ function OutlineV2Row({
   agentsById: ReadonlyMap<string, Agent>;
 }) {
   const routineAgentIds = responsibility.rollup.routines > 0 ? responsibility.rollup.routineAgentIds : [];
-  const routineAgentNames = routineAgentIds.map((id) => agentsById.get(id)?.name ?? "An agent");
+  const routineAgentNames = routineAgentIds.map((id) => agentsById.get(id)?.name ?? i18nT("s.d95187e699"));
   return (
     <li
       data-responsibility-id={responsibility.id}
-      className="relative flex items-center justify-between gap-4 py-3 pl-11 pr-5 text-sm text-foreground transition-colors hover:bg-accent/50"
+      className="relative flex items-center justify-between gap-4 py-3 ps-11 pe-5 text-sm text-foreground transition-colors hover:bg-accent/50"
     >
       <Link
         to={outlineV2Href(responsibility.id)}
-        title={routineAgentNames.length > 0 ? `Routine agents: ${routineAgentNames.join(", ")}` : undefined}
+        title={routineAgentNames.length > 0 ? i18nT("s.5fd193872a", { v0: routineAgentNames.join(", ") }) : undefined}
         className="min-w-0 flex-1 break-words after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
       >
         {outlineV2Line(responsibility)}
@@ -120,7 +121,7 @@ function OutlineV2Area({
   const canAdd = group.area?.status !== "archived";
   return (
     <Card elevation="low" className="gap-0 overflow-hidden py-0" data-outline-v2-area={group.key}>
-      <div className="relative flex items-center gap-2 py-3 pl-5 pr-3 transition-colors hover:bg-accent/50">
+      <div className="relative flex items-center gap-2 py-3 ps-5 pe-3 transition-colors hover:bg-accent/50">
         <h3 className="min-w-0 flex-1 text-lg font-semibold text-foreground">
           {/* The button's hit area covers the whole bar; the "+" sits above it. */}
           <button
@@ -128,7 +129,7 @@ function OutlineV2Area({
             aria-expanded={expanded}
             aria-controls={listId}
             onClick={onToggle}
-            className="flex w-full items-center gap-2 text-left after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
+            className="flex w-full items-center gap-2 text-start after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-ring"
           >
             <ChevronRight
               aria-hidden="true"
@@ -143,7 +144,7 @@ function OutlineV2Area({
             size="icon-xs"
             variant="ghost"
             className="relative z-10 text-muted-foreground"
-            aria-label={`Add a responsibility to ${name}`}
+            aria-label={i18nT("s.094d56a2f4", { name: name })}
             onClick={onAdd}
           >
             <Plus aria-hidden="true" />
@@ -161,10 +162,8 @@ function OutlineV2Area({
           <button
             type="button"
             onClick={onAdd}
-            className="block w-full border-t border-border py-3 pl-11 pr-5 text-left text-sm text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-          >
-            Add a responsibility
-          </button>
+            className="block w-full border-t border-border py-3 ps-11 pe-5 text-start text-sm text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          >{i18nT("s.15d75633da")}</button>
         ) : null}
       </div>
     </Card>
@@ -252,26 +251,26 @@ export function DashboardOutlineV2({
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground" role="status" data-outline-v2-no-match="">
           <span>
             {routineFilter === "all"
-              ? `Nothing matches “${query}”.`
-              : `Nothing matches “${query}” with this filter.`}
+              ? i18nT("s.d275c39b20", { query: query })
+              : i18nT("s.96b6a40f38", { query: query })}
           </span>
           {routineFilter !== "all" && onClearFilter ? (
-            <Button type="button" size="xs" variant="ghost" onClick={onClearFilter}>Clear filter</Button>
+            <Button type="button" size="xs" variant="ghost" onClick={onClearFilter}>{i18nT("s.b667d6f9f6")}</Button>
           ) : null}
         </div>
       ) : routineFilter !== "all" ? (
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground" role="status" data-outline-v2-no-match="">
           <span>
             {routineFilter === "has_routines"
-              ? "None of your responsibilities have routines yet."
-              : "Every responsibility has at least one routine."}
+              ? i18nT("s.7e1988e21f")
+              : i18nT("s.5fd8762263")}
           </span>
           {onClearFilter ? (
-            <Button type="button" size="xs" variant="ghost" onClick={onClearFilter}>Clear filter</Button>
+            <Button type="button" size="xs" variant="ghost" onClick={onClearFilter}>{i18nT("s.b667d6f9f6")}</Button>
           ) : null}
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground">No areas yet.</p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.92a170f2de")}</p>
       )}
       <DashboardEditModule
         companyId={companyId}

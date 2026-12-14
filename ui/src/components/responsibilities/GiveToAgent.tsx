@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { queryKeys } from "@/lib/queryKeys";
 import type { GivableItem } from "@/lib/responsibilities";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Hand one project, task or routine to an agent, with the app's existing
@@ -89,19 +90,19 @@ export function GiveToAgentMenu({
             variant={variant}
             className={variant === "ghost" ? "text-muted-foreground" : undefined}
             disabled={give.isPending}
-            aria-label={`Give ${item.label} to an agent`}
-            title={size === "icon-xs" ? "Give to an agent" : undefined}
+            aria-label={i18nT("s.1f7debde55", { label: item.label })}
+            title={size === "icon-xs" ? i18nT("s.32953b047e") : undefined}
           >
             <Bot aria-hidden="true" />
-            {size === "xs" ? "Give to an agent" : null}
+            {size === "xs" ? i18nT("s.32953b047e") : null}
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="max-h-(--sz-50vh) overflow-y-auto">
           <DropdownMenuLabel>
-            {item.kind === "project" ? "Who leads this project" : `Who takes this ${noun}`}
+            {item.kind === "project" ? i18nT("s.72c5696a24") : i18nT("s.6c0eaccf5a", { noun: noun })}
           </DropdownMenuLabel>
           {choices.length === 0 ? (
-            <p className="px-2 py-1.5 text-sm text-muted-foreground">No agents yet. Add an agent first.</p>
+            <p className="px-2 py-1.5 text-sm text-muted-foreground">{i18nT("s.317df0ef1a")}</p>
           ) : (
             <DropdownMenuRadioGroup
               value={item.currentAgentId ?? ""}

@@ -7,6 +7,7 @@ import { DecisionCardFooter } from "@/components/DecisionCardFooter";
 import { StalledReviewActions } from "@/components/StalledReviewActions";
 import { Button } from "@/components/ui/button";
 import { NeedsYouPanel, NeedsYouPanelNote, NeedsYouPanelRow } from "./NeedsYouCardKit";
+import { t as i18nT } from "@/i18n";
 
 /**
  * Bodies of the Needs You cards whose real action lives on the task (PAP-775,
@@ -36,7 +37,7 @@ const metadataString = (item: AttentionItem, key: string) => {
 
 /** "NEE-19 · Review pilot consent copy". */
 const taskLine = (task: { identifier?: string | null; title?: string | null }) =>
-  [task.identifier, task.title].filter(Boolean).join(" · ") || "Task";
+  [task.identifier, task.title].filter(Boolean).join(" · ") || i18nT("s.7bb0ddf922");
 
 /** The assignee's name, from the same agent and people lists the page reads. */
 function assigneeName(item: AttentionItem, agentMap?: ReadonlyMap<string, Agent>, userLabelMap?: ReadonlyMap<string, string>): string | null {
@@ -67,7 +68,7 @@ export function ReviewTaskCardBody({ item, companyId, agentMap, userLabelMap, le
     </NeedsYouPanel>
     {footerContext}
     <DecisionCardFooter leading={leading}>
-      {href ? <OpenButton href={href} onOpen={onOpen}>Open task</OpenButton> : null}
+      {href ? <OpenButton href={href} onOpen={onOpen}>{i18nT("s.a1f1752a56")}</OpenButton> : null}
     </DecisionCardFooter>
   </>;
 }
@@ -95,12 +96,12 @@ export function BlockedTaskCardBody({ item, companyId, agentMap, userLabelMap, l
       : [status, assignee].filter(Boolean).join(" · ") || undefined;
   const note = stalledReview ? "No reviewer, approval or run is moving this review."
     : blocked ? `Blocks ${taskLine(blocked)}${blockedCount > 1 ? ` and ${blockedCount - 1} more` : ""}`
-      : blockedCount > 0 ? `Blocks ${blockedCount} ${blockedCount === 1 ? "task" : "tasks"}`
+      : blockedCount > 0 ? `Blocks ${blockedCount} ${blockedCount === 1 ? i18nT("s.7fbb727db4") : i18nT("s.55d8727a05")}`
         : null;
   const panel = <NeedsYouPanel>
     {/* Without a separate blocker the task is the footer's, so the row only says its state (IA4). */}
     {blocking ? <NeedsYouPanelRow icon={<FileText />} title={taskLine(blocking)} meta={meta}
-      onOpen={href && onOpen ? () => onOpen(href) : undefined} /> : <NeedsYouPanelRow icon={<FileText />} title={meta ?? "Blocked"} />}
+      onOpen={href && onOpen ? () => onOpen(href) : undefined} /> : <NeedsYouPanelRow icon={<FileText />} title={meta ?? i18nT("s.99613c74ce")} />}
     {note ? <NeedsYouPanelNote>{note}</NeedsYouPanelNote> : null}
   </NeedsYouPanel>;
   if (stalledReview) {
@@ -114,7 +115,7 @@ export function BlockedTaskCardBody({ item, companyId, agentMap, userLabelMap, l
     {panel}
     {footerContext}
     <DecisionCardFooter leading={leading}>
-      {href ? <OpenButton href={href} onOpen={onOpen}>{blockingHref ? "Open blocking task" : "Open task"}</OpenButton> : null}
+      {href ? <OpenButton href={href} onOpen={onOpen}>{blockingHref ? i18nT("s.7f3720aabf") : i18nT("s.a1f1752a56")}</OpenButton> : null}
     </DecisionCardFooter>
   </>;
 }
@@ -145,11 +146,11 @@ export function RecoveryCardBody({ item, leading, footerContext, onOpen }: Needs
     <NeedsYouPanel>
       <NeedsYouPanelRow icon={<TriangleAlert className="text-amber-600 dark:text-amber-300" />} title={title} />
       {/* The ask above is the recovery's next action; this says where it is done. */}
-      <NeedsYouPanelNote>Resolve, reassign or cancel it in the recovery control on the task.</NeedsYouPanelNote>
+      <NeedsYouPanelNote>{i18nT("s.dfae61a3ff")}</NeedsYouPanelNote>
     </NeedsYouPanel>
     {footerContext}
     <DecisionCardFooter leading={leading}>
-      {href ? <OpenButton href={href} onOpen={onOpen}>Open recovery</OpenButton> : null}
+      {href ? <OpenButton href={href} onOpen={onOpen}>{i18nT("s.cbdc617e42")}</OpenButton> : null}
     </DecisionCardFooter>
   </>;
 }

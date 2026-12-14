@@ -18,6 +18,7 @@ import { PluginSlotOutlet, usePluginSlots } from "@/plugins/slots";
 import { PluginLauncherOutlet, usePluginLaunchers } from "@/plugins/launchers";
 import { cn } from "../lib/utils";
 import { useCoordinatorPresentation } from "./coordinator/CoordinatorPresentation";
+import { t as i18nT } from "@/i18n";
 
 type GlobalToolbarContext = { companyId: string | null; companyPrefix: string | null };
 
@@ -49,7 +50,7 @@ function GlobalToolbar({
   const { slots } = usePluginSlots({ slotTypes: ["globalToolbarButton"], companyId: context.companyId });
   const { launchers } = usePluginLaunchers({ placementZones: ["globalToolbarButton"], companyId: context.companyId, enabled: !!context.companyId });
   return (
-    <div className="ml-auto flex shrink-0 items-center gap-1 pl-2 empty:hidden">
+    <div className="ms-auto flex shrink-0 items-center gap-1 ps-2 empty:hidden">
       {pageToolbar}
       {slots.length > 0 ? (
         <PluginSlotOutlet slotTypes={["globalToolbarButton"]} context={context} className="flex items-center gap-1" />
@@ -83,10 +84,10 @@ export function BreadcrumbBar({ taskDetailLayout = false, showPropertiesToggle =
     <Button
       variant="ghost"
       size="icon-sm"
-      className="ml-1 size-9 shrink-0 text-muted-foreground md:ml-5"
+      className="ms-1 size-9 shrink-0 text-muted-foreground md:ms-5"
       onClick={toggleTaskPanel}
-      aria-label={taskPanelOpen ? "Hide properties" : "Show properties"}
-      title={taskPanelOpen ? "Hide properties" : "Show properties"}
+      aria-label={taskPanelOpen ? i18nT("s.9423faef33") : i18nT("s.5248c71128")}
+      title={taskPanelOpen ? i18nT("s.9423faef33") : i18nT("s.5248c71128")}
     >
       {taskPanelOpen ? <PanelRightClose className="h-4 w-4" /> : <PanelRightOpen className="h-4 w-4" />}
     </Button>
@@ -127,9 +128,9 @@ export function BreadcrumbBar({ taskDetailLayout = false, showPropertiesToggle =
     <Button
       variant="ghost"
       size="icon-sm"
-      className="mr-2 shrink-0"
+      className="me-2 shrink-0"
       onClick={toggleSidebar}
-      aria-label="Open sidebar"
+      aria-label={i18nT("s.24d219905f")}
     >
       <Menu className="h-5 w-5" />
     </Button>
@@ -258,7 +259,7 @@ export function BreadcrumbBar({ taskDetailLayout = false, showPropertiesToggle =
           )}
         </div>
         {coordinatorEnabled && !breadcrumbs[0].control && breadcrumbs[0].trailing ? (
-          <span className="ml-2 flex shrink-0 items-center">{breadcrumbs[0].trailing}</span>
+          <span className="ms-2 flex shrink-0 items-center">{breadcrumbs[0].trailing}</span>
         ) : null}
         {globalToolbarSlots}
         {propertiesToggle}

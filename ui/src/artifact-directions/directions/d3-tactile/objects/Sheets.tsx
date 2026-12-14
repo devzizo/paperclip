@@ -102,12 +102,12 @@ export function CodeSheet({ artifact, size }: { artifact: LabArtifact; size: Obj
   return (
     <Scaled size={size} box="page">
       <Paper tone="carbon">
-        <span className="absolute inset-y-0 left-0 block w-(--tac-gutter) bg-(--tac-carbon-gutter) text-(length:--tac-type-body)" />
+        <span className="absolute inset-y-0 start-0 block w-(--tac-gutter) bg-(--tac-carbon-gutter) text-(length:--tac-type-body)" />
         <span className="absolute inset-0 block pt-(--tac-page-pad) font-mono text-(length:--tac-type-body) leading-(--tac-lead-body)" style={FADE}>
           {lines.map((line, index) => (
             <span key={index} className="flex">
-              <span className="block w-(--tac-gutter) shrink-0 pr-(--tac-gap-para) text-right text-(--tac-code-dim)">{index + 1}</span>
-              <span className={cn("block whitespace-pre pl-(--tac-gap-para)", codeTint(line))}>{line || " "}</span>
+              <span className="block w-(--tac-gutter) shrink-0 pe-(--tac-gap-para) text-end text-(--tac-code-dim)">{index + 1}</span>
+              <span className={cn("block whitespace-pre ps-(--tac-gap-para)", codeTint(line))}>{line || " "}</span>
             </span>
           ))}
         </span>

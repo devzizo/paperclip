@@ -27,6 +27,7 @@ import { SidebarNavItem } from "./SidebarNavItem";
 import { MobileContextualNav } from "./MobileContextualNav";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 type AppDetailSidebarProps =
   | { kind: "connection"; connectionId: string }
@@ -110,7 +111,7 @@ export function AppDetailSidebar(props: AppDetailSidebarProps) {
   const { appName, brandKey, logoEntry, applicationsPending, visibleTabs } = useAppDetailNavigation(props);
 
   return (
-    <aside className="flex h-full min-h-0 w-full flex-col border-r border-border bg-background">
+    <aside className="flex h-full min-h-0 w-full flex-col border-e border-border bg-background">
       <div className="flex shrink-0 flex-col gap-3 px-3 py-3">
         <Link
           to="/apps"
@@ -120,7 +121,7 @@ export function AppDetailSidebar(props: AppDetailSidebarProps) {
           className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent/50 hover:text-foreground"
         >
           <ChevronLeft className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate">All connectors</span>
+          <span className="truncate">{i18nT("s.c2363e2f82")}</span>
         </Link>
         <div className="flex min-w-0 items-center gap-2 px-2 py-1">
           <AppLogo
@@ -162,7 +163,7 @@ export function AppDetailMobileNav(props: AppDetailSidebarProps) {
   return (
     <MobileContextualNav
       surface="app-detail"
-      ariaLabel={`${appName} navigation`}
+      ariaLabel={i18nT("s.c65b557d43", { name: appName })}
       groups={[{ key: "tabs", items: visibleTabs }]}
     />
   );

@@ -14,6 +14,7 @@ import { statusBadge, statusBadgeDefault } from "../lib/status-colors";
 import { Button } from "./ui/button";
 import { Skeleton } from "./ui/skeleton";
 import { Badge } from "@/components/ui/badge";
+import { t as i18nT } from "@/i18n";
 
 // -- Tree types --------------------------------------------------------------
 
@@ -383,15 +384,11 @@ export function FileTree({
                 "px-2.5",
                 statusBadge.error ?? statusBadgeDefault,
               )}
-            >
-              error
-            </Badge>
+            >{i18nT("s.11f9578d05")}</Badge>
             <span className="min-w-0 text-destructive">{describeError(new Error(error.message)).body}</span>
           </div>
           {error.retry && (
-            <Button type="button" size="xs" variant="outline" onClick={error.retry}>
-              Retry
-            </Button>
+            <Button type="button" size="xs" variant="outline" onClick={error.retry}>{i18nT("s.9f5cd8a2e8")}</Button>
           )}
         </div>
       </div>
@@ -402,9 +399,9 @@ export function FileTree({
     return (
       <div aria-label={ariaLabel} role="tree" className="p-3">
         <div className="rounded-md border border-dashed border-border px-4 py-8 text-center">
-          <div className="text-sm font-medium">{empty?.title ?? "No files"}</div>
+          <div className="text-sm font-medium">{empty?.title ?? i18nT("s.ccc17f6130")}</div>
           <div className="mt-1 text-xs text-muted-foreground">
-            {empty?.description ?? "Files will appear here when they are available."}
+            {empty?.description ?? i18nT("s.d6a8fad818")}
           </div>
         </div>
       </div>
@@ -442,12 +439,12 @@ export function FileTree({
             tabIndex={tabStop === node.path ? 0 : -1}
             className={cn(
               layout === "explorer"
-                ? "group flex w-full items-center gap-2 pr-3 text-left text-sm text-muted-foreground hover:bg-accent/30 cursor-pointer"
+                ? "group flex w-full items-center gap-2 pe-3 text-start text-sm text-muted-foreground hover:bg-accent/30 cursor-pointer"
                 : node.kind === "dir"
                 ? showCheckboxes
-                  ? "group grid w-full grid-cols-(--gtc-2) items-center gap-x-1 pr-3 text-left text-sm text-muted-foreground hover:bg-accent/30 hover:text-foreground"
-                  : "group grid w-full grid-cols-(--gtc-3) items-center gap-x-1 pr-3 text-left text-sm text-muted-foreground hover:bg-accent/30 hover:text-foreground max-[480px]:grid-cols-(--gtc-4)"
-                : "group flex w-full items-center gap-1 pr-3 text-left text-sm text-muted-foreground hover:bg-accent/30 hover:text-foreground cursor-pointer",
+                  ? "group grid w-full grid-cols-(--gtc-2) items-center gap-x-1 pe-3 text-start text-sm text-muted-foreground hover:bg-accent/30 hover:text-foreground"
+                  : "group grid w-full grid-cols-(--gtc-3) items-center gap-x-1 pe-3 text-start text-sm text-muted-foreground hover:bg-accent/30 hover:text-foreground max-[480px]:grid-cols-(--gtc-4)"
+                : "group flex w-full items-center gap-1 pe-3 text-start text-sm text-muted-foreground hover:bg-accent/30 hover:text-foreground cursor-pointer",
               layout === "explorer" ? "h-8" : TREE_ROW_HEIGHT_CLASS,
               layout === "explorer" && "file-tree-row-explorer",
               isSelected && "text-foreground bg-accent/20",
@@ -471,7 +468,7 @@ export function FileTree({
               </button>
             ) : <span className="size-4 shrink-0" aria-hidden="true" />)}
             {hasCheckbox ? (
-              <label className={cn("flex items-center", layout === "explorer" ? "size-4 shrink-0 justify-center" : "pl-2")} onClick={(event) => event.stopPropagation()}>
+              <label className={cn("flex items-center", layout === "explorer" ? "size-4 shrink-0 justify-center" : "ps-2")} onClick={(event) => event.stopPropagation()}>
                 <input
                   type="checkbox"
                   aria-label={checkboxLabel?.(node) ?? `Select ${node.path}`}
@@ -481,11 +478,11 @@ export function FileTree({
                     if (element) element.indeterminate = someChecked;
                   }}
                   onChange={() => onToggleCheck?.(node.path, node.kind)}
-                  className={layout === "explorer" ? "size-3.5 shrink-0 accent-foreground" : "mr-2 accent-foreground"}
+                  className={layout === "explorer" ? "size-3.5 shrink-0 accent-foreground" : "me-2 accent-foreground"}
                 />
               </label>
             ) : showCheckboxes && layout === "explorer" ? <span className="size-4 shrink-0" aria-hidden="true" /> : null}
-            <span className="flex min-w-0 flex-1 items-center gap-2 py-1 text-left">
+            <span className="flex min-w-0 flex-1 items-center gap-2 py-1 text-start">
               <span className="flex h-4 w-4 shrink-0 items-center justify-center">
                 {node.kind === "dir" ? (
                   expanded ? (
@@ -504,7 +501,7 @@ export function FileTree({
             {badge && (
               <Badge variant="ghost"
                 className={cn(
-                  "ml-3 text-(length:--text-nano) uppercase tracking-wide",
+                  "ms-3 text-(length:--text-nano) uppercase tracking-wide",
                   statusBadge[badge.status] ?? statusBadgeDefault,
                 )}
                 title={badge.tooltip}

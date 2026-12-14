@@ -10,6 +10,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { ANALYTICS_MASK_CLASS } from "@/lib/analytics/privacy";
+import { t as i18nT } from "@/i18n";
 
 export function subscriptionMoney(cents: string, currency: string) {
   return currency === "USD" ? formatCents(Number(cents))
@@ -18,8 +19,7 @@ export function subscriptionMoney(cents: string, currency: string) {
 
 export function SubscriptionTokenUsage({ usage }: { usage: SubscriptionUsage }) {
   return <span className="font-mono text-xs text-muted-foreground">
-    {formatTokens(usage.inputTokens + usage.cachedInputTokens)} in · {formatTokens(usage.outputTokens)} out
-    {usage.cachedInputTokens > 0 && <span className="block">{formatTokens(usage.cachedInputTokens)} input cached</span>}
+    {formatTokens(usage.inputTokens + usage.cachedInputTokens)}{" "}{i18nT("s.1571e1d5ed")}{" "}{formatTokens(usage.outputTokens)}{" "}{i18nT("s.f4800df8d1")}{usage.cachedInputTokens > 0 && <span className="block">{formatTokens(usage.cachedInputTokens)}{" "}{i18nT("s.daa348bac1")}</span>}
   </span>;
 }
 
@@ -43,23 +43,23 @@ function SubscriptionEditor({ account, accounts, companyId, onDone }: {
   const selectClass = "h-9 rounded-md border border-input bg-background px-3 text-sm";
   return <div className="space-y-5">
     <form className="space-y-4" onSubmit={event => { event.preventDefault(); save.mutate(); }}>
-      <div className="space-y-2"><Label htmlFor="subscription-plan">Plan</Label><Input id="subscription-plan" value={plan} onChange={event => setPlan(event.target.value)} required maxLength={100} /></div>
+      <div className="space-y-2"><Label htmlFor="subscription-plan">{i18nT("s.ae2f98a099")}</Label><Input id="subscription-plan" value={plan} onChange={event => setPlan(event.target.value)} required maxLength={100} /></div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-2"><Label htmlFor="subscription-price">Price per billing period</Label><Input id="subscription-price" type="number" min="0" step="any" value={amount} placeholder="Unknown" onChange={event => setAmount(event.target.value)} /></div>
-        <div className="space-y-2"><Label htmlFor="subscription-currency">Currency</Label><select id="subscription-currency" className={selectClass} value={currency} onChange={event => setCurrency(event.target.value)}>{SUBSCRIPTION_CURRENCIES.map(code => <option key={code}>{code}</option>)}</select></div>
-        <div className="space-y-2"><Label htmlFor="subscription-cadence">Billed</Label><select id="subscription-cadence" className={selectClass} value={cadence} onChange={event => setCadence(event.target.value as typeof cadence)}><option value="month">Monthly</option><option value="year">Annually</option></select></div>
-        <div className="space-y-2"><Label htmlFor="subscription-status">Tracking</Label><select id="subscription-status" className={selectClass} value={status} onChange={event => setStatus(event.target.value as typeof status)}><option value="active">Active</option><option value="ended">Subscription ended</option><option value="excluded">Exclude from this organization</option></select></div>
+        <div className="space-y-2"><Label htmlFor="subscription-price">{i18nT("s.85f00ddc80")}</Label><Input id="subscription-price" type="number" min="0" step="any" value={amount} placeholder={i18nT("s.bc7819b34f")} onChange={event => setAmount(event.target.value)} /></div>
+        <div className="space-y-2"><Label htmlFor="subscription-currency">{i18nT("s.e070de2244")}</Label><select id="subscription-currency" className={selectClass} value={currency} onChange={event => setCurrency(event.target.value)}>{SUBSCRIPTION_CURRENCIES.map(code => <option key={code}>{code}</option>)}</select></div>
+        <div className="space-y-2"><Label htmlFor="subscription-cadence">{i18nT("s.763fe55e43")}</Label><select id="subscription-cadence" className={selectClass} value={cadence} onChange={event => setCadence(event.target.value as typeof cadence)}><option value="month">{i18nT("s.d31edb7b8a")}</option><option value="year">{i18nT("s.60000f6819")}</option></select></div>
+        <div className="space-y-2"><Label htmlFor="subscription-status">{i18nT("s.e81a151bd0")}</Label><select id="subscription-status" className={selectClass} value={status} onChange={event => setStatus(event.target.value as typeof status)}><option value="active">{i18nT("s.a733b809d2")}</option><option value="ended">{i18nT("s.233f17d10f")}</option><option value="excluded">{i18nT("s.8a33ba3b90")}</option></select></div>
       </div>
-      <p className="text-xs text-muted-foreground">Enter the full amount for one account or seat. Annual prices are divided by 12. Changes apply from now. Ending tracking here does not cancel your provider subscription.</p>
-      {save.error && <p role="alert" className="text-sm text-destructive">Could not save this price. Check the amount, or reopen the account if another person updated it.</p>}
-      <div className="flex items-center justify-between"><Button type="button" variant="ghost" disabled={busy} onClick={onDone}>Cancel</Button><Button type="submit" disabled={busy}>{save.isPending ? "Saving…" : "Save price"}</Button></div>
+      <p className="text-xs text-muted-foreground">{i18nT("s.5a725cf665")}</p>
+      {save.error && <p role="alert" className="text-sm text-destructive">{i18nT("s.b670392f3c")}</p>}
+      <div className="flex items-center justify-between"><Button type="button" variant="ghost" disabled={busy} onClick={onDone}>{i18nT("s.77dfd2135f")}</Button><Button type="submit" disabled={busy}>{save.isPending ? i18nT("s.56a2285c5b") : i18nT("s.6a897ddb18")}</Button></div>
     </form>
     {targets.length > 0 && <div className="space-y-2 border-t border-border pt-4">
-      <Label htmlFor="subscription-link">Same subscription as another account?</Label>
-      <select id="subscription-link" className={cn(selectClass, ANALYTICS_MASK_CLASS)} value={targetId} onChange={event => setTargetId(event.target.value)}><option value="">Choose an account</option>{targets.map(row => <option key={row.id} value={row.id}>{row.name} · {row.price.plan}</option>)}</select>
-      <p className="text-xs text-muted-foreground">Linking counts these accounts once, combines their Paperclip usage, and keeps the selected account’s price. Only link the same subscription or paid seat.</p>
-      {link.error && <p role="alert" className="text-sm text-destructive">Could not link these accounts. Reopen their details and try again.</p>}
-      <Button type="button" variant="outline" disabled={!targetId || busy} onClick={() => link.mutate()}>Link accounts</Button>
+      <Label htmlFor="subscription-link">{i18nT("s.91ab1fda04")}</Label>
+      <select id="subscription-link" className={cn(selectClass, ANALYTICS_MASK_CLASS)} value={targetId} onChange={event => setTargetId(event.target.value)}><option value="">{i18nT("s.dc4922c6ab")}</option>{targets.map(row => <option key={row.id} value={row.id}>{row.name} · {row.price.plan}</option>)}</select>
+      <p className="text-xs text-muted-foreground">{i18nT("s.c22c7d67eb")}</p>
+      {link.error && <p role="alert" className="text-sm text-destructive">{i18nT("s.62e1fcbbb7")}</p>}
+      <Button type="button" variant="outline" disabled={!targetId || busy} onClick={() => link.mutate()}>{i18nT("s.e90bf0bd6b")}</Button>
     </div>}
   </div>;
 }
@@ -74,43 +74,43 @@ export function SubscriptionCostCard({ companyId, report, error, onChanged }: {
   const estimatedCount = report?.monthlyTotals.reduce((sum, total) => sum + total.estimatedCount, 0) ?? 0;
   return <>
     <Card className="block p-4">
-      <div className="text-(length:--text-micro) uppercase tracking-(--tracking-eyebrow) text-muted-foreground">Subscriptions</div>
+      <div className="text-(length:--text-micro) uppercase tracking-(--tracking-eyebrow) text-muted-foreground">{i18nT("s.5697fd85ad")}</div>
       <div className="mt-2 font-mono text-2xl font-semibold tabular-nums">
-        {known ? report!.monthlyTotals.map(total => <div key={total.currency}>{subscriptionMoney(total.amountCents, total.currency)}<span className="text-sm font-normal">/month</span></div>) : report && report.activeCount === 0 && report.accounts.length > 0 ? "$0.00/month" : "—"}
+        {known ? report!.monthlyTotals.map(total => <div key={total.currency}>{subscriptionMoney(total.amountCents, total.currency)}<span className="text-sm font-normal">/month</span></div>) : report && report.activeCount === 0 && report.accounts.length > 0 ? i18nT("s.72fb6cccea") : "—"}
       </div>
       <div className="mt-1 space-y-1 text-xs text-muted-foreground">
         {report ? <>
-          {estimatedCount > 0 && <div><Badge variant="outline" className="font-normal text-muted-foreground">{estimatedCount < report.activeCount - report.unknownPriceCount ? "Partially estimated" : "Estimated"}</Badge></div>}
-          {report.unknownPriceCount > 0 && !!known && <div>Known monthly subtotal</div>}
-          <div>{report.accounts.length === 0 ? "No visible subscriptions" : <>{report.activeCount} active {report.activeCount === 1 ? "subscription" : "subscriptions"}{report.unknownPriceCount > 0 && ` · ${report.unknownPriceCount} ${report.unknownPriceCount === 1 ? "price" : "prices"} unknown`}</>}</div>
-          {report.accounts.length > 0 && <div>Monthly fees for accounts visible to you</div>}
-          {report.unidentifiedAccountCount > 0 && <div>{report.unidentifiedAccountCount} unconfirmed {report.unidentifiedAccountCount === 1 ? "account identity" : "account identities"}</div>}
+          {estimatedCount > 0 && <div><Badge variant="outline" className="font-normal text-muted-foreground">{estimatedCount < report.activeCount - report.unknownPriceCount ? i18nT("s.24affbf302") : i18nT("s.ae64c7cf8d")}</Badge></div>}
+          {report.unknownPriceCount > 0 && !!known && <div>{i18nT("s.fe1cb61f14")}</div>}
+          <div>{report.accounts.length === 0 ? i18nT("s.a9aae0d3d4") : <>{report.activeCount}{" "}{i18nT("s.2bb6b986c5")}{" "}{report.activeCount === 1 ? i18nT("s.dc917a7753") : i18nT("s.9bbb0db0d9")}{report.unknownPriceCount > 0 && ` · ${report.unknownPriceCount} ${report.unknownPriceCount === 1 ? i18nT("s.2097c33723") : i18nT("s.d4036891c1")} unknown`}</>}</div>
+          {report.accounts.length > 0 && <div>{i18nT("s.84f8d5eb2e")}</div>}
+          {report.unidentifiedAccountCount > 0 && <div>{report.unidentifiedAccountCount}{" "}{i18nT("s.8a1d05b1c9")}{" "}{report.unidentifiedAccountCount === 1 ? i18nT("s.428e2013b9") : i18nT("s.ff223c4589")}</div>}
           <SubscriptionTokenUsage usage={report.subscription} />
-        </> : error ? <div>Subscription data is unavailable.</div> : <div>Loading subscriptions…</div>}
-        {report && error ? <div>Showing last loaded subscription data.</div> : null}
+        </> : error ? <div>{i18nT("s.9a4c1079dd")}</div> : <div>{i18nT("s.efb3c89c1a")}</div>}
+        {report && error ? <div>{i18nT("s.cf46f458c6")}</div> : null}
       </div>
-      <Button variant="link" size="sm" className="h-auto p-0" onClick={() => setOpen(true)} disabled={!report}>View details</Button>
+      <Button variant="link" size="sm" className="h-auto p-0" onClick={() => setOpen(true)} disabled={!report}>{i18nT("s.badd385121")}</Button>
     </Card>
     <Dialog open={open} onOpenChange={value => { setOpen(value); if (!value) setEditing(null); }}>
       <DialogContent className="max-h-(--sz-80vh) overflow-y-auto sm:max-w-3xl">
-        <DialogHeader><DialogTitle>{editing ? "Subscription price" : "Subscriptions"}</DialogTitle><DialogDescription>Current monthly costs for accounts visible to you. Token totals cover company work in the selected period.</DialogDescription></DialogHeader>
+        <DialogHeader><DialogTitle>{editing ? i18nT("s.2944f80000") : i18nT("s.5697fd85ad")}</DialogTitle><DialogDescription>{i18nT("s.18e760cf66")}</DialogDescription></DialogHeader>
         {editing ? <SubscriptionEditor key={editing.id} companyId={companyId} account={editing} accounts={report?.accounts ?? []} onDone={closeEditor} /> : <div className="space-y-4">
-          {report?.accounts.length === 0 && <p className="text-sm text-muted-foreground">No subscriptions are visible to you yet. Connect an AI account or run an agent with a connected subscription.</p>}
+          {report?.accounts.length === 0 && <p className="text-sm text-muted-foreground">{i18nT("s.71fde41fc6")}</p>}
           {report?.accounts.map(account => <div key={account.id} className="space-y-2 border-b border-border pb-4 last:border-0">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className={ANALYTICS_MASK_CLASS}><div className="font-medium">{account.name}</div><div className="text-xs text-muted-foreground">{account.shared ? "Shared" : account.ownerName ?? (account.ownerUserId ? "Account owner" : "Personal accounts")} · {providerDisplayName(account.provider)} · {account.price.plan}</div></div>
-              <div className="text-right"><div className="font-mono">{account.price.status !== "active" ? account.price.status === "ended" ? "Ended" : "Excluded" : account.price.monthlyCents == null ? "Price unknown" : `${subscriptionMoney(account.price.monthlyCents, account.price.currency)}/month`}</div><div className="text-xs text-muted-foreground">{account.price.source === "catalog" ? "Estimated · before tax" : account.price.source === "user" ? "User supplied" : ""}{account.price.cadence === "year" ? " · annual payment ÷ 12" : ""}</div></div>
+              <div className={ANALYTICS_MASK_CLASS}><div className="font-medium">{account.name}</div><div className="text-xs text-muted-foreground">{account.shared ? i18nT("s.50d0d8dd11") : account.ownerName ?? (account.ownerUserId ? i18nT("s.75b770365e") : i18nT("s.de611d3f63"))} · {providerDisplayName(account.provider)} · {account.price.plan}</div></div>
+              <div className="text-end"><div className="font-mono">{account.price.status !== "active" ? account.price.status === "ended" ? i18nT("s.90303d8df2") : i18nT("s.9804952bb3") : account.price.monthlyCents == null ? i18nT("s.7a635615e0") : `${subscriptionMoney(account.price.monthlyCents, account.price.currency)}/month`}</div><div className="text-xs text-muted-foreground">{account.price.source === "catalog" ? i18nT("s.0ca8e4965e") : account.price.source === "user" ? i18nT("s.276725ea5e") : ""}{account.price.cadence === "year" ? i18nT("s.52b93dddec") : ""}</div></div>
             </div>
             <SubscriptionTokenUsage usage={account.usage} />
-            {Number(account.usage.costCents) > 0 && <div className="text-xs text-muted-foreground">{formatCents(Number(account.usage.costCents))} recorded usage charges in selected period, separate from the subscription fee.</div>}
-            {account.agents.length > 0 && <div className="text-xs text-muted-foreground">Used by {account.agents.map(agent => agent.name).join(", ")}</div>}
-            {!account.identityVerified && <p className="text-xs text-muted-foreground">Account identity is unconfirmed. Link duplicates if these connections use the same subscription.</p>}
-            {account.observedAt && <div className="text-xs text-muted-foreground">Plan checked {formatDateTime(account.observedAt)}{account.refreshStatus === "unavailable" ? " · latest check unavailable" : ""}</div>}
-            {account.refreshStatus === "unavailable" && !account.observedAt && <p className="text-xs text-muted-foreground">The provider did not make plan details available. You can enter the price yourself.</p>}
-            {account.canEdit && <div><Button variant="outline" size="sm" onClick={() => setEditing(account)}>Edit price</Button></div>}
+            {Number(account.usage.costCents) > 0 && <div className="text-xs text-muted-foreground">{formatCents(Number(account.usage.costCents))}{" "}{i18nT("s.611bffe6ee")}</div>}
+            {account.agents.length > 0 && <div className="text-xs text-muted-foreground">{i18nT("s.f5060abc58")}{" "}{account.agents.map(agent => agent.name).join(", ")}</div>}
+            {!account.identityVerified && <p className="text-xs text-muted-foreground">{i18nT("s.b1c208db37")}</p>}
+            {account.observedAt && <div className="text-xs text-muted-foreground">{i18nT("s.86f8c5e878")}{" "}{formatDateTime(account.observedAt)}{account.refreshStatus === "unavailable" ? i18nT("s.171d5adfcb") : ""}</div>}
+            {account.refreshStatus === "unavailable" && !account.observedAt && <p className="text-xs text-muted-foreground">{i18nT("s.56f6fbc640")}</p>}
+            {account.canEdit && <div><Button variant="outline" size="sm" onClick={() => setEditing(account)}>{i18nT("s.9a2ebfccb8")}</Button></div>}
           </div>)}
-          {!!report?.unattributedSubscription.eventCount && <p className="text-xs text-muted-foreground">Some subscription usage has no recorded account. It is included in the subscription token total.</p>}
-          <p className="text-xs text-muted-foreground">Monthly fees cover the whole account, including use outside Paperclip. They are separate from recorded charges and agent budgets. Currencies are totaled separately.</p>
+          {!!report?.unattributedSubscription.eventCount && <p className="text-xs text-muted-foreground">{i18nT("s.595fbdb17f")}</p>}
+          <p className="text-xs text-muted-foreground">{i18nT("s.a3e0825aa3")}</p>
         </div>}
       </DialogContent>
     </Dialog>

@@ -198,23 +198,23 @@ export function ProfileDetail({
         actions={
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" disabled={archived} onClick={() => setDialog("edit")}>
-              <Pencil className="mr-1.5 h-4 w-4" />
+              <Pencil className="me-1.5 h-4 w-4" />
               Edit
             </Button>
             <Button variant="outline" disabled={archived} onClick={() => setDialog("duplicate")}>
-              <Copy className="mr-1.5 h-4 w-4" />
+              <Copy className="me-1.5 h-4 w-4" />
               Duplicate
             </Button>
             {archived ? (
               <Button variant="outline" onClick={() => setDialog("restore")}>
-                <ArchiveRestore className="mr-1.5 h-4 w-4" />
+                <ArchiveRestore className="me-1.5 h-4 w-4" />
                 Restore
               </Button>
             ) : (
               <Button variant="outline" onClick={() => setDialog("archive")}>Archive</Button>
             )}
             <Button variant="outline" className="text-destructive hover:text-destructive" onClick={() => setDialog("delete")}>
-              <Trash2 className="mr-1.5 h-4 w-4" />
+              <Trash2 className="me-1.5 h-4 w-4" />
               Delete
             </Button>
           </div>
@@ -297,7 +297,7 @@ export function ProfileDetail({
       </section>
 
       <Button variant="link" className="h-auto px-0" onClick={() => navigate("/apps/advanced/profiles?check=1")}>
-        <ShieldCheck className="mr-1.5 h-4 w-4" />
+        <ShieldCheck className="me-1.5 h-4 w-4" />
         Check what an agent can actually do
       </Button>
 
@@ -475,7 +475,7 @@ function AllowList({ rows, total }: { rows: AllowRow[]; total: number }) {
       <div className="max-w-full overflow-x-auto">
         <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-border bg-muted/40 text-left text-xs font-medium text-muted-foreground">
+          <tr className="border-b border-border bg-muted/40 text-start text-xs font-medium text-muted-foreground">
             <th className="px-3 py-2 font-medium">Tool</th>
             <th className="px-3 py-2 font-medium">App</th>
             <th className="px-3 py-2 font-medium">Capabilities</th>
@@ -498,7 +498,7 @@ function AllowList({ rows, total }: { rows: AllowRow[]; total: number }) {
               </td>
               <td className="px-3 py-2">
                 <span>{row.app}</span>
-                {row.degraded ? <span className="ml-2 text-xs text-muted-foreground">{row.app} is disconnected</span> : null}
+                {row.degraded ? <span className="ms-2 text-xs text-muted-foreground">{row.app} is disconnected</span> : null}
               </td>
               <td className="px-3 py-2 text-muted-foreground">{row.capabilities}</td>
               <td className="px-3 py-2">
@@ -566,7 +566,7 @@ function Assignments({
             </div>
           </div>
           <Button variant="ghost" size="sm" disabled={archived} onClick={() => onRemove(binding)}>
-            <UserMinus className="mr-1.5 h-4 w-4" />
+            <UserMinus className="me-1.5 h-4 w-4" />
             Remove
           </Button>
         </div>

@@ -3,11 +3,12 @@ import type { ResponsibilityWorkSignal } from "@paperclipai/shared";
 import { Link } from "@/lib/router";
 import { RESPONSIBILITY_SIGNAL_TONE_VAR, signalHref } from "@/lib/responsibilities";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 const TONE_LABEL: Record<ResponsibilityWorkSignal["tone"], string> = {
-  attention: "Needs attention",
+  get attention() { return i18nT("s.a126722ec0"); },
   neutral: "",
-  good: "Going well",
+  get good() { return i18nT("s.5efe82e5e4"); },
 };
 
 function ToneDot({ tone }: { tone: ResponsibilityWorkSignal["tone"] }) {

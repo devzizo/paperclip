@@ -189,7 +189,7 @@ export function TaskChatToolProgress({ progress, nowMs }: { progress: ToolCallPr
   const elapsed = formatDurationMs(Math.max(0, now - Date.parse(progress.startedAt)));
   return (
     <div
-      className="ml-1.5 mt-0.5 flex min-w-0 max-w-full flex-col gap-1 border-l-2 border-border py-1 pl-2.5"
+      className="ms-1.5 mt-0.5 flex min-w-0 max-w-full flex-col gap-1 border-s-2 border-border py-1 ps-2.5"
       data-testid="task-chat-tool-progress"
     >
       <div
@@ -203,7 +203,7 @@ export function TaskChatToolProgress({ progress, nowMs }: { progress: ToolCallPr
         <div
           data-testid={percent === null ? "task-chat-tool-progress-indeterminate" : "task-chat-tool-progress-fill"}
           className={cn(
-            "absolute inset-y-0 left-0 rounded-sm bg-(--status-agent-running)",
+            "absolute inset-y-0 start-0 rounded-sm bg-(--status-agent-running)",
             percent === null ? "tool-call-progress-sweep" : "tool-call-progress-fill",
           )}
           style={percent === null ? undefined : { width: `${percent}%` }}

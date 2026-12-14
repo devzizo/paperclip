@@ -24,6 +24,7 @@ import { mapCommentMetadataToSystemNoticeSections } from "@/lib/system-notice-co
 import { timeAgo } from "@/lib/timeAgo";
 import type { TaskChatMessageItem } from "./task-chat-model";
 import { isNoLiveExecutionPathNotice } from "./adjacent-errors";
+import { t as i18nT } from "@/i18n";
 
 const TONE_ICON: Record<SystemNoticeTone, LucideIcon> = {
   neutral: Info,
@@ -135,7 +136,7 @@ export function TaskChatSystemNotice({
             disabled={tryAgainNoLiveExecutionPathPending}
             data-testid="task-chat-no-live-path-try-again"
           >
-            {tryAgainNoLiveExecutionPathPending ? "Trying again..." : "Try again"}
+            {tryAgainNoLiveExecutionPathPending ? i18nT("s.f42d9966d9") : i18nT("s.042c862e44")}
           </Button>
         ) : null}
       </div>
@@ -143,7 +144,7 @@ export function TaskChatSystemNotice({
         <div
           id={detailsId}
           data-testid="task-chat-system-notice-details"
-          className="mt-1 w-full max-w-(--pct-85) overflow-hidden rounded-lg border border-border bg-muted/25 text-left text-sm dark:bg-muted/15"
+          className="mt-1 w-full max-w-(--pct-85) overflow-hidden rounded-lg border border-border bg-muted/25 text-start text-sm dark:bg-muted/15"
         >
           {showBody ? (
             <div className="px-3 py-2.5 text-foreground/90">
@@ -171,7 +172,7 @@ export function TaskChatSystemNotice({
                 disabled={tryAgainNoLiveExecutionPathPending}
                 data-testid="task-chat-no-live-path-try-again"
               >
-                {tryAgainNoLiveExecutionPathPending ? "Trying again..." : "Try again"}
+                {tryAgainNoLiveExecutionPathPending ? i18nT("s.f42d9966d9") : i18nT("s.042c862e44")}
               </Button>
             </div>
           ) : null}

@@ -12,6 +12,7 @@ import { queryKeys } from "@/lib/queryKeys";
 import { documentDisplayTitle } from "@/lib/issue-artifacts";
 import { createIssueDetailPath } from "@/lib/issueDetailBreadcrumb";
 import { Link, useLocation } from "@/lib/router";
+import { t as i18nT } from "@/i18n";
 
 type HeadingNode = { type: string; value?: string; children?: HeadingNode[] };
 
@@ -33,8 +34,7 @@ function startsWithMatchingHeading(body: string, title: string): boolean {
 export function TaskDocumentSourceLink({ taskRef }: { taskRef: string }) {
   return (
     <Link to={createIssueDetailPath(encodeURIComponent(taskRef))} disableIssueQuicklook
-      className="inline-flex w-fit items-center gap-1.5 rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-      Open source task <ArrowUpRight className="size-4" aria-hidden />
+      className="inline-flex w-fit items-center gap-1.5 rounded-sm text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{i18nT("s.109aaf0f84")}{" "}<ArrowUpRight className="size-4" aria-hidden />
     </Link>
   );
 }
@@ -85,9 +85,7 @@ export function TaskDocumentPanel({
   if (query.isLoading || view.kind === "reconnecting") {
     return (
       <div className="flex items-center gap-2 py-8 text-sm text-muted-foreground" role="status">
-        <Loader2 className="size-4 animate-spin" aria-hidden />
-        Loading document…
-      </div>
+        <Loader2 className="size-4 animate-spin" aria-hidden />{i18nT("s.622054cd66")}</div>
     );
   }
   if (view.kind === "error") {
@@ -102,9 +100,9 @@ export function TaskDocumentPanel({
       <div className="flex items-start gap-3 py-8 text-sm" role="status">
         <FileQuestion className="mt-0.5 size-5 shrink-0 text-muted-foreground" aria-hidden />
         <div className="space-y-1">
-          <p className="font-medium">{revisionId ? "Reviewed revision unavailable" : "Document no longer available"}</p>
+          <p className="font-medium">{revisionId ? i18nT("s.1d0bace07a") : i18nT("s.6a06dd1673")}</p>
           <p className="text-muted-foreground">
-            {revisionId ? "The exact reviewed revision could not be found. The current version has not been substituted." : "Close this tab or choose another document."}
+            {revisionId ? i18nT("s.a2846f0edc") : i18nT("s.a27b2439a3")}
           </p>
         </div>
       </div>
@@ -124,7 +122,7 @@ export function TaskDocumentPanel({
             docKey={document.key}
             panelOpen={annotationPanelOpen}
             onToggle={() => setAnnotationPanelOpen((open) => !open)}
-          /> : <span>· Reviewed version</span>}
+          /> : <span>{i18nT("s.6c02af2e11")}</span>}
         </div>
       </header>
       {document.body.trim() ? (
@@ -146,7 +144,7 @@ export function TaskDocumentPanel({
           </DocumentMarkdownBody>
         </IssueDocumentAnnotations>
       ) : (
-        <p className="text-sm text-muted-foreground">Document is empty.</p>
+        <p className="text-sm text-muted-foreground">{i18nT("s.eb0539e061")}</p>
       )}
     </article>
   );

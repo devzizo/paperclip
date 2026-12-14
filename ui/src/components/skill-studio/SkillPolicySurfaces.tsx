@@ -14,6 +14,7 @@ import { useCallback, useState } from "react";
 import { InlineBanner } from "@/components/InlineBanner";
 import { Button } from "@/components/ui/button";
 import { classifySkillDenial, type SkillDenial } from "@/lib/skill-policy-denial";
+import { t as i18nT } from "@/i18n";
 
 // ---------------------------------------------------------------------------
 // Denial banner state hook
@@ -72,9 +73,7 @@ export function SkillPolicyDenialNotice({
   className?: string;
 }) {
   const actions = onDismiss ? (
-    <Button variant="ghost" size="sm" onClick={onDismiss}>
-      Dismiss
-    </Button>
+    <Button variant="ghost" size="sm" onClick={onDismiss}>{i18nT("s.70afe9eff3")}</Button>
   ) : undefined;
 
   return (

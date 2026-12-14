@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { WEBHOOK_STATUS_COPY, webhookStatusKey, webhookTitle, type WebhookStatusKey } from "./routine-summary";
+import { t as i18nT } from "@/i18n";
 
 export type WebhookSender = "custom" | "github";
 
@@ -35,8 +36,8 @@ export type RoutineWebhookDialogProps = {
 };
 
 const SENDERS = [
-  { sender: "custom", label: "Another app or script", Icon: Globe },
-  { sender: "github", label: "GitHub", Icon: GitBranch },
+  { sender: "custom", get label() { return i18nT("s.9cb3e81cc1"); }, Icon: Globe },
+  { sender: "github", get label() { return i18nT("s.5442e2b64f"); }, Icon: GitBranch },
 ] as const;
 
 const STATUS_LOOK: Record<WebhookStatusKey, { icon: typeof Radio; tone: string }> = {
@@ -89,17 +90,17 @@ export function RoutineWebhookDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="flex max-h-(--sz-calc-18) flex-col gap-0 overflow-hidden p-0 sm:max-w-lg">
         <DialogHeader className="px-6 pb-4 pt-6">
-          <DialogTitle>{trigger ? webhookTitle(trigger) : "Add webhook"}</DialogTitle>
+          <DialogTitle>{trigger ? webhookTitle(trigger) : i18nT("s.29e740a769")}</DialogTitle>
           <DialogDescription>
             {trigger
-              ? `Starts “${routineTitle}” when ${github ? "GitHub" : "another app"} sends an event.`
-              : "Start this routine when something happens in another app."}
+              ? i18nT("s.244c01daa1", { routineTitle: routineTitle, v1: github ? "GitHub" : "another app" })
+              : i18nT("s.7434e458c3")}
           </DialogDescription>
         </DialogHeader>
 
         <fieldset disabled={busy} className="flex min-h-0 min-w-0 flex-1 flex-col gap-5 overflow-y-auto px-6 pb-6">
           {!trigger ? (
-            <div role="radiogroup" aria-label="What’s sending the webhook?" className="flex flex-col gap-2">
+            <div role="radiogroup" aria-label={i18nT("s.377ceff973")} className="flex flex-col gap-2">
               {SENDERS.map(({ sender: value, label, Icon }) => (
                 <label
                   key={value}
@@ -131,30 +132,27 @@ export function RoutineWebhookDialog({
                     <p className="text-xs text-muted-foreground">{statusDetail}</p>
                   </div>
                   {canTest ? (
-                    <Button variant="outline" size="sm" className="shrink-0" onClick={onStartTest}>Test webhook</Button>
+                    <Button variant="outline" size="sm" className="shrink-0" onClick={onStartTest}>{i18nT("s.01c8ad4af8")}</Button>
                   ) : null}
                 </div>
               ) : null}
               <WebhookUrlWarning url={url} />
-              <CopyField label={github ? "Payload URL" : "Webhook URL"} value={url} />
+              <CopyField label={github ? i18nT("s.a097fab3eb") : i18nT("s.fa7517b6b6")} value={url} />
               {trigger.signingMode === "hmac_sha256" ? (
-                <p className="text-sm text-muted-foreground">
-                  Sign the timestamp, a period, and the exact JSON body with HMAC-SHA256. Send X-Paperclip-Timestamp and
-                  X-Paperclip-Signature: sha256=&lt;signature&gt;.
-                </p>
+                <p className="text-sm text-muted-foreground">{i18nT("s.29ae918fb5")}</p>
               ) : null}
               {trigger.signingMode === "none" ? (
-                <p className="text-sm text-muted-foreground">This webhook has no key. Its URL is the shared secret, so keep it private.</p>
+                <p className="text-sm text-muted-foreground">{i18nT("s.e988c9e132")}</p>
               ) : secret ? (
                 <CopyField
-                  label={github ? "Secret" : bearer ? "Authorization header value" : "Secret key"}
+                  label={github ? i18nT("s.f4e7a8740d") : bearer ? i18nT("s.f531afbd12") : i18nT("s.341f53dc3a")}
                   value={!github && bearer ? `Bearer ${secret}` : secret}
                   help="Copy it now. It’s hidden after you close this."
                 />
               ) : (
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-sm text-muted-foreground">The secret key is hidden.</p>
-                  <Button variant="outline" size="sm" onClick={onReplaceKey}>Replace key</Button>
+                  <p className="text-sm text-muted-foreground">{i18nT("s.7223415f74")}</p>
+                  <Button variant="outline" size="sm" onClick={onReplaceKey}>{i18nT("s.a55aa91112")}</Button>
                 </div>
               )}
               {/* Instructions follow the signing mode; with no known mode (a restored webhook before its refresh) none are shown. */}
@@ -178,26 +176,26 @@ export function RoutineWebhookDialog({
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4">
           {!trigger ? (
             <>
-              <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
-              <Button disabled={busy} onClick={() => onCreate(sender)}>{busy ? "Creating…" : "Create webhook"}</Button>
+              <Button variant="ghost" onClick={() => onOpenChange(false)}>{i18nT("s.77dfd2135f")}</Button>
+              <Button disabled={busy} onClick={() => onCreate(sender)}>{busy ? i18nT("s.94d7d8ee47") : i18nT("s.0c6fc5026d")}</Button>
             </>
           ) : inTest ? (
             <>
-              <p className="text-sm text-muted-foreground">Testing. No tasks are created.</p>
-              <Button disabled={busy} onClick={onFinishTest}>Finish testing</Button>
+              <p className="text-sm text-muted-foreground">{i18nT("s.c3027d16a5")}</p>
+              <Button disabled={busy} onClick={onFinishTest}>{i18nT("s.3fc9f5db47")}</Button>
             </>
           ) : (
             <>
               <div className="flex items-center gap-1">
-                <Button variant="ghost" className="text-muted-foreground" disabled={busy} onClick={onRemove}>Remove</Button>
+                <Button variant="ghost" className="text-muted-foreground" disabled={busy} onClick={onRemove}>{i18nT("s.e963907dac")}</Button>
                 {trigger.setupPending ? null : (
                   <Button variant="ghost" className="text-muted-foreground" disabled={busy} onClick={() => onSetPaused(trigger.enabled)}>
-                    {trigger.enabled ? "Pause" : "Resume"}
+                    {trigger.enabled ? i18nT("s.781961bc81") : i18nT("s.b3bd0b5a70")}
                   </Button>
                 )}
               </div>
               <Button onClick={() => onOpenChange(false)}>
-                {trigger.setupPending && !testReceived ? "Finish without testing" : "Done"}
+                {trigger.setupPending && !testReceived ? i18nT("s.db0d117430") : i18nT("s.e9b450d14b")}
               </Button>
             </>
           )}

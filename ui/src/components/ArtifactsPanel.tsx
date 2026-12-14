@@ -23,6 +23,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { openSafeUrl } from "@/lib/safe-url";
+import { t as i18nT } from "@/i18n";
 
 interface ArtifactsPanelProps {
   taskId: string;
@@ -39,10 +40,10 @@ interface ArtifactsPanelProps {
 type FilterValue = "all" | "in_progress" | "for_review" | "completed";
 
 const FILTERS: Array<{ label: string; value: FilterValue }> = [
-  { label: "All", value: "all" },
-  { label: "In Progress", value: "in_progress" },
-  { label: "For Review", value: "for_review" },
-  { label: "Completed", value: "completed" },
+  { get label() { return i18nT("s.6a72085653"); }, value: "all" },
+  { get label() { return i18nT("s.f61eadaf15"); }, value: "in_progress" },
+  { get label() { return i18nT("s.072a4ada5e"); }, value: "for_review" },
+  { get label() { return i18nT("s.1798b3ba42"); }, value: "completed" },
 ];
 
 function matchesFilter(wp: IssueWorkProduct, filter: FilterValue): boolean {
@@ -70,16 +71,16 @@ function statusBadge(status: string) {
   switch (status) {
     case "active":
     case "draft":
-      return { label: "In Progress", className: "bg-blue-500/10 text-blue-600 dark:text-blue-400" };
+      return { get label() { return i18nT("s.f61eadaf15"); }, className: "bg-blue-500/10 text-blue-600 dark:text-blue-400" };
     case "ready_for_review":
-      return { label: "For Review", className: "bg-amber-500/10 text-amber-600 dark:text-amber-400" };
+      return { get label() { return i18nT("s.072a4ada5e"); }, className: "bg-amber-500/10 text-amber-600 dark:text-amber-400" };
     case "approved":
     case "merged":
-      return { label: "Completed", className: "bg-green-500/10 text-green-600 dark:text-green-400" };
+      return { get label() { return i18nT("s.1798b3ba42"); }, className: "bg-green-500/10 text-green-600 dark:text-green-400" };
     case "changes_requested":
-      return { label: "Changes Requested", className: "bg-orange-500/10 text-orange-600 dark:text-orange-400" };
+      return { get label() { return i18nT("s.624adaa5ee"); }, className: "bg-orange-500/10 text-orange-600 dark:text-orange-400" };
     case "failed":
-      return { label: "Failed", className: "bg-red-500/10 text-red-600 dark:text-red-400" };
+      return { get label() { return i18nT("s.09fef5d8d9"); }, className: "bg-red-500/10 text-red-600 dark:text-red-400" };
     default:
       return { label: status, className: "bg-muted text-muted-foreground" };
   }
@@ -132,7 +133,7 @@ export function ArtifactsPanel({ taskId, isAgentWorking, openDocKey, openDocTitl
     <div className="flex flex-col h-full" data-artifacts-panel>
       <div className="px-4 py-3 border-b border-border flex items-center gap-2">
         <Package className="h-4 w-4 text-muted-foreground shrink-0" />
-        <h3 className="text-sm font-semibold">Artifacts</h3>
+        <h3 className="text-sm font-semibold">{i18nT("s.a5b79f5961")}</h3>
       </div>
 
       {/* Filter chips */}
@@ -157,16 +158,14 @@ export function ArtifactsPanel({ taskId, isAgentWorking, openDocKey, openDocTitl
       <div className="flex-1 overflow-y-auto scrollbar-auto-hide">
         {isLoading ? (
           <div className="flex items-center justify-center py-8 text-muted-foreground text-sm">
-            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-            Loading...
-          </div>
+            <Loader2 className="h-4 w-4 me-2 animate-spin" />{i18nT("s.b04ba49f84")}</div>
         ) : filtered.length === 0 ? (
           <div className="px-4 py-8 text-center">
             <Package className="h-8 w-8 mx-auto text-muted-foreground/40 mb-3" />
             <p className="text-sm text-muted-foreground">
               {workProducts?.length === 0
-                ? "Your team's deliverables and plans will appear here as they're produced."
-                : "No artifacts match this filter."}
+                ? i18nT("s.0fd7ec07ab")
+                : i18nT("s.5c6c9e1f57")}
             </p>
           </div>
         ) : (
@@ -180,7 +179,7 @@ export function ArtifactsPanel({ taskId, isAgentWorking, openDocKey, openDocTitl
                 <button
                   key={wp.id}
                   className={cn(
-                    "w-full text-left px-4 py-3 hover:bg-accent/30 transition-colors",
+                    "w-full text-start px-4 py-3 hover:bg-accent/30 transition-colors",
                     showGenerating && "bg-muted/30",
                   )}
                   onClick={() => {
@@ -215,9 +214,7 @@ export function ArtifactsPanel({ taskId, isAgentWorking, openDocKey, openDocTitl
                         </span>
                         {showGenerating ? (
                           <Badge variant="ghost" className="[&>svg]:size-2.5 text-(length:--text-nano) px-1.5 bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                            <Loader2 className="h-2.5 w-2.5 animate-spin" />
-                            Generating...
-                          </Badge>
+                            <Loader2 className="h-2.5 w-2.5 animate-spin" />{i18nT("s.81362292e8")}</Badge>
                         ) : (
                           <Badge variant="ghost" className={cn("text-(length:--text-nano) px-1.5", badge.className)}>
                             {badge.label}
@@ -283,34 +280,28 @@ function DocumentViewer({
       <div className="flex-1 overflow-y-auto scrollbar-auto-hide p-4">
         {isLoading ? (
           <div className="flex items-center justify-center py-8 text-muted-foreground text-sm">
-            <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-            Loading document...
-          </div>
+            <Loader2 className="h-4 w-4 me-2 animate-spin" />{i18nT("s.951b0df7a1")}</div>
         ) : error ? (
-          <p className="text-sm text-muted-foreground">Document not available yet.</p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.aaddbcc97b")}</p>
         ) : doc?.body ? (
           <div className="prose prose-sm dark:prose-invert max-w-none">
             <MarkdownBody>{doc.body}</MarkdownBody>
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">Document is empty.</p>
+          <p className="text-sm text-muted-foreground">{i18nT("s.eb0539e061")}</p>
         )}
       </div>
 
       {/* Sticky action footer */}
       {needsAction && (
         <div className="border-t border-border px-4 py-3 bg-background shrink-0">
-          <p className="text-(length:--text-micro) text-muted-foreground mb-2">This document needs your review.</p>
+          <p className="text-(length:--text-micro) text-muted-foreground mb-2">{i18nT("s.17d265b628")}</p>
           <div className="flex items-center gap-3">
-            <Button size="lg" className="h-11 px-8 text-base font-semibold flex-1 rounded-lg bg-green-700 hover:bg-green-800 text-white border-0" onClick={onApprove}>
-              Approve
-            </Button>
+            <Button size="lg" className="h-11 px-8 text-base font-semibold flex-1 rounded-lg bg-green-700 hover:bg-green-800 text-white border-0" onClick={onApprove}>{i18nT("s.7b2c7f146a")}</Button>
             <Button size="lg" className="h-11 px-8 text-base font-semibold flex-1 rounded-lg bg-red-900 hover:bg-red-950 text-white border-0" onClick={() => {
               onReject?.();
               onBack();
-            }}>
-              Reject
-            </Button>
+            }}>{i18nT("s.2b03b59293")}</Button>
           </div>
         </div>
       )}
@@ -318,9 +309,7 @@ function DocumentViewer({
         <div className="border-t border-green-500/30 bg-green-500/5 px-4 py-3 shrink-0">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-green-500" />
-            <p className="text-(length:--text-compact) font-medium text-green-700 dark:text-green-400">
-              Approved — hire tasks created
-            </p>
+            <p className="text-(length:--text-compact) font-medium text-green-700 dark:text-green-400">{i18nT("s.14ac52c41c")}</p>
           </div>
         </div>
       )}
@@ -328,9 +317,7 @@ function DocumentViewer({
         <div className="border-t border-orange-500/30 bg-orange-500/5 px-4 py-3 shrink-0">
           <div className="flex items-center gap-2">
             <XCircle className="h-4 w-4 text-orange-500" />
-            <p className="text-(length:--text-compact) font-medium text-orange-700 dark:text-orange-400">
-              Changes requested — CEO is revising
-            </p>
+            <p className="text-(length:--text-compact) font-medium text-orange-700 dark:text-orange-400">{i18nT("s.9ef20137ed")}</p>
           </div>
         </div>
       )}

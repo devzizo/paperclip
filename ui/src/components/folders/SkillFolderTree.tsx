@@ -57,6 +57,7 @@ import {
   type FolderTreeNode,
   type SkillFolderTreeModel,
 } from "./skill-folder-tree";
+import { t as i18nT } from "@/i18n";
 
 export {
   buildSkillFolderTree,
@@ -249,14 +250,12 @@ export function SkillFolderRail({
   return (
     <div className="relative hidden h-full shrink-0 md:flex" style={{ width: `${width}px` }}>
       <nav
-        aria-label="Skill folders"
-        className="flex min-w-0 flex-1 flex-col overflow-y-auto border-r border-border pr-3"
+        aria-label={i18nT("s.ff2cc585f9")}
+        className="flex min-w-0 flex-1 flex-col overflow-y-auto border-e border-border pe-3"
       >
       <div className="mb-2 flex items-center justify-between gap-2 pt-0.5">
-        <div className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">
-          Folders
-        </div>
-        <Button variant="ghost" size="icon-sm" title="New folder" onClick={() => onCreateFolder(null)}>
+        <div className="text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">{i18nT("s.19adc47be3")}</div>
+        <Button variant="ghost" size="icon-sm" title={i18nT("s.a711999b72")} onClick={() => onCreateFolder(null)}>
           <Plus className="h-3.5 w-3.5" />
         </Button>
       </div>
@@ -271,7 +270,7 @@ export function SkillFolderRail({
         <div className="space-y-0.5">
           <VirtualRow
             active={selection === "all"}
-            label="All skills"
+            label={i18nT("s.884c0565c3")}
             count={allCount}
             icon={<Layers className="h-3.5 w-3.5" />}
             onSelect={() => onSelect("all")}
@@ -302,7 +301,7 @@ export function SkillFolderRail({
           ) : onEnsureMyFolder ? (
             <VirtualRow
               active={false}
-              label="My Skills"
+              label={i18nT("s.ef540365ec")}
               count={0}
               icon={<User className="h-3.5 w-3.5" />}
               muted
@@ -311,7 +310,7 @@ export function SkillFolderRail({
           ) : null}
 
           {/* Company — plain top-level company folders */}
-          <RailHeading label="Organization" onCreate={() => onCreateFolder(null)} />
+          <RailHeading label={i18nT("s.519255ae1f")} onCreate={() => onCreateFolder(null)} />
           {model.company.length > 0 ? (
             model.company.map((node) => (
               <TreeBranch
@@ -335,7 +334,7 @@ export function SkillFolderRail({
               />
             ))
           ) : (
-            <div className="px-2 py-1 text-xs text-muted-foreground">No organization folders yet.</div>
+            <div className="px-2 py-1 text-xs text-muted-foreground">{i18nT("s.b4ac5f18f3")}</div>
           )}
 
           {/* Projects — auto-managed, read-only structure */}
@@ -363,7 +362,7 @@ export function SkillFolderRail({
           ) : (
             <VirtualRow
               active={false}
-              label="Projects"
+              label={i18nT("s.53e890d5f0")}
               count={0}
               icon={<Boxes className="h-3.5 w-3.5" />}
               muted
@@ -396,12 +395,10 @@ export function SkillFolderRail({
             />
           ) : null}
 
-          <div className="px-2 pb-1 pt-3 text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">
-            System
-          </div>
+          <div className="px-2 pb-1 pt-3 text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">{i18nT("s.bc0792d8dc")}</div>
           <VirtualRow
             active={selection === "unfiled"}
-            label="Unfiled"
+            label={i18nT("s.c1aca73673")}
             count={unfiledCount}
             icon={<FolderSwatch color={null} />}
             onSelect={() => onSelect("unfiled")}
@@ -413,9 +410,7 @@ export function SkillFolderRail({
       {tags.length > 0 ? (
         <div className="mt-4 border-t border-border pt-3">
           <div className="mb-1.5 flex items-center gap-1.5 px-2 text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">
-            <Hash className="h-3 w-3" />
-            Tags
-          </div>
+            <Hash className="h-3 w-3" />{i18nT("s.848eed0fbd")}</div>
           <div className="flex flex-wrap gap-1.5 px-1">
             {activeTag ? (
               <button
@@ -446,14 +441,14 @@ export function SkillFolderRail({
       </nav>
       <div
         role="separator"
-        aria-label="Resize skill folders"
+        aria-label={i18nT("s.3919db7aa3")}
         aria-orientation="vertical"
         aria-valuemin={MIN_FOLDER_RAIL_WIDTH}
         aria-valuemax={MAX_FOLDER_RAIL_WIDTH}
         aria-valuenow={width}
         tabIndex={0}
         className={cn(
-          "absolute inset-y-0 right-0 z-20 w-3 cursor-col-resize touch-none outline-none",
+          "absolute inset-y-0 end-0 z-20 w-3 cursor-col-resize touch-none outline-none",
           "before:absolute before:inset-y-0 before:left-1/2 before:w-px before:-translate-x-1/2 before:bg-transparent before:transition-colors",
           "hover:before:bg-border focus-visible:before:bg-ring",
           isResizing && "before:bg-ring",
@@ -478,7 +473,7 @@ function RailHeading({ label, onCreate }: { label: string; onCreate: () => void 
       <button
         type="button"
         onClick={onCreate}
-        title={`New ${label.toLowerCase()} folder`}
+        title={i18nT("s.3c6cfb126b", { v0: label.toLowerCase() })}
         className="opacity-0 transition-opacity group-hover/heading:opacity-100"
       >
         <Plus className="h-3 w-3 text-muted-foreground" />
@@ -508,7 +503,7 @@ function VirtualRow({
     <button
       type="button"
       className={cn(
-        "grid w-full grid-cols-(--gtc-folder-row-actions) items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-accent/40",
+        "grid w-full grid-cols-(--gtc-folder-row-actions) items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm transition-colors hover:bg-accent/40",
         active ? "bg-accent/60 text-foreground" : muted ? "text-muted-foreground/70" : "text-muted-foreground",
       )}
       aria-current={active ? "page" : undefined}
@@ -517,7 +512,7 @@ function VirtualRow({
     >
       <span className="flex h-4 w-4 items-center justify-center">{icon}</span>
       <span className="truncate">{label}</span>
-      <span className="text-right text-xs tabular-nums text-muted-foreground">{count}</span>
+      <span className="text-end text-xs tabular-nums text-muted-foreground">{count}</span>
       <span className="h-6 w-6" aria-hidden="true" />
     </button>
   );
@@ -575,14 +570,14 @@ function TreeBranch({
     <div>
       <div
         className={cn(
-          "group grid grid-cols-(--gtc-folder-row-actions) items-center gap-2 rounded-md pr-2 text-sm transition-colors hover:bg-accent/40",
+          "group grid grid-cols-(--gtc-folder-row-actions) items-center gap-2 rounded-md pe-2 text-sm transition-colors hover:bg-accent/40",
           active ? "bg-accent/60 text-foreground" : "text-muted-foreground",
         )}
         style={{ paddingLeft: `${depth * 0.75}rem` }}
       >
         <button
           type="button"
-          aria-label={isOpen ? "Collapse folder" : "Expand folder"}
+          aria-label={isOpen ? i18nT("s.49e70c2b0d") : i18nT("s.4988a08a70")}
           className={cn(
             "flex h-6 w-4 items-center justify-center text-muted-foreground",
             children.length === 0 && "invisible",
@@ -593,7 +588,7 @@ function TreeBranch({
         </button>
         <button
           type="button"
-          className="flex min-w-0 items-center gap-2 py-1 text-left"
+          className="flex min-w-0 items-center gap-2 py-1 text-start"
           aria-current={active ? "page" : undefined}
           onClick={() => {
             onSelect(folder.id);
@@ -623,7 +618,7 @@ function TreeBranch({
             <span className="truncate">{label}</span>
           )}
         </button>
-        <span className="text-right text-xs tabular-nums text-muted-foreground">{folder.itemCount}</span>
+        <span className="text-end text-xs tabular-nums text-muted-foreground">{folder.itemCount}</span>
         {editable || canNest ? (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -631,7 +626,7 @@ function TreeBranch({
                 variant="ghost"
                 size="icon-sm"
                 className="h-6 w-6 opacity-0 group-hover:opacity-100 data-[state=open]:opacity-100"
-                aria-label={`Folder actions for ${label}`}
+                aria-label={i18nT("s.1e33e73a18", { label: label })}
               >
                 <MoreHorizontal className="h-3.5 w-3.5" />
               </Button>
@@ -639,23 +634,18 @@ function TreeBranch({
             <DropdownMenuContent align="end">
               {canNest ? (
                 <DropdownMenuItem onSelect={() => onCreateFolder(folder.id)}>
-                  <FolderPlus className="h-3.5 w-3.5" />
-                  New subfolder
-                </DropdownMenuItem>
+                  <FolderPlus className="h-3.5 w-3.5" />{i18nT("s.d3135a975e")}</DropdownMenuItem>
               ) : null}
               {editable ? (
                 <>
-                  <DropdownMenuItem onSelect={() => onStartRename(folder)}>Rename</DropdownMenuItem>
-                  <DropdownMenuItem onSelect={() => onEditFolder(folder)}>Edit color</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => onStartRename(folder)}>{i18nT("s.d3f4cb898f")}</DropdownMenuItem>
+                  <DropdownMenuItem onSelect={() => onEditFolder(folder)}>{i18nT("s.ea33c5e321")}</DropdownMenuItem>
                   <DropdownMenuItem onSelect={() => onMoveFolder(folder, isInMySkills ? "company" : "my")}>
-                    <MoveRight className="h-3.5 w-3.5" />
-                    Move to {isInMySkills ? "Organization" : "My Skills"}
+                    <MoveRight className="h-3.5 w-3.5" />{i18nT("s.349f807a5e")}{" "}{isInMySkills ? i18nT("s.519255ae1f") : i18nT("s.ef540365ec")}
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem variant="destructive" onSelect={() => onDeleteFolder(folder)}>
-                    <Trash2 className="h-3.5 w-3.5" />
-                    Delete
-                  </DropdownMenuItem>
+                    <Trash2 className="h-3.5 w-3.5" />{i18nT("s.f6fdbe48dc")}</DropdownMenuItem>
                 </>
               ) : null}
             </DropdownMenuContent>
@@ -712,7 +702,7 @@ export function FolderBreadcrumb({
     : folderBreadcrumbTrail(model, selection);
 
   return (
-    <nav aria-label="Folder path" className="flex flex-wrap items-center gap-1 text-sm">
+    <nav aria-label={i18nT("s.cd6605eef9")} className="flex flex-wrap items-center gap-1 text-sm">
       <button
         type="button"
         onClick={() => onSelect("all")}
@@ -721,13 +711,11 @@ export function FolderBreadcrumb({
           selection === "all" ? "font-medium text-foreground" : "text-muted-foreground",
         )}
       >
-        <Home className="h-3.5 w-3.5" />
-        All skills
-      </button>
+        <Home className="h-3.5 w-3.5" />{i18nT("s.884c0565c3")}</button>
       {selection === "unfiled" ? (
         <>
           <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60" />
-          <span className="rounded px-1.5 py-0.5 font-medium text-foreground">Unfiled</span>
+          <span className="rounded px-1.5 py-0.5 font-medium text-foreground">{i18nT("s.c1aca73673")}</span>
         </>
       ) : null}
       {trail.map((folder, index) => {
@@ -778,16 +766,14 @@ export function FolderTiles({
 
   return (
     <div className="mb-4">
-      <div className="mb-2 text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">
-        Folders
-      </div>
+      <div className="mb-2 text-(length:--text-micro) font-medium uppercase tracking-wide text-muted-foreground">{i18nT("s.19adc47be3")}</div>
       <div className="grid gap-2 [grid-template-columns:repeat(auto-fill,minmax(11rem,1fr))]">
         {children.map((node) => (
           <button
             key={node.folder.id}
             type="button"
             onClick={() => onOpen(node.folder.id)}
-            className="flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2.5 text-left transition-colors hover:border-foreground/30 hover:bg-accent/30"
+            className="flex items-center gap-2 rounded-md border border-border bg-card px-3 py-2.5 text-start transition-colors hover:border-foreground/30 hover:bg-accent/30"
           >
             {node.folder.systemKey && ["my", "projects", "bundled"].includes(node.folder.systemKey) ? (
               <FolderIcon className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -904,13 +890,13 @@ export function MoveToFolderDialog({
             <FolderSwatch color={folder.color} />
           )}
           <span className="min-w-0 flex-1 truncate">{reservedRootLabel(folder)}</span>
-          {isCurrent ? <span className="text-xs text-muted-foreground">current</span> : null}
+          {isCurrent ? <span className="text-xs text-muted-foreground">{i18nT("s.405ab5d2b9")}</span> : null}
           {bundled ? <span className="text-xs text-muted-foreground">read-only</span> : null}
           {isChosen ? <Check className="h-3.5 w-3.5" /> : null}
           {nestable ? (
             <button
               type="button"
-              title="New folder inside…"
+              title={i18nT("s.2d53979270")}
               className="opacity-0 transition-opacity group-hover:opacity-100"
               onClick={(event) => {
                 event.stopPropagation();
@@ -950,7 +936,7 @@ export function MoveToFolderDialog({
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search folders"
+            placeholder={i18nT("s.196bcf9d20")}
             className="h-8 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
         </div>
@@ -964,8 +950,8 @@ export function MoveToFolderDialog({
             onClick={() => setTarget(null)}
           >
             <FolderSwatch color={null} />
-            <span className="min-w-0 flex-1 truncate">Unfiled</span>
-            {currentFolderId == null ? <span className="text-xs text-muted-foreground">current</span> : null}
+            <span className="min-w-0 flex-1 truncate">{i18nT("s.c1aca73673")}</span>
+            {currentFolderId == null ? <span className="text-xs text-muted-foreground">{i18nT("s.405ab5d2b9")}</span> : null}
             {chosen === null ? <Check className="h-3.5 w-3.5" /> : null}
           </div>
           {model.roots.map((node) => renderNode(node, 0))}
@@ -988,32 +974,27 @@ export function MoveToFolderDialog({
                 }}
                 className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground hover:bg-accent/40 hover:text-foreground"
               >
-                <Plus className="h-3.5 w-3.5" />
-                New top-level folder…
-              </button>
+                <Plus className="h-3.5 w-3.5" />{i18nT("s.d361e2c7a1")}</button>
             )}
           </div>
         </div>
 
         <div className="min-h-5 text-xs text-muted-foreground">
           {previewPath ? (
-            <span>
-              Moving to <span className="font-mono text-foreground">{previewPath}</span>
+            <span>{i18nT("s.76a2882153")}{" "}<span className="font-mono text-foreground">{previewPath}</span>
             </span>
           ) : (
-            <span>Pick a destination folder.</span>
+            <span>{i18nT("s.2e14e910af")}</span>
           )}
         </div>
 
         <DialogFooter>
-          <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={pending}>
-            Cancel
-          </Button>
+          <Button variant="ghost" onClick={() => onOpenChange(false)} disabled={pending}>{i18nT("s.77dfd2135f")}</Button>
           <Button
             disabled={pending || chosen === undefined || chosen === currentFolderId}
             onClick={() => chosen !== undefined && onMove(chosen)}
           >
-            {pending ? "Moving…" : "Move here"}
+            {pending ? i18nT("s.09701b4954") : i18nT("s.d6f5b75c92")}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -1047,7 +1028,7 @@ function InlineNewFolder({
       <Input
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        placeholder="Folder name"
+        placeholder={i18nT("s.b2ce023b42")}
         autoFocus
         className="h-7 flex-1 text-sm"
         onKeyDown={(event) => {
@@ -1055,12 +1036,8 @@ function InlineNewFolder({
           if (event.key === "Escape") onCancel();
         }}
       />
-      <Button size="sm" variant="ghost" onClick={onCancel} disabled={pending}>
-        Cancel
-      </Button>
-      <Button size="sm" onClick={onSubmit} disabled={pending || !value.trim()}>
-        Add
-      </Button>
+      <Button size="sm" variant="ghost" onClick={onCancel} disabled={pending}>{i18nT("s.77dfd2135f")}</Button>
+      <Button size="sm" onClick={onSubmit} disabled={pending || !value.trim()}>{i18nT("s.61cc55aa04")}</Button>
     </div>
   );
 }

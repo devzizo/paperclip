@@ -379,17 +379,17 @@ export function FileContentViewer({ content, highlightedLine, onLoaded, previewM
               <span
                 aria-hidden="true"
                 className={cn(
-                  "sticky left-0 z-10 shrink-0 select-none pl-3 pr-4 text-right text-(--code-gutter-fg-resolved) opacity-70",
+                  "sticky start-0 z-10 shrink-0 select-none ps-3 pe-4 text-end text-(--code-gutter-fg-resolved) opacity-70",
                   "bg-(--code-bg-resolved)",
                   patchLineKinds && "text-(--patch-meta-fg) opacity-100",
                   isHighlighted &&
-                    "opacity-100 bg-(--code-highlight-bg-resolved) border-l-2 border-(--code-highlight-border-resolved)",
+                    "opacity-100 bg-(--code-highlight-bg-resolved) border-s-2 border-(--code-highlight-border-resolved)",
                 )}
                 style={{ width: gutterWidth, minWidth: gutterWidth }}
               >
                 {lineNumber}
               </span>
-              <code className={cn("min-w-0 whitespace-pre-wrap break-words pr-4", patchLineKinds && "wrap-anywhere")}>{lineText.length === 0 ? "​" : lineText}</code>
+              <code className={cn("min-w-0 whitespace-pre-wrap break-words pe-4", patchLineKinds && "wrap-anywhere")}>{lineText.length === 0 ? "​" : lineText}</code>
             </div>
           );
         })}
@@ -407,7 +407,7 @@ export function FileContentViewer({ content, highlightedLine, onLoaded, previewM
 
   return (
     <div className={cn("relative flex min-h-0 flex-1 flex-col", ANALYTICS_WORK_CONTENT_CLASS)}>
-      {previewMode === undefined && <div className="absolute right-3 top-3 z-20">
+      {previewMode === undefined && <div className="absolute end-3 top-3 z-20">
         <div
           role="group"
           aria-label={`${previewLabel} preview mode`}
@@ -780,7 +780,7 @@ export function FileViewerSheet({
               </DialogDescription>
             </div>
             <div className="flex shrink-0 items-center gap-1 self-start">
-              <span className="hidden min-w-28 text-right text-xs text-muted-foreground sm:inline" role="status" aria-live="polite">
+              <span className="hidden min-w-28 text-end text-xs text-muted-foreground sm:inline" role="status" aria-live="polite">
                 {copyFeedback}
               </span>
               {cameFromBrowse ? (
@@ -1007,7 +1007,7 @@ export function FileViewerBody({
                 </Button>
               ) : null}
               <Button type="button" variant="ghost" size="sm" onClick={onRetry}>
-                <RefreshCcw aria-hidden="true" className="mr-1 h-3 w-3" /> Retry
+                <RefreshCcw aria-hidden="true" className="me-1 h-3 w-3" /> Retry
               </Button>
             </>
           }
@@ -1031,7 +1031,7 @@ export function FileViewerBody({
         body={denial.body}
         actions={
           <Button type="button" variant="ghost" size="sm" onClick={onRetry}>
-            <RefreshCcw aria-hidden="true" className="mr-1 h-3 w-3" /> Retry
+            <RefreshCcw aria-hidden="true" className="me-1 h-3 w-3" /> Retry
           </Button>
         }
       />
@@ -1071,7 +1071,7 @@ export function FileViewerBody({
         body={denial.body}
         actions={
           <Button type="button" variant="ghost" size="sm" onClick={onRetry}>
-            <RefreshCcw aria-hidden="true" className="mr-1 h-3 w-3" /> Retry
+            <RefreshCcw aria-hidden="true" className="me-1 h-3 w-3" /> Retry
           </Button>
         }
       />

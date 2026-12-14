@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { buildHoneycombRunUrl } from "@/lib/honeycomb-run-link";
+import { t as i18nT } from "@/i18n";
 
 export function HoneycombRunLink({
   runId,
@@ -42,11 +43,9 @@ export function HoneycombRunLink({
         href={href}
         target="_blank"
         rel="noreferrer"
-        title="Open this run's task.run trace query in Honeycomb"
+        title={i18nT("s.d0e4f6d369")}
       >
-        <ExternalLink />
-        View in Honeycomb
-      </a>
+        <ExternalLink />{i18nT("s.5c45721e49")}</a>
     </Button>
   );
 }

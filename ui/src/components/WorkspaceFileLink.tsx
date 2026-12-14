@@ -9,6 +9,7 @@ import {
   writeFolderViewerStateToSearch,
   writeFileViewerStateToSearch,
 } from "@/context/FileViewerContext";
+import { t as i18nT, enOnly } from "@/i18n";
 
 export interface WorkspaceFileLinkProps {
   workspaceFileRef: ParsedWorkspaceFileRef;
@@ -38,7 +39,7 @@ export function WorkspaceFileLink({
     ? ` line ${workspaceFileRef.line}${workspaceFileRef.column ? ` column ${workspaceFileRef.column}` : ""}`
     : "";
   const ariaLabel = canOpen
-    ? `Open ${workspaceFileRef.path}${lineSuffix} in the ${isDirectory ? "workspace browser" : "file viewer"}`
+    ? i18nT("s.cb61a8aa05", { path: workspaceFileRef.path, lineSuffix: lineSuffix, v2: enOnly(isDirectory ? "workspace browser" : "file viewer") })
     : `Workspace ${isDirectory ? "folder" : "file"} ${workspaceFileRef.path}${lineSuffix}`;
   const tooltip = title ?? (canOpen
     ? `Open ${workspaceFileRef.path}${lineSuffix} in the ${isDirectory ? "workspace browser" : "file viewer"}`
@@ -95,7 +96,7 @@ export function WorkspaceFileLink({
           ? <FolderOpen aria-hidden="true" className="h-3 w-3 shrink-0 opacity-70" />
           : <FileCode2 aria-hidden="true" className="h-3 w-3 shrink-0 opacity-70" />
       ) : null}
-      <span className="max-w-full whitespace-normal break-all text-left">{display}</span>
+      <span className="max-w-full whitespace-normal break-all text-start">{display}</span>
     </a>
   );
 }

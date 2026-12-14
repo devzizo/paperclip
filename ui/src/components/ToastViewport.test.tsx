@@ -49,7 +49,7 @@ describe("mobile bottom nav clearance and viewport fit", () => {
       const classes = aside!.className.split(/\s+/);
       expect(classes).toContain("inset-x-3");
       expect(classes).toContain("sm:inset-x-auto");
-      expect(classes).toContain("sm:left-3");
+      expect(classes).toContain("sm:start-3");
       expect(classes).toContain("sm:w-full");
       expect(classes).toContain("bottom-(--mobile-nav-overlay-bottom)");
       expect(classes).toContain("md:bottom-3");

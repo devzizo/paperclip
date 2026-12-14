@@ -887,7 +887,7 @@ function ConnectedTaskComposer({
               </Link>
               {dismissible && (
                 <Button
-                  className="ml-3"
+                  className="ms-3"
                   size="sm"
                   variant="ghost"
                   onClick={() => {

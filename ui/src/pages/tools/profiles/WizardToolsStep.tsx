@@ -99,12 +99,12 @@ export function WizardToolsStep(props: WizardToolsStepProps) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative min-w-(--sz-220px) flex-1">
-          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute start-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search tools…"
-            className="pl-8"
+            className="ps-8"
           />
         </div>
         <div className="flex items-center gap-1.5">
@@ -194,7 +194,7 @@ function AppRow({
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="flex flex-1 items-center gap-1.5 text-left"
+          className="flex flex-1 items-center gap-1.5 text-start"
         >
           {expanded ? (
             <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -215,7 +215,7 @@ function AppRow({
       </div>
 
       {expanded ? (
-        <div className="space-y-0.5 border-t border-border bg-muted/20 px-3 py-2 pl-10">
+        <div className="space-y-0.5 border-t border-border bg-muted/20 px-3 py-2 ps-10">
           {visibleTools.map((tool) => {
             const cap = toolCapability(tool);
             return (
@@ -348,7 +348,7 @@ function AdvancedRules({
 
   return (
     <Collapsible open={open} onOpenChange={setOpen} className="rounded-lg border border-border">
-      <CollapsibleTrigger className="flex w-full items-center justify-between px-4 py-3 text-left">
+      <CollapsibleTrigger className="flex w-full items-center justify-between px-4 py-3 text-start">
         <span className="text-sm font-medium text-foreground">Advanced rules</span>
         <ChevronDown className={cn("h-4 w-4 text-muted-foreground transition-transform", open && "rotate-180")} />
       </CollapsibleTrigger>
@@ -421,7 +421,7 @@ function AdvancedRules({
             />
           )}
           <Button type="button" variant="outline" size="sm" onClick={addRule}>
-            <Plus className="mr-1 h-3.5 w-3.5" />
+            <Plus className="me-1 h-3.5 w-3.5" />
             Add rule
           </Button>
         </div>

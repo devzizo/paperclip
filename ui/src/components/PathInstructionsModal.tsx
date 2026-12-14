@@ -8,13 +8,14 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
+import { t as i18nT } from "@/i18n";
 
 type Platform = "mac" | "windows" | "linux";
 
 const platforms: { id: Platform; label: string; icon: typeof Apple }[] = [
-  { id: "mac", label: "macOS", icon: Apple },
-  { id: "windows", label: "Windows", icon: Monitor },
-  { id: "linux", label: "Linux", icon: Terminal },
+  { id: "mac", get label() { return i18nT("s.cd6fdcbf5a"); }, icon: Apple },
+  { id: "windows", get label() { return i18nT("s.26d9c28d78"); }, icon: Monitor },
+  { id: "linux", get label() { return i18nT("s.83ad8510bb"); }, icon: Terminal },
 ];
 
 const instructions: Record<Platform, { steps: string[]; tip?: string }> = {
@@ -69,12 +70,9 @@ export function PathInstructionsModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-base">How to get a full path</DialogTitle>
-          <DialogDescription>
-            Paste the absolute path (e.g.{" "}
-            <code className="text-xs bg-muted px-1 py-0.5 rounded">/Users/you/project</code>
-            ) into the input field.
-          </DialogDescription>
+          <DialogTitle className="text-base">{i18nT("s.9a01ea1d3f")}</DialogTitle>
+          <DialogDescription>{i18nT("s.4e733fceb3")}{" "}
+            <code className="text-xs bg-muted px-1 py-0.5 rounded">/Users/you/project</code>{i18nT("s.97727786fa")}</DialogDescription>
         </DialogHeader>
 
         {/* Platform tabs */}
@@ -110,7 +108,7 @@ export function PathInstructionsModal({
         </ol>
 
         {current.tip && (
-          <p className="text-xs text-muted-foreground border-l-2 border-border pl-3">
+          <p className="text-xs text-muted-foreground border-s-2 border-border ps-3">
             {current.tip}
           </p>
         )}
@@ -134,9 +132,7 @@ export function ChoosePathButton({ className }: { className?: string }) {
           className,
         )}
         onClick={() => setOpen(true)}
-      >
-        Choose
-      </button>
+      >{i18nT("s.78b7c9f6d6")}</button>
       <PathInstructionsModal open={open} onOpenChange={setOpen} />
     </>
   );
