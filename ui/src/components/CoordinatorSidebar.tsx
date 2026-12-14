@@ -38,7 +38,7 @@ import { PinnedNavigationList, type PinnedNavigationItem } from "./PinnedNavigat
 import { companyProjectsQuery } from "@/lib/company-projects-query";
 import { NavigationPinButton, type PinControls } from "./NavigationPinButton";
 import { SidebarProjectTasks } from "./SidebarProjectTasks";
-import { PaperclipMark } from "./PaperclipLockup";
+import { BrandHomeLink } from "./BrandHomeLink";
 import { useTranslation } from "@/i18n";
 import { t as i18nT } from "@/i18n";
 
@@ -200,7 +200,7 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
   </Button>;
   return <FlyoutAppearanceProvider><TruncatedTextMarqueeProvider><aside className="coordinator-sidebar design-sidebar w-full">
     <div className="design-sidebar-brand">
-      <PaperclipMark decorative className="design-sidebar-logo size-7 shrink-0 text-primary" />
+      <BrandHomeLink markClassName="design-sidebar-logo size-7 shrink-0 text-primary" />
       <SidebarCompanyMenu showChevron={false} />
       <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon-sm" className="design-sidebar-search" aria-label={t("nav.globalSearch")} onClick={() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true, cancelable: true }))}><Search aria-hidden /></Button></TooltipTrigger><TooltipContent side="right">{t("nav.searchHint")}</TooltipContent></Tooltip>
     </div>

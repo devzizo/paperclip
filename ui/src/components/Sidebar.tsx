@@ -52,7 +52,7 @@ import { cn } from "../lib/utils";
 import { PluginSlotOutlet } from "@/plugins/slots";
 import { PluginLauncherOutlet } from "@/plugins/launchers";
 import { SidebarCompanyMenu } from "./SidebarCompanyMenu";
-import { PaperclipMark } from "./PaperclipLockup";
+import { BrandHomeLink } from "./BrandHomeLink";
 import { primarySidebarStyles } from "./primary-sidebar-styles";
 import { t as i18nT } from "@/i18n";
 
@@ -183,7 +183,7 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
           Search is the first nav item below instead. */}
       <div className="flex h-(--sz-60px) shrink-0 items-center gap-1 px-3">
         {/* The product mark (logo only; the wordmark is intentionally not shown). */}
-        <PaperclipMark decorative className="size-6 shrink-0 text-primary" />
+        <BrandHomeLink markClassName="size-6 text-primary" />
         <SidebarCompanyMenu />
       </div>
 
