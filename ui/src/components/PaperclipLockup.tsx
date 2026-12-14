@@ -49,7 +49,10 @@ export function PaperclipLockup({
   );
 }
 
-/** The mark alone, cropped square from the same geometry as the lockup. */
+const BRAND_MARK_PATH =
+  "M19.26 88.28C16.87 87.59 15.18 85.43 10.20 76.66C5.34 68.11 0.35 58.04 0.04 56.15C-0.04 55.62 0.23 55.37 2.00 54.42C2.61 54.10 3.54 53.57 4.07 53.25C4.61 52.93 5.60 52.34 6.28 51.93C11.24 48.99 15.68 45.79 20.65 41.61C23.29 39.39 28.24 34.28 31.15 30.79C36.36 24.53 43.54 13.64 48.90 3.87C51.19 -0.32 51.16 -0.28 51.64 0.21C51.79 0.36 52.31 1.23 52.80 2.14C57.07 10.10 61.28 17.07 64.78 22.02C70.91 30.67 76.60 37.19 83.49 43.44C84.99 44.79 86.26 45.88 89.28 48.40C91.60 50.33 95.68 53.23 98.58 55.02C99.27 55.45 99.88 55.93 99.93 56.07C100.25 57.09 94.43 68.16 88.81 77.21C88.41 77.86 87.81 78.85 87.47 79.42C86.55 81.00 84.43 84.21 83.39 85.61C81.99 87.49 81.12 88.12 79.54 88.41C74.59 89.32 64.28 80.15 57.93 69.20C55.29 64.64 54.95 63.09 56.06 60.84C57.63 57.69 61.68 55.06 66.72 53.95C68.46 53.56 68.51 53.34 66.93 53.05C65.18 52.72 63.55 52.16 61.81 51.32C57.49 49.22 54.64 46.04 52.72 41.15C52.09 39.56 51.10 35.25 50.93 33.36C50.91 33.11 50.82 32.94 50.70 32.94C50.56 32.94 50.38 33.56 50.05 35.22C48.12 44.98 42.92 50.92 34.67 52.82C31.69 53.50 31.54 53.59 32.77 53.87C34.03 54.16 36.36 54.84 37.36 55.21C42.28 57.03 45.61 60.54 45.03 63.32C44.44 66.16 39.85 73.24 35.09 78.66C28.58 86.05 23.11 89.38 19.26 88.28Z";
+
+/** The company mark, centred in a square viewBox; fills `currentColor` so it follows the theme. */
 export function PaperclipMark({
   decorative = false,
   title = "Paperclip",
@@ -60,14 +63,14 @@ export function PaperclipMark({
     <svg
       {...rest}
       className={className}
-      viewBox="22.5 22.5 26.5 26.5"
+      viewBox="0 -5.73 100 100"
       fill="currentColor"
       role={decorative ? undefined : "img"}
       aria-hidden={decorative ? true : undefined}
       aria-label={decorative ? undefined : title}
       focusable="false"
     >
-      <path d={PAPERCLIP_MARK_PATH} />
+      <path fillRule="evenodd" d={BRAND_MARK_PATH} />
     </svg>
   );
 }
