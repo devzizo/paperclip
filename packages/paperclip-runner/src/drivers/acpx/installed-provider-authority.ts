@@ -1,5 +1,5 @@
-import { closeSync, constants, fstatSync, lstatSync, openSync, readFileSync, realpathSync } from "node:fs";
-import { isAbsolute, join, resolve } from "node:path";
+import { closeSync, constants, existsSync, fstatSync, lstatSync, openSync, readFileSync, realpathSync } from "node:fs";
+import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export function resolveInstalledProviderAuthority(moduleUrl: string): { root: string; manifest: string } | undefined {
@@ -47,5 +47,25 @@ export function resolveInstalledProviderAuthority(moduleUrl: string): { root: st
   } finally {
     closeSync(fd);
   }
-  return { root, manifest };
+  return { root: sharedWorkspaceDependencyRoot(root) ?? root, manifest };
+}
+
+// Source and Docker builds run the server from <workspace>/server and keep
+// every dependency in the workspace's pnpm store (<workspace>/node_modules/.pnpm),
+// so the directory that owns node_modules is the workspace, not the server.
+// Mirrors acpxProviderPackageAuthority in runnerd; published npm bundles and
+// self-rooted pnpm deployments keep the server as their authority.
+function sharedWorkspaceDependencyRoot(serverRoot: string): string | undefined {
+  const workspaceRoot = dirname(serverRoot);
+  if (basename(serverRoot) !== "server"
+    || existsSync(join(serverRoot, "node_modules/.pnpm"))
+    || !existsSync(join(workspaceRoot, "node_modules/.pnpm"))
+    || !existsSync(join(workspaceRoot, "pnpm-workspace.yaml"))) return undefined;
+  try {
+    const workspace = JSON.parse(readFileSync(join(workspaceRoot, "package.json"), "utf8"));
+    if (workspace?.name !== "paperclip" || workspace.private !== true) return undefined;
+  } catch {
+    return undefined;
+  }
+  return realpathSync(workspaceRoot) === workspaceRoot ? workspaceRoot : undefined;
 }
