@@ -364,7 +364,7 @@ export function createAcpxPackageJsonResolver(
     if (!pathIsInside(canonicalNodeModules, packageJsonPath)
       && !isDeclaredHoistedProviderPlatform(canonicalRoot, canonicalManifest, canonicalIssuer, packageName, packageJsonPath)) {
       throw new Error(
-        `ACPX provider package ${packageName} resolves outside the selected provider root`,
+        `ACPX provider package ${packageName} resolves outside the selected provider root (resolved ${packageJsonPath}; root ${canonicalRoot})`,
       );
     }
     return packageJsonPath;
