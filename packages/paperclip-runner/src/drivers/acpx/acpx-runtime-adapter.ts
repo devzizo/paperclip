@@ -66,6 +66,23 @@ const MAX_ADMISSION_CLEANUP_RETRY_ATTEMPTS = 3;
 const MAX_ADMISSION_CLEANUP_ATTEMPTS = 1 + MAX_ADMISSION_CLEANUP_RETRY_ATTEMPTS;
 const RETAINED_ADMISSION_CLEANUP_RETRY_MIN_MS = 10;
 const RETAINED_ADMISSION_CLEANUP_RETRY_MAX_MS = 100;
+// [runner-timing] Latency diagnosis: logs only phase names, outcomes and durations.
+function timePhase<T>(phase: string, promise: Promise<T>): Promise<T> {
+  const started = Date.now();
+  const report = (outcome: string) =>
+    console.info(`[runner-timing] phase=${phase} outcome=${outcome} ms=${Date.now() - started}`);
+  return promise.then(
+    (value) => {
+      report("ok");
+      return value;
+    },
+    (error: unknown) => {
+      report("error");
+      throw error;
+    },
+  );
+}
+
 const PROVIDER_TERM_EXIT_TIMEOUT_MS = 2_000;
 const PROVIDER_KILL_EXIT_TIMEOUT_MS = 2_000;
 const PROVIDER_SHUTDOWN_SCHEDULING_MARGIN_MS = 1_000;
@@ -664,7 +681,7 @@ export async function openQualifiedAcpxRuntime(
   );
 
   let handle: AcpRuntimeHandle | null = null;
-  const ensuredSession = Promise.resolve()
+  const ensuredSession = timePhase("ensureSession", Promise.resolve()
     .then(async () => {
       const expected = options.resumeIdentity;
       if (!expected) return resetAbandonedBootstrapRecord(baseStore, options.providerSessionKey);
@@ -702,7 +719,7 @@ export async function openQualifiedAcpxRuntime(
             : {}),
         },
       }),
-    );
+    ));
   const handshake = (contextAdmission || modeBinding
     ? ensuredSession.then(async (ensuredHandle) => {
         handle = ensuredHandle;
