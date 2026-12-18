@@ -7,6 +7,13 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@/lib/router";
 import { queryKeys } from "@/lib/queryKeys";
 import { AppLogo } from "../apps/AppLogo";
+import {
+  appDefinitionDarkLogoUrl,
+  appDefinitionLogoUrl,
+  appDefinitionName,
+  galleryEntryFor,
+  type AppGalleryDisplayEntry,
+} from "../apps/app-definition-display";
 import { t as i18nT } from "@/i18n";
 
 const SHOWN_LOGOS = 3;
@@ -24,21 +31,28 @@ export function AgentAllowedConnectors({ agentId, companyId }: { agentId: string
     queryKey: queryKeys.tools.applications(companyId),
     queryFn: () => toolsApi.listApplications(companyId),
   });
+  const gallery = useQuery({
+    queryKey: queryKeys.apps.gallery(companyId),
+    queryFn: () => toolsApi.listGallery(companyId),
+  });
 
   const apps = useMemo(() => {
     const connectionApp = new Map((connections.data?.connections ?? []).map((connection) => [connection.id, connection.applicationId]));
     const appById = new Map((applications.data?.applications ?? []).map((application) => [application.id, application]));
-    const seen = new Map<string, { id: string; name: string; key?: string }>();
+    const connectionById = new Map((connections.data?.connections ?? []).map((connection) => [connection.id, connection]));
+    const galleryApps = (gallery.data?.apps ?? []) as AppGalleryDisplayEntry[];
+    const seen = new Map<string, { id: string; name: string; entry: AppGalleryDisplayEntry | null }>();
     for (const tool of effective.data?.allowedTools ?? []) {
       const applicationId = connectionApp.get(tool.connectionId);
       const application = applicationId ? appById.get(applicationId) : undefined;
       if (!application || seen.has(application.id)) continue;
-      seen.set(application.id, { id: application.id, name: application.name, key: application.applicationKey });
+      const entry = galleryEntryFor(galleryApps, connectionById.get(tool.connectionId), application);
+      seen.set(application.id, { id: application.id, name: application.name, entry });
     }
     return [...seen.values()];
-  }, [applications.data?.applications, connections.data?.connections, effective.data?.allowedTools]);
+  }, [applications.data?.applications, connections.data?.connections, effective.data?.allowedTools, gallery.data?.apps]);
 
-  const loading = effective.isLoading || connections.isLoading || applications.isLoading;
+  const loading = effective.isLoading || connections.isLoading || applications.isLoading || gallery.isLoading;
   const failed = effective.error || connections.error || applications.error;
 
   return (
@@ -64,7 +78,13 @@ export function AgentAllowedConnectors({ agentId, companyId }: { agentId: string
           <ul aria-label={i18nT("s.4b1e9501b9")} className="flex max-h-(--agent-detail-logo-rows-h) flex-wrap gap-3 overflow-hidden">
             {apps.slice(0, SHOWN_LOGOS).map((app) => (
               <li key={app.id} className="flex shrink-0" title={app.name}>
-                <AppLogo name={app.name} brandKey={app.key} size={24} compact />
+                <AppLogo
+                  name={app.entry ? appDefinitionName(app.entry) : app.name}
+                  logoUrl={appDefinitionLogoUrl(app.entry)}
+                  darkLogoUrl={appDefinitionDarkLogoUrl(app.entry)}
+                  size={24}
+                  compact
+                />
               </li>
             ))}
           </ul>
