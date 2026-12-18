@@ -42,6 +42,7 @@ import { queryKeys } from "../lib/queryKeys";
 import { copyTextToClipboard } from "../lib/clipboard";
 import { AgentSkillsTab } from "./agent-skills/AgentSkillsTab";
 import { AgentConfigForm } from "../components/AgentConfigForm";
+import { AgentAvatarSettings } from "../components/AgentAvatarSettings";
 import { agentDisplayAdapterType, getAdapterDisplay } from "../adapters/adapter-display-registry";
 import { adapterLabels, roleLabels, help } from "../components/agent-config-primitives";
 import { ToggleSwitch } from "@/components/ui/toggle-switch";
@@ -1738,6 +1739,7 @@ export function ConfigurationTab({
 
   return (
     <div className={cn("agent-settings-form", content === "permissions" ? "flex flex-col gap-(--agent-detail-module-gap)" : "space-y-6")}>
+      {content === "runtime" ? <AgentAvatarSettings agent={agent} /> : null}
       {content !== "permissions" ? <AgentConfigForm
         mode="edit"
         agent={agent}
