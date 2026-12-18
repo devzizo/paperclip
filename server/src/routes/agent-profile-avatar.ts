@@ -7,6 +7,7 @@ import { forbidden } from "../errors.js";
 import { assertCompanyAccess, getActorInfo } from "./authz.js";
 import { accessService } from "../services/access.js";
 import { setAgentProfileAvatar } from "../services/agent-profile-avatar.js";
+import { logger } from "../middleware/logger.js";
 
 export function agentProfileAvatarRoutes(db: Db, storage: StorageService) {
   const router = Router();
@@ -30,7 +31,21 @@ export function agentProfileAvatarRoutes(db: Db, storage: StorageService) {
       if (!decision.allowed) throw forbidden(decision.explanation);
     }
     const actor = getActorInfo(req);
-    res.json(await setAgentProfileAvatar(db, storage, companyId, agentId, setAgentAvatarSchema.parse(req.body), actor));
+    try {
+      res.json(await setAgentProfileAvatar(db, storage, companyId, agentId, setAgentAvatarSchema.parse(req.body), actor));
+    } catch (error) {
+      // Log the failure class and message only, never the uploaded image bytes.
+      const status = (error as { status?: number }).status;
+      if (!status || status >= 500) {
+        const cause = error instanceof Error ? error.cause : undefined;
+        logger.error({ companyId, agentId, errorName: error instanceof Error ? error.name : typeof error,
+          errorMessage: error instanceof Error ? error.message : String(error),
+          errorCode: (error as { code?: string }).code ?? null,
+          causeMessage: cause instanceof Error ? cause.message : null },
+        "agent avatar upload failed");
+      }
+      throw error;
+    }
   });
   return router;
 }
