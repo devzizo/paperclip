@@ -68,7 +68,7 @@ describe("AgentAvatarSettings", () => {
         customAvatarAssetId: "33333333-3333-4333-8333-333333333333",
       },
     } as Partial<AgentDetailRecord>));
-    expect(container.textContent).toContain("إزالة الصورة المخصصة");
+    expect(container.querySelector('button[aria-label="إزالة الصورة المخصصة"]')).not.toBeNull();
   });
 
   it("reverts to the generated character by sending a null avatar", async () => {
@@ -81,7 +81,7 @@ describe("AgentAvatarSettings", () => {
       },
     } as Partial<AgentDetailRecord>));
     const remove = Array.from(container.querySelectorAll("button"))
-      .find((button) => button.textContent?.includes("إزالة الصورة المخصصة"));
+      .find((button) => button.getAttribute("aria-label") === "إزالة الصورة المخصصة");
     expect(remove).toBeDefined();
     await act(async () => {
       remove!.click();

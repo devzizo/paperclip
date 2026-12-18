@@ -76,35 +76,33 @@ export function AgentAvatarSettings({ agent }: { agent: AgentDetailRecord }) {
   }
 
   return (
-    <section className="flex items-center gap-4 rounded-lg border border-border p-4" aria-label="صورة الوكيل">
-      <AgentCharacter agent={agent} size={96} state="idle" motion="still" />
-      <div className="flex flex-col gap-2">
-        <div className="text-sm font-medium">صورة الوكيل</div>
-        <div className="text-xs text-muted-foreground">تظهر في المخطط وفي صفحة الوكيل. الصيغ المقبولة: PNG أو JPEG أو WebP.</div>
-        <div className="flex gap-2">
+    <section className="flex flex-col gap-1" aria-label="صورة الوكيل">
+      <div className="flex items-center gap-2">
+        <AgentCharacter agent={agent} size={32} state="idle" motion="still" />
+        <Button
+          type="button"
+          variant="outline"
+          size="xs"
+          disabled={avatarMutation.isPending}
+          onClick={() => inputRef.current?.click()}
+        >
+          {avatarMutation.isPending ? <LoaderCircle className="size-3 animate-spin" /> : <Camera className="size-3" />}
+          تغيير الصورة
+        </Button>
+        {hasCustomImage && (
           <Button
             type="button"
-            variant="outline"
-            size="sm"
+            variant="ghost"
+            size="icon-xs"
+            aria-label="إزالة الصورة المخصصة"
+            title="إزالة الصورة المخصصة"
             disabled={avatarMutation.isPending}
-            onClick={() => inputRef.current?.click()}
+            onClick={() => avatarMutation.mutate(null)}
           >
-            {avatarMutation.isPending ? <LoaderCircle className="mr-2 size-4 animate-spin" /> : <Camera className="mr-2 size-4" />}
-            تغيير الصورة
+            <Trash2 className="size-3" />
           </Button>
-          {hasCustomImage && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              disabled={avatarMutation.isPending}
-              onClick={() => avatarMutation.mutate(null)}
-            >
-              <Trash2 className="mr-2 size-4" />
-              إزالة الصورة المخصصة
-            </Button>
-          )}
-        </div>
+        )}
+      </div>
         <input
           ref={inputRef}
           type="file"
@@ -116,7 +114,6 @@ export function AgentAvatarSettings({ agent }: { agent: AgentDetailRecord }) {
           }}
         />
         {error && <p role="alert" className="text-xs text-destructive">{error}</p>}
-      </div>
     </section>
   );
 }
