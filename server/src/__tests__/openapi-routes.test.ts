@@ -34,6 +34,7 @@ const apiPrefixes: Record<string, string> = {
   "decision-models.ts": "/api",
   "agent-observability.ts": "/api",
   "fast-responses.ts": "/api",
+  "management-mcp.ts": "/api",
   "prompt-injection-prevention.ts": "/api",
   "attention.ts": "/api",
   "approvals.ts": "/api",

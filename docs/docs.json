@@ -131,6 +131,7 @@
               "api/costs",
               "api/secrets",
               "api/tool-gateway-tokens",
+              "api/management-mcp",
               "api/tool-connections",
               "api/agent-setup-progress",
               "api/activity",

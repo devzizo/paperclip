@@ -50,6 +50,7 @@ import { dotRunnerRoutes } from "./routes/dot-runner.js";
 import { createPublicMcpTransfers } from "./services/public-mcp/file-transfers.js";
 import { createMcpApiDispatch, createPublicMcpExecutor } from "./services/public-mcp/capabilities.js";
 import { createPublicMcpEvents, type PublicMcpEvents } from "./services/public-mcp/events.js";
+import { managementMcpRoutes, managementMcpSettingsRoutes } from "./routes/management-mcp.js";
 import { publicMcpIngressRoutes, publicMcpManagementRoutes } from "./routes/public-mcp.js";
 import { agentAvatarRoutes } from "./routes/agent-avatars.js";
 import { decisionModelRoutes } from "./routes/decision-models.js";
@@ -1206,6 +1207,9 @@ export async function createApp(
       authPublicBaseUrl: opts.authPublicBaseUrl,
     }),
   );
+  // Resolves its own bearer, so it sits with the other MCP endpoints ahead of actorMiddleware.
+  publicMcpIngress.use(managementMcpRoutes(db, createMcpApiDispatch(api, app.locals, { exposeErrors: true })));
+  api.use(managementMcpSettingsRoutes(db));
   let publicMcpEvents: PublicMcpEvents | null = null;
   const grokDispatcher = createGrokRoutineDispatcher(db, () => !isWarmStandby() && !isIdleTaskDrainActive());
   let dotMcpEvents: PublicMcpEvents | null = null;

@@ -34,6 +34,7 @@ const builtInSuffixItems: readonly CompanySettingsNavItem[] = [
   { value: "secrets", get label() { return i18nT("s.1e3732aec4"); }, href: "/company/settings/secrets", hiddenKey: "company.secrets" },
   { value: "instance-environments", get label() { return i18nT("s.017b53c42e"); }, href: `${INSTANCE_SETTINGS_PATH_PREFIX}/environments`, hiddenKey: "instance.environments" },
   { value: "connections", get label() { return i18nT("s.8f3509b64e"); }, href: "/company/settings/connections" },
+  { value: "mcp", get label() { return i18nT("managementMcp.title"); }, href: "/company/settings/mcp" },
   { value: "instance-access", get label() { return i18nT("s.2f81a22de0"); }, href: `${INSTANCE_SETTINGS_PATH_PREFIX}/access`, hiddenKey: "instance.access" },
   { value: "export", get label() { return i18nT("s.f3e4fadb9e"); }, href: "/company/export", hiddenKey: "company.export" },
   { value: "import", get label() { return i18nT("s.d6fbc9d2bd"); }, href: "/company/import", hiddenKey: "company.import", hideOnCloud: true },
@@ -51,6 +52,7 @@ export type CompanySettingsTab =
   | "instance-profile"
   | "instance-environments"
   | "connections"
+  | "mcp"
   | "instance-access"
   | "instance-experimental"
   | "instance-plugins"
@@ -73,6 +75,10 @@ export function getCompanySettingsTab(
 
   if (matchesSettingsPath(normalizedPath, "/company/settings/connections")) {
     return "connections";
+  }
+
+  if (matchesSettingsPath(normalizedPath, "/company/settings/mcp")) {
+    return "mcp";
   }
 
   if (matchesSettingsPath(normalizedPath, `${INSTANCE_SETTINGS_PATH_PREFIX}/profile`)) {
