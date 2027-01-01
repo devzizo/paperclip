@@ -19,7 +19,7 @@ import {
   writableKvLabelsRecordSchema,
 } from "@paperclipai/shared";
 import { catalogTeamInstallSchema, catalogTeamPreviewSchema, updateWorkspacePreferenceSchema, issueDocumentBatchQuerySchema } from "@paperclipai/shared";
-import { MUSE_ASSET_VERSION, museStopBoundarySchema, museDetectorCleanupAttestationSchema, createGrokInvitationSchema, configureGrokRoutineSchema, verifyGrokRoutineSchema, recoverGrokRoutineSchema, pairGrokBindingSchema, stopGrokWorkSchema, retryGrokDeliverySchema, updateFastResponseSchema } from "@paperclipai/shared";
+import { MUSE_ASSET_VERSION, museStopBoundarySchema, museDetectorCleanupAttestationSchema, createGrokInvitationSchema, configureGrokRoutineSchema, verifyGrokRoutineSchema, recoverGrokRoutineSchema, pairGrokBindingSchema, stopGrokWorkSchema, retryGrokDeliverySchema, updateFastResponseSchema, createManagementMcpTokenSchema, updateManagementMcpSettingsSchema, updateManagementMcpTokenSchema } from "@paperclipai/shared";
 import { slackTestMessageSchema, slackTestMessageResultSchema, slackManagerAuthorizationSchema, slackSetupOptionsSchema, slackManagedProvisionSchema, slackManagedResultSchema, slackRegistrationSchema, slackSetupActionSchema, slackInstallAuthorizationSchema, slackRegistrationStateSchema, slackAppConfigurationSchema, slackAvatarStateSchema, slackAccountStateSchema } from "@paperclipai/shared";
 import { experimentalApiMetadata } from "./experimental-api-metadata.js";
 import { pullRequestWorkProductsQuerySchema } from "./pull-request-work-product-query.js";
@@ -1548,6 +1548,12 @@ const BOARD_ONLY_OPERATIONS = new Set([
   "POST /api/chat-endpoints/{endpointId}/conversations/{conversationId}/publications",
   "POST /api/chat-endpoints/{endpointId}/publications/{publicationId}/replay",
   "POST /api/chat-endpoints/{endpointId}/deliveries/{deliveryId}/replay",
+  "GET /api/companies/{companyId}/management-mcp",
+  "PATCH /api/companies/{companyId}/management-mcp",
+  "POST /api/companies/{companyId}/management-mcp/tokens",
+  "PATCH /api/companies/{companyId}/management-mcp/tokens/{tokenId}",
+  "POST /api/companies/{companyId}/management-mcp/tokens/{tokenId}/rotate",
+  "DELETE /api/companies/{companyId}/management-mcp/tokens/{tokenId}",
   "GET /api/companies/{companyId}/fast-response",
   "PUT /api/companies/{companyId}/fast-response",
   "GET /api/companies/{companyId}/fast-response/models",
@@ -1706,6 +1712,7 @@ const INSTANCE_ADMIN_OPERATIONS = new Set([
 ]);
 
 const CREATED_OPERATIONS = new Set([
+  "POST /api/companies/{companyId}/management-mcp/tokens",
   "POST /api/companies/{companyId}/agent-setup-progress",
   "POST /api/adapters/install",
   "POST /api/companies/{companyId}/agent-hires",
@@ -12683,6 +12690,17 @@ for (const [method, suffix, summary] of [
 ] as const) registerCurrentRoute({ method, path: `/api/companies/{companyId}/fast-response${suffix}`, tags: ["fast-responses"], summary,
   description: companyModelServiceSettingsPage("Fast response", " The section is shown only while an instance admin has fast responses turned on in /<prefix>/company/settings/instance/experimental."),
   ...(method === "put" ? { body: updateFastResponseSchema } : {}), responses: { 200: r.ok(), 400: r.badRequest, 401: r.unauthorized, 403: r.forbidden, 422: r.unprocessable } });
+
+for (const [method, suffix, summary, body] of [
+  ["get", "", "Get the management MCP address, tokens and tools", undefined],
+  ["patch", "", "Change the management MCP address", updateManagementMcpSettingsSchema],
+  ["post", "/tokens", "Create a management MCP token and return its value once", createManagementMcpTokenSchema],
+  ["patch", "/tokens/{tokenId}", "Rename a management MCP token or change its access", updateManagementMcpTokenSchema],
+  ["post", "/tokens/{tokenId}/rotate", "Replace a management MCP token's value and return it once", undefined],
+  ["delete", "/tokens/{tokenId}", "Revoke a management MCP token", undefined],
+] as const) registerCurrentRoute({ method, path: `/api/companies/{companyId}/management-mcp${suffix}`, tags: ["management-mcp"], summary,
+  ...(body ? { body } : {}),
+  responses: { [suffix === "/tokens" ? 201 : 200]: r.ok(), 400: r.badRequest, 401: r.unauthorized, 403: r.forbidden, 404: r.notFound } });
 
 const observabilitySignalReceiptSchema = z.object({
   status: z.enum(["accepted", "rejected", "failed"]), httpStatus: z.number().int().nullable(),

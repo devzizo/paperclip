@@ -25,8 +25,10 @@ import { expandedMcpCapabilities } from "./expanded-capabilities.js";
  * Each invocation has its own Express request and verified actor.
  * `parentLocals` is the main app's locals; the orderly-shutdown flag is read
  * through it so a call that outlives the database pool is recognized.
+ * `exposeErrors` returns the API's own client-error message, for callers that
+ * act as a person who could read the same message from the REST API.
  */
-export function createMcpApiDispatch(api: Router, parentLocals?: Record<string, unknown>): ApiDispatch {
+export function createMcpApiDispatch(api: Router, parentLocals?: Record<string, unknown>, options: { exposeErrors?: boolean } = {}): ApiDispatch {
   return async (principal, method, path, body) => {
     const app = express();
     if (parentLocals) {
@@ -57,6 +59,10 @@ export function createMcpApiDispatch(api: Router, parentLocals?: Record<string, 
       for (const key of ["code", "currentRevisionId", "latestRevisionId", "currentVersionId"]) {
         const value = payload[key] ?? details[key];
         if (typeof value === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(value)) safe[key] = value;
+      }
+      if (options.exposeErrors && response.statusCode < 500) {
+        if (typeof payload.error === "string") safe.error = payload.error;
+        if (payload.details !== undefined) safe.details = payload.details;
       }
       throw new McpApiError(response.statusCode, safe);
     }

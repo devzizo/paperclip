@@ -82,6 +82,8 @@ const TOOL_CALL_HTTP_PATHS = [
   /^\/mcp\/native-runs\/[^/]+\/?$/i,
   /^\/mcp\/runtime-tools\/?$/i,
   /^\/mcp\/runner\/?$/i,
+  // Management MCP: the address is configurable, so match its whole allowed shape.
+  /^\/(?!api\/|mcp\/)(?:[a-z0-9-]+\/){1,3}mcp\/?$/i,
   /^\/api\/mcp\/project-tools\/?$/i,
   /^\/api\/issues\/[^/]+\/mcp-app-views\/[^/]+\/tool-calls\/?$/i,
   /^\/api\/tool-connections\/[^/]+\/test-calls\/?$/i,

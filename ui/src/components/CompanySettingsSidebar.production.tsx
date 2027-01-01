@@ -9,6 +9,7 @@ import {
   Link2,
   MailPlus,
   MonitorCog,
+  Plug,
   Puzzle,
   Shield,
   SlidersHorizontal,
@@ -145,6 +146,7 @@ export function CompanySettingsSidebar() {
             />
           )}
           <SidebarNavItem to="/company/settings/connections" label={i18nT("s.8f3509b64e")} icon={Link2} end />
+          <SidebarNavItem to="/company/settings/mcp" label={i18nT("managementMcp.title")} icon={Plug} end />
           {showPage("instance.access") && (
             <SidebarNavItem
               to={`${INSTANCE_SETTINGS_PATH_PREFIX}/access`}
