@@ -48,8 +48,8 @@ overrides:
   "@lezer/common": "^1.5.2"
   # Patched floors for transitive dependencies whose parents pin an older
   # release. Remove an entry once every parent allows the patched version.
-  # Exact versions (qs, ws) are the newest releases old enough for the
-  # lockfile refresh's release-age check; widen them once newer ones qualify.
+  # The exact qs version is the newest release old enough for the
+  # lockfile refresh's release-age check; widen it once newer ones qualify.
   "body-parser@>=2.0.0 <2.4.0": "^2.4.0"
   "follow-redirects@<1.16.2": "^1.16.2"
   "undici@>=6.0.0 <6.29.1": "^6.29.1"
@@ -69,4 +69,9 @@ overrides:
   "fast-copy@>=4.0.0 <4.1.0": "^4.1.0"
   "ip-address@>=10.0.0 <10.7.4": "^10.7.4"
   "qs@>=6.0.0 <6.16.1": "6.17.1"
-  "ws@>=8.0.0 <9.0.0": "8.23.1"
+  "ws@>=8.0.0 <8.23.4": "^8.23.4"
+  "axios@>=1.0.0 <1.22.0": "^1.22.0"
+  "es-toolkit@>=1.26.0 <1.53.1": "^1.53.1"
+  "parse5@>=8.0.0 <8.1.1": "^8.1.1"
+  "semver@>=7.0.0 <7.8.6": "^7.8.6"
+  "postcss-selector-parser@>=6.0.0 <6.1.6": "^6.1.6"
