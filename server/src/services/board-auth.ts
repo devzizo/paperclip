@@ -112,6 +112,7 @@ export function boardAuthService(db: Db) {
           companyId: companyMemberships.companyId,
           membershipRole: companyMemberships.membershipRole,
           status: companyMemberships.status,
+          sections: companyMemberships.sections,
         })
         .from(companyMemberships)
         .where(

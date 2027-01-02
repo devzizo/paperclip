@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ISSUE_SUMMARIES_MAX_IDS, type Issue, type IssueSummary } from "@paperclipai/shared";
@@ -48,6 +49,7 @@ export function useRecentTasks({
     [companyId, userId],
   );
   const queryClient = useQueryClient();
+  const { canFetch } = useSectionAccess();
   const [snapshot, setSnapshot] = useState(() => ({
     storageKey,
     entries: storageKey && companyId ? readRecentTasks(storageKey, companyId) : [],
@@ -81,7 +83,7 @@ export function useRecentTasks({
       const list = imported ?? await recentTasksApi.list(companyId!, { signal });
       return { ...list, fetchToken };
     },
-    enabled: Boolean(companyId),
+    enabled: Boolean(companyId) && canFetch("tasks"),
     staleTime: 30_000,
   });
   const serverList = listQuery.data;
@@ -123,7 +125,7 @@ export function useRecentTasks({
       await Promise.all(Array.from({ length: Math.min(RECENT_TASK_SUMMARY_CONCURRENCY, chunks.length) }, worker));
       return results.flat();
     },
-    enabled: Boolean(companyId && queryIds.length),
+    enabled: Boolean(companyId && queryIds.length) && canFetch("tasks"),
     staleTime: 30_000,
     // Membership changes can keep already verified personal rows visible while
     // the new candidates load. Never carry facts across account/company scopes.

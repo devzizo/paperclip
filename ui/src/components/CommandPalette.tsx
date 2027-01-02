@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { AgentIdentity } from "@/components/AgentIdentity";
 import { useCombinedInboxTasksEnabled } from "@/hooks/useCombinedInboxTasksEnabled";
 import { useResponsibilitiesEnabled } from "@/hooks/useResponsibilitiesEnabled";
@@ -175,6 +176,7 @@ export function CommandPalette() {
     enabled: !!selectedCompanyId && open && quickSearchQuery.length > 0,
   });
 
+  const { has: hasSection, canOpen } = useSectionAccess();
   function go(path: string) {
     setOpen(false);
     navigate(path);
@@ -314,14 +316,14 @@ export function CommandPalette() {
         )}
 
         <CommandGroup heading={i18nT("s.c3cd636a58")}>
-          <CommandItem
+          {hasSection("tasks") ? <CommandItem
             onSelect={() => {
               setOpen(false);
               openNewIssue();
             }}
           >
             <SquarePen className="me-2 h-4 w-4" />{i18nT("s.5f80d7a8fe")}<span className="ms-auto text-xs text-muted-foreground">C</span>
-          </CommandItem>
+          </CommandItem> : null}
           {onIssueDetail && fileViewerEnabled && (
             <CommandItem
               onSelect={() => {
@@ -332,44 +334,44 @@ export function CommandPalette() {
               <FileCode2 className="me-2 h-4 w-4" />{i18nT("s.11d036cc6c")}<span className="ms-auto text-xs text-muted-foreground">g f</span>
             </CommandItem>
           )}
-          <CommandItem
+          {hasSection("agents") ? <CommandItem
             onSelect={() => {
               setOpen(false);
               openNewAgent();
             }}
           >
-            <Plus className="me-2 h-4 w-4" />{i18nT("s.b64126ff73")}</CommandItem>
-          <CommandItem onSelect={() => go("/projects")}>
-            <Plus className="me-2 h-4 w-4" />{i18nT("s.dcd5a8d500")}</CommandItem>
+            <Plus className="me-2 h-4 w-4" />{i18nT("s.b64126ff73")}</CommandItem> : null}
+          {canOpen("/projects") ? <CommandItem onSelect={() => go("/projects")}>
+            <Plus className="me-2 h-4 w-4" />{i18nT("s.dcd5a8d500")}</CommandItem> : null}
         </CommandGroup>
 
         <CommandSeparator />
 
         <CommandGroup heading={i18nT("s.600584c2d5")}>
           {/* One Dashboard: the Responsibilities home while that experiment is on, the classic one otherwise. */}
-          {responsibilitiesEnabled ? (
+          {!hasSection("dashboard") ? null : responsibilitiesEnabled ? (
             <CommandItem onSelect={() => go("/responsibilities")}>
               <Compass className="me-2 h-4 w-4" />{i18nT("s.d87f47b47e")}</CommandItem>
           ) : (
             <CommandItem onSelect={() => go("/dashboard")}>
               <LayoutDashboard className="me-2 h-4 w-4" />{i18nT("s.d87f47b47e")}</CommandItem>
           )}
-          <CommandItem onSelect={() => go(combinedInboxTasksEnabled ? "/issues?view=mine" : "/inbox")}>
+          {hasSection(combinedInboxTasksEnabled ? "tasks" : "inbox") ? <CommandItem onSelect={() => go(combinedInboxTasksEnabled ? "/issues?view=mine" : "/inbox")}>
             <Inbox className="me-2 h-4 w-4" />
             {combinedInboxTasksEnabled ? i18nT("s.57a125343d") : i18nT("s.44caf74675")}
-          </CommandItem>
-          <CommandItem onSelect={() => go("/issues")}>
-            <CircleDot className="me-2 h-4 w-4" />{i18nT("s.090ec5f560")}</CommandItem>
-          <CommandItem onSelect={() => go("/projects")}>
-            <Hexagon className="me-2 h-4 w-4" />{i18nT("s.53e890d5f0")}</CommandItem>
-          <CommandItem onSelect={() => go("/goals")}>
-            <Target className="me-2 h-4 w-4" />{i18nT("s.48d8c627be")}</CommandItem>
-          <CommandItem onSelect={() => go("/agents")}>
-            <Bot className="me-2 h-4 w-4" />{i18nT("s.64acf7e2a7")}</CommandItem>
-          <CommandItem onSelect={() => go("/costs")}>
-            <DollarSign className="me-2 h-4 w-4" />{i18nT("s.799b3e5c23")}</CommandItem>
-          <CommandItem onSelect={() => go("/activity")}>
-            <History className="me-2 h-4 w-4" />{i18nT("s.81c0d915fa")}</CommandItem>
+          </CommandItem> : null}
+          {canOpen("/issues") ? <CommandItem onSelect={() => go("/issues")}>
+            <CircleDot className="me-2 h-4 w-4" />{i18nT("s.090ec5f560")}</CommandItem> : null}
+          {canOpen("/projects") ? <CommandItem onSelect={() => go("/projects")}>
+            <Hexagon className="me-2 h-4 w-4" />{i18nT("s.53e890d5f0")}</CommandItem> : null}
+          {canOpen("/goals") ? <CommandItem onSelect={() => go("/goals")}>
+            <Target className="me-2 h-4 w-4" />{i18nT("s.48d8c627be")}</CommandItem> : null}
+          {canOpen("/agents") ? <CommandItem onSelect={() => go("/agents")}>
+            <Bot className="me-2 h-4 w-4" />{i18nT("s.64acf7e2a7")}</CommandItem> : null}
+          {canOpen("/costs") ? <CommandItem onSelect={() => go("/costs")}>
+            <DollarSign className="me-2 h-4 w-4" />{i18nT("s.799b3e5c23")}</CommandItem> : null}
+          {canOpen("/activity") ? <CommandItem onSelect={() => go("/activity")}>
+            <History className="me-2 h-4 w-4" />{i18nT("s.81c0d915fa")}</CommandItem> : null}
         </CommandGroup>
 
         {visibleIssues.length > 0 && (

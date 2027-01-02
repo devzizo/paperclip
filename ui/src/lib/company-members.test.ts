@@ -15,6 +15,7 @@ const activeMember = (overrides: Partial<CompanyMember>): CompanyMember => ({
   principalId: overrides.principalId ?? "user-1",
   status: overrides.status ?? "active",
   membershipRole: overrides.membershipRole ?? "operator",
+  sections: overrides.sections ?? null,
   createdAt: overrides.createdAt ?? "2026-01-01T00:00:00.000Z",
   updatedAt: overrides.updatedAt ?? "2026-01-01T00:00:00.000Z",
   user: overrides.user === undefined

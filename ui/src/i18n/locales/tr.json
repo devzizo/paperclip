@@ -129,6 +129,27 @@
     "english": "English",
     "arabic": "العربية"
   },
+  "memberSections": {
+    "title": "Sections",
+    "hint": "The member sees and opens only the sections you pick. Their role decides what they can do there.",
+    "all": "All sections",
+    "everythingForRole": "Owners and admins always reach every section.",
+    "none": "No sections",
+    "separator": ", ",
+    "count": "{{count}} of {{total}} sections",
+    "deniedTitle": "This section is not part of your access",
+    "deniedBody": "Ask an organization owner if you need it.",
+    "names": {
+      "dashboard": "Dashboard",
+      "inbox": "Inbox",
+      "chats": "Chats",
+      "tasks": "Tasks",
+      "routines": "Routines",
+      "agents": "Agents",
+      "plugins": "Plugins",
+      "settings": "Settings"
+    }
+  },
   "managementMcp": {
     "title": "Control MCP",
     "intro": "Let an AI agent, such as Claude Code or Codex, review and run Paperclip for you: tasks, inbox, chats, runs, activity, costs, budgets and agent settings.",

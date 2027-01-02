@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { useCallback, useEffect, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { QueryClient } from "@tanstack/react-query";
@@ -15,6 +16,7 @@ import { agentRouteRef } from "@/lib/utils";
 import { useAgentChatEnabled } from "./useAgentChatEnabled";
 
 export function useAgentChatNavigation() {
+  const { canFetch } = useSectionAccess();
   const { selectedCompanyId: companyId } = useCompany();
   const { enabled, loaded } = useAgentChatEnabled();
   const session = useQuery({ queryKey: queryKeys.auth.session, queryFn: () => authApi.getSession() });
@@ -25,7 +27,7 @@ export function useAgentChatNavigation() {
   });
   const chats = useQuery({
     queryKey: queryKeys.agentChats.list(companyId, userId), queryFn: () => agentChatsApi.list(companyId!),
-    enabled: enabled && !!companyId && session.isSuccess,
+    enabled: enabled && canFetch("chats") && !!companyId && session.isSuccess,
   });
   return { companyId, userId, enabled, loaded, agents, chats, session };
 }

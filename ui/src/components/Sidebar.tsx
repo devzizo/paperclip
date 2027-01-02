@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { CoordinatorSidebar } from "./CoordinatorSidebar";
 import { isWaitingToStart } from "../lib/agent-queue-wait";
 import { useCoordinatorWorkspaceEnabled } from "@/hooks/useCoordinatorWorkspaceEnabled";
@@ -70,6 +71,7 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
   // one policy across static nav groups and the data-driven sections.
   const [workOpen, setWorkOpen] = useState(true);
   const [organizationOpen, setOrganizationOpen] = useState(true);
+  const { has: hasSection } = useSectionAccess();
   const { selectedCompanyId, selectedCompany } = useCompany();
   const { enabled: streamlinedUiEnabled } = useStreamlinedUiEnabled();
   const inboxBadge = useInboxBadge(selectedCompanyId);
@@ -147,7 +149,8 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
   ) : (
     <SidebarNavItem to="/issues" label={i18nT("s.090ec5f560")} icon={CircleCheck} />
   );
-  const inboxItem = !combinedInboxTasks ? (
+  // Someone with Inbox but not Tasks still needs the row when Tasks would carry it.
+  const inboxItem = !combinedInboxTasks || !hasSection("tasks") ? (
     <SidebarNavItem
       to="/inbox"
       label={i18nT("s.44caf74675")}
@@ -190,14 +193,14 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
       <nav className={primarySidebarStyles.nav}>
         <div className={primarySidebarStyles.group}>
           {/* New Task button aligned with nav items */}
-          <button
+          {hasSection("tasks") ? <button
             onClick={() => openNewIssue()}
             data-slot="icon-button"
             className="flex items-center gap-2.5 mx-2 rounded-lg px-2 py-1.5 pointer-coarse:py-1 text-(length:--text-compact) font-medium text-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
           >
             <SquarePen className="h-4 w-4 shrink-0" />
             <span className="truncate">{i18nT("s.cc3dbd47e1")}</span>
-          </button>
+          </button> : null}
           <SidebarNavItem to="/search" label={i18nT("s.bce0641417")} icon={Search} />
           {responsibilitiesHome ? (
             <>
@@ -230,7 +233,7 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
           ) : null}
         </div>
 
-        <SidebarSection label={i18nT("s.00040bab8a")} collapsible={{ open: workOpen, onOpenChange: setWorkOpen }}>
+        {hasSection("tasks") || hasSection("routines") || hasSection("chats") ? <SidebarSection label={i18nT("s.00040bab8a")} collapsible={{ open: workOpen, onOpenChange: setWorkOpen }}>
           {/* Agent Chat: Chat leads the Work group as a single row — the
               agents you talk to live in the Chat surface's own secondary rail
               (ChatContextualSidebar), not in the primary nav. */}
@@ -243,7 +246,7 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
           {streamlinedUiEnabled ? (
             <>
               <SidebarNavItem to="/projects" label={i18nT("s.53e890d5f0")} icon={FolderOpen} />
-              <SidebarStarredProjects />
+              {hasSection("tasks") ? <SidebarStarredProjects /> : null}
             </>
           ) : null}
           <SidebarNavItem to="/routines" label={i18nT("s.a445e5ad1f")} icon={Repeat} />
@@ -276,9 +279,9 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
             className="flex flex-col gap-0.5"
             itemClassName="text-(length:--text-compact) font-medium"
           />
-        </SidebarSection>
+        </SidebarSection> : null}
 
-        {streamlinedUiEnabled ? (
+        {streamlinedUiEnabled && (hasSection("agents") || hasSection("plugins") || hasSection("dashboard")) ? (
           <SidebarSection
             label={i18nT("s.972f71cfcc")}
             collapsible={{ open: organizationOpen, onOpenChange: setOrganizationOpen }}
@@ -290,14 +293,14 @@ function ClassicSidebar({ children }: { children?: ReactNode }) {
           </SidebarSection>
         ) : null}
 
-        {children ?? (streamlinedUiEnabled ? <SidebarAgents streamlined /> : null)}
+        {children ?? (streamlinedUiEnabled && hasSection("agents") ? <SidebarAgents streamlined /> : null)}
 
         {streamlinedUiEnabled ? (
-          <SidebarRecentTasks companyId={selectedCompanyId} liveIssueIds={liveIssueIds} />
+          hasSection("tasks") ? <SidebarRecentTasks companyId={selectedCompanyId} liveIssueIds={liveIssueIds} /> : null
         ) : (
           <>
-            <SidebarProjects />
-            <SidebarAgents />
+            {hasSection("tasks") ? <SidebarProjects /> : null}
+            {hasSection("agents") ? <SidebarAgents /> : null}
             <SidebarSection
               label={i18nT("s.519255ae1f")}
               collapsible={{ open: organizationOpen, onOpenChange: setOrganizationOpen }}

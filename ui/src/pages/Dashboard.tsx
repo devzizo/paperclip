@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { companyProjectsQuery } from "@/lib/company-projects-query";
 import { useAccountIdentity } from "@/api/companies-query";
 import { AgentIdentity } from "../components/AgentIdentity";
@@ -184,10 +185,13 @@ export function Dashboard() {
   });
   usePublishSharedQueryData(sharedActivity, activity, activityUpdatedAt);
 
+  // The task list and its chart belong to Tasks. Counts come with the dashboard itself.
+  const { has: hasSection, canFetch } = useSectionAccess();
+  const showTasks = hasSection("tasks");
   const { data: issues } = useQuery({
     queryKey: queryKeys.issues.listIndex(selectedCompanyId!),
     queryFn: ({ signal }) => issuesApi.listCompact(selectedCompanyId!, { projection: "index" }, { signal }),
-    enabled: !!selectedCompanyId,
+    enabled: !!selectedCompanyId && canFetch("tasks"),
   });
   const { userId: accountUserId, settled: accountSettled } = useAccountIdentity();
   const recentIndexRows = useMemo(() => recentTaskIndexRows(issues ?? []), [issues]);
@@ -481,14 +485,16 @@ export function Dashboard() {
               <RunActivityChart activity={data.runActivity} />
             </ChartCard>
             {/* PAP-411: "Tasks by Priority" chart hidden behind SHOW_TASK_PRIORITY_UI. */}
-            {SHOW_TASK_PRIORITY_UI && (
+            {SHOW_TASK_PRIORITY_UI && showTasks && (
               <ChartCard title={t("dashboard.tasksByPriority")} subtitle={t("dashboard.last14Days")}>
                 <PriorityChart issues={issues ?? []} />
               </ChartCard>
             )}
-            <ChartCard title={t("dashboard.tasksByStatus")} subtitle={t("dashboard.last14Days")}>
-              <IssueStatusChart issues={issues ?? []} />
-            </ChartCard>
+            {showTasks && (
+              <ChartCard title={t("dashboard.tasksByStatus")} subtitle={t("dashboard.last14Days")}>
+                <IssueStatusChart issues={issues ?? []} />
+              </ChartCard>
+            )}
             <ChartCard title={t("dashboard.successRate")} subtitle={t("dashboard.last14Days")}>
               <SuccessRateChart activity={data.runActivity} />
             </ChartCard>
@@ -526,7 +532,7 @@ export function Dashboard() {
             )}
 
             {/* Recent Tasks */}
-            <div className="min-w-0">
+            {showTasks && <div className="min-w-0">
               <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">
                 {t("dashboard.recentTasks")}
               </h3>
@@ -576,7 +582,7 @@ export function Dashboard() {
                   ))}
                 </Card>
               )}
-            </div>
+            </div>}
           </div>
 
         </>

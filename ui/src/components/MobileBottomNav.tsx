@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { useCoordinatorWorkspaceEnabled } from "@/hooks/useCoordinatorWorkspaceEnabled";
 import { useMemo } from "react";
 import { useCoordinatorAttentionCount } from "@/hooks/useCoordinatorAttentionCount";
@@ -66,14 +67,17 @@ export function MobileBottomNav({ visible }: MobileBottomNavProps) {
   // Coordinator has no Home tab; it gains one only while Responsibilities is home.
   const { path: homePath } = useCompanyHomePath();
   const { enabled: responsibilitiesHome } = useResponsibilitiesEnabled();
+  const { has: hasSection, canOpen } = useSectionAccess();
 
   // PAP-670: with both flags off the bar is the original Home · Tasks · + ·
   // Agents · Inbox. Agent Chat adds Chat in the second slot (Home · Chat · + ·
   // Tasks · Agents). Combined Inbox + Task List drops Inbox as a destination —
   // it is a view inside Tasks, so its unread badge rides on Tasks. The grid
   // tracks the live count, so the bar stays evenly divided in every mix.
+  const visibleItems = (all: MobileNavItem[]) =>
+    all.filter((item) => item.type === "link" ? canOpen(item.to) : hasSection("tasks"));
   const items = useMemo<MobileNavItem[]>(
-    () => coordinatorWorkspaceEnabled ? [
+    () => visibleItems(coordinatorWorkspaceEnabled ? [
       ...(responsibilitiesHome
         ? [{ type: "link", to: homePath, get label() { return i18nT("s.70f8bb9a8a"); }, icon: House } as MobileNavItem]
         : []),
@@ -108,8 +112,8 @@ export function MobileBottomNav({ visible }: MobileBottomNavProps) {
       ...(!combinedInboxTasksEnabled
         ? [{ type: "link", to: "/inbox", get label() { return i18nT("s.44caf74675"); }, icon: Inbox, badge: inboxBadge.inbox } as MobileNavItem]
         : []),
-    ],
-    [unreadChats, openNewIssue, inboxBadge.inbox, agentChatEnabled, combinedInboxTasksEnabled, coordinatorWorkspaceEnabled, attentionCount, homePath, responsibilitiesHome],
+    ]),
+    [hasSection, canOpen, unreadChats, openNewIssue, inboxBadge.inbox, agentChatEnabled, combinedInboxTasksEnabled, coordinatorWorkspaceEnabled, attentionCount, homePath, responsibilitiesHome],
   );
 
   return (

@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Inbox, Boxes, CircleCheck, Compass, Folder, History, LayoutDashboard, MessageCircle, MoreHorizontal, Network, Plus, Repeat, Search, Settings, SquarePen, Unplug, type LucideIcon } from "lucide-react";
@@ -152,13 +153,14 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
   // Tasks and Inbox. The classic dashboard leaves More: one Dashboard at a time.
   const { enabled: responsibilitiesHome } = useResponsibilitiesEnabled();
   const { t } = useTranslation();
+  const { limit: sectionLimit, has: hasSection, canOpen } = useSectionAccess();
   const destinations = useMemo(() => {
     const base = responsibilitiesHome
       ? moreDestinations.filter((item) => item.to !== "/dashboard")
       : moreDestinations;
     const withCases = experimental?.enableCases ? [...base, { key: "cases", get label() { return i18nT("s.eccd8c22c7"); }, to: "/cases", icon: Boxes } as const] : base;
-    return withCases.map((item) => ({ ...item, label: t(`nav.${item.key}`, { defaultValue: item.label }) }));
-  }, [experimental?.enableCases, responsibilitiesHome, t]);
+    return withCases.filter((item) => canOpen(item.to)).map((item) => ({ ...item, label: t(`nav.${item.key}`, { defaultValue: item.label }) }));
+  }, [experimental?.enableCases, responsibilitiesHome, t, canOpen]);
   const [moreOpen, setMoreOpen] = useState(false);
   const [recentsOpen, setRecentsOpen] = useState(true);
   const moreContentRef = useRef<HTMLDivElement>(null);
@@ -206,19 +208,21 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
     </div>
     <nav className="design-sidebar-navigation" aria-label={t("nav.workspaceNavigation")}>
       <div className="design-sidebar-primary">
-        {newTaskButton}
+        {hasSection("tasks") ? newTaskButton : null}
         <div className="design-sidebar-primary my-2">
           {responsibilitiesHome && <SidebarNavItem className="design-sidebar-item" to="/responsibilities" label={t("nav.dashboard")} icon={Compass} />}
           <SidebarNavItem className="design-sidebar-item" to="/chats" label={t("nav.chat")} icon={MessageCircle} badge={unreadChatCount} badgeLabel="unread chats" />
-          <div className="group/coordinator-new relative">
+          {hasSection("tasks") ? <div className="group/coordinator-new relative">
             <SidebarNavItem to="/issues" label={t("nav.tasks")} icon={CircleCheck} className="design-sidebar-item pe-9" linkHandlers={tasksPrefetchHandlers} />
             <button type="button" aria-label={t("nav.newTask")} title={t("nav.newTask")} onClick={() => openNewIssue()}
               className="absolute end-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground opacity-0 transition-opacity group-hover/coordinator-new:opacity-100 group-focus-within/coordinator-new:opacity-100 pointer-coarse:opacity-100 hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-ring"><Plus className="size-4" /></button>
-          </div>
+          </div> : null}
           <SidebarNavItem className="design-sidebar-item" to="/decisions" label={t("nav.inbox")} icon={Inbox} badge={attentionCount} badgeLabel="decisions" />
           {orderedPins.length > 0 && <PinnedNavigationList key={`${companyId}:${userId}`} items={orderedPins} userId={userId} onReorder={pinnedNavigation.reorder} onUnpin={pinnedNavigation.toggle} />}
         </div>
-        <Flyout open={moreOpen} onOpenChange={setMoreOpen}>
+        {/* A limited member has few pages, so none of them hide behind More. */}
+        {sectionLimit ? destinations.map(({ label, to, icon }) =>
+          <SidebarNavItem key={to} className="design-sidebar-item" to={to} label={label} icon={icon} />) : <Flyout open={moreOpen} onOpenChange={setMoreOpen}>
           <FlyoutTrigger asChild><button type="button" aria-label={t("nav.moreWorkspacePages")} className="design-sidebar-item flex w-auto items-center gap-2.5 rounded-lg py-1.5 text-start transition-colors focus-visible:ring-2 focus-visible:ring-ring"><MoreHorizontal className="size-4 shrink-0" /><span>{t("nav.more")}</span></button></FlyoutTrigger>
           <FlyoutContent ref={moreContentRef} tabIndex={-1} onOpenAutoFocus={(event) => { event.preventDefault(); moreContentRef.current?.focus(); }} side={isMobile ? "bottom" : "right"} align="start" className="w-56 p-1" aria-label={t("nav.moreWorkspacePages")}>
             {destinations.map(({ label, to, icon: Icon }, index) => <div key={to}>
@@ -231,10 +235,10 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
                 </div>
               </div>)}
           </FlyoutContent>
-        </Flyout>
+        </Flyout>}
       </div>
       {pinnedNavigation.error && <p role="alert" className="px-4 py-2 text-xs text-destructive">{pinnedNavigation.error}</p>}
-      {session.isSuccess && recents.length > 0 && <div className="design-sidebar-recents"><SidebarSection label={t("nav.recents")} collapsible={{ open: recentsOpen, onOpenChange: setRecentsOpen }}>
+      {session.isSuccess && recents.length > 0 && !sectionLimit && <div className="design-sidebar-recents"><SidebarSection label={t("nav.recents")} collapsible={{ open: recentsOpen, onOpenChange: setRecentsOpen }}>
         <RecentNavigationList>
         {recents.map(item => item.kind === "task"
           ? <RecentTaskPinRow key={`${scope}:${item.id}`} task={item.task} pins={pinnedNavigation} />

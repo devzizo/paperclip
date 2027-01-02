@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import type { ReactNode } from "react";
 import { NavLink } from "@/lib/router";
 import type { IssueNavigationPrefetchHandlers } from "@/hooks/useIssueNavigationPrefetch";
@@ -63,10 +64,12 @@ export function SidebarNavItem({
   linkHandlers,
 }: SidebarNavItemProps) {
   const { isMobile, setSidebarOpen } = useSidebar();
+  const { canOpen } = useSectionAccess();
   const hasBadge = badge != null && badge > 0;
   const hasLive = liveCount != null && liveCount > 0;
   const showIconSlot = Boolean(iconNode || Icon || alert);
 
+  if (!canOpen(to)) return null;
   return (
     <NavLink
       to={to}

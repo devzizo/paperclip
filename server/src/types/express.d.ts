@@ -1,10 +1,12 @@
 export {};
 
-import type { AgentApiKeyScope, ClientScopes } from "@paperclipai/shared";
+import type { AgentApiKeyScope, ClientScopes, MemberSection } from "@paperclipai/shared";
 
 declare global {
   namespace Express {
     interface Request {
+      /** Set by the section access gate. Company checks refuse a limited member outside it. */
+      sectionRequirement?: readonly MemberSection[];
       actor: {
         type: "board" | "agent" | "none";
         userId?: string;
@@ -18,6 +20,7 @@ declare global {
           companyId: string;
           membershipRole?: string | null;
           status?: string;
+          sections?: MemberSection[] | null;
         }>;
         onBehalfOfMemberships?: Array<{
           companyId: string;
