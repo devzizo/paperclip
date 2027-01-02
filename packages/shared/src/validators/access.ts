@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { memberSectionsSchema } from "../member-sections.js";
 import {
   AGENT_ADAPTER_TYPES,
   HUMAN_COMPANY_MEMBERSHIP_ROLES,
@@ -12,6 +13,7 @@ import { optionalAgentAdapterTypeSchema } from "../adapter-type.js";
 export const createCompanyInviteSchema = z.object({
   allowedJoinTypes: z.enum(INVITE_JOIN_TYPES).default("both"),
   humanRole: z.enum(HUMAN_COMPANY_MEMBERSHIP_ROLES).optional().nullable(),
+  sections: memberSectionsSchema.optional(),
   defaultsPayload: z.record(z.string(), z.unknown()).optional().nullable(),
   agentMessage: z.string().max(4000).optional().nullable(),
 });
@@ -116,8 +118,9 @@ const editableMembershipStatuses = ["pending", "active", "suspended"] as const;
 export const updateCompanyMemberSchema = z.object({
   membershipRole: z.enum(HUMAN_COMPANY_MEMBERSHIP_ROLES).optional().nullable(),
   status: z.enum(editableMembershipStatuses).optional(),
-}).refine((value) => value.membershipRole !== undefined || value.status !== undefined, {
-  message: "membershipRole or status is required",
+  sections: memberSectionsSchema.optional(),
+}).refine((value) => value.membershipRole !== undefined || value.status !== undefined || value.sections !== undefined, {
+  message: "membershipRole, status or sections is required",
 });
 
 export type UpdateCompanyMember = z.infer<typeof updateCompanyMemberSchema>;

@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { useDesignSandbox } from "@/context/DesignSandboxContext";
 import { DesignSandboxSidebar } from "./DesignSandboxSidebar";
 import { BoardDialogs } from "./BoardDialogs";
@@ -117,6 +118,7 @@ export function Layout() {
     isMobile,
   } = useSidebar();
   const { openNewIssue, openOnboarding } = useDialogActions();
+  const { has: hasSection } = useSectionAccess();
   const { togglePanelVisible } = usePanel();
   // Optional: Layout also renders in harnesses without a ToastProvider.
   const pushToast = useOptionalToastActions()?.pushToast ?? null;
@@ -338,7 +340,7 @@ export function Layout() {
   useCompanyPageMemory();
 
   useKeyboardShortcuts({
-    onNewIssue: () => openNewIssue(),
+    onNewIssue: () => { if (hasSection("tasks")) openNewIssue(); },
     onSearch: openSearch,
     onToggleSidebar: toggleSidebar,
     onTogglePanel: togglePanel,

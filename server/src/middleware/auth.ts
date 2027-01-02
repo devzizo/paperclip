@@ -144,6 +144,7 @@ async function loadActiveUserCompanyMemberships(db: Db, userId: string) {
       companyId: companyMemberships.companyId,
       membershipRole: companyMemberships.membershipRole,
       status: companyMemberships.status,
+      sections: companyMemberships.sections,
     })
     .from(companyMemberships)
     .where(activeUserMembershipFilter(userId));
@@ -155,6 +156,7 @@ async function loadCloudTenantMembershipsWithStaleAdmin(db: Db, userId: string) 
       companyId: companyMemberships.companyId,
       membershipRole: companyMemberships.membershipRole,
       status: companyMemberships.status,
+      sections: companyMemberships.sections,
       staleInstanceAdmin: sql<boolean>`exists (select 1 from ${instanceUserRoles}
         where ${instanceUserRoles.userId} = ${userId} and ${instanceUserRoles.role} = 'instance_admin')`,
       // Lets a request with an unchanged membership skip the write sync only
@@ -826,11 +828,11 @@ async function resolveCloudTenantActorOnce(
   // the sync. A read failure degrades to the pinned primary instead of
   // blocking authentication, mirroring the fail-closed owner-elevation
   // resolution below.
-  const additionalMembershipsRead: Promise<{ companyId: string; membershipRole: string | null; status: string }[]> =
+  const additionalMembershipsRead: Promise<NonNullable<Express.Request["actor"]["memberships"]>> =
     membershipRowsRead.then(
       (rows) => rows
         .filter((row) => row.companyId !== companyId)
-        .map((row) => ({ companyId: row.companyId, membershipRole: row.membershipRole, status: row.status })),
+        .map((row) => ({ companyId: row.companyId, membershipRole: row.membershipRole, status: row.status, ...(row.sections ? { sections: row.sections } : {}) })),
       (err) => {
         logger.warn(
           { err, userId, stackId },
@@ -839,6 +841,11 @@ async function resolveCloudTenantActorOnce(
         return [];
       },
     );
+  // A failed read leaves the limit unknown, so the member reaches no section.
+  const primarySectionsRead = membershipRowsRead.then(
+    (rows) => rows.find((row) => row.companyId === companyId)?.sections ?? null,
+    () => [],
+  );
   // Computed per request, never persisted: the stack owner is elevated to
   // instance admin of their own dedicated instance only while the
   // `enableOwnerInstanceAdmin` flag is on. Non-owner stack roles stay
@@ -861,6 +868,7 @@ async function resolveCloudTenantActorOnce(
   if (ownerRead.status === "rejected") throw ownerRead.reason;
   const additionalMemberships = membershipsRead.value;
   const isInstanceAdmin = ownerRead.value;
+  const primarySections = await primarySectionsRead;
 
   return {
     type: "board",
@@ -873,6 +881,7 @@ async function resolveCloudTenantActorOnce(
         companyId,
         membershipRole: effectiveMembership.membershipRole ?? membershipRole,
         status: effectiveMembership.status,
+        ...(primarySections ? { sections: primarySections } : {}),
       },
       ...additionalMemberships,
     ],

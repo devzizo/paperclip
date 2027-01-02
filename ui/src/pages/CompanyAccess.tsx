@@ -1,9 +1,11 @@
+import { MemberSectionsField, MemberSectionsSummary } from "@/components/access/MemberSectionsField";
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   HUMAN_COMPANY_MEMBERSHIP_ROLE_LABELS,
   hidesCompanyPage,
   type Agent,
+  type MemberSection,
 } from "@paperclipai/shared";
 import { Shield, ShieldCheck, Trash2, UserPlus } from "lucide-react";
 import { accessApi, type CompanyMember } from "@/api/access";
@@ -86,6 +88,7 @@ export function CompanyAccess() {
   const [removingMemberId, setRemovingMemberId] = useState<string | null>(null);
   const [reassignmentTarget, setReassignmentTarget] = useState<string>("__unassigned");
   const [draftRole, setDraftRole] = useState<CompanyMember["membershipRole"]>(null);
+  const [draftSections, setDraftSections] = useState<MemberSection[] | null>(null);
   const [draftStatus, setDraftStatus] = useState<EditableMemberStatus>("active");
 
   useEffect(() => {
@@ -123,10 +126,11 @@ export function CompanyAccess() {
   };
 
   const updateMemberMutation = useMutation({
-    mutationFn: async (input: { memberId: string; membershipRole: CompanyMember["membershipRole"]; status: EditableMemberStatus }) => {
+    mutationFn: async (input: { memberId: string; membershipRole: CompanyMember["membershipRole"]; status: EditableMemberStatus; sections: MemberSection[] | null }) => {
       return accessApi.updateMember(selectedCompanyId!, input.memberId, {
         membershipRole: input.membershipRole,
         status: input.status,
+        sections: input.sections,
       });
     },
     onSuccess: async () => {
@@ -241,6 +245,7 @@ export function CompanyAccess() {
   useEffect(() => {
     if (!editingMember) return;
     setDraftRole(editingMember.membershipRole);
+    setDraftSections(editingMember.sections ?? null);
     setDraftStatus(isEditableMemberStatus(editingMember.status) ? editingMember.status : "suspended");
   }, [editingMember]);
 
@@ -369,6 +374,7 @@ export function CompanyAccess() {
                 <th className="px-3 py-2 font-medium">{i18nT("s.709a23220f")}</th>
                 <th className="px-3 py-2 font-medium">{i18nT("s.84add5b295")}</th>
                 <th className="px-3 py-2 font-medium">{i18nT("s.c3f104d136")}</th>
+                <th className="px-3 py-2 font-medium">{i18nT("memberSections.title")}</th>
                 <th className="px-3 py-2 font-medium">{i18nT("s.bae7d5be70")}</th>
                 <th className="px-3 py-2 text-end font-medium">{i18nT("s.97c89a4d66")}</th>
               </tr>
@@ -376,7 +382,7 @@ export function CompanyAccess() {
             <tbody>
               {members.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="px-3 py-8 text-muted-foreground">{i18nT("s.08776cff7e")}</td>
+                  <td colSpan={6} className="px-3 py-8 text-muted-foreground">{i18nT("s.08776cff7e")}</td>
                 </tr>
               ) : members.map((member) => {
                 const removalReason = member.removal?.reason ?? null;
@@ -400,6 +406,9 @@ export function CompanyAccess() {
                       {member.membershipRole
                         ? tx(HUMAN_COMPANY_MEMBERSHIP_ROLE_LABELS[member.membershipRole])
                         : i18nT("s.1431f68f35")}
+                    </td>
+                    <td className="px-3 py-3 text-muted-foreground">
+                      <MemberSectionsSummary role={member.membershipRole} value={member.sections ?? null} />
                     </td>
                     <td className="px-3 py-3">
                       <Badge variant={member.status === "active" ? "secondary" : member.status === "suspended" ? "destructive" : "outline"}>
@@ -474,6 +483,7 @@ export function CompanyAccess() {
                   </select>
                 </label>
               </div>
+              <MemberSectionsField role={draftRole} value={draftSections} onChange={setDraftSections} />
             </div>
           )}
           <DialogFooter>
@@ -485,6 +495,7 @@ export function CompanyAccess() {
                   memberId: editingMember.id,
                   membershipRole: draftRole,
                   status: draftStatus,
+                  sections: draftSections,
                 });
               }}
               disabled={updateMemberMutation.isPending}

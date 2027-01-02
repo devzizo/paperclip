@@ -25,7 +25,7 @@ import {
   toolConnections,
   userSecretDeclarations,
 } from "@paperclipai/db";
-import type { PermissionKey, PrincipalType } from "@paperclipai/shared";
+import { roleHasEverySection, type MemberSection, type PermissionKey, type PrincipalType } from "@paperclipai/shared";
 import { conflict } from "../errors.js";
 import { assertAssignableAgent } from "./agent-assignability.js";
 import { authorizationService, type AuthorizationActor, type AuthorizationResource } from "./authorization.js";
@@ -955,6 +955,8 @@ export function accessService(db: Db) {
     principalId: string,
     membershipRole: string | null = "member",
     status: "pending" | "active" | "suspended" = "active",
+    /** Applied when the person joins. An active member keeps the limit already set for them. */
+    joinSections?: MemberSection[] | null,
   ) {
     return db.transaction(async tx => {
       const existing = await tx.select().from(companyMemberships).where(and(
@@ -972,7 +974,10 @@ export function accessService(db: Db) {
           }
           const updated = await tx
             .update(companyMemberships)
-            .set({ status, membershipRole, updatedAt: new Date() })
+            .set({
+              status, membershipRole, updatedAt: new Date(),
+              ...(existing.status !== "active" ? { sections: joinSections } : {}),
+            })
             .where(eq(companyMemberships.id, existing.id))
             .returning()
             .then((rows) => rows[0] ?? null);
@@ -993,6 +998,7 @@ export function accessService(db: Db) {
           principalId,
           status,
           membershipRole,
+          sections: joinSections,
         })
         .returning()
         .then((rows) => rows[0]);
@@ -1152,6 +1158,7 @@ export function accessService(db: Db) {
     data: {
       membershipRole?: string | null;
       status?: "pending" | "active" | "suspended";
+      sections?: MemberSection[] | null;
     },
   ) {
     return memberAccessTransaction(async (tx) => {
@@ -1223,6 +1230,8 @@ export function accessService(db: Db) {
         .set({
           membershipRole: nextMembershipRole,
           status: nextStatus,
+          // Owners and admins reach everything, so a limit never lingers on them.
+          sections: roleHasEverySection(nextMembershipRole) ? null : data.sections,
           updatedAt: now,
         })
         .where(eq(companyMemberships.id, existing.id))

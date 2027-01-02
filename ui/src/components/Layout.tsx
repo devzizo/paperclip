@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { CoordinatorPresentation } from "./coordinator/CoordinatorPresentation";
 import { CoordinatorChatReferencesProvider } from "./coordinator/CoordinatorChatReferences";
 import { useCoordinatorWorkspaceEnabled } from "@/hooks/useCoordinatorWorkspaceEnabled";
@@ -100,6 +101,7 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
     isMobile,
   } = useSidebar();
   const { openNewIssue, openOnboarding } = useDialogActions();
+  const { has: hasSection } = useSectionAccess();
   const { panelContent, panelVisible, panelShowsArtifact, togglePanelVisible, setPanelVisible } = usePanel();
   // Optional: Layout also renders in harnesses without a ToastProvider.
   const pushToast = useOptionalToastActions()?.pushToast ?? null;
@@ -418,7 +420,7 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
   useCompanyPageMemory();
 
   useKeyboardShortcuts({
-    onNewIssue: () => openNewIssue(),
+    onNewIssue: () => { if (hasSection("tasks")) openNewIssue(); },
     onSearch: openSearch,
     onToggleSidebar: toggleSidebar,
     onTogglePanel: togglePanel,
@@ -579,7 +581,7 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
               {sidebarOpen ? (
                 <AnnouncementWell health={health} placement="sidebar" />
               ) : null}
-              <SidebarConnectApps paused={!sidebarOpen} />
+              {hasSection("plugins") ? <SidebarConnectApps paused={!sidebarOpen} /> : null}
               <SidebarAccountMenu
                 deploymentMode={health?.deploymentMode}
               />
@@ -753,7 +755,7 @@ export function Layout({ sidebarSections }: { sidebarSections?: ReactNode }) {
               )}
             </div>
           </div>
-          <SidebarConnectApps paused={!sidebarOpen} />
+          {hasSection("plugins") ? <SidebarConnectApps paused={!sidebarOpen} /> : null}
           <SidebarAccountMenu
             deploymentMode={health?.deploymentMode}
           />

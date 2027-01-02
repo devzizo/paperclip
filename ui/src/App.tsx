@@ -1,3 +1,5 @@
+import { SectionGate } from "./components/SectionGate";
+import { SectionAccessProvider } from "./context/SectionAccessContext";
 import { AnnouncementVisitProvider } from "./context/AnnouncementVisitContext";
 import { useCoordinatorWorkspaceEnabled } from "./hooks/useCoordinatorWorkspaceEnabled";
 import { AgentChats } from "./pages/AgentChats";
@@ -906,8 +908,10 @@ export function App() {
           <Route path="execution-workspaces/:workspaceId/runtime-logs" element={<UnprefixedExecutionWorkspaceRedirect />} />
           <Route path="execution-workspaces/:workspaceId/issues" element={<UnprefixedExecutionWorkspaceRedirect />} />
           <Route path="execution-workspaces/:workspaceId/routines" element={<UnprefixedExecutionWorkspaceRedirect />} />
-          <Route path=":companyPrefix" element={streamlinedUiEnabled ? <Layout /> : <ProductionLayout />}>
-            {boardRoutes(streamlinedUiEnabled, combinedInboxTasksEnabled)}
+          <Route path=":companyPrefix" element={<SectionAccessProvider>{streamlinedUiEnabled ? <Layout /> : <ProductionLayout />}</SectionAccessProvider>}>
+            <Route element={<SectionGate />}>
+              {boardRoutes(streamlinedUiEnabled, combinedInboxTasksEnabled)}
+            </Route>
           </Route>
           <Route path="*" element={<NotFoundPage scope="global" />} />
           </Route>

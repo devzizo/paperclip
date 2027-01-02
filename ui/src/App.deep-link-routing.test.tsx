@@ -38,6 +38,12 @@ vi.mock("./components/ProductionLayout", async () => {
   return { ProductionLayout: () => <Outlet /> };
 });
 
+// This render has no query client, so the access lookup stays out of it.
+vi.mock("./context/SectionAccessContext", async (importOriginal) => ({
+  ...await importOriginal<typeof import("./context/SectionAccessContext")>(),
+  SectionAccessProvider: ({ children }: { children: ReactNode }) => <>{children}</>,
+}));
+
 vi.mock("./components/PageLoadTracker", () => ({ PageLoadTracker: () => null }));
 vi.mock("./components/OnboardingWizardVariant", () => ({
   OnboardingWizardVariant: () => null,

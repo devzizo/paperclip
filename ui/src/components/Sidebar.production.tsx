@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { isWaitingToStart } from "../lib/agent-queue-wait";
 import {
   Inbox,
@@ -51,6 +52,7 @@ export function Sidebar() {
   // one policy across static nav groups and the data-driven sections.
   const [workOpen, setWorkOpen] = useState(true);
   const [companyOpen, setCompanyOpen] = useState(true);
+  const { has: hasSection } = useSectionAccess();
   const { selectedCompanyId, selectedCompany } = useCompany();
   const inboxBadge = useInboxBadge(selectedCompanyId);
   const { data: experimentalSettings } = useQuery({
@@ -132,14 +134,14 @@ export function Sidebar() {
       <nav className="flex-1 min-h-0 overflow-y-auto scrollbar-auto-hide flex flex-col gap-4 pointer-coarse:gap-3 px-3 py-2">
         <div className="flex flex-col gap-0.5">
           {/* New Task button aligned with nav items */}
-          <button
+          {hasSection("tasks") ? <button
             onClick={() => openNewIssue()}
             data-slot="icon-button"
             className="flex items-center gap-2.5 mx-2 rounded-lg px-2 py-1.5 pointer-coarse:py-1 text-(length:--text-compact) font-medium text-foreground/80 hover:bg-accent/50 hover:text-foreground transition-colors"
           >
             <SquarePen className="h-4 w-4 shrink-0" />
             <span className="truncate">{i18nT("s.cc3dbd47e1")}</span>
-          </button>
+          </button> : null}
           <SidebarNavItem to="/search" label={i18nT("s.bce0641417")} icon={Search} />
           {responsibilitiesHome ? (
             <>
@@ -196,7 +198,7 @@ export function Sidebar() {
           {streamlined ? (
             <>
               <SidebarNavItem to="/projects" label={i18nT("s.53e890d5f0")} icon={FolderOpen} />
-              <SidebarStarredProjects />
+              {hasSection("tasks") ? <SidebarStarredProjects /> : null}
             </>
           ) : null}
           <PluginSlotOutlet
@@ -215,9 +217,9 @@ export function Sidebar() {
         </SidebarSection>
 
         {/* Classic mode restores the per-project collapsible below Work. */}
-        {streamlined ? null : <SidebarProjects />}
+        {streamlined || !hasSection("tasks") ? null : <SidebarProjects />}
 
-        <SidebarAgents streamlined={streamlined} />
+        {hasSection("agents") ? <SidebarAgents streamlined={streamlined} /> : null}
 
         <SidebarSection label={i18nT("s.7a1994999d")} collapsible={{ open: companyOpen, onOpenChange: setCompanyOpen }}>
           <SidebarNavItem to="/org" label={i18nT("s.972f71cfcc")} icon={Network} />

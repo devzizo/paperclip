@@ -317,11 +317,48 @@ describe("CompanyAccess", () => {
     expect(updateMemberMock).toHaveBeenCalledWith("company-1", "member-1", {
       membershipRole: "owner",
       status: "active",
+      sections: null,
     });
 
     await act(async () => {
       root.unmount();
     });
+  });
+
+  it("limits an operator to the chosen sections", async () => {
+    const root = createRoot(container);
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    await act(async () => {
+      root.render(<QueryClientProvider client={queryClient}><CompanyAccess /></QueryClientProvider>);
+    });
+    await flushReact();
+    await flushReact();
+    const click = async (element: Element | null | undefined) => {
+      expect(element).toBeTruthy();
+      await act(async () => { element!.dispatchEvent(new MouseEvent("click", { bubbles: true })); });
+      await flushReact();
+    };
+    const buttonNamed = (name: string) =>
+      Array.from(document.body.querySelectorAll("button")).find((button) => button.textContent === name);
+
+    await click(buttonNamed("Edit"));
+    const allSections = () => document.body.querySelector<HTMLButtonElement>('button[role="switch"]')!;
+    expect(allSections().disabled).toBe(true);
+    const role = Array.from(document.body.querySelectorAll("select")).find((select) => select.value === "owner")!;
+    await act(async () => {
+      role.value = "operator";
+      role.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await click(allSections());
+    for (const name of ["Tasks", "Chats"]) {
+      const label = Array.from(document.body.querySelectorAll("label")).find((item) => item.textContent === name);
+      await click(document.getElementById(label!.htmlFor));
+    }
+    await click(buttonNamed("Save member"));
+    expect(updateMemberMock).toHaveBeenCalledWith("company-1", "member-1", {
+      membershipRole: "operator", status: "active", sections: ["chats", "tasks"],
+    });
+    await act(async () => { root.unmount(); });
   });
 
   it("removes a member with an issue reassignment target", async () => {

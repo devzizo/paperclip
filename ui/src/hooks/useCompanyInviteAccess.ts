@@ -1,3 +1,4 @@
+import { limitedSections } from "@paperclipai/shared";
 import { useQuery } from "@tanstack/react-query";
 import { accessApi, type CurrentBoardAccess } from "@/api/access";
 import { queryKeys } from "@/lib/queryKeys";
@@ -25,6 +26,7 @@ export function canInviteCompanyMembers(
   const membership = boardAccess.memberships?.find(
     (item) => item.companyId === companyId && item.status === "active",
   );
+  if (limitedSections(membership)) return false;
   return membership?.membershipRole === "owner" ||
     membership?.membershipRole === "admin" ||
     membership?.membershipRole === "operator" ||

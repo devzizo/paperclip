@@ -1,3 +1,5 @@
+import type { MemberSection } from "@paperclipai/shared";
+import { MemberSectionsField } from "./MemberSectionsField";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Check, Copy } from "lucide-react";
@@ -53,6 +55,7 @@ export function InvitesSection() {
   const { pushToast } = useToast();
   const queryClient = useQueryClient();
   const [humanRole, setHumanRole] = useState<"owner" | "admin" | "operator" | "viewer">("operator");
+  const [sections, setSections] = useState<MemberSection[] | null>(null);
   const [latestInviteUrl, setLatestInviteUrl] = useState<string | null>(null);
   const [latestInviteCopied, setLatestInviteCopied] = useState(false);
   const latestInviteInputRef = useRef<HTMLInputElement | null>(null);
@@ -115,6 +118,7 @@ export function InvitesSection() {
       accessApi.createCompanyInvite(selectedCompanyId!, {
         allowedJoinTypes: "human",
         humanRole,
+        sections,
         agentMessage: null,
       }),
     onSuccess: async (invite) => {
@@ -219,6 +223,8 @@ export function InvitesSection() {
             })}
           </div>
         </fieldset>
+
+        <MemberSectionsField role={humanRole} value={sections} onChange={setSections} />
 
         <div className="rounded-lg border border-border px-4 py-3 text-sm text-muted-foreground">{i18nT("s.ab5c7051a8")}</div>
 

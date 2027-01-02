@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { useEffect } from "react";
 import { queryKeys } from "@/lib/queryKeys";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -14,7 +15,7 @@ import { useLocation } from "@/lib/router";
 export function useCoordinatorAttentionCount(companyId: string | null | undefined, enabled = true) {
   const { userId } = useCoordinatorWorkspaceEnabled();
   const location = useLocation();
-  const canRead = enabled && !!companyId && !!userId;
+  const canRead = useSectionAccess().canFetch("inbox") && enabled && !!companyId && !!userId;
   const feedPage = isAttentionFeedLocation(location.pathname);
   const taskPage = isAttentionTasksLocation(location.pathname, location.search ?? "");
   const attention = useQuery({ queryKey: coordinatorAttentionQueryKey(companyId!, userId, "mine"),

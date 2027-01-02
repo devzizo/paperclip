@@ -1,4 +1,4 @@
-import type { AgentAdapterType, JoinRequest, PermissionKey } from "@paperclipai/shared";
+import type { AgentAdapterType, JoinRequest, MemberSection, PermissionKey } from "@paperclipai/shared";
 import { api, type RequestOptions } from "./client";
 
 export type HumanCompanyRole = "owner" | "admin" | "operator" | "viewer";
@@ -121,6 +121,8 @@ export type CompanyMember = {
   principalId: string;
   status: "pending" | "active" | "suspended" | "archived";
   membershipRole: HumanCompanyRole | null;
+  /** Sections the member is limited to. Null means every section. */
+  sections: MemberSection[] | null;
   createdAt: string;
   updatedAt: string;
   user: { id: string; email: string | null; name: string | null; image: string | null } | null;
@@ -242,6 +244,7 @@ export type CurrentBoardAccess = {
     companyId: string;
     membershipRole: HumanCompanyRole | "member" | null;
     status: "pending" | "active" | "suspended" | "archived";
+    sections?: MemberSection[] | null;
   }>;
   source: string;
   keyId: string | null;
@@ -266,6 +269,7 @@ export const accessApi = {
     input: {
       allowedJoinTypes?: "human" | "agent" | "both";
       humanRole?: HumanCompanyRole | null;
+      sections?: MemberSection[] | null;
       defaultsPayload?: Record<string, unknown> | null;
       agentMessage?: string | null;
     } = {},
@@ -330,6 +334,7 @@ export const accessApi = {
     input: {
       membershipRole?: HumanCompanyRole | null;
       status?: "pending" | "active" | "suspended";
+      sections?: MemberSection[] | null;
     },
   ) => api.patch<CompanyMember>(`/companies/${companyId}/members/${memberId}`, input),
 

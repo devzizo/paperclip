@@ -151,6 +151,7 @@ import {
 import { badRequest, conflict, forbidden, HttpError, notFound, unprocessable } from "../errors.js";
 import { ONBOARDING_FIRST_TASK_SKILL_KEY, PAPERCLIP_CORE_SKILL_KEYS } from "../services/company-skills.js";
 import { createRunSecretRedactionRegistry } from "../services/run-secret-redaction.js";
+import { actorHasSection } from "../services/section-access.js";
 import { agentBudgetPage, assertAuthenticated, assertBoard, assertCompanyAccess, COMPANY_BUDGETS_PAGE, assertInstanceAdmin, buildActorSecretContext, getAccessibleResource, getActorInfo, hasCompanyAccess } from "./authz.js";
 import { runAdapterLoginStartSpine } from "./adapter-login-route-spine.js";
 import { isLoginCommandSupportedAdapterType } from "../services/login-command.js";
@@ -1756,7 +1757,7 @@ export function agentRoutes(
     } catch {
       return false;
     }
-    if (req.actor.type === "board") return true;
+    if (req.actor.type === "board") return actorHasSection(req, companyId, "agents");
     const decision = await access.decide({
       actor: req.actor,
       action: "agent_config:read",

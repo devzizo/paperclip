@@ -55,7 +55,7 @@ import {
   PERMISSION_KEYS,
   isUuidLike,
 } from "@paperclipai/shared";
-import type { DeploymentExposure, DeploymentMode, HumanCompanyMembershipRole } from "@paperclipai/shared";
+import { roleHasEverySection, type DeploymentExposure, type DeploymentMode, type HumanCompanyMembershipRole, type MemberSection } from "@paperclipai/shared";
 import {
   forbidden,
   conflict,
@@ -105,6 +105,7 @@ import {
   grantsForHumanRole,
   normalizeHumanRole,
   resolveHumanInviteRole,
+  resolveHumanInviteSections,
 } from "../services/company-member-roles.js";
 import { agentJoinGrantsFromDefaults as standardAgentJoinGrantsFromDefaults, humanJoinGrantsFromDefaults } from "../services/invite-grants.js";
 import {
@@ -2094,6 +2095,7 @@ function mergeInviteDefaults(
   defaultsPayload: Record<string, unknown> | null | undefined,
   agentMessage: string | null,
   humanRole: "owner" | "admin" | "operator" | "viewer" | null = null,
+  sections: MemberSection[] | null = null,
 ): Record<string, unknown> | null {
   const merged =
     defaultsPayload && typeof defaultsPayload === "object"
@@ -2106,6 +2108,7 @@ function mergeInviteDefaults(
       ...existingHuman,
       role: humanRole,
       grants: grantsForHumanRole(humanRole),
+      sections: roleHasEverySection(humanRole) ? null : sections,
     };
   }
   if (agentMessage) {
@@ -3181,6 +3184,7 @@ export function accessRoutes(
     companyId: string;
     allowedJoinTypes: "human" | "agent" | "both";
     humanRole?: "owner" | "admin" | "operator" | "viewer" | null;
+    sections?: MemberSection[] | null;
     defaultsPayload?: Record<string, unknown> | null;
     agentMessage?: string | null;
   }) {
@@ -3209,6 +3213,7 @@ export function accessRoutes(
         input.defaultsPayload ?? null,
         normalizedAgentMessage,
         effectiveHumanRole,
+        input.sections ?? null,
       ),
       expiresAt: companyInviteExpiresAt(),
       invitedByUserId: input.req.actor.userId ?? null
@@ -3265,6 +3270,7 @@ export function accessRoutes(
       input.joinRequest.requestingUserId,
       membershipRole,
       "active",
+      resolveHumanInviteSections(input.invite.defaultsPayload as Record<string, unknown> | null),
     );
     const grants = humanJoinGrantsFromDefaults(
       input.invite.defaultsPayload as Record<string, unknown> | null,
@@ -3448,6 +3454,7 @@ export function accessRoutes(
           companyId,
           allowedJoinTypes: req.body.allowedJoinTypes,
           humanRole: req.body.humanRole ?? null,
+          sections: req.body.sections ?? null,
           defaultsPayload: req.body.defaultsPayload ?? null,
           agentMessage: req.body.agentMessage ?? null
         });
@@ -4355,7 +4362,8 @@ export function accessRoutes(
           "user",
           existing.requestingUserId,
           membershipRole,
-          "active"
+          "active",
+          resolveHumanInviteSections(invite.defaultsPayload as Record<string, unknown> | null),
         );
         const grants = humanJoinGrantsFromDefaults(
           invite.defaultsPayload as Record<string, unknown> | null,
@@ -4642,6 +4650,7 @@ export function accessRoutes(
         details: {
           membershipRole: updated.membershipRole,
           status: updated.status,
+          sections: updated.sections,
         },
       });
 

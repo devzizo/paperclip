@@ -1,4 +1,4 @@
-import { PERMISSION_KEYS } from "@paperclipai/shared";
+import { memberSectionsSchema, PERMISSION_KEYS, roleHasEverySection, type MemberSection } from "@paperclipai/shared";
 import type { HumanCompanyMembershipRole } from "@paperclipai/shared";
 
 const HUMAN_COMPANY_MEMBERSHIP_ROLES: HumanCompanyMembershipRole[] = [
@@ -87,4 +87,17 @@ export function resolveHumanInviteRole(
     return "operator";
   }
   return normalizeHumanRole((scoped as Record<string, unknown>).role, "operator");
+}
+
+/** The sections an invite limits its person to, or null when it does not limit them. */
+export function resolveHumanInviteSections(
+  defaultsPayload: Record<string, unknown> | null | undefined,
+): MemberSection[] | null {
+  const scoped = defaultsPayload?.human;
+  if (!scoped || typeof scoped !== "object" || Array.isArray(scoped)) return null;
+  const { sections } = scoped as Record<string, unknown>;
+  if (sections == null || roleHasEverySection(resolveHumanInviteRole(defaultsPayload))) return null;
+  const parsed = memberSectionsSchema.safeParse(sections);
+  // An unreadable limit gives no section rather than all of them.
+  return parsed.success ? parsed.data : [];
 }

@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { sidebarBadgesApi } from "../api/sidebarBadges";
@@ -191,7 +192,8 @@ export function useReadInboxItems() {
   return { readItems, markRead, markUnread };
 }
 
-export function useInboxBadge(companyId: string | null | undefined) {
+export function useInboxBadge(badgeCompanyId: string | null | undefined) {
+  const companyId = useSectionAccess().canFetch("inbox") ? badgeCompanyId : null;
   const locallyArchivedIssueIds = useLocalInboxArchiveIssueIds(companyId);
   const badgeQueryKey = queryKeys.sidebarBadges(companyId ?? "__disabled__");
   const sharedBadges = useSharedPollingQuery({

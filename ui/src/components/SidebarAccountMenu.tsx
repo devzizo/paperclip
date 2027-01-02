@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { useState, type CSSProperties } from "react";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -123,6 +124,7 @@ export function SidebarAccountMenu({
   onOpenChange,
   shadow,
 }: SidebarAccountMenuProps) {
+  const { has: hasSection } = useSectionAccess();
   const cloud = useCloudInstance();
   const isCloud = Boolean(cloud);
   // Invites live on the Members page (or in Cloud's People settings). Hide the
@@ -235,7 +237,7 @@ export function SidebarAccountMenu({
               <MenuAction
                 label={i18nT("s.c7f73bb54d")}
                 icon={Settings}
-                href="/company/settings"
+                href={hasSection("settings") ? "/company/settings" : "/company/settings/instance/profile"}
                 onClick={closeNavigationChrome}
               />
               {showInvite && inviteHref ? (

@@ -1,3 +1,4 @@
+import type { MemberSection } from "../member-sections.js";
 import type {
   AgentAdapterType,
   CompanyStatus,
@@ -19,6 +20,8 @@ export interface CompanyMembership {
   principalId: string;
   status: MembershipStatus;
   membershipRole: string | null;
+  /** Sections the member is limited to. Null means every section. */
+  sections: MemberSection[] | null;
   createdAt: Date;
   updatedAt: Date;
 }

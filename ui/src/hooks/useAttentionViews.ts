@@ -1,3 +1,4 @@
+import { useSectionAccess } from "@/context/SectionAccessContext";
 import { useCallback, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { AttentionCloseMode, AttentionItem, AttentionFeedView, AttentionReceipt } from "@paperclipai/shared";
@@ -28,10 +29,11 @@ export function useAttentionViewFeed(
   options: AttentionViewFeedOptions = {},
 ) {
   const { userId } = useCoordinatorWorkspaceEnabled();
+  const { canFetch } = useSectionAccess();
   return useQuery({
     queryKey: coordinatorAttentionQueryKey(companyId ?? "", userId, view),
     queryFn: () => attentionApi.list(companyId!, { all: true, view }),
-    enabled: !!companyId && !!userId && (options.enabled ?? true),
+    enabled: !!companyId && !!userId && canFetch("inbox") && (options.enabled ?? true),
     refetchOnWindowFocus: true,
     refetchInterval: options.refetchInterval,
   });

@@ -1,4 +1,6 @@
-import { DASHBOARD_HOME_PATH, resolveCompanyHomePath, type CompanyHomePath } from "@/lib/company-home";
+import { firstOpenPath } from "@/lib/section-access";
+import { useSectionAccess } from "@/context/SectionAccessContext";
+import { DASHBOARD_HOME_PATH, resolveCompanyHomePath } from "@/lib/company-home";
 import { useResponsibilitiesEnabled } from "./useResponsibilitiesEnabled";
 
 /**
@@ -8,8 +10,10 @@ import { useResponsibilitiesEnabled } from "./useResponsibilitiesEnabled";
  * target; redirects should wait for `loaded` (or use `CompanyHomeRedirect`)
  * to avoid landing on Dashboard and then jumping to Responsibilities.
  */
-export function useCompanyHomePath(): { path: CompanyHomePath; loaded: boolean; error: unknown; retry: () => void } {
+export function useCompanyHomePath(): { path: string; loaded: boolean; error: unknown; retry: () => void } {
   const flag = useResponsibilitiesEnabled();
   const resolved = resolveCompanyHomePath(flag);
-  return { path: resolved ?? DASHBOARD_HOME_PATH, loaded: resolved !== null, error: flag.error, retry: flag.retry };
+  const { limit, loaded: accessLoaded, canOpen } = useSectionAccess();
+  const home = resolved ?? DASHBOARD_HOME_PATH;
+  return { path: limit && !canOpen(home) ? firstOpenPath(limit) : home, loaded: resolved !== null && accessLoaded, error: flag.error, retry: flag.retry };
 }
